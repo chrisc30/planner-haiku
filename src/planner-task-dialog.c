@@ -351,7 +351,7 @@ task_dialog_option_menu_set_selected (GtkWidget *option_menu, gint data)
 #endif
 
 static void
-task_dialog_setup_task_combo (GtkComboBoxEntry *combo,
+task_dialog_setup_task_combo (GtkComboBox *combo,
 			      GList    *tasks)
 {
 	GtkListStore *store;
@@ -397,7 +397,7 @@ task_dialog_setup_task_combo (GtkComboBoxEntry *combo,
 	gtk_combo_box_set_model (GTK_COMBO_BOX (combo),
 	                         GTK_TREE_MODEL (store));
 
-	gtk_combo_box_entry_set_text_column (combo, 0);
+	gtk_combo_box_set_entry_text_column (combo, 0);
 
 	gtk_combo_box_set_active (GTK_COMBO_BOX (combo), 0);
 }
@@ -1895,7 +1895,7 @@ task_dialog_predecessor_dialog_new (MrpTask       *task,
 
 	tasks = mrp_project_get_all_tasks (project);
 	tasks = g_list_remove (tasks, task);
-	task_dialog_setup_task_combo (GTK_COMBO_BOX_ENTRY (w), tasks);
+	task_dialog_setup_task_combo (GTK_COMBO_BOX (w), tasks);
 
 	w = GTK_WIDGET (gtk_builder_get_object (builder, "type_optionmenu"));
 	g_object_set_data (G_OBJECT (dialog), "type_optionmenu", w);

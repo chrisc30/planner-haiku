@@ -183,11 +183,12 @@
               </packing>
             </child>
             <child>
-              <object class="GtkComboBoxEntry" id="predecessor_combo">
+              <object class="GtkComboBox" id="predecessor_combo">
                 <property name="visible">True</property>
                 <property name="add_tearoffs">False</property>
                 <property name="has_frame">True</property>
                 <property name="focus_on_click">True</property>
+                <property name="has_entry">True</property>
               </object>
               <packing>
                 <property name="left_attach">1</property>
