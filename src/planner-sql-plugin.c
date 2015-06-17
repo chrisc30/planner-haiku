@@ -175,7 +175,7 @@ get_int (GdaDataModel *res, gint row, gint column)
 	GValue   *value;
 	gint      i;
 
-	value = (GValue *) gda_data_model_get_value_at (res, column, row);
+	value = (GValue *) gda_data_model_get_value_at (res, column, row, NULL);
 	if (value == NULL) {
 		g_warning ("Failed to get a value: (%d,%d)", column, row);
 		return INT_MAX;
@@ -199,7 +199,7 @@ get_string (GdaDataModel *res, gint row, gint column)
 	gsize     len;
 	GValue   *value;
 
-	value = (GValue *) gda_data_model_get_value_at (res, column, row);
+	value = (GValue *) gda_data_model_get_value_at (res, column, row, NULL);
 	if (value == NULL) {
 		g_warning ("Failed to get a value: (%d,%d)", column, row);
 		return "";

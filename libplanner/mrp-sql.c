@@ -299,7 +299,7 @@ get_int (GdaDataModel *model, gint row, gint column)
 	gchar    *str;
 	gint      i;
 
-	value = (GValue *) gda_data_model_get_value_at (model, column, row);
+	value = (GValue *) gda_data_model_get_value_at (model, column, row, NULL);
 	if (value == NULL) {
 		g_warning ("Failed to get a value: (%d,%d)", column, row);
 		d(sql_show_result (model));
@@ -319,7 +319,7 @@ get_id (GdaDataModel *model, gint row, gint column)
 	gchar    *str;
 	gint      i;
 
-	value = (GValue *) gda_data_model_get_value_at (model, column, row);
+	value = (GValue *) gda_data_model_get_value_at (model, column, row, NULL);
 	if (value == NULL) {
 		g_warning ("Failed to get a value: (%d,%d)", column, row);
 		d(sql_show_result (model));
@@ -346,7 +346,7 @@ get_string (GdaDataModel *model, gint row, gint column)
 	gchar    *ret;
 	gchar    *str;
 
-	value = (GValue *) gda_data_model_get_value_at (model, column, row);
+	value = (GValue *) gda_data_model_get_value_at (model, column, row, NULL);
 	if (value == NULL) {
 		g_warning ("Failed to get a value: (%d,%d)", column, row);
 		d(sql_show_result (model));
@@ -383,7 +383,7 @@ get_boolean (GdaDataModel *model, gint row, gint column)
 {
 	GValue *value;
 
-	value = (GValue *) gda_data_model_get_value_at (model, column, row);
+	value = (GValue *) gda_data_model_get_value_at (model, column, row, NULL);
 	if (value == NULL) {
 		g_warning ("Failed to get a value: (%d,%d)", column, row);
 		d(sql_show_result (model));
@@ -400,7 +400,7 @@ get_float (GdaDataModel *model, gint row, gint column)
 	gchar    *str;
 	gdouble   d;
 
-	value = (GValue *) gda_data_model_get_value_at (model, column, row);
+	value = (GValue *) gda_data_model_get_value_at (model, column, row, NULL);
 
 	if (value == NULL) {
 		g_warning ("Failed to get a value: (%d,%d)", column, row);
