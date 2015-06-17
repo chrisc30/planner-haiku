@@ -1242,7 +1242,7 @@ plugin_init (PlannerPlugin *plugin)
 	priv = g_new0 (PlannerPluginPriv, 1);
 	plugin->priv = priv;
 
-	gda_init (PACKAGE, VERSION, 0, NULL);
+	gda_init ();
 
 	g_object_set_data (G_OBJECT (plugin->main_window),
 			   PROJECT_ID,

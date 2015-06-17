@@ -490,7 +490,7 @@ get_hash_data_as_id (GHashTable *hash, gpointer key)
 void
 mrp_sql_init (void)
 {
-	gda_init (PACKAGE, VERSION, 0, NULL);
+	gda_init ();
 }
 
 /*************************
