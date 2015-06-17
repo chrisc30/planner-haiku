@@ -40,7 +40,7 @@ xslt_dep = dependency('libxslt', version: '>= 1.1.23')
 exslt_dep = dependency('libexslt')
 m_dep = cc.find_library('m', required: false)
 
-gda_dep = dependency('libgda-3.0', version: '>= 1.0', required: get_option('database-gda'))
+gda_dep = dependency('libgda-5.0', version: '>= 1.0', required: get_option('database-gda'))
 pygobject_dep = dependency('pygobject-2.0', required: get_option('python'))
 pygtk_dep = dependency('pygtk-2.0', version: '>= 2.6.0', required: get_option('python'))
 if pygtk_dep.found()

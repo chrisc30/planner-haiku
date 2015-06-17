@@ -84,7 +84,7 @@ dnl | Database/GDA check |----------------------------------------------
 dnl  -----------
 AC_ARG_WITH(database,
 	AS_HELP_STRING([--with-database],
-		[enable database support @<:@default=no@:>@ (auto/no/gda3)]),
+		[enable database support @<:@default=no@:>@ (auto/no/gda5)]),
 	with_database="$withval", with_database=no)
 
 GDA_VER=
@@ -92,10 +92,10 @@ use_gda=no
 
 case "$with_database" in
 auto|yes)
-	PKG_CHECK_MODULES(GDA, libgda-3.0 >= 1.0, [GDA_VER=30])
+	PKG_CHECK_MODULES(GDA, libgda-5.0 >= 1.0, [GDA_VER=50])
 	;;
-*gda3*)
-	PKG_CHECK_MODULES(GDA, libgda-3.0 >= 1.0, [GDA_VER=30])
+*gda5*)
+	PKG_CHECK_MODULES(GDA, libgda-5.0 >= 1.0, [GDA_VER=50])
 	;;
 *)
 	use_gda=no
