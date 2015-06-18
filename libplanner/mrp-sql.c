@@ -2216,7 +2216,6 @@ mrp_sql_load_project (MrpStorageSQL *storage,
 {
 	SQLData        *data;
 	gboolean        success;
-	GdaClient      *client;
 	const gchar    *dsn_name = "planner-auto";
 	gchar          *db_txt;
 	MrpCalendar    *calendar;
@@ -2249,9 +2248,7 @@ mrp_sql_load_project (MrpStorageSQL *storage,
 				     "planner project", login, password, FALSE);
 	g_free (db_txt);
 
-	client = gda_client_new ();
-
-	data->con = gda_client_open_connection (client, dsn_name, NULL, NULL, 0, error);
+	data->con = gda_connection_open_from_dsn (dsn_name, NULL, GDA_CONNECTION_OPTIONS_NONE, error);
 
 	if (!GDA_IS_CONNECTION (data->con)) {
 		g_warning (_("Connection to database '%s' failed.\n"), database);
@@ -3650,7 +3647,6 @@ mrp_sql_save_project (MrpStorageSQL  *storage,
 	gchar        *db_txt = NULL;
 	const gchar  *dsn_name = "planner-auto";
 	gboolean      success;
-	GdaClient    *client;
 	gboolean      ret = FALSE;
 	const gchar  *provider = "PostgreSQL";
 
@@ -3678,9 +3674,7 @@ mrp_sql_save_project (MrpStorageSQL  *storage,
 				     "planner project", user, password, FALSE);
 	g_free (db_txt);
 
-	client = gda_client_new ();
-
-	data->con = gda_client_open_connection (client, dsn_name, NULL, NULL, 0, error);
+	data->con = gda_connection_open_from_dsn (dsn_name, NULL, GDA_CONNECTION_OPTIONS_NONE, error);
 
 	data->revision = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (data->project),
 							     REVISION));
