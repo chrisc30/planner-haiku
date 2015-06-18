@@ -52,6 +52,7 @@
 #define CONF_USERNAME "/plugins/sql/username"
 
 #define CONNECTION_FORMAT_STRING "HOST=%s;DB_NAME=%s"
+#define AUTH_FORMAT_STRING "USERNAME=%s;PASSWORD=%s"
 
 struct _PlannerPluginPriv {
 	GtkActionGroup *actions;
@@ -665,23 +666,20 @@ create_database (const gchar   *dsn_name,
 	guint              result;
 	gboolean           retval;
 	GdaConnection     *conn;
-	GdaDataSourceInfo *dsn;
-	gchar             *cnc_string_orig;
+	const GdaDsnInfo  *dsn;
 	gchar             *init_cnc;
 	/* FIXME: In postgresql we use template1 as the connection database */
 	gchar             *init_database = "template1";
 	gchar             *query;
 	GError            *error = NULL;
 
-	dsn = gda_config_find_data_source (dsn_name);
-	cnc_string_orig = dsn->cnc_string;
+	dsn = gda_config_get_dsn_info (dsn_name);
 	retval = FALSE;
 
 	window = GTK_WINDOW (plugin->main_window);
 
 	/* Use same data but changing the database */
 	init_cnc = g_strdup_printf (CONNECTION_FORMAT_STRING, host, init_database);
-	gda_config_save_data_source_info (dsn);
 
 	conn = gda_connection_open_from_string(dsn->provider, init_cnc, dsn->auth_string, 0, &error);
 	if (error) {
@@ -690,7 +688,7 @@ create_database (const gchar   *dsn_name,
 	}
 	g_free(init_cnc);
 	if (conn == NULL) {
-		g_warning ("Can't connect to database server in order to check/create the database: %s", cnc_string_orig);
+		g_warning ("Can't connect to database server in order to check/create the database: %s", dsn->cnc_string);
 	} else {
 		dialog = gtk_message_dialog_new (window,
 						 GTK_DIALOG_DESTROY_WITH_PARENT,
@@ -714,7 +712,6 @@ create_database (const gchar   *dsn_name,
 		}
 		gda_connection_close (conn);
 	}
-	gda_config_save_data_source_info (dsn);
 
 	return retval;
 }
@@ -807,17 +804,8 @@ sql_plugin_retrieve_project_id (PlannerPlugin *plugin,
 	gint               project_id;
 	GtkTreeSelection  *selection;
 	GtkTreeIter        iter;
-	gchar             *db_txt;
 	const gchar       *dsn_name = "planner-auto";
-	const gchar       *provider = "PostgreSQL";
 	gchar             *filename;
-
-	db_txt = g_strdup_printf (CONNECTION_FORMAT_STRING,server,database);
-	gda_config_save_data_source (dsn_name,
-                                     provider,
-                                     db_txt,
-                                     "planner project", login, password, FALSE);
-	g_free (db_txt);
 
 	conn = sql_get_tested_connection (dsn_name, server, database, plugin);
 
@@ -1062,6 +1050,41 @@ sql_plugin_retrieve_db_values (PlannerPlugin  *plugin,
 	return ret;
 }
 
+/*
+ * define_dsn:
+ * @server: a server
+ * @port: unused
+ * @database: a database
+ * @login: a login
+ * @password: a password
+ *
+ * Define "planner-auto" libgda DSN.
+ * Once defined, connections to the database can be made using the DSN name alone.
+ * provider, host, database, login, password are retrieved.
+ */
+static void
+define_dsn (const gchar *server, const gchar *port, const gchar *database, const gchar *login, const gchar *password)
+{
+    GdaDsnInfo dsn_info = {
+        "planner-auto",
+        "PostgreSQL",
+        "planner project",
+        NULL,
+        NULL,
+        FALSE
+    };
+    GError *error = NULL;
+    dsn_info.cnc_string = g_strdup_printf (CONNECTION_FORMAT_STRING, server, database);
+    dsn_info.auth_string = g_strdup_printf (AUTH_FORMAT_STRING, login, password);
+    gda_config_define_dsn (&dsn_info, &error);
+    if (error) {
+        g_warning (error->message);
+        g_clear_error (&error);
+    }
+    g_free (dsn_info.cnc_string);
+    g_free (dsn_info.auth_string);
+}
+
 static void
 sql_plugin_open (GtkAction *action,
 		 gpointer   user_data)
@@ -1088,6 +1111,7 @@ sql_plugin_open (GtkAction *action,
 					    &password)) {
 		return;
 	}
+	define_dsn (server, port, database, login, password);
 
 	project_id = sql_plugin_retrieve_project_id (plugin,
 						     server,
@@ -1184,9 +1208,7 @@ sql_plugin_save (GtkAction *action,
 	gchar         *uri      = NULL;
 	const gchar   *uri_plan = NULL;
 	GError        *error    = NULL;
-	gchar         *db_txt;
 	const gchar   *dsn_name = "planner-auto";
-	const gchar   *provider = "PostgreSQL";
 
 	project = planner_window_get_project (plugin->main_window);
 
@@ -1200,12 +1222,7 @@ sql_plugin_save (GtkAction *action,
 		return;
 	}
 
-	db_txt = g_strdup_printf (CONNECTION_FORMAT_STRING,server,database);
-	gda_config_save_data_source (dsn_name,
-                                     provider,
-                                     db_txt,
-                                     "planner project", login, password, FALSE);
-	g_free (db_txt);
+	define_dsn (server, port, database, login, password);
 	conn = sql_get_tested_connection (dsn_name, server, database, plugin);
 	if (conn == NULL) {
 		return;

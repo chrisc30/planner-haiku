@@ -2215,6 +2215,22 @@ sql_read_tasks (SQLData *data)
 	return FALSE;
 }
 
+/*
+ * mrp_sql_load_project:
+ * @storage: an #MrpStorageSQL
+ * @host: unused
+ * @port: unused
+ * @database: used to display warnings
+ * @login: unused
+ * @password: unused
+ * @project_id: identify the project in the database
+ * @error: location to store error, or NULL
+ *
+ * Import a project from a database.
+ * The "planner-auto" libgda DSN is used.
+ *
+ * Returns: %TRUE on success, %FALSE on failure.
+ */
 gboolean
 mrp_sql_load_project (MrpStorageSQL *storage,
 		      const gchar   *host,
@@ -2228,11 +2244,9 @@ mrp_sql_load_project (MrpStorageSQL *storage,
 	SQLData        *data;
 	gboolean        success;
 	const gchar    *dsn_name = "planner-auto";
-	gchar          *db_txt;
 	MrpCalendar    *calendar;
 	MrpGroup       *group;
 	MrpTaskManager *task_manager;
-	const gchar    *provider = "PostgreSQL";
 
 	data = g_new0 (SQLData, 1);
 
@@ -2251,13 +2265,6 @@ mrp_sql_load_project (MrpStorageSQL *storage,
 	data->project = storage->project;
 
 	data->root_task = mrp_task_new ();
-
-	db_txt = g_strdup_printf (CONNECTION_FORMAT_STRING, host, database);
-	gda_config_save_data_source (dsn_name,
-				     provider,
-				     db_txt,
-				     "planner project", login, password, FALSE);
-	g_free (db_txt);
 
 	data->con = gda_connection_open_from_dsn (dsn_name, NULL, GDA_CONNECTION_OPTIONS_NONE, error);
 
@@ -3643,6 +3650,23 @@ sql_write_tasks (SQLData *data)
 	return FALSE;
 }
 
+/*
+ * mrp_sql_save_project:
+ * @storage: an #MrpStorageSQL
+ * @force: If the database changed since the import, overwrite the project or not?
+ * @host: unused
+ * @port: unused
+ * @database: used to display warnings
+ * @user: unused
+ * @password: unused
+ * @project_id: identify the project in the database
+ * @error: location to store error, or NULL
+ *
+ * Export a project to a database.
+ * The "planner-auto" libgda DSN is used.
+ *
+ * Returns: %TRUE on success, %FALSE on failure.
+ */
 gboolean
 mrp_sql_save_project (MrpStorageSQL  *storage,
 		      gboolean        force,
@@ -3655,11 +3679,9 @@ mrp_sql_save_project (MrpStorageSQL  *storage,
 		      GError        **error)
 {
 	SQLData      *data;
-	gchar        *db_txt = NULL;
 	const gchar  *dsn_name = "planner-auto";
 	gboolean      success;
 	gboolean      ret = FALSE;
-	const gchar  *provider = "PostgreSQL";
 
 	data = g_new0 (SQLData, 1);
 	data->project_id = *project_id;
@@ -3677,13 +3699,6 @@ mrp_sql_save_project (MrpStorageSQL  *storage,
 	data->property_type_hash = g_hash_table_new (NULL, NULL);
 
 	data->project = storage->project;
-
-	db_txt = g_strdup_printf (CONNECTION_FORMAT_STRING, host, database);
-	gda_config_save_data_source (dsn_name,
-				     provider,
-				     db_txt,
-				     "planner project", user, password, FALSE);
-	g_free (db_txt);
 
 	data->con = gda_connection_open_from_dsn (dsn_name, NULL, GDA_CONNECTION_OPTIONS_NONE, error);
 
