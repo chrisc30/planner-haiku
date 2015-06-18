@@ -230,8 +230,10 @@ storage_sql_parse_uri (const gchar  *uri,
 		*login = strdup_null_if_empty (strs[0]);
 		*password = strdup_null_if_empty (strs[1]);
 		g_strfreev (strs);
+		g_free (who);
+	} else if (who) {
+		*login = who;
 	}
-	g_free (who);
 
 	if (host && strchr (host, ':')) {
 		strs = g_strsplit (host, ":", 2);
