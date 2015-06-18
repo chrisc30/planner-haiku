@@ -1,3 +1,10 @@
+As of planner 0.14.6, this file is in stale state.
+
+Up to date information can be found in the 'Configuring a Planner database'
+section of the user guide.
+
+----
+
 This is a plugin that implements a backend for keeping project data in a
 postgres SQL database.
 
