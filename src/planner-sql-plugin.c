@@ -460,7 +460,7 @@ check_database_tables (GdaConnection *conn,
 
 	max_version_database = g_strdup ("0.0");
 	max_version_upgrade = g_strdup ("0.0");
-	database_name = gda_connection_get_database (conn);
+	database_name = planner_conf_get_string (CONF_SERVER, NULL);
 
 	window = GTK_WINDOW (plugin->main_window);
 
