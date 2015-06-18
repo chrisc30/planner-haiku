@@ -27,6 +27,7 @@
 #include <glib.h>
 #include <glib/gi18n.h>
 #include <libgda/libgda.h>
+#include <libgda/sql-parser/gda-sql-parser.h>
 #include <libplanner/planner.h>
 #include <libplanner/mrp-private.h>
 #include "mrp-storage-sql.h"
@@ -226,46 +227,56 @@ sql_quote_and_escape_string(SQLData   *data,
 	*string = quoted_string;
 }
 
+/*
+ * sql_execute_command:
+ * @cnc: an opened connection
+ * @sql: a query statement that must not begin with "SELECT"
+ *
+ * Execute a single non-SELECT SQL statement over an opened connection.
+ *
+ * src/planner-sql-plugin.c duplicates the code.
+ *
+ * Returns: %TRUE on success, %FALSE on failure.
+ *
+ * Deprecated: 0.14.6: Use gda_connection_execute_non_select_command() instead.
+ */
 static gboolean
-sql_execute_command (GdaConnection *con, gchar *command)
+sql_execute_command (GdaConnection *cnc, gchar *sql)
 {
-	GdaCommand *cmd;
-	GList      *list;
-	GError     *error = NULL;
-
-	cmd = gda_command_new (command, GDA_COMMAND_TYPE_SQL, GDA_COMMAND_OPTION_STOP_ON_ERRORS);
-	list = gda_connection_execute_command (con, cmd, NULL, &error);
-	gda_command_free (cmd);
-
-	while (list) {
-		if (list->data) {
-			g_object_unref (list->data);
-		}
-		list = list->next;
-	}
-	g_list_free (list);
-
-	if(error != NULL) {
-		g_error_free (error);
-		return FALSE;
-	}
-	else
-	{
-		return TRUE;
-	}
+    GError *error = NULL;
+    gda_connection_execute_non_select_command (cnc, sql, &error);
+    if (error) {
+        g_warning (error->message);
+        g_clear_error (&error);
+        return FALSE;
+    }
+    return TRUE;
 }
 
+/*
+ * sql_execute_query:
+ * @cnc: an opened connection
+ * @sql: a query statement that must begin with "SELECT"
+ *
+ * Execute an SQL SELECT command over an opened connection.
+ *
+ * src/planner-sql-plugin.c duplicates the code.
+ *
+ * Returns: (transfer full): a new #GdaDataModel if successful, %NULL otherwise
+ *
+ * Deprecated: 0.14.6: Use gda_connection_execute_select_command() instead.
+ */
 static GdaDataModel *
-sql_execute_query (GdaConnection *con, gchar *query)
+sql_execute_query (GdaConnection *cnc, gchar *sql)
 {
-	GdaCommand    *cmd;
-	GdaDataModel  *result;
-
-	cmd = gda_command_new (query, GDA_COMMAND_TYPE_SQL, GDA_COMMAND_OPTION_STOP_ON_ERRORS);
-	result = gda_connection_execute_select_command (con, cmd, NULL, NULL);
-	gda_command_free (cmd);
-
-	return result;
+    GdaDataModel *result;
+    GError *error = NULL;
+    result = gda_connection_execute_select_command (cnc, sql, &error);
+    if (error) {
+        g_warning (error->message);
+        g_clear_error (&error);
+    }
+    return result;
 }
 
 static const gchar *
@@ -1265,7 +1276,7 @@ sql_read_day_types (SQLData *data)
 	g_object_unref (model);
 	model = NULL;
 
-	sql_execute_query (data->con, "CLOSE mycursor");
+	sql_execute_command (data->con, "CLOSE mycursor");
 
 	return TRUE;
 
@@ -1587,7 +1598,7 @@ sql_read_groups (SQLData *data)
 	g_object_unref (model);
 	model = NULL;
 
-	sql_execute_query (data->con, "CLOSE mycursor");
+	sql_execute_command (data->con, "CLOSE mycursor");
 
 	return TRUE;
 

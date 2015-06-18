@@ -30,6 +30,7 @@
 #include <glade/glade.h>
 #include <gtk/gtk.h>
 #include <libgda/libgda.h>
+#include <libgda/sql-parser/gda-sql-parser.h>
 #include <libplanner/mrp-paths.h>
 
 #include "planner-conf.h"
@@ -73,10 +74,10 @@ static void          sql_plugin_open                (GtkAction      *action,
 						     gpointer        user_data);
 static void          sql_plugin_save                (GtkAction      *action,
 						     gpointer        user_data);
-static GdaDataModel *sql_execute_query              (GdaConnection  *con,
-						     gchar          *query);
-static gboolean      sql_execute_command            (GdaConnection  *con,
-						     gchar          *command);
+static GdaDataModel *sql_execute_query              (GdaConnection  *cnc,
+						     gchar          *sql);
+static gboolean      sql_execute_command            (GdaConnection  *cnc,
+						     gchar          *sql);
 static const gchar * sql_get_last_error             (GdaConnection  *connection);
 void                 plugin_init                    (PlannerPlugin  *plugin);
 void                 plugin_exit                    (PlannerPlugin  *plugin);
@@ -98,46 +99,94 @@ static const GtkActionEntry entries[] = {
 	  G_CALLBACK (sql_plugin_save) }
 };
 
+/*
+ * sql_execute_batch:
+ * @cnc: a opened connection
+ * @sql: an SQL batch
+ *
+ * Executes all the statements contained in an SQL script over an opened connection.
+ *
+ * Returns: %TRUE on success, %FALSE on failure.
+ */
 static gboolean
-sql_execute_command (GdaConnection *con, gchar *command)
+sql_execute_batch (GdaConnection *cnc, gchar *sql)
 {
-	GdaCommand *cmd;
-	GList      *list;
-	GError     *error = NULL;
-
-	cmd = gda_command_new (command, GDA_COMMAND_TYPE_SQL, GDA_COMMAND_OPTION_STOP_ON_ERRORS);
-	list = gda_connection_execute_command (con, cmd, NULL, &error);
-	gda_command_free (cmd);
-
-	while (list) {
-		if (list->data) {
-			g_object_unref (list->data);
-		}
-		list = list->next;
-	}
-	g_list_free (list);
-
-	if(error != NULL) {
-		g_error_free (error);
-		return FALSE;
-	}
-	else
-	{
-		return TRUE;
-	}
+    GdaSqlParser *parser;
+    GdaBatch *batch;
+    GSList *list;
+    GError *error = NULL;
+    parser = gda_sql_parser_new ();
+    batch = gda_sql_parser_parse_string_as_batch (parser, sql, NULL, &error);
+    if (error) {
+        g_warning (error->message);
+        g_clear_error (&error);
+        g_object_unref (parser);
+        return FALSE;
+    }
+    list = gda_connection_batch_execute (cnc, batch, NULL, GDA_STATEMENT_MODEL_RANDOM_ACCESS, &error);
+    if (error) {
+        g_warning (error->message);
+        g_clear_error (&error);
+        g_object_unref (batch);
+        g_object_unref (parser);
+        return FALSE;
+    }
+    g_slist_free_full (list, g_object_unref);
+    g_object_unref (batch);
+    g_object_unref (parser);
+    return TRUE;
 }
 
-static GdaDataModel *
-sql_execute_query (GdaConnection *con, gchar *query)
+/*
+ * sql_execute_command:
+ * @cnc: an opened connection
+ * @sql: a query statement that must not begin with "SELECT"
+ *
+ * Execute a single non-SELECT SQL statement over an opened connection.
+ *
+ * libplanner/mrp-sql.c duplicates the code.
+ *
+ * Returns: %TRUE on success, %FALSE on failure.
+ *
+ * Deprecated: 0.14.6: Use gda_connection_execute_non_select_command() instead.
+ */
+static gboolean
+sql_execute_command (GdaConnection *cnc, gchar *sql)
 {
-	GdaCommand    *cmd;
-	GdaDataModel  *result;
+    GError *error = NULL;
+    gda_connection_execute_non_select_command (cnc, sql, &error);
+    if (error) {
+        g_warning (error->message);
+        g_clear_error (&error);
+        return FALSE;
+    }
+    return TRUE;
+}
 
-	cmd = gda_command_new (query, GDA_COMMAND_TYPE_SQL, GDA_COMMAND_OPTION_STOP_ON_ERRORS);
-	result = gda_connection_execute_select_command (con, cmd, NULL, NULL);
-	gda_command_free (cmd);
-
-	return result;
+/*
+ * sql_execute_query:
+ * @cnc: an opened connection
+ * @sql: a query statement that must begin with "SELECT"
+ *
+ * Execute an SQL SELECT command over an opened connection.
+ *
+ * libplanner/mrp-sql.c duplicates the code.
+ *
+ * Returns: (transfer full): a new #GdaDataModel if successful, %NULL otherwise
+ *
+ * Deprecated: 0.14.6: Use gda_connection_execute_select_command() instead.
+ */
+static GdaDataModel *
+sql_execute_query (GdaConnection *cnc, gchar *sql)
+{
+    GdaDataModel *result;
+    GError *error = NULL;
+    result = gda_connection_execute_select_command (cnc, sql, &error);
+    if (error) {
+        g_warning (error->message);
+        g_clear_error (&error);
+    }
+    return result;
 }
 
 static const gchar *
@@ -534,7 +583,7 @@ check_database_tables (GdaConnection *conn,
 		gtk_widget_destroy (dialog);
 		if (result == GTK_RESPONSE_YES) {
 			g_file_get_contents (upgrade_file, &contents, NULL, NULL);
-			success = sql_execute_command (conn, contents);
+			success = sql_execute_batch (conn, contents);
 			g_free (contents);
 			if (!success) {
 				dialog = gtk_message_dialog_new (window,
@@ -574,7 +623,7 @@ check_database_tables (GdaConnection *conn,
 		gchar  *contents;
 
 		g_file_get_contents (database_file, &contents, NULL, NULL);
-		success = sql_execute_command (conn, contents);
+		success = sql_execute_batch (conn, contents);
 		g_free (contents);
 		if (!success) {
 			dialog = gtk_message_dialog_new (window,
