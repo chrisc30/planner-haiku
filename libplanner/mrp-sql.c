@@ -246,7 +246,7 @@ sql_execute_command (GdaConnection *cnc, gchar *sql)
     GError *error = NULL;
     gda_connection_execute_non_select_command (cnc, sql, &error);
     if (error) {
-        g_warning (error->message);
+        g_warning ("%s", error->message);
         g_clear_error (&error);
         return FALSE;
     }
@@ -273,7 +273,7 @@ sql_execute_query (GdaConnection *cnc, gchar *sql)
     GError *error = NULL;
     result = gda_connection_execute_select_command (cnc, sql, &error);
     if (error) {
-        g_warning (error->message);
+        g_warning ("%s", error->message);
         g_clear_error (&error);
     }
     return result;
