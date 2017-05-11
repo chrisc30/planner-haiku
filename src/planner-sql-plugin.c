@@ -38,8 +38,6 @@
 #include "planner-application.h"
 #include "planner-plugin.h"
 
-#define d(x)
-
 #define SERVER     "sql-plugin-server"
 #define DATABASE   "sql-plugin-database"
 #define REVISION   "sql-plugin-revision"
@@ -358,7 +356,6 @@ show_error_dialog (PlannerPlugin *plugin,
 {
 	GtkWindow *window;
 	GtkWidget *dialog;
-	gint       response;
 
 	window = GTK_WINDOW (plugin->main_window);
 
@@ -368,7 +365,7 @@ show_error_dialog (PlannerPlugin *plugin,
 					 GTK_BUTTONS_CLOSE,
 					 "%s", str);
 
-	response = gtk_dialog_run (GTK_DIALOG (dialog));
+	gtk_dialog_run (GTK_DIALOG (dialog));
 	gtk_widget_destroy (dialog);
 }
 
@@ -969,7 +966,6 @@ sql_plugin_retrieve_db_values (PlannerPlugin  *plugin,
 			       gchar         **login,
 			       gchar         **password)
 {
-	PlannerApplication *application;
 	gchar              *filename;
 	GladeXML           *gui;
 	GtkWidget          *dialog;
@@ -981,7 +977,7 @@ sql_plugin_retrieve_db_values (PlannerPlugin  *plugin,
 	GtkWidget          *password_entry;
 	gboolean            ret;
 
-	application = planner_window_get_application (plugin->main_window);
+	planner_window_get_application (plugin->main_window);
 
 	filename = mrp_paths_get_glade_dir ("sql.glade");
 	gui = glade_xml_new (filename, "open_dialog" , NULL);
