@@ -1216,7 +1216,7 @@ window_drag_data_received_cb (GtkWidget        *widget,
 		return;
 	}
 
-	uris = g_uri_list_extract_uris ((const gchar *)gtk_selection_data_get_data (data));
+	uris = gtk_selection_data_get_uris (data);
 
 	i = 0;
 	while (uris[i]) {
