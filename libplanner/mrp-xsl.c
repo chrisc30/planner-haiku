@@ -71,9 +71,11 @@ extern mrptime    			mrp_time_from_tm (struct tm *tm);
 void
 xslt_module_gettext (xmlXPathParserContextPtr ctxt, int argc)
 {
-	xmlXPathObjectPtr name = valuePop(ctxt);
-	name = xmlXPathConvertString(name);
-	valuePush (ctxt, xmlXPathNewString ((const xmlChar *) gettext (name->stringval)));
+        xmlXPathObjectPtr name = valuePop(ctxt);
+        name = xmlXPathConvertString(name);
+        valuePush (ctxt, xmlXPathNewString
+                   ((const xmlChar *) gettext
+                    ((const gchar *) (name -> stringval))));
 }
 
 void
@@ -140,7 +142,7 @@ html_write (MrpFileWriter  *writer,
                                  xslt_module_init, xslt_module_shutdown);
 
 	filename = mrp_paths_get_stylesheet_dir ("planner2html.xsl");
-        stylesheet = xsltParseStylesheetFile (filename);
+        stylesheet = xsltParseStylesheetFile ((const xmlChar *) filename);
 	g_free (filename);
 
         doc = xmlParseMemory (xml_project, strlen (xml_project));
@@ -188,7 +190,7 @@ xml_planner_pre012_write (MrpFileWriter  *writer,
         exsltRegisterAll ();
 
 	filename = mrp_paths_get_stylesheet_dir ("planner2plannerv011.xsl");
-        stylesheet = xsltParseStylesheetFile (filename);
+        stylesheet = xsltParseStylesheetFile ((const xmlChar *) filename);
 	g_free (filename);
 
         doc = xmlParseMemory (xml_project, strlen (xml_project));
