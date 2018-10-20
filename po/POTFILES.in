@@ -19,7 +19,7 @@ data/glade/task-input-dialog.glade
 data/mime/planner.xml.in
 
 data/planner.desktop.in
-data/planner.schemas.in
+data/org.gnome.Planner.gschema.xml
 data/stylesheets/localizable.xml
 
 libplanner/mrp-assignment.c

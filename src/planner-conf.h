@@ -21,24 +21,23 @@
 #ifndef __PLANNER_CONF_H__
 #define __PLANNER_CONF_H__
 
-gboolean      planner_conf_dir_exists    (const gchar     *dir,
-					  GError         **error);
-gboolean      planner_conf_get_bool      (const gchar     *key,
-					  GError         **error);
-gchar *       planner_conf_get_string    (const gchar     *key,
-					  GError         **error);
-gint          planner_conf_get_int       (const gchar     *key,
-					  GError         **error);
+GSettings *   planner_conf_get_gsettings (const gchar    *set);
+gboolean      planner_conf_get_bool      (const gchar    *key,
+					  const gchar    *set);
+gchar *       planner_conf_get_string    (const gchar    *key,
+					  const gchar    *set);
+gint          planner_conf_get_int       (const gchar    *key,
+					  const gchar    *set);
 
 gboolean      planner_conf_set_bool      (const gchar     *key,
 					  gboolean         value,
-					  GError         **error);
+					  const gchar     *set);
 gboolean      planner_conf_set_string    (const gchar     *key,
 					  const gchar     *value,
-					  GError         **error);
+					  const gchar     *set);
 gboolean      planner_conf_set_int       (const gchar     *key,
 					  gint             value,
-					  GError         **error);
+					  const gchar     *set);
 
 #endif /* __PLANNER_CONF_H__ */
 

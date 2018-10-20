@@ -789,55 +789,19 @@ usage_view_save_columns (PlannerUsageView *view)
 	priv = view->priv;
 
 	planner_view_column_save_helper (PLANNER_VIEW (view),
-					 GTK_TREE_VIEW (priv->tree));
+					 GTK_TREE_VIEW (priv->tree), "usage");
 }
 
 static void
 usage_view_load_columns (PlannerUsageView *view)
 {
 	PlannerUsageViewPriv *priv;
-	GList                *columns, *l;
-	GtkTreeViewColumn    *column;
-	const gchar          *id;
-	gint                  i;
 
 	priv = view->priv;
 
 	/* Load the columns. */
 	planner_view_column_load_helper (PLANNER_VIEW (view),
-					 GTK_TREE_VIEW (priv->tree));
-
-	/* Make things a bit more robust by setting defaults if we don't get any
-	 * visible columns. Should be done through a schema instead (but we'll
-	 * keep this since a lot of people get bad installations when installing
-	 * themselves).
-	 */
-	columns = gtk_tree_view_get_columns (GTK_TREE_VIEW (priv->tree));
-	i = 0;
-	for (l = columns; l; l = l->next) {
-		if (gtk_tree_view_column_get_visible (l->data)) {
-			i++;
-		}
-	}
-
-	if (i == 0) {
-		for (l = columns; l; l = l->next) {
-			column = l->data;
-
-			if (g_object_get_data (G_OBJECT (column), "custom")) {
-				continue;
-			}
-
-			id = g_object_get_data (G_OBJECT (column), "id");
-			if (!id) {
-				continue;
-			}
-
-			gtk_tree_view_column_set_visible (column, TRUE);
-		}
-	}
-
-	g_list_free (columns);
+					 GTK_TREE_VIEW (priv->tree), "usage");
 }
 
 PlannerView *

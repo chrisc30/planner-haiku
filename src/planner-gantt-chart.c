@@ -53,9 +53,9 @@
 /* Font width factor. */
 static gdouble f = 1.0;
 
-#define CRITICAL_PATH_KEY  "/views/gantt_view/highlight_critical_path"
-#define NOSTDDAYS_PATH_KEY "/views/gantt_view/display_nonstandard_days"
-#define GUIDELINES_PATH_KEY "/views/gantt_view/show_guidelines"
+#define CRITICAL_PATH_KEY  "highlight-critical-path"
+#define NOSTDDAYS_PATH_KEY "display-nonstandard-days"
+#define GUIDELINES_PATH_KEY "show-guidelines"
 
 
 typedef struct _TreeNode TreeNode;
@@ -390,10 +390,10 @@ gantt_chart_init (PlannerGanttChart *chart)
 	priv->relation_hash = g_hash_table_new (NULL, NULL);
 
 	priv->highlight_critical = planner_conf_get_bool (CRITICAL_PATH_KEY,
-							  NULL);
+							  "gantt");
 	priv->nonstandard_days   = planner_conf_get_bool (NOSTDDAYS_PATH_KEY,
-							  NULL);
-	priv->guidelines = planner_conf_get_bool (GUIDELINES_PATH_KEY, NULL);
+							  "gantt");
+	priv->guidelines = planner_conf_get_bool (GUIDELINES_PATH_KEY, "gantt");
 
 	g_object_set (G_OBJECT(chart->priv->background),
 			"show_guidelines",
@@ -1916,7 +1916,7 @@ planner_gantt_chart_set_highlight_critical_tasks (PlannerGanttChart *chart,
 
 	gtk_widget_queue_draw (GTK_WIDGET (priv->canvas));
 
-	planner_conf_set_bool (CRITICAL_PATH_KEY, state, NULL);
+	planner_conf_set_bool (CRITICAL_PATH_KEY, state, "gantt");
 }
 
 void
@@ -1942,7 +1942,7 @@ planner_gantt_chart_set_show_guidelines (PlannerGanttChart *chart,
 
 	gtk_widget_queue_draw (GTK_WIDGET (priv->canvas));
 
-	planner_conf_set_bool (GUIDELINES_PATH_KEY, state, NULL);
+	planner_conf_set_bool (GUIDELINES_PATH_KEY, state, "gantt");
 }
 
 gboolean
@@ -1979,7 +1979,7 @@ planner_gantt_chart_set_nonstandard_days (PlannerGanttChart *chart,
 
 	gtk_widget_queue_draw (GTK_WIDGET (priv->canvas));
 
-	planner_conf_set_bool (NOSTDDAYS_PATH_KEY, state, NULL);
+	planner_conf_set_bool (NOSTDDAYS_PATH_KEY, state, "gantt");
 }
 
 gboolean

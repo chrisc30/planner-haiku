@@ -2541,7 +2541,7 @@ task_tree_add_column (PlannerTaskTree *tree,
 							 NULL);
 		g_object_set_data (G_OBJECT (col),
 				   "data-func", task_tree_assigned_to_data_func);
-		g_object_set_data (G_OBJECT (col), "id", "assigned_to");
+		g_object_set_data (G_OBJECT (col), "id", "assigned-to");
 		break;
 
 	default:

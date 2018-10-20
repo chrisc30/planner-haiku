@@ -322,7 +322,7 @@ usage_tree_add_column (GtkTreeView *tree, gint column, const gchar *title)
                                                          NULL, NULL);
                 g_object_set_data (G_OBJECT (col), "data-func",
                                    usage_tree_resname_data_func);
-		g_object_set_data (G_OBJECT (col), "id", "resource_name");
+		g_object_set_data (G_OBJECT (col), "id", "resource-name");
                 gtk_tree_view_column_set_resizable (col, TRUE);
                 gtk_tree_view_column_set_min_width (col, 100);
                 gtk_tree_view_append_column (tree, col);
@@ -337,7 +337,7 @@ usage_tree_add_column (GtkTreeView *tree, gint column, const gchar *title)
                                                          NULL, NULL);
                 g_object_set_data (G_OBJECT (col), "data-func",
                                    usage_tree_taskname_data_func);
-		g_object_set_data (G_OBJECT (col), "id", "task_name");
+		g_object_set_data (G_OBJECT (col), "id", "task-name");
                 gtk_tree_view_column_set_resizable (col, TRUE);
                 gtk_tree_view_column_set_min_width (col, 100);
                 gtk_tree_view_append_column (tree, col);

@@ -85,9 +85,11 @@ void         planner_view_print              (PlannerView     *view,
 					      gint             page_nr);
 void         planner_view_print_cleanup      (PlannerView     *view);
 void         planner_view_column_load_helper (PlannerView     *view,
-					      GtkTreeView     *tree);
+					      GtkTreeView     *tree,
+					      const gchar     *set);
 void         planner_view_column_save_helper (PlannerView     *view,
-					      GtkTreeView     *tree);
+					      GtkTreeView     *tree,
+					      const gchar     *set);
 
 #endif /* __PLANNER_VIEW_H__ */
 

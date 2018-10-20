@@ -17,25 +17,17 @@ i18n.merge_file(
 
 intltool_merge = find_program('intltool-merge')
 intltool_cache = po_dir / '.intltool-merge-cache'
-intltool_schema_cmd = [intltool_merge, '-s', '-u', '-c', intltool_cache, po_dir, '@INPUT@', '@OUTPUT@']
 intltool_xml_cmd = [intltool_merge, '-x', '-u', '-c', intltool_cache, po_dir, '@INPUT@', '@OUTPUT@']
 
-gconfschemadir = planner_sysconfdir / 'gconf' / 'schemas'
-schema_file = 'planner.schemas'
-
-custom_target(
+schema_file = 'org.gnome.Planner.gschema.xml'
+install_data(
   schema_file,
-  input: schema_file + '.in',
-  output: schema_file,
-  command: intltool_schema_cmd,
-  install: true,
-  install_dir: gconfschemadir,
+  install_dir: planner_datadir / 'glib-2.0' / 'schemas',
 )
 
-meson.add_install_script(
-  'meson_gconf.py',
-  gconfschemadir,
-  schema_file,
+install_data(
+  'planner.convert',
+  install_dir: planner_datadir / 'GConf' / 'gsettings',
 )
 
 subdir('mime') # relies on intltool variables from above

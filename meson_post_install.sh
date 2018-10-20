@@ -6,6 +6,8 @@ if [ -z $MESON_INSTALL_PREFIX ]; then
 fi
 
 if [ -z $DESTDIR ]; then
+    echo 'Compiling gsettings schemas'
+    glib-compile-schemas "$MESON_INSTALL_PREFIX/share/glib-2.0/schemas"
     echo 'Updating mime database'
     update-mime-database "$MESON_INSTALL_PREFIX/share/mime"
     echo 'Updating icon cache'

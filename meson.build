@@ -46,10 +46,10 @@ eds_req = '>= 3.6'
 glib_dep = dependency('glib-2.0', version: '>= 2.38.0')
 gmodule_dep = dependency('gmodule-2.0')
 gobject_dep = dependency('gobject-2.0')
+gio_dep = dependency('gobject-2.0')
 gtk_dep = dependency('gtk+-2.0', version: '>= 2.24.0')
 gnomecanvas_dep = dependency('libgnomecanvas-2.0', version: '>=2.10.0')
 glade_dep = dependency('libglade-2.0', version: '>= 2.3.0')
-gconf_dep = dependency('gconf-2.0', version: '>= 2.10.0')
 libxml_dep = dependency('libxml-2.0', version: '>= 2.6.27')
 xslt_dep = dependency('libxslt', version: '>= 1.1.23')
 exslt_dep = dependency('libexslt')
@@ -67,7 +67,7 @@ python_dep = python.dependency()
 libeds_dep = dependency('libebook-1.2', version: eds_req, required: get_option('eds'))
 
 libplanner_deps = [glib_dep, gmodule_dep, gobject_dep, libxml_dep, m_dep]
-planner_deps = [glib_dep, gobject_dep, gmodule_dep, gtk_dep, gnomecanvas_dep, glade_dep, gconf_dep]
+planner_deps = [glib_dep, gobject_dep, gmodule_dep, gio_dep, gtk_dep, gnomecanvas_dep, glade_dep]
 
 subdir('po')
 subdir('libplanner')

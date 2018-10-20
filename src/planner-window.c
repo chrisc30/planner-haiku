@@ -192,17 +192,13 @@ static void window_connect_proxy_cb (GtkUIManager  *manager,
 				     GtkWidget     *proxy,
 				     PlannerWindow *window);
 
-#define CONF_WINDOW_DIR       "/ui"
-#define CONF_WINDOW_MAXIMIZED "/ui/main_window_maximized"
-#define CONF_WINDOW_WIDTH     "/ui/main_window_width"
-#define CONF_WINDOW_HEIGHT    "/ui/main_window_height"
-#define CONF_WINDOW_POS_X     "/ui/main_window_position_x"
-#define CONF_WINDOW_POS_Y     "/ui/main_window_position_y"
-#define CONF_ACTIVE_VIEW           "/ui/active_view"
-#define CONF_LAST_DIR         "/general/last_dir"
-
-#define DEFAULT_WINDOW_WIDTH  800
-#define DEFAULT_WINDOW_HEIGHT 550
+#define CONF_WINDOW_MAXIMIZED "main-window-maximized"
+#define CONF_WINDOW_WIDTH     "main-window-width"
+#define CONF_WINDOW_HEIGHT    "main-window-height"
+#define CONF_WINDOW_POS_X     "main-window-position-x"
+#define CONF_WINDOW_POS_Y     "main-window-position-y"
+#define CONF_ACTIVE_VIEW           "active-view"
+#define CONF_LAST_DIR         "last-dir"
 
 #define VIEW_PATH "/menu/View/Views placeholder"
 #define VIEW_GROUP "view group"
@@ -727,7 +723,7 @@ window_populate (PlannerWindow *window)
 	/* Load plugins. */
 	priv->plugins = planner_plugin_loader_load (window);
 
-	str = planner_conf_get_string (CONF_ACTIVE_VIEW, NULL);
+	str = planner_conf_get_string (CONF_ACTIVE_VIEW, "ui");
 	if (str) {
 		gboolean found;
 
@@ -798,7 +794,8 @@ window_view_selected (PlannerSidebar *sidebar,
 
 	priv->current_view = view;
 
-	planner_conf_set_string (CONF_ACTIVE_VIEW, planner_view_get_name (view), NULL);
+	planner_conf_set_string (CONF_ACTIVE_VIEW,
+				 planner_view_get_name (view), "ui");
 }
 
 static void
@@ -838,9 +835,10 @@ get_last_dir (PlannerWindow *window)
 {
 	gchar             *last_dir;
 
-	last_dir = planner_conf_get_string (CONF_LAST_DIR, NULL);
+	last_dir = planner_conf_get_string (CONF_LAST_DIR, "gen");
 
-	if (last_dir == NULL) {
+	if (!last_dir[0]) {
+		g_free (last_dir);
 		last_dir = g_strdup (g_get_user_special_dir (G_USER_DIRECTORY_DOCUMENTS));
 	}
 
@@ -902,7 +900,7 @@ window_open_cb (GtkAction *action,
 			if (filename) {
 				last_dir = g_path_get_dirname (filename);
 				g_free (filename);
-				planner_conf_set_string (CONF_LAST_DIR, last_dir, NULL);
+				planner_conf_set_string (CONF_LAST_DIR, last_dir, "gen");
 				g_free (last_dir);
 			}
 		}
@@ -1572,7 +1570,7 @@ window_do_save_as (PlannerWindow *window)
 		}
 
 		last_dir = g_path_get_dirname (filename);
-		planner_conf_set_string (CONF_LAST_DIR, last_dir, NULL);
+		planner_conf_set_string (CONF_LAST_DIR, last_dir, "gen");
 		g_free (last_dir);
 
 		g_free (filename);
@@ -1953,7 +1951,7 @@ window_save_state (PlannerWindow *window)
 		maximized = FALSE;
 	}
 
-	planner_conf_set_bool (CONF_WINDOW_MAXIMIZED, maximized, NULL);
+	planner_conf_set_bool (CONF_WINDOW_MAXIMIZED, maximized, "ui");
 
 	/* If maximized don't save the size and position */
 	if (!maximized) {
@@ -1961,56 +1959,38 @@ window_save_state (PlannerWindow *window)
 		int x, y;
 
 		gtk_window_get_size (GTK_WINDOW (window), &width, &height);
-		planner_conf_set_int (CONF_WINDOW_WIDTH, width, NULL);
-		planner_conf_set_int (CONF_WINDOW_HEIGHT, height, NULL);
+		planner_conf_set_int (CONF_WINDOW_WIDTH, width, "ui");
+		planner_conf_set_int (CONF_WINDOW_HEIGHT, height, "ui");
 
 		gtk_window_get_position (GTK_WINDOW (window), &x, &y);
-		planner_conf_set_int (CONF_WINDOW_POS_X, x, NULL);
-		planner_conf_set_int (CONF_WINDOW_POS_Y, y, NULL);
+		planner_conf_set_int (CONF_WINDOW_POS_X, x, "ui");
+		planner_conf_set_int (CONF_WINDOW_POS_Y, y, "ui");
 	}
+
+	g_settings_sync ();
 }
 
 static void
 window_restore_state (PlannerWindow *window)
 {
-	gboolean           exists;
 	gboolean           maximized;
 	int                width, height;
 	int                x, y;
 
-	exists = planner_conf_dir_exists (CONF_WINDOW_DIR, NULL);
+	maximized = planner_conf_get_bool (CONF_WINDOW_MAXIMIZED, "ui");
 
-	if (exists) {
-		maximized = planner_conf_get_bool (CONF_WINDOW_MAXIMIZED,
-						   NULL);
-
-		if (maximized) {
-			gtk_window_maximize (GTK_WINDOW (window));
-		} else {
-			width = planner_conf_get_int (CONF_WINDOW_WIDTH,
-						      NULL);
-			height = planner_conf_get_int (CONF_WINDOW_HEIGHT,
-						       NULL);
-
-			if (width == 0) {
-				width = DEFAULT_WINDOW_WIDTH;
-			}
-			if (height == 0) {
-				height = DEFAULT_WINDOW_HEIGHT;
-			}
-
-			gtk_window_set_default_size (GTK_WINDOW (window),
-						     width, height);
-
-			x = planner_conf_get_int (CONF_WINDOW_POS_X,
-						  NULL);
-			y = planner_conf_get_int (CONF_WINDOW_POS_Y,
-						  NULL);
-
-			gtk_window_move (GTK_WINDOW (window), x, y);
-		}
+	if (maximized) {
+		gtk_window_maximize (GTK_WINDOW (window));
 	} else {
-		gtk_window_set_default_size (GTK_WINDOW (window), 800, 600);
+		width = planner_conf_get_int (CONF_WINDOW_WIDTH, "ui");
+		height = planner_conf_get_int (CONF_WINDOW_HEIGHT, "ui");
+
+		gtk_window_set_default_size (GTK_WINDOW (window), width, height);
+
+		x = planner_conf_get_int (CONF_WINDOW_POS_X, "ui");
+		y = planner_conf_get_int (CONF_WINDOW_POS_Y, "ui");
+
+		gtk_window_move (GTK_WINDOW (window), x, y);
 	}
 }
 
