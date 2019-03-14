@@ -1,0 +1,12 @@
+option('database-gda',
+  type: 'feature',
+  value: 'auto',
+)
+option('python',
+  type: 'feature',
+  value: 'auto',
+)
+option('examples',
+  type: 'boolean',
+  value: false,
+)
