@@ -99,14 +99,17 @@ planner_app = executable('planner',
 if gda_dep.found()
   libsql_plugin_srcs = [ 'planner-sql-plugin.c' ]
   libsql_plugin_module = shared_module('sql-plugin', [libsql_plugin_srcs],
-    dependencies: [gda_dep],
+    dependencies: [planner_deps, gda_dep],
+    include_directories: [toplevel_inc],
+    install: true,
+    install_dir: join_paths(get_option('libdir'), 'planner/plugins'),
   )
 endif
 
 if pygtk_dep.found() and python_dep.found()
   libpython_plugin_srcs = [ 'planner-python-plugin.c' ]
   libpython_plugin_module = shared_module('python-plugin', [libpython_plugin_srcs],
-    dependencies: [pygtk_dep, python_dep],
+    dependencies: [planner_deps, pygtk_dep, python_dep],
     include_directories: [toplevel_inc],
     install: true,
     install_dir: join_paths(get_option('libdir'), 'planner/plugins'),
