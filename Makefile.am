@@ -1,8 +1,3 @@
-#if HAVE_DOTNET
-#dotnet_DIR = dotnet
-#endif
-dotnet_DIR = 
-
 if HAVE_PYTHON
 python_DIR = python
 endif
@@ -20,7 +15,6 @@ SUBDIRS = \
 	examples			\
 	tests				\
 	$(python_DIR)			\
-	$(dotnet_DIR)			\
 	$(eds_backend_DIR)
 
 EXTRA_DIST = \
@@ -36,7 +30,6 @@ pkgconfig_DATA = libplanner-1.pc
 DISTCHECK_CONFIGURE_FLAGS =		\
 	--enable-gtk-doc		\
 	--enable-database		\
-	--disable-dotnet		\
 	--enable-python			\
 	--disable-scrollkeeper		\
 	--disable-update-mimedb
