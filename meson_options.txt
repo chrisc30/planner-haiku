@@ -20,3 +20,8 @@ option('gtk_doc',
   value: false,
   description: 'Build API reference with gtk-doc'
 )
+option('simple-priority-scheduling',
+  type: 'boolean',
+  value: false,
+  description: 'enable experimental simple priority scheduling in tasks management',
+)

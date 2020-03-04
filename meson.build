@@ -32,6 +32,7 @@ conf_data.set_quoted('PLUGINDIR', planner_plugindir)
 conf_data.set_quoted('STORAGEMODULEDIR', planner_storagemoduledir)
 conf_data.set_quoted('FILEMODULESDIR', planner_filemoduledir)
 conf_data.set_quoted('DATADIR', planner_pkgdatadir)
+conf_data.set('WITH_SIMPLE_PRIORITY_SCHEDULING', get_option('simple-priority-scheduling'))
 
 configure_file(
   output: 'config.h',
@@ -80,3 +81,11 @@ endif
 subdir('docs')
 
 meson.add_install_script('meson_post_install.sh')
+
+if get_option('simple-priority-scheduling')
+  message('*** Note: The use simple priority tasks scheduling is experimental. Don\'t use it in production systems ***')
+endif
+
+#if get_option('eds-backend')
+#  message('*** Note: The Evolution backend is experimental. Don\'t use it in production systems ***')
+#endif
