@@ -27,6 +27,7 @@ configure_file(
   configuration: conf_data,
 )
 toplevel_inc = include_directories('.')
+libplanner_inc = include_directories('libplanner')
 
 eds_req = '>= 3.6'
 
@@ -65,3 +66,4 @@ subdir('tests')
 if python_dep.found() and pygobject_codegen.found()
   subdir('python')
 endif
+subdir('docs')

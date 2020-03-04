@@ -15,3 +15,8 @@ option('examples',
   type: 'boolean',
   value: false,
 )
+option('gtk_doc',
+  type: 'boolean',
+  value: false,
+  description: 'Build API reference with gtk-doc'
+)
