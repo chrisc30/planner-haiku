@@ -1,3 +1,2 @@
-#
-# Global ignore patterns
-#
+/.buildconfig
+/build
