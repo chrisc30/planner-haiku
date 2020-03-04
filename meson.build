@@ -6,7 +6,7 @@ project('planner',
 )
 
 cc = meson.get_compiler('c')
-pygobject_codegen = find_program('pygobject-codegen-2.0')
+pygobject_codegen = find_program('pygobject-codegen-2.0', required: get_option('python'))
 
 i18n = import('i18n')
 gnome = import('gnome')
@@ -38,9 +38,11 @@ gnomecanvas_dep = dependency('libgnomecanvas-2.0', version: '>=2.10.0')
 gobject_dep = dependency('gobject-2.0')
 gtk_dep = dependency('gtk+-2.0', version: '>= 2.24.0')
 libxml_dep = dependency('libxml-2.0', version: '>= 2.6.27')
-pygobject_dep = dependency('pygobject-2.0')
+pygobject_dep = dependency('pygobject-2.0', required: get_option('python'))
 pygtk_dep = dependency('pygtk-2.0', version: '>= 2.6.0', required: get_option('python'))
-pygtk_defsdir = pygtk_dep.get_pkgconfig_variable('defsdir')
+if pygtk_dep.found()
+  pygtk_defsdir = pygtk_dep.get_pkgconfig_variable('defsdir')
+endif
 python = pymod.find_installation('python2', required: get_option('python'))
 python_dep = python.dependency()
 libplanner_deps = [glib_dep, gmodule_dep, gobject_dep, libxml_dep, m_dep,]
