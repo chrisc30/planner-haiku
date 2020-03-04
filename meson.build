@@ -54,7 +54,7 @@ python_dep = python.dependency()
 
 libeds_dep = dependency('libebook-1.2', version: eds_req, required: get_option('eds'))
 
-libplanner_deps = [glib_dep, gmodule_dep, gobject_dep, libxml_dep, m_dep,]
+libplanner_deps = [glib_dep, gmodule_dep, gobject_dep, libxml_dep, m_dep]
 planner_deps = [glib_dep, gobject_dep, gmodule_dep, gtk_dep, gnomecanvas_dep, glade_dep, gconf_dep]
 
 subdir('po')

@@ -79,7 +79,7 @@ planner_inc = include_directories('.')
 
 libplanner_app_library = static_library('libplannerapp',
   [libplanner_app_srcs, gantt_task_srcs, resource_srcs, usage_srcs, planner_marshal_srcs],
-  dependencies: [planner_deps],
+  dependencies: [planner_deps, m_dep],
   include_directories: [toplevel_inc, planner_inc],
   install: false,
 )
