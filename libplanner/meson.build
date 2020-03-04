@@ -1,3 +1,5 @@
+pkg = import('pkgconfig')
+
 libplanner_srcs = [
   'mrp-application.c',
   'mrp-assignment.c',
@@ -31,6 +33,15 @@ libplanner_library = shared_library('planner-1',
   install: true,
   soversion: '0',
   version: '0.0.0',
+)
+
+pkg.generate(libplanner_library,
+  libraries: libplanner_deps,
+  name: 'libplanner',
+  description: 'Support library for Planner',
+  filebase: 'libplanner-1',
+  subdirs: 'planner-1.0',
+  variables: 'exec_prefix=${prefix}',
 )
 
 libplanner_dep = declare_dependency(
