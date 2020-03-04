@@ -78,3 +78,5 @@ if python_dep.found() and pygobject_codegen.found()
   subdir('python')
 endif
 subdir('docs')
+
+meson.add_install_script('meson_post_install.sh')
