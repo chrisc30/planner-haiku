@@ -14,3 +14,25 @@ i18n.merge_file(
   install: true,
   install_dir: planner_datadir / 'applications',
 )
+
+intltool_merge = find_program('intltool-merge')
+intltool_cache = po_dir / '.intltool-merge-cache'
+intltool_schema_cmd = [intltool_merge, '-s', '-u', '-c', intltool_cache, po_dir, '@INPUT@', '@OUTPUT@']
+
+gconfschemadir = planner_sysconfdir / 'gconf' / 'schemas'
+schema_file = 'planner.schemas'
+
+custom_target(
+  schema_file,
+  input: schema_file + '.in',
+  output: schema_file,
+  command: intltool_schema_cmd,
+  install: true,
+  install_dir: gconfschemadir,
+)
+
+meson.add_install_script(
+  'meson_gconf.py',
+  gconfschemadir,
+  schema_file,
+)
