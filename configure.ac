@@ -249,7 +249,6 @@ if test "x$enable_eds" = "xyes" ; then
     EDS_PACKAGE=1.2
     PKG_CHECK_MODULES(EDS, 
     [
-		libecal-$EDS_PACKAGE >= $EDS_REQUIRED
     		libebook-$EDS_PACKAGE >= $EDS_REQUIRED
     ])
     use_eds=yes

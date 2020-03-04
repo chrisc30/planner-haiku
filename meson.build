@@ -51,12 +51,7 @@ endif
 python = pymod.find_installation('python2', required: get_option('python'))
 python_dep = python.dependency()
 
-libecal_dep = dependency('libecal-1.2', version: eds_req, required: get_option('eds'))
-libebook_dep = dependency('libebook-1.2', version: eds_req, required: get_option('eds'))
-have_eds = false
-if libecal_dep.found() and libebook_dep.found()
-  have_eds = true
-endif
+libeds_dep = dependency('libebook-1.2', version: eds_req, required: get_option('eds'))
 
 libplanner_deps = [glib_dep, gmodule_dep, gobject_dep, libxml_dep, m_dep,]
 planner_deps = [glib_dep, gobject_dep, gmodule_dep, gtk_dep, gnomecanvas_dep, glade_dep, gconf_dep]

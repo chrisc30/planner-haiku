@@ -116,10 +116,10 @@ if pygtk_dep.found() and python_dep.found()
   )
 endif
 
-if have_eds
+if libeds_dep.found()
   libeds_plugin_srcs = [ 'planner-eds-plugin.c' ]
   libeds_plugin_module = shared_module('eds-plugin', [libeds_plugin_srcs],
-    dependencies: [planner_deps, libecal_dep, libebook_dep],
+    dependencies: [planner_deps, libeds_dep],
     include_directories: [toplevel_inc],
     install: true,
     install_dir: join_paths(get_option('libdir'), 'planner/plugins'),

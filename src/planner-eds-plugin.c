@@ -39,8 +39,6 @@
 
 /* Evolution Data Server sources */
 #include <libedataserver/libedataserver.h>
-/* Calendar */
-#include <libecal/libecal.h>
 /* Addressbook */
 #include <libebook/libebook.h>
 
