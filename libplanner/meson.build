@@ -73,7 +73,7 @@ libmrp_xsl_srcs = [
   'mrp-xsl.c',
 ]
 libmrp_xsl_module = shared_module('mrp-xsl', [libmrp_xsl_srcs],
-  dependencies: [libplanner_dep],
+  dependencies: [libplanner_dep] + [xslt_dep, exslt_dep],
   include_directories: [toplevel_inc],
   install: true,
   install_dir: join_paths(get_option('libdir'), 'planner/file-modules'),

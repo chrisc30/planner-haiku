@@ -36,6 +36,8 @@ gnomecanvas_dep = dependency('libgnomecanvas-2.0', version: '>=2.10.0')
 glade_dep = dependency('libglade-2.0', version: '>= 2.3.0')
 gconf_dep = dependency('gconf-2.0', version: '>= 2.10.0')
 libxml_dep = dependency('libxml-2.0', version: '>= 2.6.27')
+xslt_dep = dependency('libxslt', version: '>= 1.1.23')
+exslt_dep = dependency('libexslt')
 m_dep = cc.find_library('m', required: false)
 
 gda_dep = dependency('libgda-3.0', version: '>= 1.0', required: get_option('database-gda'))
