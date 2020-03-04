@@ -15,13 +15,13 @@ pymod = import('python')
 po_dir = join_paths(meson.source_root(), 'po')
 
 conf_data = configuration_data()
-conf_data.set('GETTEXT_PACKAGE', '"@0@"'.format(meson.project_name()))
-conf_data.set('VERSION', '"@0@"'.format(meson.project_version()))
-conf_data.set('GNOMELOCALEDIR', '"@0"'.format(join_paths(get_option('prefix'),get_option('localedir'))))
-conf_data.set('PLUGINDIR', '"@0@"'.format(join_paths(get_option('prefix'),get_option('libdir'), 'planner/plugins')))
-conf_data.set('STORAGEMODULEDIR', '"@0@"'.format(join_paths(get_option('prefix'),get_option('libdir'), 'planner/storage-modules')))
-conf_data.set('FILEMODULESDIR', '"@0@"'.format(join_paths(get_option('prefix'),get_option('libdir'), 'planner/file-modules')))
-conf_data.set('DATADIR', '"@0@"'.format(join_paths(get_option('prefix'),get_option('datadir'), 'planner')))
+conf_data.set_quoted('GETTEXT_PACKAGE', meson.project_name())
+conf_data.set_quoted('VERSION', meson.project_version())
+conf_data.set_quoted('GNOMELOCALEDIR', join_paths(get_option('prefix'),get_option('localedir')))
+conf_data.set_quoted('PLUGINDIR', join_paths(get_option('prefix'),get_option('libdir'), 'planner/plugins'))
+conf_data.set_quoted('STORAGEMODULEDIR', join_paths(get_option('prefix'),get_option('libdir'), 'planner/storage-modules'))
+conf_data.set_quoted('FILEMODULESDIR', join_paths(get_option('prefix'),get_option('libdir'), 'planner/file-modules'))
+conf_data.set_quoted('DATADIR', join_paths(get_option('prefix'),get_option('datadir'), 'planner'))
 configure_file(
   output: 'config.h',
   configuration: conf_data,
