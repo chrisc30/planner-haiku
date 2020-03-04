@@ -21,6 +21,29 @@ libplanner_srcs = [
   'mrp-time.c',
   'mrp-types.c',
 ]
+
+libplanner_installed_headers = [
+  'planner.h',
+  'mrp-application.h',
+  'mrp-assignment.h',
+  'mrp-calendar.h',
+  'mrp-day.h',
+  'mrp-group.h',
+  'mrp-object.h',
+  'mrp-project.h',
+  'mrp-property.h',
+  'mrp-resource.h',
+  'mrp-storage-module.h',
+  'mrp-task.h',
+  'mrp-relation.h',
+  'mrp-types.h',
+  'mrp-time.h',
+  'mrp-error.h',
+  'mrp-paths.h',
+]
+
+install_headers(libplanner_installed_headers, subdir: 'planner-1.0' / 'libplanner')
+
 libplanner_inc = include_directories('.')
 mrp_marshal_srcs = gnome.genmarshal('mrp-marshal',
   sources: 'mrp-marshal.list',
