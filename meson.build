@@ -28,6 +28,8 @@ configure_file(
 )
 toplevel_inc = include_directories('.')
 
+eds_req = '>= 3.6'
+
 glib_dep = dependency('glib-2.0', version: '>= 2.38.0')
 gmodule_dep = dependency('gmodule-2.0')
 gobject_dep = dependency('gobject-2.0')
@@ -48,6 +50,13 @@ if pygtk_dep.found()
 endif
 python = pymod.find_installation('python2', required: get_option('python'))
 python_dep = python.dependency()
+
+libecal_dep = dependency('libecal-1.2', version: eds_req, required: get_option('eds'))
+libebook_dep = dependency('libebook-1.2', version: eds_req, required: get_option('eds'))
+have_eds = false
+if libecal_dep.found() and libebook_dep.found()
+  have_eds = true
+endif
 
 libplanner_deps = [glib_dep, gmodule_dep, gobject_dep, libxml_dep, m_dep,]
 planner_deps = [glib_dep, gobject_dep, gmodule_dep, gtk_dep, gnomecanvas_dep, glade_dep, gconf_dep]

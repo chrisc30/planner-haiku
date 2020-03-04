@@ -2,6 +2,11 @@ option('database-gda',
   type: 'feature',
   value: 'auto',
 )
+option('eds',
+  type: 'feature',
+  value: 'disabled',
+  description: 'build evolution-data-server plugin -- currently broken, do not enable unless working on it'
+)
 option('python',
   type: 'feature',
   value: 'auto',
