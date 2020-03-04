@@ -1,7 +1,7 @@
 project('planner',
   'c',
   version: '0.14.6',
-  license: 'GPL-2',
+  license: 'GPL-2+',
   meson_version: '>= 0.48.0',
 )
 
