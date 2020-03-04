@@ -102,7 +102,7 @@ if gda_dep.found()
     dependencies: [planner_deps, gda_dep],
     include_directories: [toplevel_inc],
     install: true,
-    install_dir: join_paths(get_option('libdir'), 'planner/plugins'),
+    install_dir: planner_plugindir,
   )
 endif
 
@@ -112,7 +112,7 @@ if pygtk_dep.found() and python_dep.found()
     dependencies: [planner_deps, pygtk_dep, python_dep],
     include_directories: [toplevel_inc],
     install: true,
-    install_dir: join_paths(get_option('libdir'), 'planner/plugins'),
+    install_dir: planner_plugindir,
   )
 endif
 
@@ -122,7 +122,7 @@ if libeds_dep.found()
     dependencies: [planner_deps, libeds_dep],
     include_directories: [toplevel_inc],
     install: true,
-    install_dir: join_paths(get_option('libdir'), 'planner/plugins'),
+    install_dir: planner_plugindir,
   )
 endif
 
@@ -132,7 +132,7 @@ libhtml_plugin_module = shared_module('html-plugin',
   dependencies: [planner_deps],
   include_directories: [toplevel_inc],
   install: true,
-  install_dir: join_paths(get_option('libdir'), 'planner/plugins'),
+  install_dir: planner_plugindir,
 )
 
 libxmlplanner_plugin_srcs = [ 'planner-xml-planner-plugin.c' ]
@@ -141,7 +141,7 @@ libxmlplanner_plugin_module = shared_module('xmlplanner-plugin',
   dependencies: [planner_deps],
   include_directories: [toplevel_inc],
   install: true,
-  install_dir: join_paths(get_option('libdir'), 'planner/plugins'),
+  install_dir: planner_plugindir,
 )
 
 libmsp_plugin_srcs = [ 'planner-msp-plugin.c' ]
@@ -150,5 +150,5 @@ libmsp_plugin_module = shared_module('msp-plugin',
   dependencies: [planner_deps],
   include_directories: [toplevel_inc],
   install: true,
-  install_dir: join_paths(get_option('libdir'), 'planner/plugins'),
+  install_dir: planner_plugindir,
 )

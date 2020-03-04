@@ -14,6 +14,6 @@ glade_data = [
   'task-date-widget.glade',
   'eds.glade',
 ]
-install_data(files(glade_data),
-  install_dir: join_paths(get_option('datadir'), 'planner/glade')
+install_data(glade_data,
+  install_dir: planner_pkgdatadir / 'glade'
 )

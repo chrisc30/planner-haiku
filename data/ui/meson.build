@@ -10,6 +10,6 @@ ui_data = [
   'eds-plugin.ui',
   'msp-plugin.ui',
 ]
-install_data(files(ui_data),
-  install_dir: join_paths(get_option('datadir'), 'planner/ui')
+install_data(ui_data,
+  install_dir: planner_pkgdatadir / 'ui'
 )

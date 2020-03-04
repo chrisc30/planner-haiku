@@ -10,6 +10,6 @@ stylesheets_data = [
   'msp2planner.xsl',
   'localizable.xml',
 ]
-install_data(files(stylesheets_data),
-  install_dir: join_paths(get_option('datadir'), 'planner/stylesheets')
+install_data(stylesheets_data,
+  install_dir: planner_pkgdatadir / 'stylesheets'
 )

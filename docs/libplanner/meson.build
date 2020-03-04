@@ -1,7 +1,7 @@
 doc_module = 'libplanner'
-docpath = join_paths(get_option('datadir'), 'gtk-doc', 'html')
+docpath = planner_datadir / 'gtk-doc' / 'html'
 glib_prefix = glib_dep.get_pkgconfig_variable('prefix')
-glib_docpath = join_paths(glib_prefix, 'share', 'gtk-doc', 'html')
+glib_docpath = glib_prefix / 'share' / 'gtk-doc' / 'html'
 
 ignore_headers = [
   'mrp-file-module.h',
@@ -32,9 +32,9 @@ mkdb_args = [
 
 fixxref_args = [
   '--html-dir=@0@'.format(docpath),
-  '--extra-dir=@0@'.format(join_paths(glib_docpath, 'glib')),
-  '--extra-dir=@0@'.format(join_paths(glib_docpath, 'gobject')),
-  '--extra-dir=@0@'.format(join_paths(glib_docpath, 'gio')),
+  '--extra-dir=@0@'.format(glib_docpath / 'glib'),
+  '--extra-dir=@0@'.format(glib_docpath / 'gobject'),
+  '--extra-dir=@0@'.format(glib_docpath / 'gio'),
 ]
 
 gnome.gtkdoc(

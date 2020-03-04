@@ -46,7 +46,7 @@ libstorage_mrproject_module = shared_module('storage-mrproject-1', [libstorage_m
   dependencies: [libplanner_dep],
   include_directories: [toplevel_inc],
   install: true,
-  install_dir: join_paths(get_option('libdir'), 'planner/storage-modules'),
+  install_dir: planner_storagemoduledir,
 )
 
 if gda_dep.found()
@@ -55,7 +55,7 @@ if gda_dep.found()
     dependencies: [libplanner_dep, gda_dep],
     include_directories: [toplevel_inc],
     install: true,
-    install_dir: join_paths(get_option('libdir'), 'planner/storage-modules'),
+    install_dir: planner_storagemoduledir,
   )
 endif
 
@@ -67,7 +67,7 @@ libmrp_xml_module = shared_module('mrp-xml', [libmrp_xml_srcs],
   dependencies: [libplanner_dep],
   include_directories: [toplevel_inc],
   install: true,
-  install_dir: join_paths(get_option('libdir'), 'planner/file-modules'),
+  install_dir: planner_filemoduledir,
 )
 libmrp_xsl_srcs = [
   'mrp-xsl.c',
@@ -76,5 +76,5 @@ libmrp_xsl_module = shared_module('mrp-xsl', [libmrp_xsl_srcs],
   dependencies: [libplanner_dep] + [xslt_dep, exslt_dep],
   include_directories: [toplevel_inc],
   install: true,
-  install_dir: join_paths(get_option('libdir'), 'planner/file-modules'),
+  install_dir: planner_filemoduledir,
 )

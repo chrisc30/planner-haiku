@@ -17,18 +17,18 @@ images_data = [
   '24_task_up.png',
   'gnome-planner.png',
 ]
-install_data(files(images_data),
-  install_dir: join_paths(get_option('datadir'), 'planner/images')
+install_data(images_data,
+  install_dir: planner_pkgdatadir / 'images'
 )
 
 install_data('gnome-mime-application-x-planner.png',
-  install_dir: join_paths(get_option('datadir'), 'icons/hicolor/48x48/mimetypes')
+  install_dir: planner_datadir / 'icons' / 'hicolor' / '48x48' / 'mimetypes'
 )
 
 install_data('gnome-planner.png',
-  install_dir: join_paths(get_option('datadir'), 'icons/hicolor/48x48/apps')
+  install_dir: planner_datadir / 'icons' / 'hicolor' / '48x48' / 'apps'
 )
 
 install_data('gnome-planner.svg',
-  install_dir: join_paths(get_option('datadir'), 'icons/hicolor/scalable/apps')
+  install_dir: planner_datadir / 'icons' / 'hicolor' / 'scalable' / 'apps'
 )

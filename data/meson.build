@@ -12,5 +12,5 @@ i18n.merge_file(
   type: 'desktop',
   po_dir: po_dir,
   install: true,
-  install_dir: join_paths(get_option('datadir'), 'applications'),
+  install_dir: planner_datadir / 'applications',
 )

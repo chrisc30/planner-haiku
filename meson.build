@@ -2,8 +2,19 @@ project('planner',
   'c',
   version: '0.14.6',
   license: 'GPL-2+',
-  meson_version: '>= 0.48.0',
+  meson_version: '>= 0.49',
 )
+
+planner_prefix = get_option('prefix')
+planner_libdir = planner_prefix / get_option('libdir')
+planner_pkglibdir = planner_libdir / 'planner'
+planner_plugindir = planner_pkglibdir / 'plugins'
+planner_storagemoduledir = planner_pkglibdir / 'storage-modules'
+planner_filemoduledir = planner_pkglibdir / 'file-modules'
+planner_datadir = planner_prefix / get_option('datadir')
+planner_pkgdatadir = planner_datadir / 'planner'
+planner_localedir = planner_prefix / get_option('localedir')
+po_dir = meson.source_root() / 'po'
 
 cc = meson.get_compiler('c')
 pygobject_codegen = find_program('pygobject-codegen-2.0', required: get_option('python'))
@@ -12,16 +23,15 @@ i18n = import('i18n')
 gnome = import('gnome')
 pymod = import('python')
 
-po_dir = join_paths(meson.source_root(), 'po')
-
 conf_data = configuration_data()
 conf_data.set_quoted('GETTEXT_PACKAGE', meson.project_name())
 conf_data.set_quoted('VERSION', meson.project_version())
-conf_data.set_quoted('GNOMELOCALEDIR', join_paths(get_option('prefix'),get_option('localedir')))
-conf_data.set_quoted('PLUGINDIR', join_paths(get_option('prefix'),get_option('libdir'), 'planner/plugins'))
-conf_data.set_quoted('STORAGEMODULEDIR', join_paths(get_option('prefix'),get_option('libdir'), 'planner/storage-modules'))
-conf_data.set_quoted('FILEMODULESDIR', join_paths(get_option('prefix'),get_option('libdir'), 'planner/file-modules'))
-conf_data.set_quoted('DATADIR', join_paths(get_option('prefix'),get_option('datadir'), 'planner'))
+conf_data.set_quoted('GNOMELOCALEDIR', planner_localedir)
+conf_data.set_quoted('PLUGINDIR', planner_plugindir)
+conf_data.set_quoted('STORAGEMODULEDIR', planner_storagemoduledir)
+conf_data.set_quoted('FILEMODULESDIR', planner_filemoduledir)
+conf_data.set_quoted('DATADIR', planner_pkgdatadir)
+
 configure_file(
   output: 'config.h',
   configuration: conf_data,
