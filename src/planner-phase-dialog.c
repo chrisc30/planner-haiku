@@ -24,11 +24,11 @@
 #include <config.h>
 #include <string.h>
 #include <glib/gi18n.h>
-#include <glade/glade.h>
 #include <gtk/gtk.h>
 #include <libplanner/mrp-project.h>
 #include "libplanner/mrp-paths.h"
 #include "planner-phase-dialog.h"
+#include "planner-util.h"
 
 #define RESPONSE_ADD    1
 #define RESPONSE_REMOVE 2
@@ -174,25 +174,15 @@ GtkWidget *
 planner_phase_dialog_new (PlannerWindow *window)
 {
 	DialogData       *data;
-	GladeXML         *glade;
+	GtkBuilder       *builder;
 	GtkWidget        *dialog;
 	GtkTreeSelection *selection;
-	gchar            *filename;
 
 	g_return_val_if_fail (PLANNER_IS_WINDOW (window), NULL);
 
-	filename = mrp_paths_get_glade_dir ("project-properties.glade");
-	glade = glade_xml_new (filename,
-			       "phase_dialog",
-			       GETTEXT_PACKAGE);
-	g_free (filename);
+	builder = planner_util_new_builder ("/org/gnome/Planner/ui/phase-dialog.ui");
 
-	if (!glade) {
-		g_warning ("Could not create phase dialog.");
-		return NULL;
-	}
-
-	dialog = glade_xml_get_widget (glade, "phase_dialog");
+	dialog = GTK_WIDGET (gtk_builder_get_object (builder, "phase_dialog"));
 
 	data = g_new0 (DialogData, 1);
 
@@ -206,9 +196,9 @@ planner_phase_dialog_new (PlannerWindow *window)
 				 dialog,
 				 0);
 
-	data->remove_button = glade_xml_get_widget (glade, "remove_button");
+	data->remove_button = GTK_WIDGET (gtk_builder_get_object (builder, "remove_button"));
 
-	data->tree_view = glade_xml_get_widget (glade, "phase_treeview");
+	data->tree_view = GTK_WIDGET (gtk_builder_get_object (builder, "phase_treeview"));
 
 	phase_dialog_setup_tree_view (data);
 
@@ -229,6 +219,7 @@ planner_phase_dialog_new (PlannerWindow *window)
 				"data", data,
 				g_free);
 
+	g_object_unref (builder);
 	return dialog;
 }
 
@@ -423,23 +414,18 @@ phase_dialog_new_name_changed_cb (GtkEntry   *entry,
 static void
 phase_dialog_new_dialog_run (DialogData *data)
 {
-	GladeXML    *glade;
+	GtkBuilder  *builder;
 	GtkWidget   *dialog;
 	GtkWidget   *entry;
 	const gchar *name;
-	gchar       *filename;
 
-	filename = mrp_paths_get_glade_dir ("project-properties.glade");
-	glade = glade_xml_new (filename,
-			       "new_phase_dialog",
-			       GETTEXT_PACKAGE);
-	g_free (filename);
+	builder = planner_util_new_builder ("/org/gnome/Planner/ui/new-phase-dialog.ui");
 
-	dialog = glade_xml_get_widget (glade, "new_phase_dialog");
+	dialog = GTK_WIDGET (gtk_builder_get_object (builder, "new_phase_dialog"));
 
-	data->new_ok_button = glade_xml_get_widget (glade, "ok_button");
+	data->new_ok_button = GTK_WIDGET (gtk_builder_get_object (builder, "ok_button"));
 
-	entry = glade_xml_get_widget (glade, "name_entry");
+	entry = GTK_WIDGET (gtk_builder_get_object (builder, "name_entry"));
 	g_signal_connect (entry,
 			  "changed",
 			  G_CALLBACK (phase_dialog_new_name_changed_cb),
@@ -450,7 +436,7 @@ phase_dialog_new_dialog_run (DialogData *data)
 		phase_cmd_insert (data->main_window, (gchar *) name ,-1);
 	}
 
-	g_object_unref (glade);
+	g_object_unref (builder);
 	gtk_widget_destroy (dialog);
 }
 

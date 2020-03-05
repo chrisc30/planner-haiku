@@ -36,17 +36,6 @@ static const gchar *default_data_dir          = DATADIR;
 static const gchar *locale_dir                = GNOMELOCALEDIR;
 
 gchar *
-mrp_paths_get_glade_dir (const gchar *filename)
-{
-	const gchar *env_data_dir = g_getenv ("PLANNER_DATADIR");
-	return g_build_filename (env_data_dir ? env_data_dir
-					      : default_data_dir,
-				 "glade",
-				 filename,
-				 NULL);
-}
-
-gchar *
 mrp_paths_get_image_dir (const gchar *filename)
 {
 	const gchar *env_data_dir = g_getenv ("PLANNER_DATADIR");

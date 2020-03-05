@@ -27,7 +27,6 @@
 #include <string.h>
 #include <stdlib.h> /* for atoi */
 #include <glib/gi18n.h>
-#include <glade/glade.h>
 #include <gtk/gtk.h>
 #include <libplanner/mrp-object.h>
 #include <libplanner/mrp-project.h>
@@ -41,6 +40,7 @@
 #include "planner-popup-button.h"
 #include "planner-task-date-widget.h"
 #include "planner-task-dialog.h"
+#include "planner-util.h"
 
 
 typedef struct {
@@ -149,7 +149,7 @@ static void            task_dialog_note_stamp_cb                  (GtkWidget    
 static void            task_dialog_task_child_added_or_removed_cb (MrpTask                 *task,
 								   GtkWidget               *dialog);
 static void            task_dialog_setup_widgets                  (DialogData              *data,
-								   GladeXML                *glade);
+								   GtkBuilder              *builder);
 static void            task_dialog_assignment_toggled_cb          (GtkCellRendererText     *cell,
 								   gchar                   *path_str,
 								   DialogData              *data);
@@ -1838,11 +1838,10 @@ task_dialog_predecessor_dialog_new (MrpTask       *task,
 				    PlannerWindow *main_window)
 {
 	MrpProject		*project;
-	GladeXML		*glade;
+	GtkBuilder		*builder;
 	GtkWidget		*dialog;
 	GtkWidget  		*w;
 	GList      		*tasks;
-	gchar      		*filename;
 	GList			*relations, *l;
 	MrpRelationType		 rel_type;
 	MrpConstraint		 constraint;
@@ -1885,22 +1884,20 @@ task_dialog_predecessor_dialog_new (MrpTask       *task,
 
 	mrp_object_get (task, "project", &project, NULL);
 
-	filename = mrp_paths_get_glade_dir ("add-predecessor.glade");
-	glade = glade_xml_new (filename, NULL, NULL);
-	g_free (filename);
+	builder = planner_util_new_builder ("/org/gnome/Planner/ui/add-predecessor.ui");
 
-	dialog = glade_xml_get_widget (glade, "add_predecessor_dialog");
+	dialog = GTK_WIDGET (gtk_builder_get_object (builder, "add_predecessor_dialog"));
 
 	g_object_set_data (G_OBJECT (dialog), "task_main", task);
 	g_object_set_data (G_OBJECT (dialog), "main_window", main_window);
-	w = glade_xml_get_widget (glade, "predecessor_combo");
+	w = GTK_WIDGET (gtk_builder_get_object (builder, "predecessor_combo"));
 	g_object_set_data (G_OBJECT (dialog), "predecessor_combo", w);
 
 	tasks = mrp_project_get_all_tasks (project);
 	tasks = g_list_remove (tasks, task);
 	task_dialog_setup_task_combo (GTK_COMBO_BOX_ENTRY (w), tasks);
 
-	w = glade_xml_get_widget (glade, "type_optionmenu");
+	w = GTK_WIDGET (gtk_builder_get_object (builder, "type_optionmenu"));
 	g_object_set_data (G_OBJECT (dialog), "type_optionmenu", w);
 
 	task_dialog_setup_option_menu (w,
@@ -1912,21 +1909,22 @@ task_dialog_predecessor_dialog_new (MrpTask       *task,
 				       _("Start to finish (SF)"), MRP_RELATION_SF,
 				       NULL);
 
-	w = glade_xml_get_widget (glade, "lag_entry");
+	w = GTK_WIDGET (gtk_builder_get_object (builder, "lag_entry"));
 	g_object_set_data (G_OBJECT (dialog), "lag_entry", w);
 
-	w = glade_xml_get_widget (glade, "cancel_button");
+	w = GTK_WIDGET (gtk_builder_get_object (builder, "cancel_button"));
 	g_signal_connect (w,
 			  "clicked",
 			  G_CALLBACK (task_dialog_new_pred_cancel_clicked_cb),
 			  dialog);
 
-	w = glade_xml_get_widget (glade, "ok_button");
+	w = GTK_WIDGET (gtk_builder_get_object (builder, "ok_button"));
 	g_signal_connect (w,
 			  "clicked",
 			  G_CALLBACK (task_dialog_new_pred_ok_clicked_cb),
 			  dialog);
 
+	g_object_unref (builder);
 	return dialog;
 }
 
@@ -2361,7 +2359,7 @@ task_dialog_schedule_popdown_cb (PlannerPopupButton *popup_button,
 
 static void
 task_dialog_setup_widgets (DialogData *data,
-			   GladeXML   *glade)
+			   GtkBuilder *builder)
 {
 	GtkWidget    *w;
 	gchar        *name;
@@ -2372,13 +2370,13 @@ task_dialog_setup_widgets (DialogData *data,
 	gchar        *str;
 	GtkWidget    *hbox;
 
-	w = glade_xml_get_widget (glade, "close_button");
+	w = GTK_WIDGET (gtk_builder_get_object (builder, "close_button"));
 	g_signal_connect (w,
 			  "clicked",
 			  G_CALLBACK (task_dialog_close_clicked_cb),
 			  data);
 
-	data->name_entry = glade_xml_get_widget (glade, "name_entry");
+	data->name_entry = GTK_WIDGET (gtk_builder_get_object (builder, "name_entry"));
 
 	g_object_get (data->task, "name", &name, NULL);
 	if (name) {
@@ -2401,7 +2399,7 @@ task_dialog_setup_widgets (DialogData *data,
 			  G_CALLBACK (task_dialog_name_focus_out_cb),
 			  data);
 
-	data->milestone_checkbutton = glade_xml_get_widget (glade, "milestone_checkbutton");
+	data->milestone_checkbutton = GTK_WIDGET (gtk_builder_get_object (builder, "milestone_checkbutton"));
 	g_object_get (data->task, "type", &type, NULL);
 	if (type == MRP_TASK_TYPE_MILESTONE) {
 		gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (data->milestone_checkbutton), TRUE);
@@ -2411,7 +2409,7 @@ task_dialog_setup_widgets (DialogData *data,
 			  G_CALLBACK (task_dialog_type_toggled_cb),
 			  data);
 
-	data->fixed_checkbutton = glade_xml_get_widget (glade, "fixed_checkbutton");
+	data->fixed_checkbutton = GTK_WIDGET (gtk_builder_get_object (builder, "fixed_checkbutton"));
 	g_object_get (data->task, "sched", &sched, NULL);
 	if (sched == MRP_TASK_SCHED_FIXED_DURATION) {
 		gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (data->fixed_checkbutton), TRUE);
@@ -2421,7 +2419,7 @@ task_dialog_setup_widgets (DialogData *data,
 			  G_CALLBACK (task_dialog_fixed_toggled_cb),
 			  data);
 
-	data->work_entry = glade_xml_get_widget (glade, "work_entry");
+	data->work_entry = GTK_WIDGET (gtk_builder_get_object (builder, "work_entry"));
 	g_object_get (data->task, "work", &int_value, NULL);
 	str = planner_format_duration (mrp_object_get_project (MRP_OBJECT (data->task)), int_value);
 	gtk_entry_set_text (GTK_ENTRY (data->work_entry), str);
@@ -2435,7 +2433,7 @@ task_dialog_setup_widgets (DialogData *data,
 			  G_CALLBACK (task_dialog_work_focus_out_cb),
 			  data);
 
-	data->duration_entry = glade_xml_get_widget (glade, "duration_entry");
+	data->duration_entry = GTK_WIDGET (gtk_builder_get_object (builder, "duration_entry"));
 	g_object_get (data->task, "duration", &int_value, NULL);
 	str = planner_format_duration (mrp_object_get_project (MRP_OBJECT (data->task)), int_value);
 	gtk_entry_set_text (GTK_ENTRY (data->duration_entry), str);
@@ -2450,10 +2448,10 @@ task_dialog_setup_widgets (DialogData *data,
 			  data);
 
 	/* Schedule. */
-	data->schedule_label = glade_xml_get_widget (glade, "schedule_label");
+	data->schedule_label = GTK_WIDGET (gtk_builder_get_object (builder, "schedule_label"));
 	task_dialog_update_schedule_label (data);
 
-	hbox = glade_xml_get_widget (glade, "schedule_hbox");
+	hbox = GTK_WIDGET (gtk_builder_get_object (builder, "schedule_hbox"));
 	data->schedule_button = planner_popup_button_new (_("Change..."));
 	gtk_widget_show (data->schedule_button);
 	gtk_box_pack_start (GTK_BOX (hbox), data->schedule_button, FALSE, FALSE, 0);
@@ -2468,7 +2466,7 @@ task_dialog_setup_widgets (DialogData *data,
 			  G_CALLBACK (task_dialog_schedule_popdown_cb),
 			  data);
 
-	data->complete_spinbutton = glade_xml_get_widget (glade, "complete_spinbutton");
+	data->complete_spinbutton = GTK_WIDGET (gtk_builder_get_object (builder, "complete_spinbutton"));
 	g_object_get (data->task, "percent_complete", &int_value, NULL);
 	gtk_spin_button_set_value (GTK_SPIN_BUTTON (data->complete_spinbutton), int_value);
 	g_signal_connect (data->complete_spinbutton,
@@ -2484,7 +2482,7 @@ task_dialog_setup_widgets (DialogData *data,
 			  G_CALLBACK (task_dialog_complete_focus_out_cb),
 			  data);
 
-	data->priority_spinbutton = glade_xml_get_widget (glade, "priority_spinbutton");
+	data->priority_spinbutton = GTK_WIDGET (gtk_builder_get_object (builder, "priority_spinbutton"));
 	g_object_get (data->task, "priority", &int_value, NULL);
 	gtk_spin_button_set_value (GTK_SPIN_BUTTON (data->priority_spinbutton), int_value);
 	g_signal_connect (data->priority_spinbutton,
@@ -2500,7 +2498,7 @@ task_dialog_setup_widgets (DialogData *data,
 			  G_CALLBACK (task_dialog_priority_focus_out_cb),
 			  data);
 
-	data->note_textview = glade_xml_get_widget (glade, "note_textview");
+	data->note_textview = GTK_WIDGET (gtk_builder_get_object (builder, "note_textview"));
 
 	data->note_buffer = gtk_text_view_get_buffer (GTK_TEXT_VIEW (data->note_textview));
 
@@ -2524,7 +2522,7 @@ task_dialog_setup_widgets (DialogData *data,
 			  G_CALLBACK (task_dialog_note_focus_in_cb),
 			  data);
 
-	w = glade_xml_get_widget (glade, "stamp_button");
+	w = GTK_WIDGET (gtk_builder_get_object (builder, "stamp_button"));
 	g_signal_connect (w,
 			  "clicked",
 			  G_CALLBACK (task_dialog_note_stamp_cb),
@@ -2906,13 +2904,12 @@ planner_task_dialog_new (PlannerWindow *window,
 			 PlannerTaskDialogPage  page)
 {
 	DialogData   *data;
-	GladeXML     *glade;
+	GtkBuilder   *builder;
 	GtkWidget    *dialog;
 	GtkWidget    *w;
 	GtkSizeGroup *size_group;
 	MrpProject   *project;
 	MrpCalendar  *calendar;
-	gchar        *filename;
 
 	g_return_val_if_fail (MRP_IS_TASK (task), NULL);
 
@@ -2926,16 +2923,9 @@ planner_task_dialog_new (PlannerWindow *window,
 		return dialog;
 	}
 
-	filename = mrp_paths_get_glade_dir ("task-dialog.glade");
-	glade = glade_xml_new (filename, NULL, NULL);
-	g_free (filename);
+	builder = planner_util_new_builder ("/org/gnome/Planner/ui/task-dialog.ui");
 
-	if (!glade) {
-		g_warning ("Could not create task dialog.");
-		return NULL;
-	}
-
-	dialog = glade_xml_get_widget (glade, "task_dialog");
+	dialog = GTK_WIDGET (gtk_builder_get_object (builder, "task_dialog"));
 
 	data = g_new0 (DialogData, 1);
 
@@ -2962,23 +2952,23 @@ planner_task_dialog_new (PlannerWindow *window,
 				 dialog,
 				 0);
 
-	w = glade_xml_get_widget (glade, "task_notebook");
+	w = GTK_WIDGET (gtk_builder_get_object (builder, "task_notebook"));
 
 	gtk_notebook_set_current_page (GTK_NOTEBOOK (w), page);
 
-	data->resource_list = glade_xml_get_widget (glade, "resource_list");
+	data->resource_list = GTK_WIDGET (gtk_builder_get_object (builder, "resource_list"));
 	task_dialog_setup_resource_list (data);
 
-	data->predecessor_list = glade_xml_get_widget (glade, "predecessor_list");
+	data->predecessor_list = GTK_WIDGET (gtk_builder_get_object (builder, "predecessor_list"));
 	task_dialog_setup_predecessor_list (data);
 
-	w = glade_xml_get_widget (glade, "add_predecessor_button");
+	w = GTK_WIDGET (gtk_builder_get_object (builder, "add_predecessor_button"));
 	g_signal_connect (w,
 			  "clicked",
 			  G_CALLBACK (task_dialog_add_predecessor_cb),
 			  data);
 
-	w = glade_xml_get_widget (glade, "remove_predecessor_button");
+	w = GTK_WIDGET (gtk_builder_get_object (builder, "remove_predecessor_button"));
 	g_signal_connect (w,
 			  "clicked",
 			  G_CALLBACK (task_dialog_remove_predecessor_cb),
@@ -2986,16 +2976,16 @@ planner_task_dialog_new (PlannerWindow *window,
 
 	size_group = gtk_size_group_new (GTK_SIZE_GROUP_VERTICAL);
 
-	w = glade_xml_get_widget (glade, "name_pad");
+	w = GTK_WIDGET (gtk_builder_get_object (builder, "name_pad"));
 	gtk_size_group_add_widget (size_group, w);
 
-	w = glade_xml_get_widget (glade, "milestone_pad");
+	w = GTK_WIDGET (gtk_builder_get_object (builder, "milestone_pad"));
 	gtk_size_group_add_widget (size_group, w);
 
-	w = glade_xml_get_widget (glade, "complete_pad");
+	w = GTK_WIDGET (gtk_builder_get_object (builder, "complete_pad"));
 	gtk_size_group_add_widget (size_group, w);
 
-	w = glade_xml_get_widget (glade, "priority_pad");
+	w = GTK_WIDGET (gtk_builder_get_object (builder, "priority_pad"));
 	gtk_size_group_add_widget (size_group, w);
 
 	g_object_unref (size_group);
@@ -3004,7 +2994,7 @@ planner_task_dialog_new (PlannerWindow *window,
 				"data", data,
 				g_free);
 
-	task_dialog_setup_widgets (data, glade);
+	task_dialog_setup_widgets (data, builder);
 
 	task_dialog_update_sensitivity (data);
 
@@ -3021,5 +3011,6 @@ planner_task_dialog_new (PlannerWindow *window,
 				 dialog,
 				 0);
 
+	g_object_unref (builder);
 	return dialog;
 }

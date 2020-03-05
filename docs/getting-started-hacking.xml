@@ -101,10 +101,6 @@
                   <entry>libgnomecanvas</entry>
                   <entry> >= 2.0.1</entry>
                 </row>
-                <row>
-                  <entry>libglade</entry>
-                  <entry> >= 2.0.0</entry>
-                </row>
               </tbody>
             </tgroup>
           </table>

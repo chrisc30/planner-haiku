@@ -23,11 +23,11 @@
 
 #include <config.h>
 #include <glib/gi18n.h>
-#include <glade/glade.h>
 #include <gtk/gtk.h>
 #include <libplanner/mrp-project.h>
 #include "libplanner/mrp-paths.h"
 #include "planner-default-week-dialog.h"
+#include "planner-util.h"
 
 #define RESPONSE_ADD    1
 #define RESPONSE_REMOVE 2
@@ -154,27 +154,16 @@ planner_default_week_dialog_new (PlannerWindow *window,
 				 MrpCalendar  *calendar)
 {
 	DialogData *data;
-	GladeXML   *glade;
+	GtkBuilder *builder;
 	GtkWidget  *dialog;
 	GtkWidget  *w;
 	gint        i;
-	gchar	   *filename;
 
 	g_return_val_if_fail (PLANNER_IS_WINDOW (window), NULL);
 
-	filename = mrp_paths_get_glade_dir ("calendar-dialog.glade");
-	glade = glade_xml_new (filename ,
-			       "default_week_dialog",
-			       GETTEXT_PACKAGE);
+	builder = planner_util_new_builder ("/org/gnome/Planner/ui/default-week-dialog.ui");
 
-	g_free (filename);
-
-	if (!glade) {
-		g_warning ("Could not create default_week dialog.");
-		return NULL;
-	}
-
-	dialog = glade_xml_get_widget (glade, "default_week_dialog");
+	dialog = GTK_WIDGET (gtk_builder_get_object (builder, "default_week_dialog"));
 
 	data = g_new0 (DialogData, 1);
 
@@ -194,23 +183,23 @@ planner_default_week_dialog_new (PlannerWindow *window,
 		gchar *tmp;
 
 		tmp = g_strdup_printf ("from%d_label", i + 1);
-		data->from_label[i] = glade_xml_get_widget (glade, tmp);
+		data->from_label[i] = GTK_WIDGET (gtk_builder_get_object (builder, tmp));
 		g_free (tmp);
 
 		tmp = g_strdup_printf ("to%d_label", i + 1);
-		data->to_label[i] = glade_xml_get_widget (glade, tmp);
+		data->to_label[i] = GTK_WIDGET (gtk_builder_get_object (builder, tmp));
 		g_free (tmp);
 
 		tmp = g_strdup_printf ("dash%d_label", i + 1);
-		data->dash_label[i] = glade_xml_get_widget (glade, tmp);
+		data->dash_label[i] = GTK_WIDGET (gtk_builder_get_object (builder, tmp));
 		g_free (tmp);
 	}
 
-	w = glade_xml_get_widget (glade, "name_label");
+	w = GTK_WIDGET (gtk_builder_get_object (builder, "name_label"));
 	gtk_label_set_text (GTK_LABEL (w), mrp_calendar_get_name (calendar));
 
-	data->weekday_option_menu = glade_xml_get_widget (glade, "weekday_optionmenu");
-	data->day_option_menu = glade_xml_get_widget (glade, "day_optionmenu");
+	data->weekday_option_menu = GTK_WIDGET (gtk_builder_get_object (builder, "weekday_optionmenu"));
+	data->day_option_menu = GTK_WIDGET (gtk_builder_get_object (builder, "day_optionmenu"));
 
 	default_week_dialog_setup_day_option_menu (GTK_OPTION_MENU (data->day_option_menu),
 						   data->project,
@@ -239,6 +228,7 @@ planner_default_week_dialog_new (PlannerWindow *window,
 
 	default_week_dialog_update_labels (data);
 
+	g_object_unref (builder);
 	return dialog;
 }
 

@@ -28,7 +28,6 @@
 #include <string.h>
 #include <stdlib.h>
 #include <glib/gi18n.h>
-#include <glade/glade.h>
 #include <gtk/gtk.h>
 #include <libplanner/mrp-object.h>
 #include <libplanner/mrp-property.h>
@@ -36,6 +35,7 @@
 #include "planner-cell-renderer-list.h"
 #include "planner-property-dialog.h"
 #include "planner-property-model.h"
+#include "planner-util.h"
 
 #define GET_PRIV(d) (g_object_get_data (G_OBJECT (d), "priv"))
 
@@ -113,7 +113,7 @@ static void        property_dialog_label_edited         (GtkCellRendererText *ce
 							 GtkWidget           *dialog);
 static void        property_dialog_setup_list           (GtkWidget           *dialog);
 static void        property_dialog_setup_widgets        (GtkWidget           *dialog,
-							 GladeXML            *glade);
+							 GtkBuilder          *builder);
 static PlannerCmd *property_cmd_add                     (PlannerWindow       *window,
 							 MrpProject          *project,
 							 GType                owner,
@@ -247,7 +247,7 @@ property_dialog_add_cb (GtkWidget *button,
 	const gchar               *label;
 	const gchar               *name;
 	const gchar               *description;
-	GladeXML                  *glade;
+	GtkBuilder                *builder;
 	GtkWidget                 *label_entry;
 	GtkWidget                 *name_entry;
 	GtkWidget                 *add_dialog;
@@ -255,20 +255,14 @@ property_dialog_add_cb (GtkWidget *button,
 	gint                       response;
 	gboolean                   finished = FALSE;
 	gunichar                   c;
-	gchar                     *filename;
 
 	priv = GET_PRIV (dialog);
 
-	filename = mrp_paths_get_glade_dir ("new-property.glade");
-	glade = glade_xml_new (filename,
-			       NULL,
-			       NULL);
-	g_free (filename);
+	builder = planner_util_new_builder ("/org/gnome/Planner/ui/new-property.ui");
 
-	add_dialog = glade_xml_get_widget (glade, "add_dialog");
-
-	label_entry = glade_xml_get_widget (glade, "label_entry");
-	name_entry = glade_xml_get_widget (glade, "name_entry");
+	add_dialog = GTK_WIDGET (gtk_builder_get_object (builder, "add_dialog"));
+	label_entry = GTK_WIDGET (gtk_builder_get_object (builder, "label_entry"));
+	name_entry = GTK_WIDGET (gtk_builder_get_object (builder, "name_entry"));
 
 	g_signal_connect (label_entry,
 			  "focus_out_event",
@@ -276,7 +270,7 @@ property_dialog_add_cb (GtkWidget *button,
 			  name_entry);
 
 	property_dialog_setup_option_menu (
-		glade_xml_get_widget (glade, "type_menu"),
+		GTK_WIDGET (gtk_builder_get_object (builder, "type_menu")),
 		G_CALLBACK (property_dialog_type_selected_cb),
 		add_dialog,
 		mrp_property_type_as_string (MRP_PROPERTY_TYPE_STRING),
@@ -329,10 +323,10 @@ property_dialog_add_cb (GtkWidget *button,
 				break;
 			}
 
-			w = glade_xml_get_widget (glade, "description_entry");
+			w = GTK_WIDGET (gtk_builder_get_object (builder, "description_entry"));
 			description = gtk_entry_get_text (GTK_ENTRY (w));
 
-			w = glade_xml_get_widget (glade, "type_menu");
+			w = GTK_WIDGET (gtk_builder_get_object (builder, "type_menu"));
 			type = property_dialog_get_selected (w);
 
 			if (type != MRP_PROPERTY_TYPE_NONE) {
@@ -359,8 +353,8 @@ property_dialog_add_cb (GtkWidget *button,
 		}
 	}
 
- 	gtk_widget_destroy (add_dialog);
-	g_object_unref (glade);
+	gtk_widget_destroy (add_dialog);
+	g_object_unref (builder);
 }
 
 static void
@@ -519,33 +513,33 @@ property_dialog_setup_list (GtkWidget *dialog)
 }
 
 static void
-property_dialog_setup_widgets (GtkWidget *dialog,
-			       GladeXML  *glade)
+property_dialog_setup_widgets (GtkWidget  *dialog,
+			       GtkBuilder *builder)
 {
 	PlannerPropertyDialogPriv *priv;
 	GtkWidget            *w;
 
 	priv = GET_PRIV (dialog);
 
-	w = glade_xml_get_widget (glade, "close_button");
+	w = GTK_WIDGET (gtk_builder_get_object (builder, "close_button"));
 	g_signal_connect (w,
 			  "clicked",
 			  G_CALLBACK (property_dialog_close_cb),
 			  dialog);
 
-	w = glade_xml_get_widget (glade, "add_button");
+	w = GTK_WIDGET (gtk_builder_get_object (builder, "add_button"));
 	g_signal_connect (w,
 			  "clicked",
 			  G_CALLBACK (property_dialog_add_cb),
 			  dialog);
 
-	w = glade_xml_get_widget (glade, "remove_button");
+	w = GTK_WIDGET (gtk_builder_get_object (builder, "remove_button"));
 	g_signal_connect (w,
 			  "clicked",
 			  G_CALLBACK (property_dialog_remove_cb),
 			  dialog);
 
-	w = glade_xml_get_widget (glade, "treeview");
+	w = GTK_WIDGET (gtk_builder_get_object (builder, "treeview"));
 	priv->tree = w;
 
 	property_dialog_setup_list (dialog);
@@ -557,21 +551,17 @@ planner_property_dialog_new (PlannerWindow *main_window,
 			     GType          owner,
 			     const gchar   *title)
 {
-	GladeXML                  *glade;
+	GtkBuilder                *builder;
 	GtkWidget                 *dialog;
 	PlannerPropertyDialogPriv *priv;
-	gchar                     *filename;
 
 	g_return_val_if_fail (MRP_IS_PROJECT (project), NULL);
 
 	priv = g_new0 (PlannerPropertyDialogPriv, 1);
 
-	filename = mrp_paths_get_glade_dir ("property-dialog.glade");
-	glade = glade_xml_new (filename,
-			       NULL, NULL);
-	g_free (filename);
+	builder = planner_util_new_builder ("/org/gnome/Planner/ui/property-dialog.ui");
 
-	dialog = glade_xml_get_widget (glade, "dialog");
+	dialog = GTK_WIDGET (gtk_builder_get_object (builder, "dialog"));
 
 	gtk_window_set_title (GTK_WINDOW (dialog), title);
 
@@ -581,9 +571,9 @@ planner_property_dialog_new (PlannerWindow *main_window,
 	priv->project = project;
 	priv->owner = owner;
 
-	property_dialog_setup_widgets (dialog, glade);
+	property_dialog_setup_widgets (dialog, builder);
 
-	g_object_unref (glade);
+	g_object_unref (builder);
 
 	return dialog;
 }

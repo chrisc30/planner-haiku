@@ -1,5 +1,3 @@
-data/glade/mpp-bugzilla.glade
-
 eds-backend/e-cal-backend-planner.c
 eds-backend/planner-source/planner-source.c
 

@@ -21,13 +21,13 @@
  */
 
 #include <config.h>
-#include <glade/glade.h>
 #include <gtk/gtk.h>
 #include <glib/gi18n.h>
 #include "libplanner/mrp-paths.h"
 #include "planner-marshal.h"
 #include "planner-resource-input-dialog.h"
 #include "planner-resource-cmd.h"
+#include "planner-util.h"
 
 typedef struct {
 	MrpProject *project;
@@ -221,9 +221,8 @@ planner_resource_input_dialog_new (PlannerWindow *main_window)
 {
 	GtkWidget  *dialog;
 	DialogData *data;
-	GladeXML   *gui;
+	GtkBuilder *builder;
 	MrpProject *project;
-	gchar      *filename;
 
 	project = planner_window_get_project (main_window);
 
@@ -232,35 +231,33 @@ planner_resource_input_dialog_new (PlannerWindow *main_window)
 	data->project = g_object_ref (project);
 	data->main_window = g_object_ref (main_window);
 
-	filename = mrp_paths_get_glade_dir ("resource-input-dialog.glade");
-	gui = glade_xml_new (filename, NULL, NULL);
-	g_free (filename);
+	builder = planner_util_new_builder ("/org/gnome/Planner/ui/resource-input-dialog.ui");
 
-	dialog = glade_xml_get_widget (gui, "resource_input_dialog");
+	dialog = GTK_WIDGET (gtk_builder_get_object (builder, "resource_input_dialog"));
 	g_signal_connect (dialog,
 			  "response",
 			  G_CALLBACK (resource_input_dialog_response_cb),
 			  dialog);
 
-	data->name_entry = glade_xml_get_widget (gui, "name_entry");
+	data->name_entry = GTK_WIDGET (gtk_builder_get_object (builder, "name_entry"));
 	g_signal_connect (data->name_entry,
 			  "activate",
 			  G_CALLBACK (resource_input_dialog_activate_cb),
 			  dialog);
 
-	data->short_name_entry = glade_xml_get_widget (gui, "short_name_entry");
+	data->short_name_entry = GTK_WIDGET (gtk_builder_get_object (builder, "short_name_entry"));
 	g_signal_connect (data->short_name_entry,
 			  "activate",
 			  G_CALLBACK (resource_input_dialog_activate_cb),
 			  dialog);
 
-	data->email_entry = glade_xml_get_widget (gui, "email_entry");
+	data->email_entry = GTK_WIDGET (gtk_builder_get_object (builder, "email_entry"));
 	g_signal_connect (data->email_entry,
 			  "activate",
 			  G_CALLBACK (resource_input_dialog_activate_cb),
 			  dialog);
 
-	data->group_option_menu = glade_xml_get_widget (gui, "group_optionmenu");
+	data->group_option_menu = GTK_WIDGET (gtk_builder_get_object (builder, "group_optionmenu"));
 
 	resource_input_dialog_setup_groups (data);
 
@@ -281,5 +278,6 @@ planner_resource_input_dialog_new (PlannerWindow *main_window)
 				data,
 				resource_input_dialog_free);
 
-        return dialog;
+	g_object_unref (builder);
+	return dialog;
 }

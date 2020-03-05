@@ -28,7 +28,6 @@
 #include <string.h>
 #include <gdk/gdk.h>
 #include <gdk/gdkkeysyms.h>
-#include <glade/glade.h>
 #include <gtk/gtk.h>
 #include <libplanner/mrp-object.h>
 #include <libplanner/mrp-property.h>
@@ -36,6 +35,7 @@
 #include "planner-window.h"
 #include "planner-plugin.h"
 #include "planner-resource-cmd.h"
+#include "org.gnome.Planner.plugin.eds.h"
 
 /* Evolution Data Server sources */
 #include <libedataserver/libedataserver.h>
@@ -51,7 +51,7 @@ struct _PlannerPluginPriv {
 	GtkTreeView   *resources_tree_view;
 	GtkTreeModel  *resources_model;
 	/* Main widgets */
-	GladeXML      *glade;
+	GtkBuilder    *builder;
 	GtkWidget     *dialog_get_resources;
 	/* Timer to update GUI */
 	guint          pulse;
@@ -158,8 +158,8 @@ gboolean eds_check_query (gpointer data)
 {
 	PlannerPlugin *plugin = data;
 
-	GtkProgressBar *progress = GTK_PROGRESS_BAR (glade_xml_get_widget
-			(plugin->priv->glade, "progressbar"));
+	GtkProgressBar *progress = GTK_PROGRESS_BAR (gtk_builder_get_object
+			(plugin->priv->builder, "progressbar"));
 
 	gtk_progress_bar_pulse (progress);
 
@@ -171,8 +171,8 @@ eds_plugin_busy (PlannerPlugin *plugin,
 		 gboolean       busy)
 {
 	GdkCursor      *cursor;
-	GtkProgressBar *progress = GTK_PROGRESS_BAR (glade_xml_get_widget
-			(plugin->priv->glade, "progressbar"));
+	GtkProgressBar *progress = GTK_PROGRESS_BAR (gtk_builder_get_object
+			(plugin->priv->builder, "progressbar"));
 
 	if (busy) {
 		gint check_time = 1; /* second */
@@ -182,26 +182,26 @@ eds_plugin_busy (PlannerPlugin *plugin,
 		}
 		plugin->priv->pulse = g_timeout_add_seconds (check_time, eds_check_query, plugin);
 		cursor = gdk_cursor_new_for_display (gdk_display_get_default (), GDK_WATCH);
-		gtk_widget_set_sensitive
-			(glade_xml_get_widget (plugin->priv->glade, "search_box"), FALSE);
-		gtk_widget_set_sensitive
-			(glade_xml_get_widget (plugin->priv->glade, "progress"), TRUE);
+		gtk_widget_set_sensitive (GTK_WIDGET
+			(gtk_builder_get_object (plugin->priv->builder, "search_box")), FALSE);
+		gtk_widget_set_sensitive (GTK_WIDGET
+			(gtk_builder_get_object (plugin->priv->builder, "progress")), TRUE);
 		plugin->priv->busy = TRUE;
 
 	} else {
 		g_source_remove (plugin->priv->pulse);
 		gtk_progress_bar_set_fraction (progress, 0);
 
-		gtk_widget_set_sensitive
-			(glade_xml_get_widget (plugin->priv->glade, "progress"), FALSE);
-		gtk_widget_set_sensitive
-			(glade_xml_get_widget (plugin->priv->glade, "search_box"), TRUE);
+		gtk_widget_set_sensitive (GTK_WIDGET
+			(gtk_builder_get_object (plugin->priv->builder, "progress")), FALSE);
+		gtk_widget_set_sensitive (GTK_WIDGET
+			(gtk_builder_get_object (plugin->priv->builder, "search_box")), TRUE);
 		cursor = gdk_cursor_new_for_display (gdk_display_get_default (), GDK_LEFT_PTR);
 		plugin->priv->busy = FALSE;
 	}
 
-	gdk_window_set_cursor (gtk_widget_get_parent_window
-			       (glade_xml_get_widget (plugin->priv->glade, "ok_button")),
+	gdk_window_set_cursor (gtk_widget_get_parent_window (GTK_WIDGET
+			       (gtk_builder_get_object (plugin->priv->builder, "ok_button"))),
 			       cursor);
 }
 
@@ -232,53 +232,59 @@ eds_plugin_import (GtkAction   *action,
 	PlannerPluginPriv *priv;
 	GtkCellRenderer   *renderer;
 	GList             *groups;
-	gchar             *filename;
+	GBytes            *res_bytes;
+	gconstpointer      res_data;
+	gsize              res_size;
+	GError            *error = NULL;
 
 	plugin = PLANNER_PLUGIN (user_data);
 	priv = plugin->priv;
 
-	filename = mrp_paths_get_glade_dir ("/eds.glade");
-	priv->glade = glade_xml_new (filename, NULL, NULL);
-	g_free (filename);
+	priv->builder = gtk_builder_new ();
+	res_bytes = g_resource_lookup_data (eds_plugin_resources_get_resource (), "/org/gnome/Planner/plugin/eds/ui/eds.ui", 0, NULL);
+	res_data = g_bytes_get_data (res_bytes, &res_size);
+	if (gtk_builder_add_from_string (priv->builder, res_data, res_size, &error) == 0)
+		g_error ("Failed to load resources: %s", error->message);
+	g_bytes_unref (res_bytes);
 
-	priv->dialog_get_resources = glade_xml_get_widget (priv->glade, "resources_get");
+	priv->dialog_get_resources = GTK_WIDGET (gtk_builder_get_object (priv->builder, "resources_get"));
 
 	gtk_window_set_transient_for (GTK_WINDOW (priv->dialog_get_resources),
 				      GTK_WINDOW (plugin->main_window));
-	priv->select_group = GTK_COMBO_BOX (glade_xml_get_widget (priv->glade,
-								  "select_group"));
+	priv->select_group = GTK_COMBO_BOX (gtk_builder_get_object (priv->builder,
+								    "select_group"));
 	g_signal_connect (priv->select_group, "changed",
 			  G_CALLBACK (eds_group_selected),
 			  user_data);
 
-	priv->resources_tree_view = GTK_TREE_VIEW (glade_xml_get_widget (priv->glade,
+	priv->resources_tree_view = GTK_TREE_VIEW (gtk_builder_get_object (priv->builder,
 									 "resources"));
 
-	g_signal_connect (glade_xml_get_widget (priv->glade, "ok_button"),
+	g_signal_connect (gtk_builder_get_object (priv->builder, "ok_button"),
 			  "clicked",
 			  G_CALLBACK (eds_ok_button_clicked),
 			  plugin);
-	g_signal_connect (glade_xml_get_widget (priv->glade, "cancel_button"),
+	g_signal_connect (gtk_builder_get_object (priv->builder, "cancel_button"),
 			  "clicked",
 			  G_CALLBACK (eds_cancel_button_clicked),
 			  plugin);
-	g_signal_connect (glade_xml_get_widget (priv->glade, "search_button"),
+	g_signal_connect (gtk_builder_get_object (priv->builder, "search_button"),
 			  "clicked",
 			  G_CALLBACK (eds_search_button_clicked),
 			  plugin);
-	g_signal_connect (glade_xml_get_widget (priv->glade, "all_button"),
+	g_signal_connect (gtk_builder_get_object (priv->builder, "all_button"),
 			  "clicked",
 			  G_CALLBACK (eds_all_button_clicked),
 			  plugin);
-	g_signal_connect (glade_xml_get_widget (priv->glade, "none_button"),
+	g_signal_connect (gtk_builder_get_object (priv->builder, "none_button"),
 			  "clicked",
 			  G_CALLBACK (eds_none_button_clicked),
 			  plugin);
-	g_signal_connect (glade_xml_get_widget (priv->glade, "stop_button"),
+	g_signal_connect (gtk_builder_get_object (priv->builder, "stop_button"),
 			  "clicked",
 			  G_CALLBACK (eds_stop_button_clicked),
 			  plugin);
-	g_signal_connect (glade_xml_get_widget (priv->glade, "search_entry"),
+	g_signal_connect (gtk_builder_get_object (priv->builder, "search_entry"),
 			  "key-press-event",
 			  G_CALLBACK (eds_search_key_pressed),
 			  plugin);
@@ -351,8 +357,9 @@ eds_load_resources (ESource         *source,
 		if (model) {
 			gtk_list_store_clear (model);
 		}
-		gtk_widget_set_sensitive (glade_xml_get_widget (priv->glade,
-								"search_box"), FALSE);
+		gtk_widget_set_sensitive (GTK_WIDGET
+			(gtk_builder_get_object (priv->builder,
+						 "search_box")), FALSE);
 		return;
 	}
 
@@ -505,16 +512,16 @@ eds_receive_book_cb (EBookClient   *client,
 
 	if (eds_query_cancelled (plugin, uid)) {
 		g_message ("Open book query cancelled: %s (%s)", book_uid, uid);
-		gtk_widget_set_sensitive (glade_xml_get_widget (plugin->priv->glade,
-								"search_box"), TRUE);
+		gtk_widget_set_sensitive (GTK_WIDGET (gtk_builder_get_object (plugin->priv->builder,
+									      "search_box")), TRUE);
 		eds_plugin_busy (plugin, FALSE);
 		return;
 	}
 
 	if (!e_client_open_finish(E_CLIENT (client), result, NULL)) {
 		g_warning ("Problems opening: %s", book_uid);
-		gtk_widget_set_sensitive (glade_xml_get_widget (plugin->priv->glade,
-								"search_box"), TRUE);
+		gtk_widget_set_sensitive (GTK_WIDGET (gtk_builder_get_object (plugin->priv->builder,
+									      "search_box")), TRUE);
 		eds_plugin_busy (plugin, FALSE);
 		return;
 	}
@@ -703,7 +710,7 @@ eds_group_selected (GtkComboBox   *select_group,
 	PlannerPluginPriv *priv = plugin->priv;
 	ESource           *source;
 
-	gtk_widget_set_sensitive (glade_xml_get_widget (priv->glade, "search_box"), TRUE);
+	gtk_widget_set_sensitive (GTK_WIDGET (gtk_builder_get_object (priv->builder, "search_box")), TRUE);
 
 	if (gtk_combo_box_get_active_iter (select_group, &iter)) {
 		gtk_tree_model_get (priv->groups_model, &iter, COL_GROUP_OBJECT, &source, -1);
@@ -812,7 +819,7 @@ eds_search_button_clicked (GtkButton     *button,
 	ESource           *source;
 
 	search = gtk_entry_get_text (GTK_ENTRY
-				     (glade_xml_get_widget (priv->glade,"search_entry")));
+				     (gtk_builder_get_object (priv->builder, "search_entry")));
 
 	if (gtk_combo_box_get_active_iter (priv->select_group, &iter)) {
 		gtk_tree_model_get (priv->groups_model, &iter, COL_GROUP_OBJECT, &source, -1);
@@ -844,7 +851,7 @@ eds_stop_button_clicked (GtkButton      *button,
 			 PlannerPlugin  *plugin)
 {
 	GtkProgressBar *progress = GTK_PROGRESS_BAR
-		(glade_xml_get_widget (plugin->priv->glade, "progressbar"));
+		(gtk_builder_get_object (plugin->priv->builder, "progressbar"));
 
 	g_message ("Cancelling the query: %s", plugin->priv->current_query_id);
 
@@ -878,7 +885,7 @@ eds_dialog_close (PlannerPlugin *plugin)
 
 	/* Cancel the actual query */
 	eds_stop_button_clicked
-		(GTK_BUTTON (glade_xml_get_widget (priv->glade, "stop_button")), plugin);
+		(GTK_BUTTON (gtk_builder_get_object (priv->builder, "stop_button")), plugin);
 
 	/* Close books with e-d-s */
 	for (l = priv->books; l; l = l->next) {
@@ -899,7 +906,7 @@ eds_dialog_close (PlannerPlugin *plugin)
 		priv->resources_model = NULL;
 	}
 
-	g_object_unref (priv->glade);
+	g_object_unref (priv->builder);
 
 	gtk_widget_destroy (priv->dialog_get_resources);
 }

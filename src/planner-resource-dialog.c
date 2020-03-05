@@ -25,7 +25,6 @@
 #include <config.h>
 #include <time.h>
 #include <string.h>
-#include <glade/glade.h>
 #include <gtk/gtk.h>
 #include <glib/gi18n.h>
 #include <libplanner/mrp-resource.h>
@@ -35,6 +34,7 @@
 
 #include "planner-format.h"
 #include "planner-resource-dialog.h"
+#include "planner-util.h"
 
 typedef struct {
 	PlannerWindow *main_window;
@@ -1664,7 +1664,7 @@ GtkWidget *
 planner_resource_dialog_new (PlannerWindow *window,
 			     MrpResource  *resource)
 {
-	GladeXML        *glade;
+	GtkBuilder      *builder;
 	GtkWidget       *dialog;
 	GtkWidget       *w;
 	DialogData      *data;
@@ -1676,7 +1676,6 @@ planner_resource_dialog_new (PlannerWindow *window,
 	GList           *groups;
 	gint             index = 0;
 	gchar           *note;
-	gchar           *filename;
 
 	g_return_val_if_fail (PLANNER_IS_WINDOW (window), NULL);
 	g_return_val_if_fail (MRP_IS_RESOURCE (resource), NULL);
@@ -1693,18 +1692,9 @@ planner_resource_dialog_new (PlannerWindow *window,
 
 	g_object_get (resource, "project", &project, NULL);
 
-	filename = mrp_paths_get_glade_dir ("resource-dialog.glade");
-	glade = glade_xml_new (filename,
-			       NULL,
-			       GETTEXT_PACKAGE);
-	g_free (filename);
+	builder = planner_util_new_builder ("/org/gnome/Planner/ui/resource-dialog.ui");
 
-	if (!glade) {
-		g_warning ("Could not create resource dialog.");
-		return NULL;
-	}
-
-	dialog = glade_xml_get_widget (glade, "resource_dialog");
+	dialog = GTK_WIDGET (gtk_builder_get_object (builder, "resource_dialog"));
 
 	data = g_new0 (DialogData, 1);
 
@@ -1731,14 +1721,14 @@ planner_resource_dialog_new (PlannerWindow *window,
 			  data);
 
 
-	data->name_entry = glade_xml_get_widget (glade, "entry_name");
-	data->short_name_entry = glade_xml_get_widget (glade, "entry_short_name");
-	data->type_menu = glade_xml_get_widget (glade, "menu_type");
-	data->group_menu = glade_xml_get_widget (glade, "menu_group");
-	data->email_entry = glade_xml_get_widget (glade, "entry_email");
-	data->cost_entry = glade_xml_get_widget (glade, "entry_cost");
-	data->calendar_tree_view = glade_xml_get_widget (glade, "calendar_treeview");
-	data->note_textview = glade_xml_get_widget (glade, "note_textview");
+	data->name_entry = GTK_WIDGET (gtk_builder_get_object (builder, "entry_name"));
+	data->short_name_entry = GTK_WIDGET (gtk_builder_get_object (builder, "entry_short_name"));
+	data->type_menu = GTK_WIDGET (gtk_builder_get_object (builder, "menu_type"));
+	data->group_menu = GTK_WIDGET (gtk_builder_get_object (builder, "menu_group"));
+	data->email_entry = GTK_WIDGET (gtk_builder_get_object (builder, "entry_email"));
+	data->cost_entry = GTK_WIDGET (gtk_builder_get_object (builder, "entry_cost"));
+	data->calendar_tree_view = GTK_WIDGET (gtk_builder_get_object (builder, "calendar_treeview"));
+	data->note_textview = GTK_WIDGET (gtk_builder_get_object (builder, "note_textview"));
 
 	data->note_buffer = gtk_text_view_get_buffer (GTK_TEXT_VIEW (data->note_textview));
 
@@ -1766,19 +1756,19 @@ planner_resource_dialog_new (PlannerWindow *window,
 			  data);
 
 
-	w = glade_xml_get_widget (glade, "calendar_button");
+	w = GTK_WIDGET (gtk_builder_get_object (builder, "calendar_button"));
 	g_signal_connect (w,
 			  "clicked",
 			  G_CALLBACK (resource_dialog_edit_calendar_clicked_cb),
 			  data);
 
-	w = glade_xml_get_widget (glade, "stamp_button");
+	w = GTK_WIDGET (gtk_builder_get_object (builder, "stamp_button"));
 	g_signal_connect (w,
 			  "clicked",
 			  G_CALLBACK (resource_dialog_note_stamp_clicked_cb),
 			  data);
 
-	w = glade_xml_get_widget (glade, "close_button");
+	w = GTK_WIDGET (gtk_builder_get_object (builder, "close_button"));
 	g_signal_connect (w,
 			  "clicked",
 			  G_CALLBACK (resource_dialog_close_clicked_cb),
@@ -1917,7 +1907,7 @@ planner_resource_dialog_new (PlannerWindow *window,
 
 	resource_dialog_update_title (data);
 
-	g_object_unref (glade);
+	g_object_unref (builder);
 
 	return dialog;
 }

@@ -23,11 +23,11 @@
 
 #include <config.h>
 #include <glib/gi18n.h>
-#include <glade/glade.h>
 #include <gtk/gtk.h>
 #include <libplanner/mrp-project.h>
 #include "libplanner/mrp-paths.h"
 #include "planner-day-type-dialog.h"
+#include "planner-util.h"
 
 #define RESPONSE_ADD    1
 #define RESPONSE_REMOVE 2
@@ -143,28 +143,18 @@ GtkWidget *
 planner_day_type_dialog_new (PlannerWindow *window)
 {
 	DialogData        *data;
-	GladeXML          *glade;
+	GtkBuilder        *builder;
 	GtkWidget         *dialog;
 	GtkTreeModel      *model;
 	GtkCellRenderer   *cell;
 	GtkTreeViewColumn *col;
 	GtkTreeSelection  *selection;
-	gchar		  *filename;
 
 	g_return_val_if_fail (PLANNER_IS_WINDOW (window), NULL);
 
-	filename = mrp_paths_get_glade_dir ("calendar-dialog.glade");
-	glade = glade_xml_new (filename ,
-			       "day_type_dialog",
-			       GETTEXT_PACKAGE);
-	g_free (filename);
+	builder = planner_util_new_builder ("/org/gnome/Planner/ui/day-type-dialog.ui");
 
-	if (!glade) {
-		g_warning ("Could not create day_type dialog.");
-		return NULL;
-	}
-
-	dialog = glade_xml_get_widget (glade, "day_type_dialog");
+	dialog = GTK_WIDGET (gtk_builder_get_object (builder, "day_type_dialog"));
 
 	data = g_new0 (DialogData, 1);
 
@@ -178,8 +168,8 @@ planner_day_type_dialog_new (PlannerWindow *window)
 				 dialog,
 				 0);
 
-	data->tree_view = glade_xml_get_widget (glade, "treeview");
-	data->remove_button = glade_xml_get_widget (glade, "remove_button");
+	data->tree_view = GTK_WIDGET (gtk_builder_get_object (builder, "treeview"));
+	data->remove_button = GTK_WIDGET (gtk_builder_get_object (builder, "remove_button"));
 
 	g_signal_connect_object (data->project,
 				 "day_added",
@@ -222,6 +212,7 @@ planner_day_type_dialog_new (PlannerWindow *window)
 			  G_CALLBACK (day_type_dialog_response_cb),
 			  data);
 
+	g_object_unref (builder);
 	return dialog;
 }
 
@@ -419,24 +410,19 @@ day_type_dialog_new_name_changed_cb (GtkEntry  *entry,
 static void
 day_type_dialog_new_dialog_run (DialogData *data)
 {
-	GladeXML    *glade;
+	GtkBuilder  *builder;
 	GtkWidget   *dialog;
 	GtkWidget   *entry;
 	GtkWidget   *button;
 	const gchar *name;
-	gchar       *filename;
 
-	filename = mrp_paths_get_glade_dir ("calendar-dialog.glade");
-	glade = glade_xml_new (filename,
-			       "new_day_dialog",
-			       GETTEXT_PACKAGE);
-	g_free (filename);
+	builder = planner_util_new_builder ("/org/gnome/Planner/ui/new-day-dialog.ui");
 
-	dialog = glade_xml_get_widget (glade, "new_day_dialog");
+	dialog = GTK_WIDGET (gtk_builder_get_object (builder, "new_day_dialog"));
 
-	button = glade_xml_get_widget (glade, "ok_button");
+	button = GTK_WIDGET (gtk_builder_get_object (builder, "ok_button"));
 
-	entry = glade_xml_get_widget (glade, "name_entry");
+	entry = GTK_WIDGET (gtk_builder_get_object (builder, "name_entry"));
 	g_signal_connect (entry,
 			  "changed",
 			  G_CALLBACK (day_type_dialog_new_name_changed_cb),
@@ -448,7 +434,7 @@ day_type_dialog_new_dialog_run (DialogData *data)
 		day_type_cmd_add (data, name);
 	}
 
-	g_object_unref (glade);
+	g_object_unref (builder);
 	gtk_widget_destroy (dialog);
 }
 

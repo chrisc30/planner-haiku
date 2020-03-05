@@ -21,9 +21,9 @@
 #include <config.h>
 #include <glib/gi18n.h>
 #include <gtk/gtk.h>
-#include <glade/glade.h>
 #include "libplanner/mrp-paths.h"
 #include "planner-column-dialog.h"
+#include "planner-util.h"
 
 typedef struct {
 	PlannerWindow *main_window;
@@ -475,37 +475,29 @@ planner_column_dialog_show (PlannerWindow *window,
 			    GtkTreeView   *edited_tree)
 {
 	DialogData *data;
-	GladeXML   *glade;
+	GtkBuilder *builder;
 	GtkWidget  *close_button;
-	gchar      *filename;
 
-	filename = mrp_paths_get_glade_dir ("column-dialog.glade");
-	glade = glade_xml_new (filename, NULL, NULL);
-	g_free (filename);
-
-	if (!glade) {
-		g_warning ("Could not create column dialog.");
-		return;
-	}
+	builder = planner_util_new_builder ("/org/gnome/Planner/ui/column-dialog.ui");
 
 	data = g_new0 (DialogData, 1);
 
 	data->main_window = window;
 	data->edited_tree = edited_tree;
 
-	data->dialog = glade_xml_get_widget (glade, "column_dialog");
+	data->dialog = GTK_WIDGET (gtk_builder_get_object (builder, "column_dialog"));
 
 	gtk_window_set_title (GTK_WINDOW (data->dialog), title);
 	gtk_window_set_transient_for (GTK_WINDOW (data->dialog),
 				      GTK_WINDOW (window));
 	gtk_window_set_destroy_with_parent (GTK_WINDOW (data->dialog), TRUE);
 
-	data->visible_tree = glade_xml_get_widget (glade, "visible_tree");
-	data->hidden_tree = glade_xml_get_widget (glade, "hidden_tree");
-	data->up_button = glade_xml_get_widget (glade, "up_button");
-	data->down_button = glade_xml_get_widget (glade, "down_button");
-	data->show_button = glade_xml_get_widget (glade, "show_button");
-	data->hide_button = glade_xml_get_widget (glade, "hide_button");
+	data->visible_tree = GTK_WIDGET (gtk_builder_get_object (builder, "visible_tree"));
+	data->hidden_tree = GTK_WIDGET (gtk_builder_get_object (builder, "hidden_tree"));
+	data->up_button = GTK_WIDGET (gtk_builder_get_object (builder, "up_button"));
+	data->down_button = GTK_WIDGET (gtk_builder_get_object (builder, "down_button"));
+	data->show_button = GTK_WIDGET (gtk_builder_get_object (builder, "show_button"));
+	data->hide_button = GTK_WIDGET (gtk_builder_get_object (builder, "hide_button"));
 
 	column_dialog_setup_tree (data, GTK_TREE_VIEW (data->hidden_tree));
 	column_dialog_setup_tree (data, GTK_TREE_VIEW (data->visible_tree));
@@ -538,7 +530,7 @@ planner_column_dialog_show (PlannerWindow *window,
 			  G_CALLBACK (column_dialog_show_button_clicked_cb),
 			  data);
 
-	close_button = glade_xml_get_widget (glade, "close_button");
+	close_button = GTK_WIDGET (gtk_builder_get_object (builder, "close_button"));
 	g_signal_connect (close_button,
 			  "clicked",
 			  G_CALLBACK (column_dialog_close_button_clicked_cb),
@@ -552,5 +544,5 @@ planner_column_dialog_show (PlannerWindow *window,
 
 	gtk_widget_show (data->dialog);
 
-	g_object_unref (glade);
+	g_object_unref (builder);
 }

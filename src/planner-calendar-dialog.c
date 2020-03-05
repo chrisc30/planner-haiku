@@ -24,7 +24,6 @@
 
 #include <config.h>
 #include <glib/gi18n.h>
-#include <glade/glade.h>
 #include <gtk/gtk.h>
 #include <libplanner/mrp-day.h>
 #include <libplanner/mrp-object.h>
@@ -34,6 +33,7 @@
 #include "planner-working-time-dialog.h"
 #include "planner-default-week-dialog.h"
 #include "planner-calendar-dialog.h"
+#include "planner-util.h"
 
 
 #define RESPONSE_ADD          1
@@ -583,28 +583,17 @@ GtkWidget *
 planner_calendar_dialog_new (PlannerWindow *window)
 {
 	DialogData       *data;
-	GladeXML         *glade;
+	GtkBuilder       *builder;
 	GtkWidget        *dialog;
 	GtkWidget        *w;
 	GtkTreeSelection *selection;
 	gint              i;
-	gchar		*filename;
 
 	g_return_val_if_fail (PLANNER_IS_WINDOW (window), NULL);
 
-	filename = mrp_paths_get_glade_dir ("calendar-dialog.glade");
-	glade = glade_xml_new (filename ,
-			       "calendar_dialog",
-			       GETTEXT_PACKAGE);
+	builder = planner_util_new_builder ("/org/gnome/Planner/ui/calendar-dialog.ui");
 
-	g_free (filename);
-
-	if (!glade) {
-		g_warning ("Could not create calendar dialog.");
-		return NULL;
-	}
-
-	dialog = glade_xml_get_widget (glade, "calendar_dialog");
+	dialog = GTK_WIDGET (gtk_builder_get_object (builder, "calendar_dialog"));
 
 	data = g_new0 (DialogData, 1);
 
@@ -618,7 +607,7 @@ planner_calendar_dialog_new (PlannerWindow *window)
 				 dialog,
 				 0);
 
-	data->tree_view = glade_xml_get_widget (glade, "treeview");
+	data->tree_view = GTK_WIDGET (gtk_builder_get_object (builder, "treeview"));
 	data->calendar = planner_calendar_new ();
 	gtk_widget_show (data->calendar);
 
@@ -637,53 +626,53 @@ planner_calendar_dialog_new (PlannerWindow *window)
 			  G_CALLBACK (cal_dialog_date_selected_cb),
 			  data);
 
-	w = glade_xml_get_widget (glade, "calendar_frame");
+	w = GTK_WIDGET (gtk_builder_get_object (builder, "calendar_frame"));
 	gtk_container_add (GTK_CONTAINER (w), data->calendar);
 
-	data->remove_button = glade_xml_get_widget (glade, "remove_button");
-	data->apply_button = glade_xml_get_widget (glade, "apply_button");
+	data->remove_button = GTK_WIDGET (gtk_builder_get_object (builder, "remove_button"));
+	data->apply_button = GTK_WIDGET (gtk_builder_get_object (builder, "apply_button"));
 
 	g_signal_connect  (data->apply_button,
 			   "clicked",
 			   G_CALLBACK (cal_dialog_apply_clicked_cb),
 			   data);
 
-	data->default_week_button = glade_xml_get_widget (glade, "default_week_button");
-	data->working_time_button = glade_xml_get_widget (glade, "working_time_button");
+	data->default_week_button = GTK_WIDGET (gtk_builder_get_object (builder, "default_week_button"));
+	data->working_time_button = GTK_WIDGET (gtk_builder_get_object (builder, "working_time_button"));
 
 	/* Get the 5 from/to entries. */
 	for (i = 0; i < 5; i++) {
 		gchar *tmp;
 
 		tmp = g_strdup_printf ("from%d_entry", i + 1);
-		data->from_entry[i] = glade_xml_get_widget (glade, tmp);
+		data->from_entry[i] = GTK_WIDGET (gtk_builder_get_object (builder, tmp));
 		g_free (tmp);
 
 		tmp = g_strdup_printf ("to%d_entry", i + 1);
-		data->to_entry[i] = glade_xml_get_widget (glade, tmp);
+		data->to_entry[i] = GTK_WIDGET (gtk_builder_get_object (builder, tmp));
 		g_free (tmp);
 	}
 
-	data->option_menu = glade_xml_get_widget (glade, "optionmenu");
+	data->option_menu = GTK_WIDGET (gtk_builder_get_object (builder, "optionmenu"));
 	cal_dialog_setup_option_menu (data);
 	g_signal_connect  (data->option_menu,
 			   "changed",
 			   G_CALLBACK (cal_dialog_option_menu_changed_cb),
 			   data);
 
-	data->base_radiobutton = glade_xml_get_widget (glade, "base_radiobutton");
+	data->base_radiobutton = GTK_WIDGET (gtk_builder_get_object (builder, "base_radiobutton"));
 	g_signal_connect (data->base_radiobutton,
 			  "toggled",
 			  G_CALLBACK (cal_dialog_day_types_toggled_cb),
 			  data);
 
-	data->type_radiobutton = glade_xml_get_widget (glade, "type_radiobutton");
+	data->type_radiobutton = GTK_WIDGET (gtk_builder_get_object (builder, "type_radiobutton"));
 	g_signal_connect (data->type_radiobutton,
 			  "toggled",
 			  G_CALLBACK (cal_dialog_day_types_toggled_cb),
 			  data);
 
-	data->custom_radiobutton = glade_xml_get_widget (glade, "custom_radiobutton");
+	data->custom_radiobutton = GTK_WIDGET (gtk_builder_get_object (builder, "custom_radiobutton"));
 	g_signal_connect (data->custom_radiobutton,
 			  "toggled",
 			  G_CALLBACK (cal_dialog_day_types_toggled_cb),
@@ -731,6 +720,7 @@ planner_calendar_dialog_new (PlannerWindow *window)
 			  G_CALLBACK (cal_dialog_destroy_cb),
 			  data);
 
+	g_object_unref (builder);
 	return dialog;
 }
 
@@ -1252,7 +1242,7 @@ cal_dialog_new_name_changed_cb (GtkEntry   *entry,
 static void
 cal_dialog_new_dialog_run (DialogData *data)
 {
-	GladeXML         *glade;
+	GtkBuilder       *builder;
 	GtkWidget        *dialog;
 	MrpCalendar      *parent;
 	GtkTreeSelection *selection;
@@ -1260,29 +1250,24 @@ cal_dialog_new_dialog_run (DialogData *data)
 	GtkWidget        *tree_view;
 	const gchar      *name;
 	GtkTreePath      *path;
-	gchar            *filename;
 
-	filename = mrp_paths_get_glade_dir ("calendar-dialog.glade");
-	glade = glade_xml_new (filename,
-			       "new_calendar_dialog",
-			       GETTEXT_PACKAGE);
-	g_free (filename);
+	builder = planner_util_new_builder ("/org/gnome/Planner/ui/new-calendar-dialog.ui");
 
-	dialog = glade_xml_get_widget (glade, "new_calendar_dialog");
+	dialog = GTK_WIDGET (gtk_builder_get_object (builder, "new_calendar_dialog"));
 
-	data->new_ok_button = glade_xml_get_widget (glade, "ok_button");
+	data->new_ok_button = GTK_WIDGET (gtk_builder_get_object (builder, "ok_button"));
 
-	entry = glade_xml_get_widget (glade, "name_entry");
+	entry = GTK_WIDGET (gtk_builder_get_object (builder, "name_entry"));
 	g_signal_connect (entry,
 			  "changed",
 			  G_CALLBACK (cal_dialog_new_name_changed_cb),
 			  data);
 
-	data->new_copy_radiobutton = glade_xml_get_widget (glade, "copy_radiobutton");
-	data->new_derive_radiobutton = glade_xml_get_widget (glade, "derive_radiobutton");
-	data->new_empty_radiobutton = glade_xml_get_widget (glade, "empty_radiobutton");
+	data->new_copy_radiobutton = GTK_WIDGET (gtk_builder_get_object (builder, "copy_radiobutton"));
+	data->new_derive_radiobutton = GTK_WIDGET (gtk_builder_get_object (builder, "derive_radiobutton"));
+	data->new_empty_radiobutton = GTK_WIDGET (gtk_builder_get_object (builder, "empty_radiobutton"));
 
-	tree_view = glade_xml_get_widget (glade, "treeview");
+	tree_view = GTK_WIDGET (gtk_builder_get_object (builder, "treeview"));
 	cal_dialog_setup_tree_view (GTK_TREE_VIEW (tree_view), data->project);
 
 	selection = gtk_tree_view_get_selection (GTK_TREE_VIEW (tree_view));
@@ -1326,6 +1311,6 @@ cal_dialog_new_dialog_run (DialogData *data)
 		}
 	}
 
-	g_object_unref (glade);
+	g_object_unref (builder);
 	gtk_widget_destroy (dialog);
 }

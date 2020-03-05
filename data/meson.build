@@ -1,4 +1,22 @@
-subdir('glade')
+resources = gnome.compile_resources(
+  'org.gnome.Planner',
+  'org.gnome.Planner.gresource.xml',
+  c_name: 'resources')
+
+if libeds_dep.found()
+  eds_plugin_resources = gnome.compile_resources(
+    'org.gnome.Planner.plugin.eds',
+    'org.gnome.Planner.plugin.eds.gresource.xml',
+    c_name: 'eds_plugin_resources')
+endif
+
+if gda_dep.found()
+  sql_plugin_resources = gnome.compile_resources(
+    'org.gnome.Planner.plugin.sql',
+    'org.gnome.Planner.plugin.sql.gresource.xml',
+    c_name: 'sql_plugin_resources')
+endif
+
 subdir('images')
 subdir('ui')
 subdir('dtd')

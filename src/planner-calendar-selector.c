@@ -22,7 +22,6 @@
 
 #include <config.h>
 #include <glib/gi18n.h>
-#include <glade/glade.h>
 #include <gtk/gtk.h>
 #include <libplanner/mrp-day.h>
 #include <libplanner/mrp-object.h>
@@ -30,6 +29,7 @@
 #include "libplanner/mrp-paths.h"
 #include "planner-calendar.h"
 #include "planner-calendar-selector.h"
+#include "planner-util.h"
 
 enum {
 	COL_CALENDAR,
@@ -72,25 +72,16 @@ planner_calendar_selector_new (PlannerWindow *window,
 			       const gchar  *caption)
 {
 	DialogData       *data;
-	GladeXML         *glade;
+	GtkBuilder       *builder;
 	GtkWidget        *selector;
 	GtkWidget        *w;
 	GtkTreeSelection *selection;
-	gchar		 *filename;
 
 	g_return_val_if_fail (PLANNER_IS_WINDOW (window), NULL);
 
-	filename = mrp_paths_get_glade_dir ("calendar-dialog.glade");
-	glade = glade_xml_new (filename,
-			       "calendar_selector",
-			       GETTEXT_PACKAGE);
-	g_free (filename);
-	if (!glade) {
-		g_warning ("Could not create calendar selector.");
-		return NULL;
-	}
+	builder = planner_util_new_builder ("/org/gnome/Planner/ui/calendar-selector.ui");
 
-	selector = glade_xml_get_widget (glade, "calendar_selector");
+	selector = GTK_WIDGET (gtk_builder_get_object (builder, "calendar_selector"));
 
 	data = g_new0 (DialogData, 1);
 
@@ -98,13 +89,13 @@ planner_calendar_selector_new (PlannerWindow *window,
 	data->main_window = window;
 	data->selector = selector;
 
-	data->tree_view = glade_xml_get_widget (glade, "treeview");
+	data->tree_view = GTK_WIDGET (gtk_builder_get_object (builder, "treeview"));
 
-	w = glade_xml_get_widget (glade, "caption_label");
+	w = GTK_WIDGET (gtk_builder_get_object (builder, "caption_label"));
 	gtk_label_set_text (GTK_LABEL (w), caption);
 
-	data->ok_button = glade_xml_get_widget (glade, "ok_button");
-	data->cancel_button = glade_xml_get_widget (glade, "cancel_button");
+	data->ok_button = GTK_WIDGET (gtk_builder_get_object (builder, "ok_button"));
+	data->cancel_button = GTK_WIDGET (gtk_builder_get_object (builder, "cancel_button"));
 
 	g_object_set_data_full (G_OBJECT (selector),
 				"data", data,
@@ -121,6 +112,7 @@ planner_calendar_selector_new (PlannerWindow *window,
 			  G_CALLBACK (cal_selector_selection_changed_cb),
 			  data);
 
+	g_object_unref (builder);
 	return selector;
 }
 

@@ -21,6 +21,7 @@
 #include <config.h>
 
 #include "planner-util.h"
+#include "org.gnome.Planner.h"
 
 void
 planner_util_show_help (GtkWindow *parent)
@@ -45,4 +46,22 @@ planner_util_show_url (GtkWindow *parent, const gchar *url)
 		gtk_widget_destroy (dialog);
 		g_error_free (error);
 	}
+}
+
+GtkBuilder *
+planner_util_new_builder (const gchar *resource_path)
+{
+	GtkBuilder    *builder;
+	GBytes        *res_bytes;
+	gconstpointer  res_data;
+	gsize          res_size;
+	GError        *error = NULL;
+
+	builder = gtk_builder_new ();
+	res_bytes = g_resource_lookup_data (resources_get_resource (), resource_path, 0, NULL);
+	res_data = g_bytes_get_data (res_bytes, &res_size);
+	if (gtk_builder_add_from_string (builder, res_data, res_size, &error) == 0)
+		g_error ("Failed to load resources: %s", error->message);
+	g_bytes_unref (res_bytes);
+	return builder;
 }

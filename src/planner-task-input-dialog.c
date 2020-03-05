@@ -21,13 +21,13 @@
  */
 
 #include <config.h>
-#include <glade/glade.h>
 #include <gtk/gtk.h>
 #include "libplanner/mrp-paths.h"
 #include "planner-marshal.h"
 #include "planner-task-input-dialog.h"
 #include "planner-task-cmd.h"
 #include "planner-format.h"
+#include "planner-util.h"
 
 typedef struct {
 	MrpProject    *project;
@@ -105,9 +105,8 @@ planner_task_input_dialog_new (PlannerWindow *main_window)
 {
 	GtkWidget  *dialog;
 	DialogData *data;
-	GladeXML   *gui;
+	GtkBuilder *builder;
 	MrpProject *project;
-	gchar      *filename;
 
 	data = g_new0 (DialogData, 1);
 
@@ -116,23 +115,21 @@ planner_task_input_dialog_new (PlannerWindow *main_window)
 	data->project = g_object_ref (project);
 	data->main_window = g_object_ref (main_window);
 
-	filename = mrp_paths_get_glade_dir ("task-input-dialog.glade");
-	gui = glade_xml_new (filename, NULL, NULL);
-	g_free (filename);
+	builder = planner_util_new_builder ("/org/gnome/Planner/ui/task-input-dialog.ui");
 
-	dialog = glade_xml_get_widget (gui, "task_input_dialog");
+	dialog = GTK_WIDGET (gtk_builder_get_object (builder, "task_input_dialog"));
 	g_signal_connect (dialog,
 			  "response",
 			  G_CALLBACK (task_input_dialog_response_cb),
 			  dialog);
 
-	data->name_entry = glade_xml_get_widget (gui, "name_entry");
+	data->name_entry = GTK_WIDGET (gtk_builder_get_object (builder, "name_entry"));
 	g_signal_connect (data->name_entry,
 			  "activate",
 			  G_CALLBACK (task_input_dialog_activate_cb),
 			  dialog);
 
-	data->work_entry = glade_xml_get_widget (gui, "work_entry");
+	data->work_entry = GTK_WIDGET (gtk_builder_get_object (builder, "work_entry"));
 	g_signal_connect (data->work_entry,
 			  "activate",
 			  G_CALLBACK (task_input_dialog_activate_cb),
@@ -143,5 +140,6 @@ planner_task_input_dialog_new (PlannerWindow *main_window)
 				data,
 				task_input_dialog_free);
 
-        return dialog;
+	g_object_unref (builder);
+	return dialog;
 }

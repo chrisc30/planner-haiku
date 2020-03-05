@@ -28,7 +28,6 @@
 #include <string.h>
 #include <stdlib.h>
 #include <time.h>
-#include <glade/glade.h>
 #include <gtk/gtk.h>
 #include <glib/gi18n.h>
 #include <libplanner/mrp-project.h>
@@ -38,6 +37,7 @@
 #include "planner-format.h"
 #include "planner-popup-button.h"
 #include "planner-project-properties.h"
+#include "planner-util.h"
 
 typedef struct {
 	PlannerWindow *main_window;
@@ -1320,25 +1320,20 @@ mpp_add_property_button_clicked_cb (GtkButton *button, GtkWidget *dialog)
 	const gchar     *label;
 	const gchar     *name;
 	const gchar     *description;
-	GladeXML        *glade;
+	GtkBuilder      *builder;
 	GtkWidget       *label_entry;
 	GtkWidget       *name_entry;
 	GtkWidget       *add_dialog;
 	GtkWidget       *w;
 	gint             response;
 	gboolean         finished = FALSE;
-	gchar           *filename;
 
-	filename = mrp_paths_get_glade_dir ("new-property.glade");
-	glade = glade_xml_new (filename,
-			       NULL,
-			       NULL);
-	g_free (filename);
+	builder = planner_util_new_builder ("/org/gnome/Planner/ui/new-property.ui");
 
-	add_dialog = glade_xml_get_widget (glade, "add_dialog");
+	add_dialog = GTK_WIDGET (gtk_builder_get_object (builder, "add_dialog"));
 
-	label_entry = glade_xml_get_widget (glade, "label_entry");
-	name_entry = glade_xml_get_widget (glade, "name_entry");
+	label_entry = GTK_WIDGET (gtk_builder_get_object (builder, "label_entry"));
+	name_entry = GTK_WIDGET (gtk_builder_get_object (builder, "name_entry"));
 
 	g_signal_connect (label_entry,
 			  "focus_out_event",
@@ -1346,7 +1341,7 @@ mpp_add_property_button_clicked_cb (GtkButton *button, GtkWidget *dialog)
 			  name_entry);
 
 	mpp_property_dialog_setup_option_menu (
-		glade_xml_get_widget (glade, "type_menu"),
+		GTK_WIDGET (gtk_builder_get_object (builder, "type_menu")),
 		G_CALLBACK (mpp_property_dialog_type_selected_cb),
 		add_dialog,
 		mrp_property_type_as_string (MRP_PROPERTY_TYPE_STRING),
@@ -1397,10 +1392,10 @@ mpp_add_property_button_clicked_cb (GtkButton *button, GtkWidget *dialog)
 				break;
 			}
 
-			w = glade_xml_get_widget (glade, "description_entry");
+			w = GTK_WIDGET (gtk_builder_get_object (builder, "description_entry"));
 			description = gtk_entry_get_text (GTK_ENTRY (w));
 
-			w = glade_xml_get_widget (glade, "type_menu");
+			w = GTK_WIDGET (gtk_builder_get_object (builder, "type_menu"));
 
 			type = mpp_property_dialog_get_selected (w);
 
@@ -1428,7 +1423,8 @@ mpp_add_property_button_clicked_cb (GtkButton *button, GtkWidget *dialog)
 		}
 	}
 
- 	gtk_widget_destroy (add_dialog);
+	gtk_widget_destroy (add_dialog);
+	g_object_unref (builder);
 }
 
 static void
@@ -1535,7 +1531,7 @@ mpp_dialog_destroy_cb (GtkWidget *dialog,
 GtkWidget *
 planner_project_properties_new (PlannerWindow *window)
 {
-	GladeXML    *glade;
+	GtkBuilder  *builder;
 	GtkWidget   *dialog;
 	GtkWidget   *w;
 	DialogData  *data;
@@ -1543,22 +1539,12 @@ planner_project_properties_new (PlannerWindow *window)
 	gchar       *name, *org, *manager;
 	MrpCalendar *calendar;
 	GtkWidget   *hbox;
-	gchar       *filename;
 
 	g_return_val_if_fail (PLANNER_IS_WINDOW (window), NULL);
 
-	filename = mrp_paths_get_glade_dir ("project-properties.glade");
-	glade = glade_xml_new (filename,
-			       "project_properties",
-			       GETTEXT_PACKAGE);
-	g_free (filename);
+	builder = planner_util_new_builder ("/org/gnome/Planner/ui/project-properties.ui");
 
-	if (!glade) {
-		g_warning (_("Could not create properties dialog."));
-		return NULL;
-	}
-
-	dialog = glade_xml_get_widget (glade, "project_properties");
+	dialog = GTK_WIDGET (gtk_builder_get_object (builder, "project_properties"));
 
 	data = g_new0 (DialogData, 1);
 
@@ -1566,7 +1552,7 @@ planner_project_properties_new (PlannerWindow *window)
 	data->project = planner_window_get_project (window);
 	data->dialog = dialog;
 
-	g_signal_connect_object (glade_xml_get_widget (glade, "close_button"),
+	g_signal_connect_object (GTK_WIDGET (gtk_builder_get_object (builder, "close_button")),
 				 "clicked",
 				 G_CALLBACK (mpp_parent_destroy_cb),
 				 dialog,
@@ -1583,20 +1569,20 @@ planner_project_properties_new (PlannerWindow *window)
 			  G_CALLBACK (mpp_dialog_destroy_cb),
 			  NULL);
 
-	data->name_entry = glade_xml_get_widget (glade, "entry_name");
-	data->org_entry = glade_xml_get_widget (glade, "entry_org");
-	data->manager_entry = glade_xml_get_widget (glade, "entry_manager");
-	hbox = glade_xml_get_widget (glade, "hbox_start");
-	data->start_entry = glade_xml_get_widget (glade, "entry_start");
+	data->name_entry = GTK_WIDGET (gtk_builder_get_object (builder, "entry_name"));
+	data->org_entry = GTK_WIDGET (gtk_builder_get_object (builder, "entry_org"));
+	data->manager_entry = GTK_WIDGET (gtk_builder_get_object (builder, "entry_manager"));
+	hbox = GTK_WIDGET (gtk_builder_get_object (builder, "hbox_start"));
+	data->start_entry = GTK_WIDGET (gtk_builder_get_object (builder, "entry_start"));
 	data->start_button = planner_popup_button_new (_("Date..."));
-	data->phase_option_menu = glade_xml_get_widget (glade, "optionmenu_phase");
-	data->calendar_label = glade_xml_get_widget (glade, "label_calendar");
-	data->properties_tree = GTK_TREE_VIEW (glade_xml_get_widget (glade, "properties_tree"));
+	data->phase_option_menu = GTK_WIDGET (gtk_builder_get_object (builder, "optionmenu_phase"));
+	data->calendar_label = GTK_WIDGET (gtk_builder_get_object (builder, "label_calendar"));
+	data->properties_tree = GTK_TREE_VIEW (gtk_builder_get_object (builder, "properties_tree"));
 
-	data->add_property_button = glade_xml_get_widget (glade,
-							  "add_property_button");
-	data->remove_property_button = glade_xml_get_widget (glade,
-							     "remove_property_button");
+	data->add_property_button = GTK_WIDGET (gtk_builder_get_object (builder,
+									"add_property_button"));
+	data->remove_property_button = GTK_WIDGET (gtk_builder_get_object (builder,
+									   "remove_property_button"));
 
 	gtk_box_pack_start (GTK_BOX (hbox), data->start_button, FALSE, FALSE, 0);
 
@@ -1674,7 +1660,7 @@ planner_project_properties_new (PlannerWindow *window)
 	gtk_label_set_text (GTK_LABEL (data->calendar_label),
 			    mrp_calendar_get_name (calendar));
 
-	w = glade_xml_get_widget (glade, "button_calendar");
+	w = GTK_WIDGET (gtk_builder_get_object (builder, "button_calendar"));
 	g_signal_connect (w,
 			  "clicked",
 			  G_CALLBACK (mpp_select_calendar_clicked_cb),
@@ -1688,7 +1674,7 @@ planner_project_properties_new (PlannerWindow *window)
 
 	gtk_widget_show_all (dialog);
 
-	g_object_unref (glade);
+	g_object_unref (builder);
 
 	return dialog;
 }

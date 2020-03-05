@@ -28,5 +28,6 @@ void planner_util_show_help (GtkWindow    *parent);
 void planner_util_show_url  (GtkWindow    *parent,
                              const gchar  *url);
 
+GtkBuilder *planner_util_new_builder (const gchar *resource_path);
 #endif /* __PLANNER_UTIL_H__ */
 

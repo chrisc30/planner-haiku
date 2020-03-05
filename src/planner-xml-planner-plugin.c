@@ -22,7 +22,6 @@
 #include <config.h>
 #include <string.h>
 #include <glib.h>
-#include <glade/glade.h>
 #include <gtk/gtk.h>
 #include <glib/gi18n.h>
 #include <libplanner/mrp-paths.h>

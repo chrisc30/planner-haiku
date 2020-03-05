@@ -31,7 +31,6 @@
 gchar *mrp_paths_get_plugin_dir        (const gchar *filename);
 gchar *mrp_paths_get_storagemodule_dir (const gchar *filename);
 gchar *mrp_paths_get_file_modules_dir  (const gchar *filename);
-gchar *mrp_paths_get_glade_dir         (const gchar *filename);
 gchar *mrp_paths_get_image_dir         (const gchar *filename);
 gchar *mrp_paths_get_dtd_dir           (const gchar *filename);
 gchar *mrp_paths_get_stylesheet_dir    (const gchar *filename);
