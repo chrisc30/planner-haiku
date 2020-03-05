@@ -17,7 +17,7 @@
     <key name="highlight-critical-path" type="b">
       <default>false</default>
       <summary>Highlight critical path in Gantt view</summary>
-      <description>Whether to highlight the tasks along the cricital path in the Gantt view.</description>
+      <description>Whether to highlight the tasks along the critical path in the Gantt view.</description>
     </key>
     <key name="display-nonstandard-days" type="b">
       <default>false</default>
