@@ -147,7 +147,7 @@ libxmlplanner_plugin_module = shared_module('xmlplanner-plugin',
 libmsp_plugin_srcs = [ 'planner-msp-plugin.c' ]
 libmsp_plugin_module = shared_module('msp-plugin',
   [libmsp_plugin_srcs],
-  dependencies: [planner_deps],
+  dependencies: [planner_deps, xslt_dep, exslt_dep],
   include_directories: [toplevel_inc],
   install: true,
   install_dir: planner_plugindir,
