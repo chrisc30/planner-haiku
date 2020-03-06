@@ -495,6 +495,7 @@ eel_canvas_rect_draw (GnomeCanvasItem *item,
 	double x1, y1, x2, y2;
 	int cx1, cy1, cx2, cy2;
 	double width_lt, width_rb;
+	cairo_t *cr;
 
 	rect = EEL_CANVAS_RECT (item);
 	details = rect->details;
@@ -521,34 +522,28 @@ eel_canvas_rect_draw (GnomeCanvasItem *item,
 	cx2 = MIN (width, cx2 - x);
 	cy2 = MIN (height, cy2 - y);
 
-	if ((details->fill_color & 0xff) != 255) {
-		render_rect_alpha (rect,
-				   drawable,
-				   cx1, cy1,
-				   cx2 - cx1, cy2 - cy1,
-				   details->fill_color);
-	} else {
-		if (details->fill_gc == NULL) {
-			eel_canvas_rect_update_fill_gc (rect, TRUE);
-		}
-		gdk_draw_rectangle (drawable,
-				    details->fill_gc,
-				    TRUE,
-				    cx1, cy1,
-				    cx2, cy2);
-	}
+	render_rect_alpha (rect,
+			   drawable,
+			   cx1, cy1,
+			   cx2 - cx1, cy2 - cy1,
+			   details->fill_color);
 
 	/* Box outline: */
 
 	gnome_canvas_w2c (item->canvas, x1, y1, &cx1, &cy1);
 	gnome_canvas_w2c (item->canvas, x2, y2, &cx2, &cy2);
 
-	/* FIXME: Doesn't handle alpha for outline. Nautilus doesn't currently use this */
-	gdk_draw_rectangle (drawable,
-			    details->outline_gc,
-			    FALSE,
-			    cx1 - x, cy1 - y,
-			    cx2 - cx1, cy2 - cy1);
+	cr = gdk_cairo_create (drawable);
+	cairo_set_line_width (cr, details->width_pixels);
+	cairo_set_source_rgb (cr,
+			      ((details->outline_color >> 24) & 0xff) / 255,
+			      ((details->outline_color >> 16) & 0xff) / 255,
+			      ((details->outline_color >> 8) & 0xff) / 255);
+	cairo_rectangle (cr,
+			 cx1 - x + 0.5, cy1 - y + 0.5,
+			 cx2 - cx1, cy2 - cy1);
+	cairo_stroke (cr);
+	cairo_destroy (cr);
 }
 
 static void
