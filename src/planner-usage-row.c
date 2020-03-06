@@ -39,7 +39,6 @@
 #include "planner-usage-row.h"
 #include "planner-usage-chart.h"
 #include "planner-canvas-line.h"
-#include "eel-canvas-rect.h"
 #include "planner-scale-utils.h"
 #include "planner-usage-chart.h"
 #include "planner-usage-model.h"
