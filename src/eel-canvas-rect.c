@@ -29,6 +29,7 @@
 #include <string.h>
 
 #include <glib.h>
+#include <cairo.h>
 #include <libgnomecanvas/gnome-canvas-util.h>
 
 /*
@@ -448,6 +449,7 @@ render_rect_alpha (EelCanvasRect *rect,
 	guchar *data;
 	int rowstride, i;
 	guchar r, g, b, a;
+	cairo_t *cr;
 
 	if (width <= 0 || height <= 0 ) {
 		return;
@@ -473,13 +475,10 @@ render_rect_alpha (EelCanvasRect *rect,
 		memcpy (data + i*rowstride, data, width*4);
 	}
 
-	gdk_draw_pixbuf (drawable,
-			 NULL,
-			 pixbuf,
-			 0, 0,
-			 x, y,
-			 width, height,
-			 GDK_RGB_DITHER_NONE, 0, 0);
+	cr = gdk_cairo_create (drawable);
+	gdk_cairo_set_source_pixbuf (cr, pixbuf, x, y);
+	cairo_paint (cr);
+	cairo_destroy (cr);
 
 	g_object_unref (pixbuf);
 }
