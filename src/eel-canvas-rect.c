@@ -286,22 +286,6 @@ eel_canvas_rect_update (GnomeCanvasItem *item,
 }
 
 static void
-eel_canvas_rect_realize (GnomeCanvasItem *item)
-{
-	if (GNOME_CANVAS_ITEM_CLASS (eel_canvas_rect_parent_class)->realize) {
-		GNOME_CANVAS_ITEM_CLASS (eel_canvas_rect_parent_class)->realize (item);
-	}
-}
-
-static void
-eel_canvas_rect_unrealize (GnomeCanvasItem *item)
-{
-	if (GNOME_CANVAS_ITEM_CLASS (eel_canvas_rect_parent_class)->unrealize) {
-		GNOME_CANVAS_ITEM_CLASS (eel_canvas_rect_parent_class)->unrealize (item);
-	}
-}
-
-static void
 eel_canvas_rect_render (GnomeCanvasItem *item,
 			GnomeCanvasBuf  *buf)
 {
@@ -497,8 +481,6 @@ eel_canvas_rect_class_init (EelCanvasRectClass *class)
 	gobject_class->get_property = eel_canvas_rect_get_property;
 
 	item_class->update = eel_canvas_rect_update;
-	item_class->realize = eel_canvas_rect_realize;
-	item_class->unrealize = eel_canvas_rect_unrealize;
 	item_class->draw = eel_canvas_rect_draw;
 	item_class->point = eel_canvas_rect_point;
 	item_class->render = eel_canvas_rect_render;
