@@ -166,10 +166,9 @@
                       </packing>
                     </child>
                     <child>
-                      <object class="GtkOptionMenu" id="weekday_optionmenu">
+                      <object class="GtkComboBoxText" id="weekday_combobox">
                         <property name="visible">True</property>
                         <property name="can_focus">True</property>
-                        <property name="history">-1</property>
                       </object>
                       <packing>
                         <property name="padding">0</property>
