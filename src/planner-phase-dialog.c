@@ -242,6 +242,7 @@ phase_dialog_setup_tree_view (DialogData *data)
 
 	gtk_tree_view_set_model (GTK_TREE_VIEW (data->tree_view),
 				 GTK_TREE_MODEL (store));
+	g_object_unref (store);
 
 	cell = gtk_cell_renderer_text_new ();
 	col = gtk_tree_view_column_new_with_attributes (

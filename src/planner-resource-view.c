@@ -562,6 +562,7 @@ resource_view_get_widget (PlannerView *view)
 						    G_TYPE_POINTER));
 
 	resource_table = gtk_tree_view_new_with_model (model);
+	g_object_unref (model);
 
 	priv->tree_view = GTK_TREE_VIEW (resource_table);
 
@@ -2041,8 +2042,7 @@ resource_view_project_loaded_cb (MrpProject *project, PlannerView *view)
 				    -1);
 	}
 	gtk_tree_view_set_model (tree_view, model);
-
- 	g_object_unref (model);
+	g_object_unref (model);
 }
 
 static void

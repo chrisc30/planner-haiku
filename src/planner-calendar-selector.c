@@ -171,8 +171,8 @@ cal_selector_setup_tree_view (GtkTreeView *tree_view,
 	GtkTreeViewColumn *col;
 
 	model = cal_selector_create_model (project, tree_view);
-
 	gtk_tree_view_set_model (tree_view, model);
+	g_object_unref (model);
 
 	cell = gtk_cell_renderer_text_new ();
 	col = gtk_tree_view_column_new_with_attributes (

@@ -396,6 +396,7 @@ task_dialog_setup_task_combo (GtkComboBox *combo,
 
 	gtk_combo_box_set_model (GTK_COMBO_BOX (combo),
 	                         GTK_TREE_MODEL (store));
+	g_object_unref (store);
 
 	gtk_combo_box_set_entry_text_column (combo, 0);
 

@@ -1586,8 +1586,8 @@ resource_dialog_setup_calendar_tree_view (DialogData *data)
 	tree_view = GTK_TREE_VIEW (data->calendar_tree_view);
 
 	model = resource_dialog_create_calendar_model (data);
-
 	gtk_tree_view_set_model (tree_view, model);
+	g_object_unref (model);
 
 	col = gtk_tree_view_column_new ();
 

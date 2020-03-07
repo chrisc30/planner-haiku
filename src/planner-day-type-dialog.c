@@ -196,6 +196,7 @@ planner_day_type_dialog_new (PlannerWindow *window)
 
 	model = day_type_dialog_create_model (data);
 	gtk_tree_view_set_model (GTK_TREE_VIEW (data->tree_view), model);
+	g_object_unref (model);
 
 	day_type_dialog_build_list (data);
 

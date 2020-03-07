@@ -277,6 +277,7 @@ planner_working_time_dialog_new (PlannerWindow *window,
 
 	model = working_time_dialog_create_model (data);
 	gtk_tree_view_set_model (GTK_TREE_VIEW (data->tree_view), model);
+	g_object_unref (model);
 
 	working_time_dialog_build_list (data);
 

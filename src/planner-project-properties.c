@@ -949,6 +949,7 @@ mpp_setup_properties_list (GtkWidget *dialog)
 	model = GTK_TREE_MODEL (
 		gtk_list_store_new (NUM_OF_COLS, G_TYPE_POINTER));
 	gtk_tree_view_set_model (data->properties_tree, model);
+	g_object_unref (model);
 
 	properties = mrp_project_get_properties_from_type (data->project,
 							   MRP_TYPE_PROJECT);
