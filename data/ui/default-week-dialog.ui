@@ -209,10 +209,9 @@
                       </packing>
                     </child>
                     <child>
-                      <object class="GtkOptionMenu" id="day_optionmenu">
+                      <object class="GtkComboBox" id="daytype_combobox">
                         <property name="visible">True</property>
                         <property name="can_focus">True</property>
-                        <property name="history">-1</property>
                       </object>
                       <packing>
                         <property name="padding">0</property>
