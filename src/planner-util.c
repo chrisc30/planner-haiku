@@ -65,3 +65,42 @@ planner_util_new_builder (const gchar *resource_path)
 	g_bytes_unref (res_bytes);
 	return builder;
 }
+
+void
+planner_util_menu_position_on_current_cell (GtkMenu  *menu,
+                                            gint     *x,
+                                            gint     *y,
+                                            gboolean *push_in,
+                                            gpointer  user_data)
+{
+	GtkTreeView       *tree;
+	GtkTreePath       *path;
+	GtkTreeViewColumn *column;
+	GdkRectangle       rect;
+	gint               pos_x, pos_y;
+
+	tree = GTK_TREE_VIEW (user_data);
+	gtk_tree_view_get_cursor (tree, &path, &column);
+	gtk_tree_view_get_cell_area (tree,
+				     path,
+				     column,
+				     &rect);
+
+	pos_x = rect.x;
+	pos_y = rect.y;
+
+	/* Note: this is not perfect, but good enough for now. */
+	gdk_window_get_root_origin (GTK_WIDGET (tree)->window, &pos_x, &pos_y);
+	rect.x += pos_x;
+	rect.y += pos_y;
+
+	gtk_widget_translate_coordinates (GTK_WIDGET (tree),
+					  gtk_widget_get_toplevel (GTK_WIDGET (tree)),
+					  rect.x, rect.y,
+					  &pos_x, &pos_y);
+
+	/* Offset so it's not overlapping the cell. */
+	*x = pos_x + 20;
+	*y = pos_y + 20;
+	*push_in = TRUE;
+}
