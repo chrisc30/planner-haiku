@@ -1065,7 +1065,6 @@ gantt_chart_insert_task (PlannerGanttChart *chart,
 				      "scale", SCALE (priv->zoom),
 				      "zoom", priv->zoom,
 				      NULL);
-	planner_gantt_row_init_menu (PLANNER_GANTT_ROW (item));
 
 	tree_node = gantt_chart_tree_node_new ();
 	tree_node->item = item;

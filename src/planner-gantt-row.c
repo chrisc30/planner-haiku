@@ -167,9 +167,6 @@ struct _PlannerGanttRowPriv {
 
 	/* Cached positions of each assigned resource. */
 	GArray      *resource_widths;
-
-	/* FIXME: Don't need this per row. */
-	GtkItemFactory *popup_factory;
 };
 
 static void     gantt_row_class_init                  (PlannerGanttRowClass  *class);
@@ -2559,6 +2556,7 @@ gantt_row_event (GnomeCanvasItem *item, GdkEvent *event)
 				GtkTreeView       *tree_view;
 				GtkTreeIter        iter;
 				GList             *tasks;
+				GtkUIManager      *popup_ui_manager;
 
 				chart = g_object_get_data (G_OBJECT (item->canvas), "chart");
 				tree = planner_gantt_chart_get_view (chart);
@@ -2581,14 +2579,13 @@ gantt_row_event (GnomeCanvasItem *item, GdkEvent *event)
 				}
 
 				tasks = gantt_row_get_selected_tasks (selection);
-				planner_task_popup_update_sensitivity (priv->popup_factory, tasks);
+
+				popup_ui_manager = planner_task_tree_get_popup_ui_manager (tree);
+				planner_task_popup_update_sensitivity (popup_ui_manager, tasks);
 				g_list_free (tasks);
 
-				gtk_item_factory_popup (priv->popup_factory,
-							event->button.x_root,
-							event->button.y_root,
-							0,
-							gtk_get_current_event_time ());
+				gtk_menu_popup (GTK_MENU (gtk_ui_manager_get_widget (popup_ui_manager, "/TaskPopup")),
+						NULL, NULL, NULL, NULL, event->button.button, event->button.time);
 
 				return TRUE;
 			}
@@ -3182,18 +3179,6 @@ gantt_row_get_resource_by_index (PlannerGanttRow *row,
 	}
 
 	return TRUE;
-}
-
-void
-planner_gantt_row_init_menu (PlannerGanttRow *row)
-{
-	PlannerGanttChart *chart;
-	PlannerTaskTree   *tree;
-
-	chart = g_object_get_data (G_OBJECT (GNOME_CANVAS_ITEM (row)->canvas), "chart");
-    	tree = planner_gantt_chart_get_view (chart);
-
-	row->priv->popup_factory = planner_task_popup_new (tree);
 }
 
 /* Save this code for later. */

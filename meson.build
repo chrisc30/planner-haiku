@@ -43,7 +43,7 @@ libplanner_inc = include_directories('libplanner')
 
 eds_req = '>= 3.6'
 
-glib_dep = dependency('glib-2.0', version: '>= 2.38.0')
+glib_dep = dependency('glib-2.0', version: '>= 2.50.0')
 gmodule_dep = dependency('gmodule-2.0')
 gobject_dep = dependency('gobject-2.0')
 gio_dep = dependency('gobject-2.0')

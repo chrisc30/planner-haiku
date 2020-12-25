@@ -52,7 +52,7 @@ enum {
 };
 
 struct _PlannerTaskTreePriv {
-	GtkItemFactory *popup_factory;
+	GtkUIManager   *popup_ui_manager;
 	gboolean        custom_properties;
 	MrpProject     *project;
 	GHashTable     *property_to_column;
@@ -1043,7 +1043,7 @@ task_tree_init (PlannerTaskTree *tree)
 	tree->priv = priv;
 
 	priv->property_to_column = g_hash_table_new (NULL, NULL);
-	priv->popup_factory = planner_task_popup_new (tree);
+	priv->popup_ui_manager = planner_task_popup_new (tree);
 	priv->anchor = NULL;
 
 	gtk_tree_view_set_enable_search (GTK_TREE_VIEW (tree), FALSE);
@@ -1067,6 +1067,8 @@ task_tree_finalize (GObject *object)
 
 	tree = PLANNER_TASK_TREE (object);
 	priv = tree->priv;
+
+	g_clear_object (&tree->priv->popup_ui_manager);
 
 	g_hash_table_destroy (priv->property_to_column);
 
@@ -1204,46 +1206,58 @@ task_tree_task_removed_cb (PlannerGanttModel *model,
 }
 
 static void
-task_tree_tree_view_popup_menu (GtkWidget       *widget,
-				PlannerTaskTree *tree)
+task_tree_menu_position_on_current_cell (GtkMenu  *menu,
+                                         gint     *x,
+                                         gint     *y,
+                                         gboolean *push_in,
+                                         gpointer  user_data)
 {
-	GList             *tasks;
+	PlannerTaskTree   *tree;
 	GtkTreePath       *path;
 	GtkTreeViewColumn *column;
 	GdkRectangle       rect;
-	gint               x, y;
+	gint               pos_x, pos_y;
 
-	tasks = planner_task_tree_get_selected_tasks (tree);
-	planner_task_popup_update_sensitivity (tree->priv->popup_factory, tasks);
-	g_list_free (tasks);
-
+	tree = PLANNER_TASK_TREE (user_data);
 	gtk_tree_view_get_cursor (GTK_TREE_VIEW (tree), &path, &column);
 	gtk_tree_view_get_cell_area (GTK_TREE_VIEW (tree),
 				     path,
 				     column,
 				     &rect);
 
-	x = rect.x;
-	y = rect.y;
+	pos_x = rect.x;
+	pos_y = rect.y;
 
 	/* Note: this is not perfect, but good enough for now. */
-	gdk_window_get_root_origin (GTK_WIDGET (tree)->window, &x, &y);
-	rect.x += x;
-	rect.y += y;
+	gdk_window_get_root_origin (GTK_WIDGET (tree)->window, &pos_x, &pos_y);
+	rect.x += pos_x;
+	rect.y += pos_y;
 
 	gtk_widget_translate_coordinates (GTK_WIDGET (tree),
 					  gtk_widget_get_toplevel (GTK_WIDGET (tree)),
 					  rect.x, rect.y,
-					  &x, &y);
+					  &pos_x, &pos_y);
 
 	/* Offset so it's not overlapping the cell. */
-	rect.x = x + 20;
-	rect.y = y + 20;
+	*x = pos_x + 20;
+	*y = pos_y + 20;
+	*push_in = TRUE;
+}
 
-	gtk_item_factory_popup (tree->priv->popup_factory,
-				rect.x, rect.y,
-				0,
-				gtk_get_current_event_time ());
+static void
+task_tree_tree_view_popup_menu (GtkWidget       *widget,
+				PlannerTaskTree *tree)
+{
+	GList             *tasks;
+
+	tasks = planner_task_tree_get_selected_tasks (tree);
+	planner_task_popup_update_sensitivity (tree->priv->popup_ui_manager, tasks);
+	g_list_free (tasks);
+
+	gtk_menu_popup (GTK_MENU (gtk_ui_manager_get_widget (tree->priv->popup_ui_manager, "/TaskPopup")),
+			NULL, NULL,
+			task_tree_menu_position_on_current_cell, tree,
+			0, gtk_get_current_event_time ());
 }
 
 static gboolean
@@ -1253,12 +1267,12 @@ task_tree_tree_view_button_press_event (GtkTreeView     *tv,
 {
 	GtkTreePath         *path;
 	PlannerTaskTreePriv *priv;
-	GtkItemFactory      *factory;
+	GtkUIManager        *popup_ui_manager;
 	GtkTreeIter          iter;
 	GList               *tasks;
 
 	priv = tree->priv;
-	factory = priv->popup_factory;
+	popup_ui_manager = priv->popup_ui_manager;
 
 	if (event->button == 3) {
 		gtk_widget_grab_focus (GTK_WIDGET (tree));
@@ -1272,7 +1286,7 @@ task_tree_tree_view_button_press_event (GtkTreeView     *tv,
 			}
 
 			tasks = planner_task_tree_get_selected_tasks (tree);
-			planner_task_popup_update_sensitivity (factory, tasks);
+			planner_task_popup_update_sensitivity (popup_ui_manager, tasks);
 			g_list_free (tasks);
 
 			planner_task_tree_set_anchor (tree, path);
@@ -1280,22 +1294,17 @@ task_tree_tree_view_button_press_event (GtkTreeView     *tv,
 		} else {
 			gtk_tree_selection_unselect_all (gtk_tree_view_get_selection (tv));
 
-			gtk_widget_set_sensitive (
-				gtk_item_factory_get_widget_by_action (factory, PLANNER_TASK_POPUP_SUBTASK), FALSE);
-			gtk_widget_set_sensitive (
-				gtk_item_factory_get_widget_by_action (factory, PLANNER_TASK_POPUP_REMOVE), FALSE);
-			gtk_widget_set_sensitive (
-				gtk_item_factory_get_widget_by_action (factory, PLANNER_TASK_POPUP_UNLINK), FALSE);
-			gtk_widget_set_sensitive (
-				gtk_item_factory_get_widget_by_action (factory, PLANNER_TASK_POPUP_EDIT_RESOURCES), FALSE);
-			gtk_widget_set_sensitive (
-				gtk_item_factory_get_widget_by_action (factory, PLANNER_TASK_POPUP_EDIT_TASK), FALSE);
+			planner_task_popup_set_sensitive (popup_ui_manager, "/TaskPopup/InsertSubtask", FALSE);
+			planner_task_popup_set_sensitive (popup_ui_manager, "/TaskPopup/RemoveTask", FALSE);
+			planner_task_popup_set_sensitive (popup_ui_manager, "/TaskPopup/UnlinkTask", FALSE);
+			planner_task_popup_set_sensitive (popup_ui_manager, "/TaskPopup/AssignResources", FALSE);
+			planner_task_popup_set_sensitive (popup_ui_manager, "/TaskPopup/EditTask", FALSE);
 
 			planner_task_tree_set_anchor (tree, NULL);
 		}
 
-		gtk_item_factory_popup (factory, event->x_root, event->y_root,
-					event->button, event->time);
+		gtk_menu_popup (GTK_MENU (gtk_ui_manager_get_widget (popup_ui_manager, "/TaskPopup")),
+				NULL, NULL, NULL, NULL, event->button, event->time);
 		return TRUE;
 	}
 	else if (event->button == 1) {
@@ -3719,4 +3728,12 @@ planner_task_tree_get_window (PlannerTaskTree       *tree)
 	g_return_val_if_fail (PLANNER_IS_TASK_TREE (tree), NULL);
 
 	return tree->priv->main_window;
+}
+
+GtkUIManager *
+planner_task_tree_get_popup_ui_manager (PlannerTaskTree       *tree)
+{
+	g_return_val_if_fail (PLANNER_IS_TASK_TREE (tree), NULL);
+
+	return tree->priv->popup_ui_manager;
 }

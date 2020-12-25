@@ -21,20 +21,14 @@
 #define __PLANNER_TASK_POPUP_H__
 
 #include <gtk/gtk.h>
+#include "planner-task-tree.h"
 
-typedef enum {
-	PLANNER_TASK_POPUP_NONE,
-	PLANNER_TASK_POPUP_INSERT,
-	PLANNER_TASK_POPUP_SUBTASK,
-	PLANNER_TASK_POPUP_REMOVE,
-	PLANNER_TASK_POPUP_UNLINK,
-	PLANNER_TASK_POPUP_EDIT_TASK,
-	PLANNER_TASK_POPUP_EDIT_RESOURCES
-} PlannerTaskPopupItem;
-
-GtkItemFactory *planner_task_popup_new               (PlannerTaskTree *tree);
-void            planner_task_popup_update_sensitivity (GtkItemFactory  *factory,
-						      GList           *tasks);
+GtkUIManager *planner_task_popup_new                (PlannerTaskTree *tree);
+void          planner_task_popup_set_sensitive      (GtkUIManager *ui_manager,
+						     const gchar *path,
+						     gboolean sensitive);
+void          planner_task_popup_update_sensitivity (GtkUIManager    *ui_manager,
+						     GList           *tasks);
 
 
 #endif
