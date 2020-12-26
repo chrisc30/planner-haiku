@@ -177,10 +177,9 @@
                   </packing>
                 </child>
                 <child>
-                  <object class="GtkOptionMenu" id="menu_type">
+                  <object class="GtkComboBoxText" id="menu_type">
                     <property name="visible">True</property>
                     <property name="can_focus">True</property>
-                    <property name="history">-1</property>
                   </object>
                   <packing>
                     <property name="left_attach">1</property>
