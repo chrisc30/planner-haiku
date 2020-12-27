@@ -1139,7 +1139,7 @@ planner_gantt_chart_new_with_model (GtkTreeModel *model)
 {
 	PlannerGanttChart *chart;
 
-	chart = PLANNER_GANTT_CHART (gtk_type_new (planner_gantt_chart_get_type ()));
+	chart = PLANNER_GANTT_CHART (g_object_new (PLANNER_TYPE_GANTT_CHART, NULL));
 
 	if (model) {
 		planner_gantt_chart_set_model (chart, model);
