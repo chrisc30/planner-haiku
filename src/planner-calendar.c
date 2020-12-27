@@ -2479,7 +2479,8 @@ planner_calendar_paint_arrow (GtkWidget *widget,
 
 		gdk_window_clear (window);
 		gdk_window_set_background (window, &(widget)->style->bg[state]);
-		gdk_drawable_get_size (window, &width, &height);
+		width = gdk_window_get_width (window);
+		height = gdk_window_get_height (window);
 		gdk_window_clear_area (window,
 				       0,0,
 				       width,height);

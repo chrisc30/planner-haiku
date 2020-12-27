@@ -506,7 +506,8 @@ gantt_header_expose_event (GtkWidget      *widget,
 	t0 = floor ((priv->x1 + event->area.x) / hscale + 0.5);
 	t1 = floor ((priv->x1 + event->area.x + event->area.width) / hscale + 0.5);
 
-	gdk_drawable_get_size (event->window, &width, &height);
+	width = gdk_window_get_width (event->window);
+	height = gdk_window_get_height (event->window);
 
 	/* Draw background. We only draw over the exposed area, padding with +/-
 	 * 5 so we don't mess up the header with button edges all over.
