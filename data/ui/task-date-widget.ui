@@ -40,7 +40,7 @@
           <object class="GtkCalendar" id="schedule_calendar">
             <property name="visible">True</property>
             <property name="can_focus">True</property>
-            <property name="display_options">GTK_CALENDAR_SHOW_HEADING|GTK_CALENDAR_SHOW_DAY_NAMES|GTK_CALENDAR_SHOW_WEEK_NUMBERS</property>
+            <property name="show_details">False</property>
           </object>
           <packing>
             <property name="padding">0</property>
