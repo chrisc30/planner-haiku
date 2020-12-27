@@ -624,8 +624,7 @@ gantt_chart_set_adjustments (PlannerGanttChart *chart,
 
 	if (priv->hadjustment != hadj) {
 		priv->hadjustment = hadj;
-		g_object_ref (priv->hadjustment);
-		gtk_object_sink (GTK_OBJECT (priv->hadjustment));
+		g_object_ref_sink (priv->hadjustment);
 
 		gtk_widget_set_scroll_adjustments (priv->header,
 						   hadj,
@@ -636,8 +635,7 @@ gantt_chart_set_adjustments (PlannerGanttChart *chart,
 
 	if (priv->vadjustment != vadj) {
 		priv->vadjustment = vadj;
-		g_object_ref (priv->vadjustment);
-		gtk_object_sink (GTK_OBJECT (priv->vadjustment));
+		g_object_ref_sink (priv->vadjustment);
 
 		need_adjust = TRUE;
 	}
