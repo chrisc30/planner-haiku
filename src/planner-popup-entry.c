@@ -146,7 +146,7 @@ gtk_cell_editable_key_press_event (GtkEntry      *entry,
 				   GdkEventKey   *key_event,
 				   PlannerPopupEntry *widget)
 {
-	if (key_event->keyval == GDK_Escape) {
+	if (key_event->keyval == GDK_KEY_Escape) {
 		widget->editing_canceled = TRUE;
 
 		gtk_cell_editable_editing_done (GTK_CELL_EDITABLE (widget));
@@ -165,7 +165,7 @@ mpw_key_press_event (GtkWidget   *box,
 	PlannerPopupEntry *widget = PLANNER_POPUP_ENTRY (box);
 	GdkEvent       tmp_event;
 
-	if (key_event->keyval == GDK_Escape) {
+	if (key_event->keyval == GDK_KEY_Escape) {
 		widget->editing_canceled = TRUE;
 
 		gtk_cell_editable_editing_done (GTK_CELL_EDITABLE (widget));

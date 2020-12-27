@@ -836,7 +836,7 @@ eds_search_key_pressed (GtkEntry      *entry,
 	GtkTreeIter        iter;
 	ESource           *source;
 
-	if (event->keyval == GDK_Return) {
+	if (event->keyval == GDK_KEY_Return) {
 		if (gtk_combo_box_get_active_iter (priv->select_group, &iter)) {
 			gtk_tree_model_get (priv->groups_model, &iter,
 					    COL_GROUP_OBJECT, &source, -1);

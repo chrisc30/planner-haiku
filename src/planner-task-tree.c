@@ -1291,10 +1291,10 @@ task_tree_tree_view_key_release_event (GtkTreeView *tree_view,
 					PlannerTaskTree *tree)
 {
 	if (!(event->state & (GDK_SHIFT_MASK | GDK_CONTROL_MASK))) {
-		if (event->keyval & (GDK_Up | GDK_Page_Up | GDK_KP_Up |
-			GDK_KP_Page_Up | GDK_Pointer_Up | GDK_ISO_Move_Line_Up |
-			GDK_Down | GDK_Page_Down | GDK_KP_Down | GDK_KP_Page_Down |
-			GDK_Pointer_Down | GDK_ISO_Move_Line_Down)) {
+		if (event->keyval & (GDK_KEY_Up | GDK_KEY_Page_Up | GDK_KEY_KP_Up |
+			GDK_KEY_KP_Page_Up | GDK_KEY_Pointer_Up | GDK_KEY_ISO_Move_Line_Up |
+			GDK_KEY_Down | GDK_KEY_Page_Down | GDK_KEY_KP_Down | GDK_KEY_KP_Page_Down |
+			GDK_KEY_Pointer_Down | GDK_KEY_ISO_Move_Line_Down)) {
 
 			GtkTreeSelection *selection = gtk_tree_view_get_selection (tree_view);
 			GList *list = gtk_tree_selection_get_selected_rows (selection, NULL);
