@@ -116,7 +116,6 @@ typedef enum
 struct _PlannerGanttRowPriv {
 	/* FIXME: Don't need those per gantt row. */
 	GdkGC       *complete_gc;
-	GdkGC       *break_gc;
 	GdkGC       *fill_gc;
 	GdkGC       *frame_gc;
 	GdkGC       *ttask_gc;
@@ -276,8 +275,6 @@ static GnomeCanvasItemClass *parent_class;
 static guint                 signals[LAST_SIGNAL];
 static GdkBitmap            *complete_stipple = NULL;
 static gchar                 complete_stipple_pattern[] = { 0x02, 0x01 };
-static GdkBitmap            *break_stipple = NULL;
-static gchar                 break_stipple_pattern[] = { 0x03 };
 
 /* Data related to dragging items */
 static GnomeCanvasItem   *drag_item;
@@ -854,26 +851,9 @@ gantt_row_realize (GnomeCanvasItem *item)
 		g_object_ref (complete_stipple);
 	}
 
-	if (break_stipple == NULL) {
-		break_stipple = gdk_bitmap_create_from_data (
-			NULL,
-			break_stipple_pattern,
-			6,
-			1);
-
-		g_object_add_weak_pointer (G_OBJECT (break_stipple),
-					   (gpointer) &break_stipple);
-	} else {
-		g_object_ref (break_stipple);
-	}
-
 	priv->complete_gc = gdk_gc_new (item->canvas->layout.bin_window);
 	gdk_gc_set_stipple (priv->complete_gc, complete_stipple);
 	gdk_gc_set_fill (priv->complete_gc, GDK_STIPPLED);
-
-	priv->break_gc = gdk_gc_new (item->canvas->layout.bin_window);
-	gdk_gc_set_stipple (priv->break_gc, break_stipple);
-	gdk_gc_set_fill (priv->break_gc, GDK_STIPPLED);
 
 	priv->fill_gc = gdk_gc_new (item->canvas->layout.bin_window);
 
@@ -912,9 +892,6 @@ gantt_row_unrealize (GnomeCanvasItem *item)
 	g_object_unref (row->priv->complete_gc);
 	row->priv->complete_gc = NULL;
 
-	g_object_unref (row->priv->break_gc);
-	row->priv->break_gc = NULL;
-
 	g_object_unref (row->priv->fill_gc);
 	row->priv->fill_gc = NULL;
 
@@ -923,10 +900,6 @@ gantt_row_unrealize (GnomeCanvasItem *item)
 
 	g_object_unref (row->priv->ttask_gc);
 	row->priv->ttask_gc = NULL;
-
-	if (break_stipple) {
-		g_object_unref (break_stipple);
-	}
 
 	if (complete_stipple) {
 		g_object_unref (complete_stipple);
