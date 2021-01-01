@@ -27,7 +27,6 @@
 #include <libplanner/mrp-object.h>
 #include <libplanner/mrp-project.h>
 #include "libplanner/mrp-paths.h"
-#include "planner-calendar.h"
 #include "planner-calendar-selector.h"
 #include "planner-util.h"
 

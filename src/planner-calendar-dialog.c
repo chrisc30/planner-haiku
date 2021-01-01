@@ -29,7 +29,6 @@
 #include <libplanner/mrp-object.h>
 #include <libplanner/mrp-project.h>
 #include <libplanner/mrp-paths.h>
-#include "planner-calendar.h"
 #include "planner-working-time-dialog.h"
 #include "planner-default-week-dialog.h"
 #include "planner-calendar-dialog.h"
@@ -107,9 +106,9 @@ static void          cal_dialog_selection_changed_cb   (GtkTreeSelection *select
 static void          cal_dialog_apply_clicked_cb       (GtkWidget        *button,
 							DialogData       *data);
 static void          cal_dialog_update_calendar_widgets (DialogData      *data);
-static void          cal_dialog_month_changed_cb       (PlannerCalendar       *calendar,
+static void          cal_dialog_month_changed_cb       (GtkCalendar      *calendar,
 							DialogData       *data);
-static void          cal_dialog_date_selected_cb       (PlannerCalendar       *calendar,
+static void          cal_dialog_date_selected_cb       (GtkCalendar      *calendar,
 							DialogData       *data);
 static void          cal_dialog_day_combo_changed_cb   (GtkWidget        *combo,
 							DialogData       *data);
@@ -610,14 +609,13 @@ planner_calendar_dialog_new (PlannerWindow *window)
 				 0);
 
 	data->tree_view = GTK_WIDGET (gtk_builder_get_object (builder, "treeview"));
-	data->calendar = planner_calendar_new ();
+	data->calendar = gtk_calendar_new ();
 	gtk_widget_show (data->calendar);
 
-	planner_calendar_display_options (PLANNER_CALENDAR (data->calendar),
-					  PLANNER_CALENDAR_SHOW_HEADING |
-					  PLANNER_CALENDAR_SHOW_DAY_NAMES |
-					  PLANNER_CALENDAR_SHOW_WEEK_NUMBERS |
-					  PLANNER_CALENDAR_WEEK_START_MONDAY);
+	gtk_calendar_set_display_options (GTK_CALENDAR (data->calendar),
+					  GTK_CALENDAR_SHOW_HEADING |
+					  GTK_CALENDAR_SHOW_DAY_NAMES |
+					  GTK_CALENDAR_SHOW_WEEK_NUMBERS);
 	g_signal_connect (data->calendar,
 			  "month_changed",
 			  G_CALLBACK (cal_dialog_month_changed_cb),
@@ -841,7 +839,7 @@ cal_dialog_apply_clicked_cb (GtkWidget  *button,
 		return;
 	}
 
-	planner_calendar_get_date (PLANNER_CALENDAR (data->calendar), &y, &m, &d);
+	gtk_calendar_get_date (GTK_CALENDAR (data->calendar), &y, &m, &d);
 	t = mrp_time_compose (y, m + 1, d, 0, 0, 0);
 	/* mrp_calendar_set_days (calendar, t, day, (mrptime) -1); */
 	planner_cal_cmd_day_type (data->main_window, calendar, day, t);
@@ -875,7 +873,7 @@ static void
 cal_dialog_update_calendar_widgets (DialogData *data)
 {
 	MrpCalendar *calendar;
-	PlannerCalendar  *calendar_widget;
+	GtkCalendar *calendar_widget;
 	guint        y, m, d;
 	MrpDay      *day;
 	MrpTime      *t;
@@ -889,13 +887,13 @@ cal_dialog_update_calendar_widgets (DialogData *data)
 		return;
 	}
 
-	calendar_widget = PLANNER_CALENDAR (data->calendar);
+	calendar_widget = GTK_CALENDAR (data->calendar);
 
 	gtk_widget_set_sensitive (data->calendar, TRUE);
 	gtk_widget_set_sensitive (data->default_week_button, TRUE);
 	gtk_widget_set_sensitive (data->working_time_button, TRUE);
 
-	planner_calendar_get_date (calendar_widget, &y, &m, &d);
+	gtk_calendar_get_date (calendar_widget, &y, &m, &d);
 
 	t = mrp_time2_new ();
 	mrp_time2_set_date (t, y, m+1, 1);
@@ -907,14 +905,12 @@ cal_dialog_update_calendar_widgets (DialogData *data)
 		day = mrp_calendar_get_day (calendar, time, TRUE);
 
 		if (day == mrp_day_get_nonwork ()) {
-			planner_calendar_mark_day (calendar_widget,
-						   d,
-						   PLANNER_CALENDAR_MARK_SHADE);
+			gtk_calendar_mark_day (calendar_widget,
+					       d);
 		}
 		else if (day == mrp_day_get_work ()) {
-			planner_calendar_mark_day (calendar_widget,
-						   d,
-						   PLANNER_CALENDAR_MARK_NONE);
+			gtk_calendar_unmark_day (calendar_widget,
+						 d);
 		}
 
 		mrp_time2_add_days (t, 1);
@@ -923,7 +919,7 @@ cal_dialog_update_calendar_widgets (DialogData *data)
 }
 
 static void
-cal_dialog_month_changed_cb (PlannerCalendar *calendar_widget,
+cal_dialog_month_changed_cb (GtkCalendar *calendar_widget,
 			     DialogData *data)
 {
 	cal_dialog_update_calendar_widgets (data);
@@ -931,7 +927,7 @@ cal_dialog_month_changed_cb (PlannerCalendar *calendar_widget,
 }
 
 static void
-cal_dialog_date_selected_cb (PlannerCalendar *calendar_widget,
+cal_dialog_date_selected_cb (GtkCalendar *calendar_widget,
 			     DialogData *data)
 {
 	cal_dialog_update_day_widgets (data);
@@ -970,7 +966,7 @@ cal_dialog_update_day_widgets (DialogData *data)
 	MrpDay      *day;
 	GList       *ivals, *l;
 	MrpCalendar *calendar, *root;
-	PlannerCalendar  *calendar_widget;
+	GtkCalendar *calendar_widget;
 	guint        y, m, d;
 	mrptime      t;
 	gint         i;
@@ -1014,9 +1010,9 @@ cal_dialog_update_day_widgets (DialogData *data)
 		gtk_widget_set_sensitive (data->base_radiobutton, TRUE);
 	}
 
-	calendar_widget = PLANNER_CALENDAR (data->calendar);
+	calendar_widget = GTK_CALENDAR (data->calendar);
 
-	planner_calendar_get_date (calendar_widget, &y, &m, &d);
+	gtk_calendar_get_date (calendar_widget, &y, &m, &d);
 	t = mrp_time_compose (y, m + 1, d, 0, 0, 0);
 
 	day = mrp_calendar_get_day (calendar, t, FALSE);

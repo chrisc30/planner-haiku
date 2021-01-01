@@ -4,7 +4,6 @@ libplanner_app_srcs = [
   'planner-application.c',
   'planner-assignment-model.c',
   'planner-conf-gconf.c',
-  'planner-calendar.c',
   'planner-calendar-dialog.c',
   'planner-calendar-selector.c',
   'planner-canvas-line.c',
