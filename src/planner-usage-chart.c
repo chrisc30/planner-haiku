@@ -649,7 +649,8 @@ usage_chart_realize (GtkWidget *widget)
 	/* Set the background to white. */
 	style = gtk_style_copy (canvas->style);
 	colormap = gtk_widget_get_colormap (canvas);
-	gdk_color_white (colormap, &style->bg[GTK_STATE_NORMAL]);
+	gdk_color_parse ("white", &style->bg[GTK_STATE_NORMAL]);
+	gdk_colormap_alloc_color (colormap, &style->bg[GTK_STATE_NORMAL], FALSE, TRUE);
 	gtk_widget_set_style (canvas, style);
 	g_object_unref (style);
 
