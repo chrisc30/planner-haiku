@@ -443,11 +443,12 @@ gantt_header_realize (GtkWidget *widget)
 						   attributes_mask);
 	gdk_window_set_user_data (header->priv->bin_window, widget);
 
-	widget->style = gtk_style_attach (gtk_widget_get_style (widget), gtk_widget_get_window (widget));
+	/* TODO-GTK3: gtk_widget_set_style is a no-op in GTK3 */
+	gtk_widget_set_style (widget, gtk_style_attach (gtk_widget_get_style (widget), gtk_widget_get_window (widget)));
 	gdk_window_set_background (gtk_widget_get_window (widget),
-				   &widget->style->base[widget->state]);
+				   &gtk_widget_get_style (widget)->base[gtk_widget_get_state (widget)]);
 	gdk_window_set_background (header->priv->bin_window,
-				   &widget->style->base[widget->state]);
+				   &gtk_widget_get_style (widget)->base[gtk_widget_get_state (widget)]);
 }
 
 static void
@@ -519,7 +520,7 @@ gantt_header_expose_event (GtkWidget      *widget,
 	/* Draw background. We only draw over the exposed area, padding with +/-
 	 * 5 so we don't mess up the header with button edges all over.
 	 */
-	gtk_paint_box (widget->style,
+	gtk_paint_box (gtk_widget_get_style (widget),
 		       event->window,
 		       GTK_STATE_NORMAL,
 		       GTK_SHADOW_OUT,
@@ -532,7 +533,7 @@ gantt_header_expose_event (GtkWidget      *widget,
 		       height);
 
 	// Horizontal full width line between week number and date rows
-	gdk_cairo_set_source_color (cr, &widget->style->fg[GTK_STATE_INSENSITIVE]);
+	gdk_cairo_set_source_color (cr, &gtk_widget_get_style (widget)->fg[GTK_STATE_INSENSITIVE]);
 	cairo_move_to (cr, event->area.x + 0.5, height / 2 + 0.5);
 	cairo_line_to (cr, event->area.x + event->area.width + 0.5, height / 2 + 0.5);
 	cairo_stroke (cr);
@@ -558,7 +559,7 @@ gantt_header_expose_event (GtkWidget      *widget,
 		x = floor (t * hscale - priv->x1 + 0.5);
 
 		// Vertical lines between different weeks
-		gdk_cairo_set_source_color (cr, &widget->style->fg[GTK_STATE_INSENSITIVE]);
+		gdk_cairo_set_source_color (cr, &gtk_widget_get_style (widget)->fg[GTK_STATE_INSENSITIVE]);
 		cairo_move_to (cr, x + 0.5, 0.5);
 		cairo_line_to (cr, x + 0.5, height / 2 + 1);
 		cairo_stroke (cr);
@@ -574,7 +575,7 @@ gantt_header_expose_event (GtkWidget      *widget,
 		cairo_save (cr);
 		cairo_rectangle (cr, x, 0, major_width, height);
 		cairo_clip (cr);
-		gdk_cairo_set_source_color (cr, &widget->style->text[GTK_STATE_NORMAL]);
+		gdk_cairo_set_source_color (cr, &gtk_widget_get_style (widget)->text[GTK_STATE_NORMAL]);
 		cairo_move_to (cr, x + 3, 2);
 		pango_cairo_show_layout (cr, priv->layout);
 		cairo_restore (cr);
@@ -596,7 +597,7 @@ gantt_header_expose_event (GtkWidget      *widget,
 		x = floor (t * hscale - priv->x1 + 0.5);
 
 		// NOTE: Vertical lines between dates
-		gdk_cairo_set_source_color (cr, &widget->style->fg[GTK_STATE_INSENSITIVE]);
+		gdk_cairo_set_source_color (cr, &gtk_widget_get_style (widget)->fg[GTK_STATE_INSENSITIVE]);
 		cairo_move_to (cr, x + 0.5, height / 2 + 0.5);
 		cairo_line_to (cr, x + 0.5, height + 0.5);
 		cairo_stroke (cr);
@@ -612,7 +613,7 @@ gantt_header_expose_event (GtkWidget      *widget,
 		cairo_save (cr);
 		cairo_rectangle (cr, x, 0, minor_width, height);
 		cairo_clip (cr);
-		gdk_cairo_set_source_color (cr, &widget->style->text[GTK_STATE_NORMAL]);
+		gdk_cairo_set_source_color (cr, &gtk_widget_get_style (widget)->text[GTK_STATE_NORMAL]);
 		cairo_move_to (cr, x + 3, height / 2 + 2);
 		pango_cairo_show_layout (cr, priv->layout);
 		cairo_restore (cr);

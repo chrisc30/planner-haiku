@@ -591,7 +591,7 @@ gantt_background_draw (GnomeCanvasItem *item,
 
 		pango_layout_get_pixel_size (priv->layout, &label_width, NULL);
 
-		gdk_cairo_set_source_color (cr, &GTK_WIDGET (item->canvas)->style->text[GTK_STATE_NORMAL]);
+		gdk_cairo_set_source_color (cr, &gtk_widget_get_style (GTK_WIDGET (item->canvas))->text[GTK_STATE_NORMAL]);
 		cairo_move_to (cr, cx1 - label_width - 5 - x, 5 - y);
 		pango_cairo_show_layout (cr, priv->layout);
 	}

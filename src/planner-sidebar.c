@@ -363,7 +363,7 @@ sidebar_modify_bg (PlannerSidebar *bar)
 	ButtonEntry *entry;
 	GtkWidget   *button;
 
-	style = GTK_WIDGET (bar)->style;
+	style = gtk_widget_get_style (GTK_WIDGET (bar));
 
 	normal_color = style->dark[GTK_STATE_NORMAL];
 	sidebar_darken_color (&normal_color, 4);

@@ -1746,7 +1746,7 @@ gantt_row_draw (GnomeCanvasItem *item,
 			 add priv->height / 2 to get to the center of the row
 			 subtract priv->text_height / 2 to get to the top of the text */
 
-		gdk_cairo_set_source_color (cr, &GTK_WIDGET (item->canvas)->style->text[GTK_STATE_NORMAL]);
+		gdk_cairo_set_source_color (cr, &gtk_widget_get_style (GTK_WIDGET (item->canvas))->text[GTK_STATE_NORMAL]);
 		cairo_move_to (cr,
 			       cx2 + TEXT_PADDING,
 			       cy1 - (gint)(priv->bar_top + 0.5) + (priv->height - priv->text_height) / 2);
@@ -1765,7 +1765,7 @@ gantt_row_draw (GnomeCanvasItem *item,
 			x1 += cx2 + TEXT_PADDING;
 			x2 += cx2 + TEXT_PADDING;
 
-			gdk_cairo_set_source_color (cr, &GTK_WIDGET (item->canvas)->style->text[GTK_STATE_NORMAL]);
+			gdk_cairo_set_source_color (cr, &gtk_widget_get_style (GTK_WIDGET (item->canvas))->text[GTK_STATE_NORMAL]);
 			cairo_move_to (cr, x1 + 0.5, cy2 + 2 + 0.5);
 			cairo_line_to (cr, x2 + 0.5, cy2 + 2 + 0.5);
 			cairo_stroke (cr);

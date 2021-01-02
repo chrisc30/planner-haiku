@@ -628,7 +628,7 @@ usage_chart_style_set (GtkWidget *widget, GtkStyle *prev_style)
 
 	context = gtk_widget_get_pango_context (canvas);
 	metrics = pango_context_get_metrics (context,
-					     canvas->style->font_desc, NULL);
+					     gtk_widget_get_style (canvas)->font_desc, NULL);
 	f = 0.2 * pango_font_metrics_get_approximate_char_width (metrics) /
 		PANGO_SCALE;
 	pango_font_metrics_unref(metrics);
@@ -653,7 +653,7 @@ usage_chart_realize (GtkWidget *widget)
 	}
 
 	/* Set the background to white. */
-	style = gtk_style_copy (canvas->style);
+	style = gtk_style_copy (gtk_widget_get_style (canvas));
 	colormap = gtk_widget_get_colormap (canvas);
 	gdk_color_parse ("white", &style->bg[GTK_STATE_NORMAL]);
 	gdk_colormap_alloc_color (colormap, &style->bg[GTK_STATE_NORMAL], FALSE, TRUE);

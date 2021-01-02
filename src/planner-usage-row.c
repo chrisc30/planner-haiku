@@ -955,7 +955,7 @@ usage_row_draw_resource_ival (mrptime          start,
 
 	/* Interval separator. */
 	if (!(chunk & ROW_START)) {
-		gdk_cairo_set_source_color (cr, &GTK_WIDGET (item->canvas)->style->white);
+		gdk_cairo_set_source_color (cr, &gtk_widget_get_style (GTK_WIDGET (item->canvas))->white);
 		cairo_move_to (cr, c_xstart + 0.5, rs_ystart + 0.5);
 		cairo_line_to (cr, c_xstart + 0.5, rr_yend + 0.5);
 		cairo_stroke (cr);
@@ -1240,7 +1240,7 @@ usage_row_draw_assignment (PlannerUsageRow *row,
 		gdk_cairo_set_source_rgba (cr, &rgba);
 		*/
 		/* Until then, use GtkStyle */
-		gdk_cairo_set_source_color (cr, &GTK_WIDGET (item->canvas)->style->text[GTK_STATE_NORMAL]);
+		gdk_cairo_set_source_color (cr, &gtk_widget_get_style (GTK_WIDGET (item->canvas))->text[GTK_STATE_NORMAL]);
 		/* FIXME: Center the text vertically? */
 		cairo_move_to (cr, cx2 + TEXT_PADDING, cy1);
 		pango_cairo_show_layout (cr, priv->layout);
