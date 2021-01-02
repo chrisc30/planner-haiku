@@ -2071,6 +2071,7 @@ gantt_row_drag_item_to_pointer (PlannerGanttRow *row, gboolean scroll)
 {
 	PlannerGanttChart *chart;
 	GnomeCanvas *canvas;
+	GtkAllocation allocation;
 	gint       width, height;
 	gint       x, y, item_cx, item_cy;
 	gint       cx, cy;
@@ -2091,12 +2092,13 @@ gantt_row_drag_item_to_pointer (PlannerGanttRow *row, gboolean scroll)
 	/* Get the current mouse position so that we can decide if the pointer
 	 * is inside the viewport.
 	 */
-	gdk_window_get_pointer (GTK_WIDGET(canvas)->window, &x, &y, NULL);
+	gdk_window_get_pointer (gtk_widget_get_window (GTK_WIDGET (canvas)), &x, &y, NULL);
 
 	gnome_canvas_get_scroll_offsets (canvas, &cx, &cy);
 
-	width = GTK_WIDGET(canvas)->allocation.width;
-	height = GTK_WIDGET(canvas)->allocation.height;
+	gtk_widget_get_allocation (GTK_WIDGET (canvas), &allocation);
+	width = allocation.width;
+	height = allocation.height;
 
 	if(!scroll)
 	{
@@ -2558,7 +2560,7 @@ gantt_row_event (GnomeCanvasItem *item, GdkEvent *event)
 		 */
 		if (!(priv->state & STATE_DRAG_ANY) &&
 		    !(event->crossing.state & GDK_BUTTON1_MASK)) {
-			gdk_window_set_cursor (canvas_widget->window, NULL);
+			gdk_window_set_cursor (gtk_widget_get_window (canvas_widget), NULL);
 		}
 
 		g_object_set (row,
@@ -2583,14 +2585,14 @@ gantt_row_event (GnomeCanvasItem *item, GdkEvent *event)
 			    ( (drag_spot == DRAG_DURATION_SPOT) || (drag_spot == DRAG_COMPLETE_SPOT) ) ) {
 				if(drag_spot == DRAG_DURATION_SPOT) {
 					cursor = gdk_cursor_new (GDK_RIGHT_SIDE);
-					gdk_window_set_cursor (canvas_widget->window, cursor);
+					gdk_window_set_cursor (gtk_widget_get_window (canvas_widget), cursor);
 					if (cursor) {
 						gdk_cursor_unref (cursor);
 					}
 				}
 				else { /* DRAG_COMPLETE_SPOT */
 					cursor = gdk_cursor_new (GDK_HAND2);
-					gdk_window_set_cursor (canvas_widget->window, cursor);
+					gdk_window_set_cursor (gtk_widget_get_window (canvas_widget), cursor);
 					if (cursor) {
 						gdk_cursor_unref (cursor);
 					}
@@ -2610,7 +2612,7 @@ gantt_row_event (GnomeCanvasItem *item, GdkEvent *event)
 				} else {
 					cursor = NULL;
 				}
-				gdk_window_set_cursor (canvas_widget->window, cursor);
+				gdk_window_set_cursor (gtk_widget_get_window (canvas_widget), cursor);
 				if (cursor) {
 					gdk_cursor_unref (cursor);
 				}
@@ -2778,7 +2780,7 @@ gantt_row_event (GnomeCanvasItem *item, GdkEvent *event)
 		}
 
 		/* We're done, reset the cursor and state, ungrab pointer. */
-		gdk_window_set_cursor (canvas_widget->window, NULL);
+		gdk_window_set_cursor (gtk_widget_get_window (canvas_widget), NULL);
 
 		gnome_canvas_item_ungrab (item, event->button.time);
 
@@ -2872,11 +2874,11 @@ eel_gtk_adjustment_set_value (GtkAdjustment *adjustment,
 
 	g_return_if_fail (GTK_IS_ADJUSTMENT (adjustment));
 
-	upper_page_start = MAX (adjustment->upper - adjustment->page_size,
-				adjustment->lower);
-	clamped_value = CLAMP (value, adjustment->lower, upper_page_start);
-	if (clamped_value != adjustment->value) {
-		adjustment->value = clamped_value;
+	upper_page_start = MAX (gtk_adjustment_get_upper (adjustment) - gtk_adjustment_get_page_size (adjustment),
+				gtk_adjustment_get_lower (adjustment));
+	clamped_value = CLAMP (value, gtk_adjustment_get_lower (adjustment), upper_page_start);
+	if (clamped_value != gtk_adjustment_get_value (adjustment)) {
+		gtk_adjustment_set_value (adjustment, clamped_value);
 		gtk_adjustment_value_changed (adjustment);
 	}
 }
@@ -2896,14 +2898,14 @@ gantt_row_canvas_scroll (GtkWidget *widget,
 	 * actually scrolling. We may not have in a case where the resulting
 	 * value got pinned to the adjustment min or max.
 	 */
-	old_h_value = hadj->value;
-	old_v_value = vadj->value;
+	old_h_value = gtk_adjustment_get_value (hadj);
+	old_v_value = gtk_adjustment_get_value (vadj);
 
-	eel_gtk_adjustment_set_value (hadj, hadj->value + delta_x);
-	eel_gtk_adjustment_set_value (vadj, vadj->value + delta_y);
+	eel_gtk_adjustment_set_value (hadj, old_h_value + delta_x);
+	eel_gtk_adjustment_set_value (vadj, old_v_value + delta_y);
 
 	/* return TRUE if we did scroll */
-	return hadj->value != old_h_value || vadj->value != old_v_value;
+	return gtk_adjustment_get_value (hadj) != old_h_value || gtk_adjustment_get_value (vadj) != old_v_value;
 }
 
 static gint

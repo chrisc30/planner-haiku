@@ -155,8 +155,8 @@ task_date_widget_combo_changed_cb (GtkComboBox           *combo,
 	 * has been used, since focus is transferred to the combo when it's
 	 * popped up.
 	 */
-	if (GTK_WIDGET (widget)->window) {
-		grab_on_window (GTK_WIDGET (widget)->window, gtk_get_current_event_time ());
+	if (gtk_widget_get_window (GTK_WIDGET (widget))) {
+		grab_on_window (gtk_widget_get_window (GTK_WIDGET (widget)), gtk_get_current_event_time ());
 	}
 }
 

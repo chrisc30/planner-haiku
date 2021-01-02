@@ -505,6 +505,6 @@ mcrd_constraint_activated_cb (GtkComboBox             *combo,
 	 * optionmenu is activated, since focus is transferred to the optionmenu
 	 * when it's popped up.
 	 */
-	mcrd_grab_on_window (PLANNER_CELL_RENDERER_POPUP (cell)->popup_window->window,
+	mcrd_grab_on_window (gtk_widget_get_window (PLANNER_CELL_RENDERER_POPUP (cell)->popup_window),
 			     gtk_get_current_event_time ());
 }

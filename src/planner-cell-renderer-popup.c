@@ -237,7 +237,7 @@ mcrp_show_popup (PlannerCellRendererPopup *cell,
 	gtk_window_move (GTK_WINDOW (cell->popup_window), -500, -500);
 	gtk_widget_show (cell->popup_window);
 
-	alloc = cell->popup_window->allocation;
+	gtk_widget_get_allocation (cell->popup_window, &alloc);
 
 	x = x2;
 	y = y2;
@@ -280,7 +280,7 @@ mcrp_show_popup (PlannerCellRendererPopup *cell,
 
 	gtk_widget_grab_focus (cell->focus_window);
 
-	mcrp_grab_on_window (cell->popup_window->window,
+	mcrp_grab_on_window (gtk_widget_get_window (cell->popup_window),
 			     gtk_get_current_event_time ());
 }
 
@@ -327,16 +327,16 @@ mcrp_arrow_clicked (GtkCellEditable     *entry,
 	 * events generated when the window is mapped, such as enter
 	 * notify events on subwidgets. If the grab fails, bail out.
 	 */
-	if (!mcrp_grab_on_window (GTK_WIDGET (entry)->window,
+	if (!mcrp_grab_on_window (gtk_widget_get_window (GTK_WIDGET (entry)),
 				  gtk_get_current_event_time ())) {
 		return;
 	}
 
 	gtk_editable_select_region (GTK_EDITABLE (PLANNER_POPUP_ENTRY (entry)->entry), 0, 0);
 
-	gdk_window_get_origin (GTK_WIDGET (entry)->window, &x, &y);
+	gdk_window_get_origin (gtk_widget_get_window (GTK_WIDGET (entry)), &x, &y);
 
-	alloc = GTK_WIDGET (entry)->allocation;
+	gtk_widget_get_allocation (GTK_WIDGET (entry), &alloc);
 
 	g_signal_emit (cell, signals[SHOW_POPUP], 0,
 		       path,
@@ -471,7 +471,7 @@ mcrp_button_press_event (GtkWidget           *widget,
 			 GdkEventButton      *event,
 			 PlannerCellRendererPopup *popup)
 {
-	GtkAllocation alloc;
+	GtkAllocation alloc, widget_alloc;
 	gdouble       x, y;
 	gint          xoffset, yoffset;
 	gint          x1, y1;
@@ -488,14 +488,15 @@ mcrp_button_press_event (GtkWidget           *widget,
 	x = event->x_root;
 	y = event->y_root;
 
-	gdk_window_get_root_origin (widget->window,
+	gdk_window_get_root_origin (gtk_widget_get_window (widget),
 				    &xoffset,
 				    &yoffset);
 
-	xoffset += widget->allocation.x;
-	yoffset += widget->allocation.y;
+	gtk_widget_get_allocation (widget, &widget_alloc);
+	xoffset += widget_alloc.x;
+	yoffset += widget_alloc.y;
 
-	alloc = popup->popup_window->allocation;
+	gtk_widget_get_allocation (popup->popup_window, &alloc);
 	x1 = alloc.x + xoffset;
 	y1 = alloc.y + yoffset;
 	x2 = x1 + alloc.width;

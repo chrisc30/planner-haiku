@@ -1209,13 +1209,14 @@ window_drag_data_received_cb (GtkWidget        *widget,
 	gchar             **uris;
 	gint                i;
 
-	if (data->length < 0 || data->format != 8) {
-		g_message ("Don't know how to handle format %d", data->format);
+	if (gtk_selection_data_get_length (data) < 0 || gtk_selection_data_get_format (data) != 8) {
+		g_message ("Don't know how to handle format %d",
+			   gtk_selection_data_get_format (data));
 		gtk_drag_finish (context, FALSE, FALSE, time);
 		return;
 	}
 
-	uris = g_uri_list_extract_uris (data->data);
+	uris = g_uri_list_extract_uris (gtk_selection_data_get_data (data));
 
 	i = 0;
 	while (uris[i]) {
@@ -1943,7 +1944,7 @@ window_save_state (PlannerWindow *window)
 	GdkWindowState     state;
 	gboolean           maximized;
 
-	state = gdk_window_get_state (GTK_WIDGET (window)->window);
+	state = gdk_window_get_state (gtk_widget_get_window (GTK_WIDGET (window)));
 	if (state & GDK_WINDOW_STATE_MAXIMIZED) {
 		maximized = TRUE;
 	} else {

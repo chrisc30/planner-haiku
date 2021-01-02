@@ -439,13 +439,15 @@ static mrptime
 usage_chart_get_center (PlannerUsageChart * chart)
 {
 	PlannerUsageChartPriv *priv;
-	gint                    x1, width, x;
+	gint                   x1, width, x;
+	GtkAllocation          allocation;
 
 	priv = chart->priv;
 
 	gnome_canvas_get_scroll_offsets (priv->canvas, &x1, NULL);
 
-	width = GTK_WIDGET (priv->canvas)->allocation.width;
+	gtk_widget_get_allocation (GTK_WIDGET (priv->canvas), &allocation);
+	width = allocation.width;
 
 	x = x1 + width / 2 - PADDING;
 	x += floor (priv->project_start * SCALE (priv->zoom) + 0.5);
@@ -457,13 +459,15 @@ static void
 usage_chart_set_center (PlannerUsageChart *chart, mrptime t)
 {
 	PlannerUsageChartPriv *priv;
-	gint                    x1, width, x;
+	gint                   x1, width, x;
+	GtkAllocation          allocation;
 
 	priv = chart->priv;
 
 	x = floor (t * SCALE (priv->zoom) + 0.5);
 
-	width = GTK_WIDGET (priv->canvas)->allocation.width;
+	gtk_widget_get_allocation (GTK_WIDGET (priv->canvas), &allocation);
+	width = allocation.width;
 
 	x1 = x - width / 2 + PADDING;
 	x1 -= floor (priv->project_start * SCALE (priv->zoom) + 0.5);
@@ -535,6 +539,7 @@ planner_usage_chart_zoom_to_fit (PlannerUsageChart *chart)
 	gdouble                 t;
 	gdouble                 zoom;
 	gdouble                 alloc;
+	GtkAllocation           allocation;
 
 	g_return_if_fail (PLANNER_IS_USAGE_CHART (chart));
 
@@ -543,7 +548,8 @@ planner_usage_chart_zoom_to_fit (PlannerUsageChart *chart)
 		return;
 	}
 
-	alloc = GTK_WIDGET (chart)->allocation.width - PADDING * 2;
+	gtk_widget_get_allocation (GTK_WIDGET (chart), &allocation);
+	alloc = allocation.width - PADDING * 2;
 
 	zoom = planner_scale_clamp_zoom (ZOOM (alloc / t));
 	usage_chart_set_zoom (chart, zoom);
@@ -817,7 +823,7 @@ usage_chart_reflow_idle (PlannerUsageChart *chart)
 		height = priv->height;
 	}
 
-	allocation = GTK_WIDGET (priv->canvas)->allocation;
+	gtk_widget_get_allocation (GTK_WIDGET (priv->canvas), &allocation);
 
 	t1 = priv->project_start;
 	t2 = priv->last_time;

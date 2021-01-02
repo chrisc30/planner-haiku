@@ -388,26 +388,29 @@ gantt_header_map (GtkWidget *widget)
 	gtk_widget_set_mapped (widget, TRUE);
 
 	gdk_window_show (header->priv->bin_window);
-	gdk_window_show (widget->window);
+	gdk_window_show (gtk_widget_get_window (widget));
 }
 
 static void
 gantt_header_realize (GtkWidget *widget)
 {
 	PlannerGanttHeader *header;
+	GtkAllocation       allocation;
 	GdkWindowAttr       attributes;
 	gint                attributes_mask;
+	GdkWindow          *window;
 
 	header = PLANNER_GANTT_HEADER (widget);
 
 	gtk_widget_set_realized (widget, TRUE);
+	gtk_widget_get_allocation (widget, &allocation);
 
 	/* Create the main, clipping window. */
 	attributes.window_type = GDK_WINDOW_CHILD;
-	attributes.x = widget->allocation.x;
-	attributes.y = widget->allocation.y;
-	attributes.width = widget->allocation.width;
-	attributes.height = widget->allocation.height;
+	attributes.x = allocation.x;
+	attributes.y = allocation.y;
+	attributes.width = allocation.width;
+	attributes.height = allocation.height;
 	attributes.wclass = GDK_INPUT_OUTPUT;
 	attributes.visual = gtk_widget_get_visual (widget);
 	attributes.colormap = gtk_widget_get_colormap (widget);
@@ -415,15 +418,17 @@ gantt_header_realize (GtkWidget *widget)
 
 	attributes_mask = GDK_WA_X | GDK_WA_Y | GDK_WA_VISUAL | GDK_WA_COLORMAP;
 
-	widget->window = gdk_window_new (gtk_widget_get_parent_window (widget),
-					 &attributes, attributes_mask);
-	gdk_window_set_user_data (widget->window, widget);
+	window = gdk_window_new (gtk_widget_get_parent_window (widget),
+				 &attributes, attributes_mask);
+	gtk_widget_set_window (widget, window);
+	gdk_window_set_user_data (window, widget);
 
 	/* Bin window. */
 	attributes.x = 0;
 	attributes.y = header->priv->height;
 	attributes.width = header->priv->width;
-	attributes.height = widget->allocation.height;
+	gtk_widget_get_allocation (widget, &allocation);
+	attributes.height = allocation.height;
 	attributes.event_mask = GDK_EXPOSURE_MASK |
 		GDK_SCROLL_MASK |
 		GDK_POINTER_MOTION_MASK |
@@ -433,13 +438,13 @@ gantt_header_realize (GtkWidget *widget)
 		GDK_BUTTON_RELEASE_MASK |
 		gtk_widget_get_events (widget);
 
-	header->priv->bin_window = gdk_window_new (widget->window,
+	header->priv->bin_window = gdk_window_new (gtk_widget_get_window (widget),
 						   &attributes,
 						   attributes_mask);
 	gdk_window_set_user_data (header->priv->bin_window, widget);
 
-	widget->style = gtk_style_attach (widget->style, widget->window);
-	gdk_window_set_background (widget->window,
+	widget->style = gtk_style_attach (gtk_widget_get_style (widget), gtk_widget_get_window (widget));
+	gdk_window_set_background (gtk_widget_get_window (widget),
 				   &widget->style->base[widget->state]);
 	gdk_window_set_background (header->priv->bin_window,
 				   &widget->style->base[widget->state]);
@@ -470,11 +475,11 @@ gantt_header_size_allocate (GtkWidget     *widget,
 	header = PLANNER_GANTT_HEADER (widget);
 
 	if (gtk_widget_get_realized (widget)) {
-		gdk_window_move_resize (widget->window,
+		gdk_window_move_resize (gtk_widget_get_window (widget),
 					allocation->x, allocation->y,
 					allocation->width, allocation->height);
 		gdk_window_move_resize (header->priv->bin_window,
-					- (gint) header->priv->hadjustment->value,
+					- (gint) gtk_adjustment_get_value (header->priv->hadjustment),
 					0,
 					MAX (header->priv->width, allocation->width),
 					allocation->height);
@@ -703,7 +708,7 @@ gantt_header_adjustment_changed (GtkAdjustment *adjustment,
 {
 	if (gtk_widget_get_realized (GTK_WIDGET (header))) {
 		gdk_window_move (header->priv->bin_window,
-				 -header->priv->hadjustment->value,
+				 - gtk_adjustment_get_value (header->priv->hadjustment),
 				 0);
 	}
 }

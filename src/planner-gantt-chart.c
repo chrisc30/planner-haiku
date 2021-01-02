@@ -972,7 +972,7 @@ gantt_chart_reflow_idle (PlannerGanttChart *chart)
 		height = priv->height;
 	}
 
-	allocation = GTK_WIDGET (priv->canvas)->allocation;
+	gtk_widget_get_allocation (GTK_WIDGET (priv->canvas), &allocation);
 
 	t1 = priv->project_start;
 	t2 = priv->last_time;
@@ -1748,12 +1748,14 @@ static mrptime
 gantt_chart_get_center (PlannerGanttChart *chart)
 {
 	PlannerGanttChartPriv *priv;
+	GtkAllocation          allocation;
 	gint                   x1, width, x;
 
 	priv = chart->priv;
 
 	gnome_canvas_get_scroll_offsets (priv->canvas, &x1, NULL);
-	width = GTK_WIDGET (priv->canvas)->allocation.width;
+	gtk_widget_get_allocation (GTK_WIDGET (priv->canvas), &allocation);
+	width = allocation.width;
 
 	x = x1 + width / 2 - PADDING;
 
@@ -1767,12 +1769,14 @@ gantt_chart_set_center (PlannerGanttChart *chart, mrptime t)
 {
 	PlannerGanttChartPriv *priv;
 	gint                   x, x1, width;
+	GtkAllocation          allocation;
 
 	priv = chart->priv;
 
 	x = floor (t * SCALE (priv->zoom) + 0.5);
 
-	width = GTK_WIDGET (priv->canvas)->allocation.width;
+	gtk_widget_get_allocation (GTK_WIDGET (priv->canvas), &allocation);
+	width = allocation.width;
 
 	x1 = x - width / 2 + PADDING;
 
@@ -1837,6 +1841,7 @@ planner_gantt_chart_zoom_to_fit (PlannerGanttChart *chart)
 	gdouble                t;
 	gdouble                zoom;
 	gdouble                alloc;
+	GtkAllocation          allocation;
 
 	g_return_if_fail (PLANNER_IS_GANTT_CHART (chart));
 
@@ -1845,7 +1850,8 @@ planner_gantt_chart_zoom_to_fit (PlannerGanttChart *chart)
 		return;
 	}
 
-	alloc = GTK_WIDGET (chart)->allocation.width - PADDING * 2;
+	gtk_widget_get_allocation (GTK_WIDGET (chart), &allocation);
+	alloc = allocation.width - PADDING * 2;
 
 	zoom = planner_scale_clamp_zoom (ZOOM (alloc / t));
 	gantt_chart_set_zoom (chart, zoom);

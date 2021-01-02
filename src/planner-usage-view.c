@@ -403,12 +403,13 @@ usage_view_tree_view_scroll_event_cb (GtkWidget      *widget,
         }
         adj = gtk_tree_view_get_vadjustment (tv);
         if (event->direction == GDK_SCROLL_UP) {
-                new_value = adj->value - adj->page_increment / 2;
+                new_value = gtk_adjustment_get_value (adj) - gtk_adjustment_get_page_increment (adj) / 2;
         } else {
-                new_value = adj->value + adj->page_increment / 2;
+                new_value = gtk_adjustment_get_value (adj) + gtk_adjustment_get_page_increment (adj) / 2;
         }
-        new_value =
-                CLAMP (new_value, adj->lower, adj->upper - adj->page_size);
+        new_value = CLAMP (new_value,
+			   gtk_adjustment_get_lower (adj),
+			   gtk_adjustment_get_upper (adj) - gtk_adjustment_get_page_size (adj));
         gtk_adjustment_set_value (adj, new_value);
         return TRUE;
 }

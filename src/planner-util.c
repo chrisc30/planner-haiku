@@ -90,7 +90,7 @@ planner_util_menu_position_on_current_cell (GtkMenu  *menu,
 	pos_y = rect.y;
 
 	/* Note: this is not perfect, but good enough for now. */
-	gdk_window_get_root_origin (GTK_WIDGET (tree)->window, &pos_x, &pos_y);
+	gdk_window_get_root_origin (gtk_widget_get_window (GTK_WIDGET (tree)), &pos_x, &pos_y);
 	rect.x += pos_x;
 	rect.y += pos_y;
 
