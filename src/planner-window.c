@@ -1309,18 +1309,25 @@ static gboolean
 window_confirm_exit_run (PlannerWindow *window)
 {
 	PlannerWindowPriv *priv;
-	gchar            *time_str;
 	GtkWidget        *dialog;
 	GtkWidget        *quit_button, *cancel_button, *save_button;
 	gint              ret;
 	gint              minutes;
 	gint              hours;
 	gchar            *name;
-	gchar            *tmp;
 	const gchar      *uri;
 	gboolean          is_sql = FALSE;
 
 	priv = window->priv;
+
+	name = window_get_name (window);
+	dialog = gtk_message_dialog_new (GTK_WINDOW (window),
+					 GTK_DIALOG_MODAL |
+					 GTK_DIALOG_DESTROY_WITH_PARENT,
+					 GTK_MESSAGE_WARNING,
+					 GTK_BUTTONS_NONE,
+					 _("Save changes to document '%s' before closing?"), name);
+	g_free (name);
 
 	minutes = (gint) (g_timer_elapsed (priv->last_saved, NULL) / 60);
 
@@ -1329,52 +1336,26 @@ window_confirm_exit_run (PlannerWindow *window)
 	minutes -= 60 * hours;
 
 	if (hours == 0 && minutes == 1) {
-		time_str = g_strdup (_("If you don't save, changes made "
-				       "the last minute will be discarded."));
+		gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog),
+			_("If you don't save, changes made the last minute will be discarded."));
 	}
 	else if (hours == 0) {
-		time_str =
-			g_strdup_printf (ngettext(
-					   "If you don't save, changes made "
-					   "the last %d minute will be "
-					   "discarded.",
-					   "If you don't save, changes made "
-					   "the last %d minutes will be "
-					   "discarded.", minutes), minutes);
+		gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog),
+			ngettext("If you don't save, changes made the last %d minute will be discarded.",
+				 "If you don't save, changes made the last %d minutes will be discarded.",
+				 minutes),
+			minutes);
 	}
 	else if (hours == 1) {
-		time_str = g_strdup (_("If you don't save, changes made "
-				       "the last hour will be "
-				       "discarded."));
+		gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog),
+			_("If you don't save, changes made the last hour will be discarded."));
 	} else {
-		time_str =
-			g_strdup_printf (ngettext("If you don't save, changes made "
-					   "the last %d hour will be "
-					   "discarded.",
-					   "If you don't save, changes made "
-					   "the last %d hours will be "
-					   "discarded.", hours), hours);
+		gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog),
+			ngettext("If you don't save, changes made the last %d hour will be discarded.",
+				 "If you don't save, changes made the last %d hours will be discarded.",
+				 hours),
+			hours);
 	}
-
-	name = window_get_name (window);
-
-	tmp = g_strdup_printf (_("Save changes to document '%s' before closing?"), name);
-
-	dialog = gtk_message_dialog_new (GTK_WINDOW (window),
-					 GTK_DIALOG_MODAL |
-					 GTK_DIALOG_DESTROY_WITH_PARENT,
-					 GTK_MESSAGE_WARNING,
-					 GTK_BUTTONS_NONE,
-					 "<b>%s</b>\n%s", tmp, time_str);
-	g_free (name);
-	g_free (time_str);
-	g_free (tmp);
-
-	g_object_set (GTK_MESSAGE_DIALOG (dialog)->label,
-		      "use-markup", TRUE,
-		      "wrap", FALSE,
-		      "selectable", FALSE,
-		      NULL);
 
 	uri = mrp_project_get_uri (priv->project);
 	if (uri && strncmp (uri, "sql://", 6) == 0) {
