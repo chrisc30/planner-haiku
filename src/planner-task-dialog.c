@@ -32,7 +32,6 @@
 #include <libplanner/mrp-project.h>
 #include <libplanner/mrp-private.h>
 #include "libplanner/mrp-paths.h"
-#include "planner-cell-renderer-list.h"
 #include "planner-assignment-model.h"
 #include "planner-predecessor-model.h"
 #include "planner-task-cmd.h"
@@ -2653,7 +2652,7 @@ task_dialog_setup_predecessor_list (DialogData *data)
 				     GTK_SELECTION_SINGLE);
 
 	/* Name */
-	cell = planner_cell_renderer_list_new ();
+	cell = gtk_cell_renderer_text_new ();
 
 	g_object_set (cell, "editable", FALSE, NULL);
 
