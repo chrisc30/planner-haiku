@@ -8,7 +8,6 @@ libplanner_app_srcs = [
   'planner-calendar-selector.c',
   'planner-canvas-line.c',
   'planner-cell-renderer-date.c',
-  'planner-cell-renderer-list.c',
   'planner-cell-renderer-popup.c',
   'planner-cmd-manager.c',
   'planner-column-dialog.c',
