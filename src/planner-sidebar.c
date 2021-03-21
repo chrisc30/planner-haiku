@@ -48,7 +48,6 @@ enum {
 static void     sidebar_class_init           (PlannerSidebarClass *klass);
 static void     sidebar_init                 (PlannerSidebar      *bar);
 static void     sidebar_finalize             (GObject        *object);
-static void     sidebar_destroy              (GtkObject      *object);
 static void     sidebar_event_box_realize_cb (GtkWidget      *widget,
 					      PlannerSidebar      *bar);
 static void     sidebar_style_set            (GtkWidget      *widget,
@@ -88,18 +87,14 @@ static void
 sidebar_class_init (PlannerSidebarClass *class)
 {
 	GObjectClass   *o_class;
-	GtkObjectClass *object_class;
 	GtkWidgetClass *widget_class;
 
 	parent_class = g_type_class_peek_parent (class);
 
 	o_class = (GObjectClass *) class;
-	object_class = (GtkObjectClass *) class;
 	widget_class = (GtkWidgetClass *) class;
 
 	o_class->finalize = sidebar_finalize;
-
-	object_class->destroy = sidebar_destroy;
 
 	widget_class->style_set = sidebar_style_set;
 
@@ -149,14 +144,6 @@ sidebar_finalize (GObject *object)
 
 	if (G_OBJECT_CLASS (parent_class)->finalize) {
 		(* G_OBJECT_CLASS (parent_class)->finalize) (object);
-	}
-}
-
-static void
-sidebar_destroy (GtkObject *object)
-{
-	if (GTK_OBJECT_CLASS (parent_class)->destroy) {
-		(* GTK_OBJECT_CLASS (parent_class)->destroy) (object);
 	}
 }
 
