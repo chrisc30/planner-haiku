@@ -101,12 +101,6 @@ struct _GnomeCanvasLine {
 	gdouble *first_coords;	/* Array of points describing polygon for the first arrowhead */
 	gdouble *last_coords;	/* Array of points describing polygon for the last arrowhead */
 
-	GdkGC *gc;		/* GC for drawing line */
-
-        ArtSVP *fill_svp;		/* The SVP for the outline shape */ /*AA*/
-	ArtSVP *first_svp;		/* The SVP for the first arrow */ /*AA*/
-	ArtSVP *last_svp;		/* The SVP for the last arrow */ /*AA*/
-
 	gdouble width;		/* Width of the line */
 
 	gdouble shape_a;		/* Distance from tip of arrowhead to center */
