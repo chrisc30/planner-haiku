@@ -26,12 +26,11 @@
 
 static void   mcl_init	     (PlannerCanvasLine       *mcl);
 static void   mcl_class_init (PlannerCanvasLineClass  *klass);
-static double mcl_point      (GnomeCanvasItem    *item,
-			      double              x,
-			      double              y,
-			      int                 cx,
-			      int                 cy,
-			      GnomeCanvasItem   **actual_item);
+static GnomeCanvasItem * mcl_point (GnomeCanvasItem    *item,
+				    double              x,
+				    double              y,
+				    int                 cx,
+				    int                 cy);
 
 
 GType
@@ -75,15 +74,14 @@ mcl_init (PlannerCanvasLine *item)
 {
 }
 
-static double
+static GnomeCanvasItem *
 mcl_point (GnomeCanvasItem  *item,
 	   double            x,
 	   double            y,
 	   int               cx,
-	   int               cy,
-	   GnomeCanvasItem **actual_item)
+	   int               cy)
 {
-	*actual_item = item;
-
-	return 1000.0;
+	/* TODO: Test over the behaviour from gnomecanvas gtk3 port;
+	 * it was reporting distance of 1000.0 before */
+	return NULL;
 }

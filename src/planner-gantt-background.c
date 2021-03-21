@@ -67,19 +67,17 @@ static void     gantt_background_set_property     (GObject                *objec
 						   const GValue           *value,
 						   GParamSpec             *pspec);
 static void     gantt_background_update           (GnomeCanvasItem        *item,
-						   double                 *affine,
-						   ArtSVP                 *clip_path,
+						   const cairo_matrix_t   *i2c,
 						   gint                    flags);
-static double   gantt_background_point            (GnomeCanvasItem        *item,
+static GnomeCanvasItem * gantt_background_point   (GnomeCanvasItem        *item,
 						   double                  x,
 						   double                  y,
 						   gint                    cx,
-						   gint                    cy,
-						   GnomeCanvasItem       **actual_item);
+						   gint                    cy);
 static void     gantt_background_realize          (GnomeCanvasItem        *item);
 static void     gantt_background_unrealize        (GnomeCanvasItem        *item);
 static void     gantt_background_draw             (GnomeCanvasItem        *item,
-						   GdkDrawable            *drawable,
+						   cairo_t                *cr,
 						   gint                    x,
 						   gint                    y,
 						   gint                    width,
@@ -255,17 +253,16 @@ gantt_background_get_bounds (PlannerGanttBackground *background,
 	*py2 = G_MAXINT;
 }
 
-static double
+static GnomeCanvasItem *
 gantt_background_point (GnomeCanvasItem  *item,
 			double            x,
 			double            y,
 			gint              cx,
-			gint              cy,
-			GnomeCanvasItem **actual_item)
+			gint              cy)
 {
-	*actual_item = item;
-
-	return 1000;
+	/* TODO: Test over the behaviour from gnomecanvas gtk3 port;
+	 * it was reporting distance of 1000 before */
+	return NULL;
 }
 
 static void
@@ -334,10 +331,9 @@ gantt_background_set_property (GObject      *object,
 }
 
 static void
-gantt_background_update (GnomeCanvasItem *item,
-			 double          *affine,
-			 ArtSVP          *clip_path,
-			 int              flags)
+gantt_background_update (GnomeCanvasItem      *item,
+                         const cairo_matrix_t *i2c,
+                         int                   flags)
 {
 	PlannerGanttBackground *background;
 	double             x1, y1, x2, y2;
@@ -345,8 +341,7 @@ gantt_background_update (GnomeCanvasItem *item,
 	background = PLANNER_GANTT_BACKGROUND (item);
 
 	GNOME_CANVAS_ITEM_CLASS (parent_class)->update (item,
-							affine,
-							clip_path,
+							i2c,
 							flags);
 
 	gantt_background_get_bounds (background, &x1, &y1, &x2, &y2);
@@ -406,7 +401,7 @@ gantt_background_update_timeline (gpointer data)
 
 static void
 gantt_background_draw (GnomeCanvasItem *item,
-		       GdkDrawable     *drawable,
+		       cairo_t         *cr,
 		       int              x,
 		       int              y,
 		       int              width,
@@ -414,7 +409,6 @@ gantt_background_draw (GnomeCanvasItem *item,
 {
 	PlannerGanttBackground     *background;
 	PlannerGanttBackgroundPriv *priv;
-	cairo_t               *cr;
 	gint                   cx1, cx2;  /* Canvas pixel coordinates */
 	gint                   cy1, cy2;
 	gdouble                wx1, wx2;  /* World coordinates */
@@ -437,7 +431,7 @@ gantt_background_draw (GnomeCanvasItem *item,
 		return;
 	}
 
-	cr = gdk_cairo_create (drawable);
+	cairo_save (cr);
 	cairo_set_line_width (cr, 1.0);
 	cairo_set_line_cap (cr, CAIRO_LINE_CAP_SQUARE);
 
@@ -614,7 +608,7 @@ gantt_background_draw (GnomeCanvasItem *item,
 		cairo_stroke (cr);
 	}
 
-	cairo_destroy (cr);
+	cairo_restore (cr);
 }
 
 static void

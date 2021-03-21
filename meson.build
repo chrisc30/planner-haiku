@@ -41,14 +41,16 @@ libplanner_inc = include_directories('libplanner')
 
 glib_req_version = '2.50'
 glib_req = '>= @0@'.format(glib_req_version)
+gtk_req_version = '3.0'
+gtk_req = '>= @0@'.format(gtk_req_version)
 eds_req = '>= 3.6'
 
 glib_dep = dependency('glib-2.0', version: glib_req)
 gmodule_dep = dependency('gmodule-2.0')
 gobject_dep = dependency('gobject-2.0')
 gio_dep = dependency('gobject-2.0')
-gtk_dep = dependency('gtk+-2.0', version: '>= 2.24.0')
-gnomecanvas_dep = dependency('libgnomecanvas-2.0', version: '>=2.10.0')
+gtk_dep = dependency('gtk+-3.0', version: gtk_req)
+gail_dep = dependency('gail-3.0', version: gtk_req)
 libxml_dep = dependency('libxml-2.0', version: '>= 2.6.27')
 xslt_dep = dependency('libxslt', version: '>= 1.1.23')
 exslt_dep = dependency('libexslt')
@@ -58,7 +60,7 @@ gda_dep = dependency('libgda-5.0', version: '>= 1.0', required: get_option('data
 libeds_dep = dependency('libebook-1.2', version: eds_req, required: get_option('eds'))
 
 libplanner_deps = [glib_dep, gmodule_dep, gobject_dep, libxml_dep, m_dep]
-planner_deps = [glib_dep, gobject_dep, gmodule_dep, gio_dep, gtk_dep, gnomecanvas_dep]
+planner_deps = [glib_dep, gobject_dep, gmodule_dep, gio_dep, gtk_dep]
 
 glib_version_arr = glib_req_version.split('.')
 glib_major_version = glib_version_arr[0]

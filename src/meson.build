@@ -1,3 +1,6 @@
+src_inc = include_directories('.')
+subdir('libgnomecanvas')
+
 libplanner_app_srcs = [
   'eel-canvas-rect.c',
   'dummy-canvas-item.c',
@@ -73,17 +76,17 @@ planner_marshal_srcs = gnome.genmarshal('planner-marshal',
   sources: 'planner-marshal.list',
   prefix: 'planner_marshal',
 )
-planner_inc = include_directories('.')
 
 libplanner_app_library = static_library('libplannerapp',
   [libplanner_app_srcs, gantt_task_srcs, resource_srcs, usage_srcs, planner_marshal_srcs, resources],
   dependencies: [planner_deps, m_dep],
-  include_directories: [toplevel_inc, planner_inc],
+  include_directories: [toplevel_inc, src_inc],
+  link_with: gnomecanvas_lib,
   install: false,
 )
 libplanner_app_dep = declare_dependency(
   link_with: libplanner_app_library,
-  include_directories: planner_inc,
+  include_directories: src_inc,
   dependencies: [planner_deps, libplanner_dep],
 )
 planner_app = executable('planner',

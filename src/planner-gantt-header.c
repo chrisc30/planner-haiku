@@ -37,6 +37,8 @@ struct _PlannerGanttHeaderPriv {
 	GdkWindow          *bin_window;
 
 	GtkAdjustment      *hadjustment;
+	guint               hscroll_policy : 1;
+	guint               vscroll_policy : 1;
 
 	PangoLayout        *layout;
 
@@ -64,7 +66,12 @@ enum {
 	PROP_X1,
 	PROP_X2,
 	PROP_SCALE,
-	PROP_ZOOM
+	PROP_ZOOM,
+	/* Scrollable interface */
+	PROP_HADJUSTMENT,
+	PROP_VADJUSTMENT,
+	PROP_HSCROLL_POLICY,
+	PROP_VSCROLL_POLICY
 };
 
 enum {
@@ -88,15 +95,14 @@ static void     gantt_header_realize             (GtkWidget               *widge
 static void     gantt_header_unrealize           (GtkWidget               *widget);
 static void     gantt_header_size_allocate       (GtkWidget               *widget,
 						  GtkAllocation           *allocation);
-static gboolean gantt_header_expose_event        (GtkWidget               *widget,
-						  GdkEventExpose          *event);
+static gboolean gantt_header_draw                (GtkWidget               *widget,
+						  cairo_t                 *cr);
 static gboolean gantt_header_motion_notify_event (GtkWidget               *widget,
 						  GdkEventMotion          *event);
 static gboolean gantt_header_leave_notify_event  (GtkWidget	          *widget,
 						  GdkEventCrossing        *event);
-static void     gantt_header_set_adjustments     (PlannerGanttHeader      *header,
-						  GtkAdjustment           *hadj,
-						  GtkAdjustment           *vadj);
+static void     gantt_header_set_hadjustment     (PlannerGanttHeader      *header,
+						  GtkAdjustment           *hadj);
 static void     gantt_header_adjustment_changed  (GtkAdjustment           *adjustment,
 						  PlannerGanttHeader      *header);
 
@@ -124,11 +130,21 @@ planner_gantt_header_get_type (void)
 			(GInstanceInitFunc) gantt_header_init
 		};
 
+		static const GInterfaceInfo scrollable_info = {
+			(GInterfaceInitFunc) NULL,
+			NULL,
+			NULL
+		};
+
 		planner_gantt_header_type = g_type_register_static (
 			GTK_TYPE_WIDGET,
 			"PlannerGanttHeader",
 			&planner_gantt_header_info,
 			0);
+
+		g_type_add_interface_static (planner_gantt_header_type,
+					     GTK_TYPE_SCROLLABLE,
+					     &scrollable_info);
 	}
 
 	return planner_gantt_header_type;
@@ -155,22 +171,16 @@ gantt_header_class_init (PlannerGanttHeaderClass *class)
 	widget_class->realize = gantt_header_realize;
 	widget_class->unrealize = gantt_header_unrealize;
 	widget_class->size_allocate = gantt_header_size_allocate;
-	widget_class->expose_event = gantt_header_expose_event;
+	widget_class->draw = gantt_header_draw;
 	widget_class->leave_notify_event = gantt_header_leave_notify_event;
 
 	widget_class->motion_notify_event = gantt_header_motion_notify_event;
 
-	class->set_scroll_adjustments = gantt_header_set_adjustments;
-
-	widget_class->set_scroll_adjustments_signal =
-		g_signal_new ("set_scroll_adjustments",
-			      G_TYPE_FROM_CLASS (class),
-			      G_SIGNAL_RUN_LAST,
-			      G_STRUCT_OFFSET (PlannerGanttHeaderClass, set_scroll_adjustments),
-			      NULL, NULL,
-			      planner_marshal_VOID__OBJECT_OBJECT,
-			      G_TYPE_NONE, 2,
-			      GTK_TYPE_ADJUSTMENT, GTK_TYPE_ADJUSTMENT);
+	/* GtkScrollable interface properties */
+	g_object_class_override_property (o_class, PROP_HADJUSTMENT,    "hadjustment");
+	g_object_class_override_property (o_class, PROP_VADJUSTMENT,    "vadjustment");
+	g_object_class_override_property (o_class, PROP_HSCROLL_POLICY, "hscroll-policy");
+	g_object_class_override_property (o_class, PROP_VSCROLL_POLICY, "vscroll-policy");
 
 	/* Properties. */
 	g_object_class_install_property (
@@ -238,8 +248,6 @@ gantt_header_init (PlannerGanttHeader *header)
 
 	priv = g_new0 (PlannerGanttHeaderPriv, 1);
 	header->priv = priv;
-
-	gantt_header_set_adjustments (header, NULL, NULL);
 
 	priv->hscale = 1.0;
 	priv->x1 = 0;
@@ -318,6 +326,20 @@ gantt_header_set_property (GObject      *object,
 	case PROP_ZOOM:
 		gantt_header_set_zoom (header, g_value_get_double (value));
 		break;
+	case PROP_HADJUSTMENT:
+		gantt_header_set_hadjustment (header, g_value_get_object (value));
+		break;
+	case PROP_VADJUSTMENT:
+		/* TODO: g_assert_not_reached (); */
+		break;
+	case PROP_HSCROLL_POLICY:
+		priv->hscroll_policy = g_value_get_enum (value);
+		gtk_widget_queue_resize (GTK_WIDGET (header));
+		break;
+	case PROP_VSCROLL_POLICY:
+		priv->hscroll_policy = g_value_get_enum (value);
+		gtk_widget_queue_resize (GTK_WIDGET (header));
+		break;
 	default:
 		break;
 	}
@@ -355,7 +377,23 @@ gantt_header_get_property (GObject    *object,
 			   GValue     *value,
 			   GParamSpec *pspec)
 {
+	PlannerGanttHeader     *header;
+
+	header = PLANNER_GANTT_HEADER (object);
+
 	switch (prop_id) {
+	case PROP_HADJUSTMENT:
+		g_value_set_object (value, header->priv->hadjustment);
+		break;
+	case PROP_VADJUSTMENT:
+		/* TODO: g_assert_not_reached (); */
+		break;
+	case PROP_HSCROLL_POLICY:
+		g_value_set_enum (value, header->priv->hscroll_policy);
+		break;
+	case PROP_VSCROLL_POLICY:
+		g_value_set_enum (value, header->priv->vscroll_policy);
+		break;
 	default:
 		G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
 		break;
@@ -413,10 +451,9 @@ gantt_header_realize (GtkWidget *widget)
 	attributes.height = allocation.height;
 	attributes.wclass = GDK_INPUT_OUTPUT;
 	attributes.visual = gtk_widget_get_visual (widget);
-	attributes.colormap = gtk_widget_get_colormap (widget);
 	attributes.event_mask = GDK_VISIBILITY_NOTIFY_MASK;
 
-	attributes_mask = GDK_WA_X | GDK_WA_Y | GDK_WA_VISUAL | GDK_WA_COLORMAP;
+	attributes_mask = GDK_WA_X | GDK_WA_Y | GDK_WA_VISUAL;
 
 	window = gdk_window_new (gtk_widget_get_parent_window (widget),
 				 &attributes, attributes_mask);
@@ -429,7 +466,7 @@ gantt_header_realize (GtkWidget *widget)
 	attributes.width = header->priv->width;
 	gtk_widget_get_allocation (widget, &allocation);
 	attributes.height = allocation.height;
-	attributes.event_mask = GDK_EXPOSURE_MASK |
+	attributes.event_mask = GDK_EXPOSURE_MASK | /* TODO: Do we need exposure mask anymore? */
 		GDK_SCROLL_MASK |
 		GDK_POINTER_MOTION_MASK |
 		GDK_ENTER_NOTIFY_MASK |
@@ -490,15 +527,16 @@ gantt_header_size_allocate (GtkWidget     *widget,
 }
 
 static gboolean
-gantt_header_expose_event (GtkWidget      *widget,
-			   GdkEventExpose *event)
+gantt_header_draw (GtkWidget *widget,
+                   cairo_t   *cr)
 {
 	PlannerGanttHeader     *header;
 	PlannerGanttHeaderPriv *priv;
-	cairo_t                *cr;
+	GdkWindow              *bin_window;
+	GdkRectangle            clip;
 	gint                    height;
 	gdouble                 hscale;
-	gint                    x;
+	gint                    x, tr_x, tr_y;
 	mrptime                 t0;
 	mrptime                 t1;
 	mrptime                 t;
@@ -506,38 +544,45 @@ gantt_header_expose_event (GtkWidget      *widget,
 	gint                    minor_width;
 	gint                    major_width;
 
-	cr = gdk_cairo_create (event->window);
-	cairo_set_line_width (cr, 1.0);
-	cairo_set_line_cap (cr, CAIRO_LINE_CAP_SQUARE);
-
 	header = PLANNER_GANTT_HEADER (widget);
 	priv = header->priv;
 	hscale = priv->hscale;
 
-	t0 = floor ((priv->x1 + event->area.x) / hscale + 0.5);
-	t1 = floor ((priv->x1 + event->area.x + event->area.width) / hscale + 0.5);
+	bin_window = priv->bin_window;
+	if (!gtk_cairo_should_draw_window (cr, bin_window)) {
+		return FALSE;
+	}
+	gdk_window_get_position (bin_window, &tr_x, &tr_y);
+	cairo_translate (cr, tr_x, tr_y);
 
-	height = gdk_window_get_height (event->window);
+	gdk_cairo_get_clip_rectangle (cr, &clip);
+
+	cairo_set_line_width (cr, 1.0);
+	cairo_set_line_cap (cr, CAIRO_LINE_CAP_SQUARE);
+
+	t0 = floor ((priv->x1 + clip.x) / hscale + 0.5);
+	t1 = floor ((priv->x1 + clip.x + clip.width) / hscale + 0.5);
+
+	height = gdk_window_get_height (bin_window);
 
 	/* Draw background. We only draw over the exposed area, padding with +/-
 	 * 5 so we don't mess up the header with button edges all over.
 	 */
 	gtk_paint_box (gtk_widget_get_style (widget),
-		       event->window,
+		       cr,
 		       GTK_STATE_NORMAL,
 		       GTK_SHADOW_OUT,
-		       &event->area,
 		       widget,
 		       "button",
-		       event->area.x - 5,
+		       clip.x - 5,
 		       0,
-		       event->area.width + 10,
+		       clip.width + 10,
 		       height);
 
 	// Horizontal full width line between week number and date rows
 	gdk_cairo_set_source_color (cr, &gtk_widget_get_style (widget)->fg[GTK_STATE_INSENSITIVE]);
-	cairo_move_to (cr, event->area.x + 0.5, height / 2 + 0.5);
-	cairo_line_to (cr, event->area.x + event->area.width + 0.5, height / 2 + 0.5);
+	cairo_move_to (cr, clip.x + 0.5, height / 2 + 0.5);
+	cairo_line_to (cr, clip.x + clip.width + 0.5, height / 2 + 0.5);
 	cairo_stroke (cr);
 
 	/* Get the widths of major/minor ticks so that we know how wide to make
@@ -624,8 +669,6 @@ gantt_header_expose_event (GtkWidget      *widget,
 	}
 
  done:
-	cairo_destroy (cr);
-
 	return TRUE;
 }
 
@@ -678,31 +721,33 @@ gantt_header_leave_notify_event (GtkWidget	  *widget,
 
 /* Callbacks */
 static void
-gantt_header_set_adjustments (PlannerGanttHeader *header,
-			      GtkAdjustment      *hadj,
-			      GtkAdjustment      *vadj)
+gantt_header_set_hadjustment (PlannerGanttHeader *header,
+			      GtkAdjustment      *hadj)
 {
-	if (hadj == NULL) {
-		hadj = GTK_ADJUSTMENT (gtk_adjustment_new (0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
-	}
+	if (hadj && header->priv->hadjustment == hadj)
+		return;
 
-	if (header->priv->hadjustment && (header->priv->hadjustment != hadj)) {
+	if (hadj)
+		g_return_if_fail (GTK_IS_ADJUSTMENT (hadj));
+	else
+		hadj = GTK_ADJUSTMENT (gtk_adjustment_new (0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+
+	if (header->priv->hadjustment != NULL) {
+		g_signal_handlers_disconnect_matched (header->priv->hadjustment,
+						      G_SIGNAL_MATCH_DATA,
+						      0, 0, NULL, NULL,
+						      header);
 		g_object_unref (header->priv->hadjustment);
 	}
 
-	if (header->priv->hadjustment != hadj) {
-		header->priv->hadjustment = hadj;
-		g_object_ref_sink (header->priv->hadjustment);
+	g_signal_connect (hadj,
+			  "value-changed",
+			  G_CALLBACK (gantt_header_adjustment_changed),
+			  header);
+	header->priv->hadjustment = g_object_ref_sink (hadj);
+	/* TODO: Do we need to set the initial hadj values? */
 
-		g_signal_connect (hadj,
-				  "value_changed",
-				  G_CALLBACK (gantt_header_adjustment_changed),
-				  header);
-
-		gtk_widget_set_scroll_adjustments (GTK_WIDGET (header),
-						   hadj,
-						   NULL);
-	}
+	g_object_notify (G_OBJECT (header), "hadjustment");
 }
 
 static void

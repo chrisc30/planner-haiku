@@ -467,8 +467,7 @@ resource_view_get_widget (PlannerView *view)
 	PlannerResourceViewPriv *priv;
 	GtkWidget               *resource_table;
 	GtkWidget               *sw;
-	GtkWidget               *frame;
- 	GtkTreeModel            *model;
+	GtkTreeModel            *model;
 	MrpProject              *project;
 	GtkTreeSelection        *selection;
 
@@ -532,18 +531,15 @@ resource_view_get_widget (PlannerView *view)
 			  G_CALLBACK (resource_view_selection_changed_cb),
 			  view);
 
-	frame = gtk_frame_new (NULL);
-	gtk_frame_set_shadow_type (GTK_FRAME (frame), GTK_SHADOW_IN);
-
 	sw = gtk_scrolled_window_new (NULL, NULL);
 	gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (sw),
 					GTK_POLICY_AUTOMATIC,
 					GTK_POLICY_AUTOMATIC);
+	gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW (sw), GTK_SHADOW_IN);
 
 	gtk_container_add (GTK_CONTAINER (sw), resource_table);
-	gtk_container_add (GTK_CONTAINER (frame), sw);
 
-	return frame;
+	return sw;
 }
 
 static void

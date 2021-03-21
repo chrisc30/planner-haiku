@@ -147,7 +147,7 @@ struct _PlannerGanttRowPriv {
 
 static void     gantt_row_class_init                  (PlannerGanttRowClass  *class);
 static void     gantt_row_init                        (PlannerGanttRow       *row);
-static void     gantt_row_destroy                     (GtkObject             *object);
+static void     gantt_row_dispose                     (GObject               *object);
 static void     gantt_row_set_property                (GObject               *object,
 						       guint                  param_id,
 						       const GValue          *value,
@@ -157,21 +157,19 @@ static void     gantt_row_get_property                (GObject               *ob
 						       GValue                *value,
 						       GParamSpec            *pspec);
 static void     gantt_row_update                      (GnomeCanvasItem       *item,
-						       double                *affine,
-						       ArtSVP                *clip_path,
+						       const cairo_matrix_t  *i2c,
 						       int                    flags);
 static void     gantt_row_draw                        (GnomeCanvasItem       *item,
-						       GdkDrawable           *drawable,
+						       cairo_t               *cr,
 						       gint                   x,
 						       gint                   y,
 						       gint                   width,
 						       gint                   height);
-static double   gantt_row_point                       (GnomeCanvasItem       *item,
+static GnomeCanvasItem * gantt_row_point              (GnomeCanvasItem       *item,
 						       double                 x,
 						       double                 y,
 						       gint                   cx,
-						       gint                   cy,
-						       GnomeCanvasItem      **actual_item);
+						       gint                   cy);
 static void     gantt_row_bounds                      (GnomeCanvasItem       *item,
 						       double                *x1,
 						       double                *y1,
@@ -292,11 +290,9 @@ static void
 gantt_row_class_init (PlannerGanttRowClass *class)
 {
 	GObjectClass         *gobject_class;
-	GtkObjectClass       *object_class;
 	GnomeCanvasItemClass *item_class;
 
 	gobject_class = (GObjectClass *) class;
-	object_class = (GtkObjectClass *) class;
 	item_class = (GnomeCanvasItemClass *) class;
 
 	parent_class = g_type_class_peek_parent (class);
@@ -377,7 +373,7 @@ gantt_row_class_init (PlannerGanttRowClass *class)
 				   -1, G_MAXINT, -1,
 				   G_PARAM_WRITABLE));
 
-	object_class->destroy = gantt_row_destroy;
+	gobject_class->dispose = gantt_row_dispose;
 
 	item_class->update = gantt_row_update;
 	item_class->draw = gantt_row_draw;
@@ -414,7 +410,7 @@ gantt_row_init (PlannerGanttRow *row)
 }
 
 static void
-gantt_row_destroy (GtkObject *object)
+gantt_row_dispose (GObject *object)
 {
 	PlannerGanttRow     *row;
 	PlannerGanttRowPriv *priv;
@@ -436,8 +432,8 @@ gantt_row_destroy (GtkObject *object)
 		row->priv = NULL;
 	}
 
-	if (GTK_OBJECT_CLASS (parent_class)->destroy) {
-		(* GTK_OBJECT_CLASS (parent_class)->destroy) (object);
+	if (G_OBJECT_CLASS (parent_class)->dispose) {
+		G_OBJECT_CLASS (parent_class)->dispose (object);
 	}
 }
 
@@ -784,8 +780,7 @@ gantt_row_update_resources (PlannerGanttRow *row)
 
 static void
 gantt_row_update (GnomeCanvasItem *item,
-		  double          *affine,
-		  ArtSVP          *clip_path,
+		  const cairo_matrix_t  *i2c,
 		  gint             flags)
 {
 	PlannerGanttRow *row;
@@ -794,8 +789,7 @@ gantt_row_update (GnomeCanvasItem *item,
 	row = PLANNER_GANTT_ROW (item);
 
 	GNOME_CANVAS_ITEM_CLASS (parent_class)->update (item,
-							affine,
-							clip_path,
+							i2c,
 							flags);
 
 	gantt_row_ensure_layout (row);
@@ -1029,7 +1023,7 @@ static gboolean gantt_draw_tasktime(cairo_t *cr,
 
 static void
 gantt_row_draw (GnomeCanvasItem *item,
-		GdkDrawable     *drawable,
+		cairo_t         *cr,
 		gint             x,
 		gint             y,
 		gint             width,
@@ -1038,7 +1032,6 @@ gantt_row_draw (GnomeCanvasItem *item,
 	PlannerGanttRow     *row;
 	PlannerGanttRowPriv *priv;
 	PlannerGanttChart   *chart;
-	cairo_t             *cr;
 	gdouble              i2w_dx;
 	gdouble              i2w_dy;
 	gdouble              dx1, dy1, dx2, dy2, dshay1, dshay2;
@@ -1169,7 +1162,7 @@ gantt_row_draw (GnomeCanvasItem *item,
 		return;
 	}
 
-	cr = gdk_cairo_create (drawable);
+	cairo_save (cr);
 	cairo_set_line_width (cr, 1.0);
 	cairo_set_line_cap (cr, CAIRO_LINE_CAP_SQUARE);
 
@@ -1772,27 +1765,23 @@ gantt_row_draw (GnomeCanvasItem *item,
 		}
 	}
 
-	cairo_destroy (cr);
+	cairo_restore (cr);
 }
 
-static double
+static GnomeCanvasItem *
 gantt_row_point (GnomeCanvasItem  *item,
 		 double            x,
 		 double            y,
 		 gint              cx,
-		 gint              cy,
-		 GnomeCanvasItem **actual_item)
+		 gint              cy)
 {
 	PlannerGanttRow     *row;
 	PlannerGanttRowPriv *priv;
 	gint                 text_width;
 	gdouble              x1, y1, x2, y2;
-	gdouble              dx, dy;
 
 	row = PLANNER_GANTT_ROW (item);
 	priv = row->priv;
-
-	*actual_item = item;
 
 	text_width = priv->text_width;
 	if (text_width > 0) {
@@ -1805,29 +1794,11 @@ gantt_row_point (GnomeCanvasItem  *item,
 	y2 = y1 + priv->height;
 
 	if (x > x1 && x < x2 && y > y1 && y < y2) {
-		return 0.0;
+		return item;
 	}
 
 	/* Point is outside rectangle */
-	if (x < x1) {
-		dx = x1 - x;
-	}
-	else if (x > x2) {
-		dx = x - x2;
-	} else {
-		dx = 0.0;
-	}
-
-	if (y < y1) {
-		dy = y1 - y;
-	}
-	else if (y > y2) {
-		dy = y - y2;
-	} else {
-		dy = 0.0;
-	}
-
-	return sqrt (dx * dx + dy * dy);
+	return NULL;
 }
 
 static void
@@ -2492,7 +2463,7 @@ gantt_row_event (GnomeCanvasItem *item, GdkEvent *event)
 								   "arrow_shape_c", 3.0,
 								   "fill_color", "black",
 								   "width_pixels", (guint) 0,
-								   "join_style", GDK_JOIN_MITER,
+								   "join_style", CAIRO_LINE_JOIN_MITER,
 								   NULL);
 				gnome_canvas_item_hide (drag_item);
 
@@ -2542,7 +2513,8 @@ gantt_row_event (GnomeCanvasItem *item, GdkEvent *event)
 						GDK_BUTTON_PRESS_MASK |
 						GDK_BUTTON_RELEASE_MASK,
 						NULL,
-						event->button.time);
+						gdk_event_get_device (event),
+						gdk_event_get_time (event));
 
 			drag_wx1 = event->button.x;
 			drag_wy1 = event->button.y;
@@ -2683,9 +2655,9 @@ gantt_row_event (GnomeCanvasItem *item, GdkEvent *event)
 				      "work", work,
 				      NULL);
 			*/
-			gtk_object_destroy (GTK_OBJECT (drag_item));
+			g_object_run_dispose (G_OBJECT (drag_item));
 			drag_item = NULL;
-			gtk_object_destroy (GTK_OBJECT (scroll_region_extender));
+			g_object_run_dispose (G_OBJECT (scroll_region_extender));
 			scroll_region_extender = NULL;
 
 			planner_gantt_chart_status_updated (chart, NULL);
@@ -2711,7 +2683,7 @@ gantt_row_event (GnomeCanvasItem *item, GdkEvent *event)
 				priv->scroll_timeout_id = 0;
 			}
 
-			gtk_object_destroy (GTK_OBJECT (drag_item));
+			g_object_run_dispose (G_OBJECT (drag_item));
 			drag_item = NULL;
 
 			planner_gantt_chart_status_updated (chart, NULL);
@@ -2730,7 +2702,7 @@ gantt_row_event (GnomeCanvasItem *item, GdkEvent *event)
 				priv->scroll_timeout_id = 0;
 			}
 
-			gtk_object_destroy (GTK_OBJECT (drag_item));
+			g_object_run_dispose (G_OBJECT (drag_item));
 			drag_item = NULL;
 
 			target_item = gnome_canvas_get_item_at (item->canvas,

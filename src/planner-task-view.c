@@ -41,7 +41,7 @@
 
 struct _PlannerTaskViewPriv {
 	GtkWidget              *tree;
-	GtkWidget              *frame;
+	GtkWidget              *sw;
 	PlannerTablePrintSheet *print_sheet;
 	GtkUIManager           *ui_manager;
 	GtkActionGroup         *actions;
@@ -330,7 +330,6 @@ task_view_get_widget (PlannerView *view)
 {
 	PlannerTaskViewPriv *priv;
 	MrpProject          *project;
-	GtkWidget           *sw;
 	PlannerGanttModel   *model;
 
 	priv = PLANNER_TASK_VIEW (view)->priv;
@@ -343,16 +342,12 @@ task_view_get_widget (PlannerView *view)
 				  G_CALLBACK (task_view_project_loaded_cb),
 				  view);
 
-		sw = gtk_scrolled_window_new (NULL, NULL);
-		gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (sw),
+		priv->sw = gtk_scrolled_window_new (NULL, NULL);
+		gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (priv->sw),
 						GTK_POLICY_AUTOMATIC,
 						GTK_POLICY_AUTOMATIC);
-
-		priv->frame = gtk_frame_new (NULL);
-		gtk_frame_set_shadow_type (GTK_FRAME (priv->frame), GTK_SHADOW_IN);
-
-		gtk_container_add (GTK_CONTAINER (priv->frame), sw);
-
+		gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW (priv->sw),
+						     GTK_SHADOW_IN);
 		model = planner_gantt_model_new (project);
 
 		priv->tree = planner_task_tree_new (view->main_window,
@@ -384,7 +379,7 @@ task_view_get_widget (PlannerView *view)
 
 		task_view_load_columns (view);
 
-		gtk_container_add (GTK_CONTAINER (sw), priv->tree);
+		gtk_container_add (GTK_CONTAINER (priv->sw), priv->tree);
 
 		g_signal_connect (priv->tree,
 				  "columns-changed",
@@ -412,11 +407,10 @@ task_view_get_widget (PlannerView *view)
 				  view);
 
 		gtk_widget_show (priv->tree);
-		gtk_widget_show (sw);
-		gtk_widget_show (priv->frame);
+		gtk_widget_show (priv->sw);
 	}
 
-	return priv->frame;
+	return priv->sw;
 }
 
 static void

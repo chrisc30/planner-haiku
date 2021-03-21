@@ -81,6 +81,8 @@ struct _PlannerGanttChartPriv {
 
 	GtkAdjustment   *hadjustment;
 	GtkAdjustment   *vadjustment;
+	guint            hscroll_policy : 1;
+	guint            vscroll_policy : 1;
 
 	GtkTreeModel    *model;
 	TreeNode        *tree;
@@ -123,7 +125,12 @@ enum {
 	PROP_0,
 	PROP_HEADER_HEIGHT,
 	PROP_ROW_HEIGHT,
-	PROP_MODEL
+	PROP_MODEL,
+	/* Scrollable interface */
+	PROP_HADJUSTMENT,
+	PROP_VADJUSTMENT,
+	PROP_HSCROLL_POLICY,
+	PROP_VSCROLL_POLICY
 };
 
 enum {
@@ -143,7 +150,7 @@ static void        gantt_chart_get_property             (GObject            *obj
 							 guint               prop_id,
 							 GValue             *value,
 							 GParamSpec         *pspec);
-static void        gantt_chart_destroy                  (GtkObject          *object);
+static void        gantt_chart_destroy                  (GtkWidget          *widget);
 static void        gantt_chart_style_set                (GtkWidget          *widget,
 							 GtkStyle           *prev_style);
 static void        gantt_chart_realize                  (GtkWidget          *widget);
@@ -151,8 +158,9 @@ static void        gantt_chart_unrealize                (GtkWidget          *wid
 static void        gantt_chart_map                      (GtkWidget          *widget);
 static void        gantt_chart_size_allocate            (GtkWidget          *widget,
 							 GtkAllocation      *allocation);
-static void        gantt_chart_set_adjustments          (PlannerGanttChart       *chart,
-							 GtkAdjustment      *hadj,
+static void        gantt_chart_set_hadjustment          (PlannerGanttChart  *chart,
+							 GtkAdjustment      *hadj);
+static void        gantt_chart_set_vadjustment          (PlannerGanttChart  *chart,
 							 GtkAdjustment      *vadj);
 static void        gantt_chart_row_changed              (GtkTreeModel       *model,
 							 GtkTreePath        *path,
@@ -238,8 +246,16 @@ planner_gantt_chart_get_type (void)
 			(GInstanceInitFunc) gantt_chart_init
 		};
 
+		static const GInterfaceInfo scrollable_info = {
+			(GInterfaceInitFunc) NULL,
+			NULL,
+			NULL
+		};
+
 		type = g_type_register_static (GTK_TYPE_VBOX, "PlannerGanttChart",
 					       &info, 0);
+
+		g_type_add_interface_static (type, GTK_TYPE_SCROLLABLE, &scrollable_info);
 	}
 
 	return type;
@@ -249,38 +265,23 @@ static void
 gantt_chart_class_init (PlannerGanttChartClass *class)
 {
 	GObjectClass      *o_class;
-	GtkObjectClass    *object_class;
 	GtkWidgetClass    *widget_class;
 
 	parent_class = g_type_class_peek_parent (class);
 
 	o_class         = (GObjectClass *) class;
-	object_class    = (GtkObjectClass *) class;
 	widget_class    = (GtkWidgetClass *) class;
 
 	o_class->set_property = gantt_chart_set_property;
 	o_class->get_property = gantt_chart_get_property;
 	o_class->finalize     = gantt_chart_finalize;
 
-	object_class->destroy = gantt_chart_destroy;
-
+	widget_class->destroy       = gantt_chart_destroy;
 	widget_class->style_set     = gantt_chart_style_set;
 	widget_class->realize       = gantt_chart_realize;
 	widget_class->map           = gantt_chart_map;
 	widget_class->unrealize     = gantt_chart_unrealize;
 	widget_class->size_allocate = gantt_chart_size_allocate;
-
-	class->set_scroll_adjustments = gantt_chart_set_adjustments;
-
-	widget_class->set_scroll_adjustments_signal =
-		g_signal_new ("set_scroll_adjustments",
-			      G_TYPE_FROM_CLASS (object_class),
-			      G_SIGNAL_RUN_LAST,
-			      G_STRUCT_OFFSET (PlannerGanttChartClass, set_scroll_adjustments),
-			      NULL, NULL,
-			      planner_marshal_VOID__OBJECT_OBJECT,
-			      G_TYPE_NONE, 2,
-			      GTK_TYPE_ADJUSTMENT, GTK_TYPE_ADJUSTMENT);
 
 	signals[STATUS_UPDATED] =
 		g_signal_new ("status-updated",
@@ -300,6 +301,12 @@ gantt_chart_class_init (PlannerGanttChartClass *class)
 			      planner_marshal_VOID__OBJECT,
 			      G_TYPE_NONE, 1,
 			      MRP_TYPE_RESOURCE);
+
+	/* GtkScrollable interface properties */
+	g_object_class_override_property (o_class, PROP_HADJUSTMENT,    "hadjustment");
+	g_object_class_override_property (o_class, PROP_VADJUSTMENT,    "vadjustment");
+	g_object_class_override_property (o_class, PROP_HSCROLL_POLICY, "hscroll-policy");
+	g_object_class_override_property (o_class, PROP_VSCROLL_POLICY, "vscroll-policy");
 
 	/* Properties. */
 	g_object_class_install_property (o_class,
@@ -364,8 +371,10 @@ gantt_chart_init (PlannerGanttChart *chart)
 			    0);		/* padding */
 
 	priv->canvas = GNOME_CANVAS (gnome_canvas_new ());
+	/* TODO: Consider porting these over to gtk3
 	priv->canvas->close_enough = 5;
 	gnome_canvas_set_center_scroll_region (priv->canvas, FALSE);
+	 */
 
 	/* Easiest way to get access to the chart from the canvas items. */
 	g_object_set_data (G_OBJECT (priv->canvas), "chart", chart);
@@ -399,6 +408,17 @@ gantt_chart_init (PlannerGanttChart *chart)
 			"show_guidelines",
 			priv->guidelines,
 			NULL);
+
+	/* TODO: Is this an OK way to share the adjustments? Probably could just set them in set_property instead for simplicity? */
+	g_object_bind_property (chart, "hadjustment",
+				priv->header, "hadjustment",
+				G_BINDING_DEFAULT);
+	g_object_bind_property (chart, "hadjustment",
+				priv->canvas, "hadjustment",
+				G_BINDING_DEFAULT);
+	g_object_bind_property (chart, "vadjustment",
+				priv->canvas, "vadjustment",
+				G_BINDING_DEFAULT);
 }
 
 static void
@@ -427,6 +447,21 @@ gantt_chart_set_property (GObject      *object,
 			      NULL);
 		gantt_chart_reflow (chart, TRUE);
 		break;
+	case PROP_HADJUSTMENT:
+		gantt_chart_set_hadjustment (chart, g_value_get_object (value));
+		break;
+	case PROP_VADJUSTMENT:
+		gantt_chart_set_vadjustment (chart, g_value_get_object (value));
+		break;
+	case PROP_HSCROLL_POLICY:
+		chart->priv->hscroll_policy = g_value_get_enum (value);
+		gtk_widget_queue_resize (GTK_WIDGET (chart));
+		break;
+	case PROP_VSCROLL_POLICY:
+		chart->priv->hscroll_policy = g_value_get_enum (value);
+		gtk_widget_queue_resize (GTK_WIDGET (chart));
+		break;
+
 	default:
 		break;
 	}
@@ -445,6 +480,18 @@ gantt_chart_get_property (GObject    *object,
 	switch (prop_id) {
 	case PROP_MODEL:
 		g_value_set_object (value, G_OBJECT (chart->priv->model));
+		break;
+	case PROP_HADJUSTMENT:
+		g_value_set_object (value, chart->priv->hadjustment);
+		break;
+	case PROP_VADJUSTMENT:
+		g_value_set_object (value, chart->priv->vadjustment);
+		break;
+	case PROP_HSCROLL_POLICY:
+		g_value_set_enum (value, chart->priv->hscroll_policy);
+		break;
+	case PROP_VSCROLL_POLICY:
+		g_value_set_enum (value, chart->priv->vscroll_policy);
 		break;
 	default:
 		G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -467,9 +514,9 @@ gantt_chart_finalize (GObject *object)
 }
 
 static void
-gantt_chart_destroy (GtkObject *object)
+gantt_chart_destroy (GtkWidget *widget)
 {
-	PlannerGanttChart *chart = PLANNER_GANTT_CHART (object);
+	PlannerGanttChart *chart = PLANNER_GANTT_CHART (widget);
 
 	planner_gantt_chart_set_model (chart, NULL);
 
@@ -484,8 +531,8 @@ gantt_chart_destroy (GtkObject *object)
 		chart->priv->model = NULL;
 	}
 
-	if (GTK_OBJECT_CLASS (parent_class)->destroy) {
-		(* GTK_OBJECT_CLASS (parent_class)->destroy) (object);
+	if (GTK_WIDGET_CLASS (parent_class)->destroy) {
+		(* GTK_WIDGET_CLASS (parent_class)->destroy) (widget);
 	}
 }
 
@@ -527,7 +574,6 @@ gantt_chart_realize (GtkWidget *widget)
 {
 	PlannerGanttChart     *chart;
 	PlannerGanttChartPriv *priv;
-	GdkColormap           *colormap;
 	GtkStyle              *style;
 	GtkWidget             *canvas;
 
@@ -542,9 +588,7 @@ gantt_chart_realize (GtkWidget *widget)
 
 	/* Set the background to white. */
 	style = gtk_style_copy (gtk_widget_get_style (canvas));
-	colormap = gtk_widget_get_colormap (canvas);
 	gdk_color_parse ("white", &style->bg[GTK_STATE_NORMAL]);
-	gdk_colormap_alloc_color (colormap, &style->bg[GTK_STATE_NORMAL], FALSE, TRUE);
 	gtk_widget_set_style (canvas, style);
 	g_object_unref (style);
 
@@ -596,56 +640,59 @@ gantt_chart_size_allocate (GtkWidget     *widget,
 }
 
 static void
-gantt_chart_set_adjustments (PlannerGanttChart *chart,
-			     GtkAdjustment     *hadj,
-			     GtkAdjustment     *vadj)
+gantt_chart_set_hadjustment (PlannerGanttChart *chart,
+                             GtkAdjustment     *hadj)
 {
-	PlannerGanttChartPriv *priv;
-	gboolean               need_adjust = FALSE;
+	if (hadj && chart->priv->hadjustment == hadj)
+		return;
 
-	g_return_if_fail (hadj == NULL || GTK_IS_ADJUSTMENT (hadj));
-	g_return_if_fail (vadj == NULL || GTK_IS_ADJUSTMENT (vadj));
-
-	priv = chart->priv;
-
-	if (hadj == NULL) {
+	if (hadj)
+		g_return_if_fail (GTK_IS_ADJUSTMENT (hadj));
+	else
 		hadj = GTK_ADJUSTMENT (gtk_adjustment_new (0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+
+	if (chart->priv->hadjustment != NULL) {
+		g_signal_handlers_disconnect_matched (chart->priv->hadjustment,
+						      G_SIGNAL_MATCH_DATA,
+						      0, 0, NULL, NULL,
+						      chart);
+		g_object_unref (chart->priv->hadjustment);
 	}
-	if (vadj == NULL) {
+
+	/* TODO: value-changed handler? If not adding, disconnecting above is probably unnecessary too */
+	chart->priv->hadjustment = g_object_ref_sink (hadj);
+	/* TODO: Do we need to set the initial hadj values? */
+	/* TODO: Share the hadjustment with header and canvas? */
+
+	g_object_notify (G_OBJECT (chart), "hadjustment");
+}
+
+static void
+gantt_chart_set_vadjustment (PlannerGanttChart *chart,
+                             GtkAdjustment     *vadj)
+{
+	if (vadj && chart->priv->vadjustment == vadj)
+		return;
+
+	if (vadj)
+		g_return_if_fail (GTK_IS_ADJUSTMENT (vadj));
+	else
 		vadj = GTK_ADJUSTMENT (gtk_adjustment_new (0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+
+	if (chart->priv->vadjustment != NULL) {
+		g_signal_handlers_disconnect_matched (chart->priv->vadjustment,
+						      G_SIGNAL_MATCH_DATA,
+						      0, 0, NULL, NULL,
+						      chart);
+		g_object_unref (chart->priv->vadjustment);
 	}
 
-	if (priv->hadjustment && (priv->hadjustment != hadj)) {
-		g_object_unref (priv->hadjustment);
-	}
+	/* TODO: value-changed handler? If not adding, disconnecting above is probably unnecessary too */
+	chart->priv->vadjustment = g_object_ref_sink (vadj);
+	/* TODO: Do we need to set the initial vadj values? */
+	/* TODO: Share the vadjustment with canvas? */
 
-	if (priv->vadjustment && (priv->vadjustment != vadj)) {
-		g_object_unref (priv->vadjustment);
-	}
-
-	if (priv->hadjustment != hadj) {
-		priv->hadjustment = hadj;
-		g_object_ref_sink (priv->hadjustment);
-
-		gtk_widget_set_scroll_adjustments (priv->header,
-						   hadj,
-						   NULL);
-
-		need_adjust = TRUE;
-	}
-
-	if (priv->vadjustment != vadj) {
-		priv->vadjustment = vadj;
-		g_object_ref_sink (priv->vadjustment);
-
-		need_adjust = TRUE;
-	}
-
-	if (need_adjust) {
-		gtk_widget_set_scroll_adjustments (GTK_WIDGET (priv->canvas),
-						   hadj,
-						   vadj);
-	}
+	g_object_notify (G_OBJECT (chart), "vadjustment");
 }
 
 static void
@@ -746,7 +793,7 @@ gantt_chart_remove_children (PlannerGanttChart *chart,
 	}
 
 	if (node->item) {
-		gtk_object_destroy (GTK_OBJECT (node->item));
+		g_object_run_dispose (G_OBJECT (node->item));
 		node->item = NULL;
 	}
 	node->task = NULL;
@@ -1273,7 +1320,7 @@ gantt_chart_relation_removed (MrpTask           *task,
 	if (arrow != NULL) {
 		g_hash_table_remove (chart->priv->relation_hash, relation);
 
-		gtk_object_destroy (GTK_OBJECT (arrow));
+		g_object_run_dispose (G_OBJECT (arrow));
 		gantt_chart_reflow (chart, FALSE);
 	}
 }

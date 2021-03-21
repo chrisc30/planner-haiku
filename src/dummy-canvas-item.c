@@ -49,7 +49,7 @@ enum {
 
 static void gnome_canvas_dummy_class_init   (GnomeCanvasDummyClass *class);
 static void gnome_canvas_dummy_init         (GnomeCanvasDummy      *dummy);
-static void gnome_canvas_dummy_destroy      (GtkObject             *object);
+static void gnome_canvas_dummy_destroy      (GtkWidget             *widget);
 static void gnome_canvas_dummy_set_property (GObject               *object,
 					     guint                  param_id,
 					     const GValue          *value,
@@ -59,15 +59,14 @@ static void gnome_canvas_dummy_get_property (GObject               *object,
 					     GValue                *value,
 					     GParamSpec            *pspec);
 
-static void   gnome_canvas_dummy_update      (GnomeCanvasItem *item, double *affine, ArtSVP *clip_path, int flags);
+static void   gnome_canvas_dummy_update      (GnomeCanvasItem *item, const cairo_matrix_t *i2c, int flags);
 static void   gnome_canvas_dummy_realize     (GnomeCanvasItem *item);
 static void   gnome_canvas_dummy_unrealize   (GnomeCanvasItem *item);
-static void   gnome_canvas_dummy_draw        (GnomeCanvasItem *item, GdkDrawable *drawable,
+static void   gnome_canvas_dummy_draw        (GnomeCanvasItem *item, cairo_t *cr,
 					     int x, int y, int width, int height);
-static double gnome_canvas_dummy_point       (GnomeCanvasItem *item, double x, double y,
-					     int cx, int cy, GnomeCanvasItem **actual_item);
+static GnomeCanvasItem * gnome_canvas_dummy_point (GnomeCanvasItem *item, double x, double y,
+						   int cx, int cy);
 static void   gnome_canvas_dummy_bounds      (GnomeCanvasItem *item, double *x1, double *y1, double *x2, double *y2);
-static void   gnome_canvas_dummy_render      (GnomeCanvasItem *item, GnomeCanvasBuf *buf);
 
 
 static GnomeCanvasItemClass *parent_class;
@@ -103,11 +102,11 @@ static void
 gnome_canvas_dummy_class_init (GnomeCanvasDummyClass *class)
 {
 	GObjectClass *gobject_class;
-	GtkObjectClass *object_class;
+	GtkWidgetClass *widget_class;
 	GnomeCanvasItemClass *item_class;
 
 	gobject_class = (GObjectClass *) class;
-	object_class = (GtkObjectClass *) class;
+	widget_class = (GtkWidgetClass *) class;
 	item_class = (GnomeCanvasItemClass *) class;
 
 	parent_class = g_type_class_peek_parent (class);
@@ -140,7 +139,7 @@ gnome_canvas_dummy_class_init (GnomeCanvasDummyClass *class)
 				      -G_MAXDOUBLE, G_MAXDOUBLE, 0,
 				      (G_PARAM_READABLE | G_PARAM_WRITABLE)));
 
-	object_class->destroy = gnome_canvas_dummy_destroy;
+	widget_class->destroy = gnome_canvas_dummy_destroy;
 
 	item_class->update = gnome_canvas_dummy_update;
 	item_class->realize = gnome_canvas_dummy_realize;
@@ -148,8 +147,6 @@ gnome_canvas_dummy_class_init (GnomeCanvasDummyClass *class)
 	item_class->draw = gnome_canvas_dummy_draw;
 	item_class->point = gnome_canvas_dummy_point;
 	item_class->bounds = gnome_canvas_dummy_bounds;
-
-	item_class->render = gnome_canvas_dummy_render;
 }
 
 static void
@@ -162,15 +159,15 @@ gnome_canvas_dummy_init (GnomeCanvasDummy *dummy)
 }
 
 static void
-gnome_canvas_dummy_destroy (GtkObject *object)
+gnome_canvas_dummy_destroy (GtkWidget *widget)
 {
-	g_return_if_fail (object != NULL);
-	g_return_if_fail (GNOME_IS_CANVAS_DUMMY (object));
+	g_return_if_fail (widget != NULL);
+	g_return_if_fail (GNOME_IS_CANVAS_DUMMY (widget));
 
 	/* remember, destroy can be run multiple times! */
 
-	if (GTK_OBJECT_CLASS (parent_class)->destroy)
-		(* GTK_OBJECT_CLASS (parent_class)->destroy) (object);
+	if (GTK_WIDGET_CLASS (parent_class)->destroy)
+		(* GTK_WIDGET_CLASS (parent_class)->destroy) (widget);
 }
 
 /* Computes the bounding box of the dummy object.
@@ -203,19 +200,21 @@ get_bounds (GnomeCanvasDummy *dummy, double *bx1, double *by1, double *bx2, doub
 /* Computes the bounding box of the dummy, in canvas coordinates.
  */
 static void
-get_bounds_canvas (GnomeCanvasDummy *dummy, double *bx1, double *by1, double *bx2, double *by2, double affine[6])
+get_bounds_canvas (GnomeCanvasDummy *dummy, double *bx1, double *by1, double *bx2, double *by2)
 {
-	ArtDRect bbox_world;
-	ArtDRect bbox_canvas;
+	gdouble x1, x2, y1, y2;
+	cairo_matrix_t matrix;
 
-	get_bounds (dummy, &bbox_world.x0, &bbox_world.y0, &bbox_world.x1, &bbox_world.y1);
+	get_bounds (dummy, &x1, &y1, &x2, &y2);
+	gnome_canvas_item_i2w_matrix (GNOME_CANVAS_ITEM (dummy), &matrix);
 
-	art_drect_affine_transform (&bbox_canvas, &bbox_world, affine);
+	gnome_canvas_matrix_transform_rect (&matrix, &x1, &y2, &x2, &y2);
+
 	/* include 1 pixel of fudge */
-	*bx1 = bbox_canvas.x0 - 1;
-	*by1 = bbox_canvas.y0 - 1;
-	*bx2 = bbox_canvas.x1 + 1;
-	*by2 = bbox_canvas.y1 + 1;
+	*bx1 = floor (x1) - 1;
+	*by1 = floor (y1) - 1;
+	*bx2 = ceil (x2) + 1;
+	*by2 = ceil (y2) + 1;
 }
 
 static void
@@ -297,13 +296,9 @@ gnome_canvas_dummy_get_property (GObject              *object,
 }
 
 static void
-gnome_canvas_dummy_render (GnomeCanvasItem *item,
-			     GnomeCanvasBuf *buf)
-{
-}
-
-static void
-gnome_canvas_dummy_update (GnomeCanvasItem *item, double *affine, ArtSVP *clip_path, int flags)
+gnome_canvas_dummy_update (GnomeCanvasItem      *item,
+                           const cairo_matrix_t *i2c,
+                           int                   flags)
 {
 	GnomeCanvasDummy *dummy;
 	double x1, y1, x2, y2;
@@ -311,14 +306,10 @@ gnome_canvas_dummy_update (GnomeCanvasItem *item, double *affine, ArtSVP *clip_p
 	dummy = GNOME_CANVAS_DUMMY (item);
 
 	if (parent_class->update)
-		(* parent_class->update) (item, affine, clip_path, flags);
+		(* parent_class->update) (item, i2c, flags);
 
-	if (item->canvas->aa) {
-		g_assert(FALSE);
-	} else {
-		get_bounds_canvas (dummy, &x1, &y1, &x2, &y2, affine);
-		gnome_canvas_update_bbox (item, x1, y1, x2, y2);
-	}
+	get_bounds_canvas (dummy, &x1, &y1, &x2, &y2);
+	gnome_canvas_update_bbox (item, x1, y1, x2, y2);
 }
 
 static void
@@ -336,19 +327,17 @@ gnome_canvas_dummy_unrealize (GnomeCanvasItem *item)
 }
 
 static void
-gnome_canvas_dummy_draw (GnomeCanvasItem *item, GdkDrawable *drawable,
+gnome_canvas_dummy_draw (GnomeCanvasItem *item, cairo_t *cr,
 			int x, int y, int width, int height)
 {
 }
 
-static double
+static GnomeCanvasItem *
 gnome_canvas_dummy_point (GnomeCanvasItem *item, double x, double y,
-			 int cx, int cy, GnomeCanvasItem **actual_item)
+			 int cx, int cy)
 {
-	*actual_item = item;
-
-	/* Always return a distance > 0 so we don't receive events */
-	return 1.0;
+	/* Always return NULL, so we don't receive events */
+	return NULL;
 }
 
 static void
