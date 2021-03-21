@@ -14,7 +14,7 @@
  * along with this program; if not, see <http://www.gnu.org/licenses/>.
  */
 
-#include "evolution-config.h"
+#include <config.h>
 
 #include <math.h>
 #include <gtk/gtk.h>

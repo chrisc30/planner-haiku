@@ -18,7 +18,7 @@
 /* These includes are set up for standalone compile. If/when this codebase
  * is integrated into libgnomeui, the includes will need to change. */
 
-#include "evolution-config.h"
+#include <config.h>
 
 #include <math.h>
 #include <string.h>

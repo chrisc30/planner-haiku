@@ -74,7 +74,7 @@
  * - Add more image loading techniques to work around imlib deficiencies.
  */
 
-#include "evolution-config.h"
+#include <config.h>
 
 #include <math.h>
 #include <string.h>

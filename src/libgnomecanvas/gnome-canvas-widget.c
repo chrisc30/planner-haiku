@@ -29,7 +29,7 @@
  * Author: Federico Mena <federico@nuclecu.unam.mx>
  */
 
-#include "evolution-config.h"
+#include <config.h>
 
 #include <math.h>
 #include "gnome-canvas-widget.h"

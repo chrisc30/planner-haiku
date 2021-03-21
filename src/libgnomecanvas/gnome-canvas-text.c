@@ -32,7 +32,7 @@
  * Port to Pango co-done by Gergõ Érdi <cactus@cactus.rulez.org>
  */
 
-#include "evolution-config.h"
+#include <config.h>
 
 #include <math.h>
 #include <string.h>
