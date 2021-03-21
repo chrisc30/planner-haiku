@@ -356,19 +356,21 @@ mcrp_start_editing (GtkCellRenderer      *cell,
 		    GtkCellRendererState  flags)
 {
 	PlannerCellRendererPopup *popup;
-	GtkWidget           *editable;
-	gchar               *text;
+	GtkWidget                *editable;
+	gchar                    *text;
+	gboolean                  is_editable;
 
 	popup = PLANNER_CELL_RENDERER_POPUP (cell);
 
 	/* If the cell isn't editable we return NULL. */
-	if (GTK_CELL_RENDERER_TEXT (popup)->editable == FALSE) {
+	g_object_get (popup, "editable", &is_editable, NULL);
+	if (!is_editable) {
 		return NULL;
 	}
 
 	editable = g_object_new (PLANNER_TYPE_POPUP_ENTRY, NULL);
 
-	text = GTK_CELL_RENDERER_TEXT (cell)->text;
+	g_object_get (cell, "text", &text, NULL);
 	planner_popup_entry_set_text (PLANNER_POPUP_ENTRY (editable), text ? text : "");
 
 	g_object_set_data_full (G_OBJECT (editable),
