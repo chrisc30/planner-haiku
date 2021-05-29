@@ -475,6 +475,8 @@ gantt_header_size_allocate (GtkWidget     *widget,
 
 	header = PLANNER_GANTT_HEADER (widget);
 
+	gtk_widget_set_allocation (widget, allocation);
+
 	if (gtk_widget_get_realized (widget)) {
 		gdk_window_move_resize (gtk_widget_get_window (widget),
 					allocation->x, allocation->y,
