@@ -2559,14 +2559,14 @@ gantt_row_event (GnomeCanvasItem *item, GdkEvent *event)
 					cursor = gdk_cursor_new (GDK_RIGHT_SIDE);
 					gdk_window_set_cursor (gtk_widget_get_window (canvas_widget), cursor);
 					if (cursor) {
-						gdk_cursor_unref (cursor);
+						g_object_unref (cursor);
 					}
 				}
 				else { /* DRAG_COMPLETE_SPOT */
 					cursor = gdk_cursor_new (GDK_HAND2);
 					gdk_window_set_cursor (gtk_widget_get_window (canvas_widget), cursor);
 					if (cursor) {
-						gdk_cursor_unref (cursor);
+						g_object_unref (cursor);
 					}
 				}
 			} else { /* Mouse over resource names (or short_name) ? */
@@ -2586,7 +2586,7 @@ gantt_row_event (GnomeCanvasItem *item, GdkEvent *event)
 				}
 				gdk_window_set_cursor (gtk_widget_get_window (canvas_widget), cursor);
 				if (cursor) {
-					gdk_cursor_unref (cursor);
+					g_object_unref (cursor);
 				}
 			}
 			return TRUE;
