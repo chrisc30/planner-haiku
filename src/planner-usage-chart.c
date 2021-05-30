@@ -48,11 +48,11 @@
 #define ZOOM_OUT_LIMIT 0
 
 #define DEFAULT_ZOOM_LEVEL 7
-#define SCALE(n) (f*pow(2,(n)-19))
-#define ZOOM(x) (log((x)/f)/log(2)+19)
+#define SCALE(n) (font_width_factor*pow(2,(n)-19))
+#define ZOOM(x) (log((x)/font_width_factor)/log(2)+19)
 
 /* Font width factor. */
-static gdouble f = 1.0;
+static gdouble font_width_factor = 1.0;
 
 typedef struct _TreeNode TreeNode;
 typedef void (*TreeFunc) (TreeNode *node, gpointer data);
@@ -130,8 +130,7 @@ static void      usage_chart_get_property          (GObject                 *obj
 static void      usage_chart_set_zoom              (PlannerUsageChart      *chart,
 						     gdouble                  level);
 static void      usage_chart_destroy               (GtkWidget               *widget);
-static void      usage_chart_style_set             (GtkWidget               *widget,
-						     GtkStyle                *prev_style);
+static void      usage_chart_style_updated         (GtkWidget               *widget);
 static void      usage_chart_realize               (GtkWidget               *widget);
 static void      usage_chart_map                   (GtkWidget               *widget);
 static void      usage_chart_unrealize             (GtkWidget               *widget);
@@ -258,7 +257,7 @@ usage_chart_class_init (PlannerUsageChartClass * class)
 	o_class->finalize = usage_chart_finalize;
 
 	widget_class->destroy = usage_chart_destroy;
-	widget_class->style_set = usage_chart_style_set;
+	widget_class->style_updated = usage_chart_style_updated;
 	widget_class->realize = usage_chart_realize;
 	widget_class->map = usage_chart_map;
 	widget_class->unrealize = usage_chart_unrealize;
@@ -652,30 +651,28 @@ usage_chart_destroy (GtkWidget *widget)
 }
 
 static void
-usage_chart_style_set (GtkWidget *widget, GtkStyle *prev_style)
+usage_chart_style_updated (GtkWidget *widget)
 {
-	PlannerUsageChart     *chart;
-	PlannerUsageChartPriv *priv;
-	GtkWidget              *canvas;
-	PangoContext           *context;
-	PangoFontMetrics       *metrics;
+	PlannerUsageChart *chart;
+	PangoContext      *context;
+	PangoFontMetrics  *metrics;
 
-	if (GTK_WIDGET_CLASS (parent_class)->style_set) {
-		GTK_WIDGET_CLASS (parent_class)->style_set (widget,
-							    prev_style);
+	if (GTK_WIDGET_CLASS (parent_class)->style_updated) {
+		GTK_WIDGET_CLASS (parent_class)->style_updated (widget);
 	}
 
 	chart = PLANNER_USAGE_CHART (widget);
-	priv = chart->priv;
 
-	canvas = GTK_WIDGET (priv->canvas);
+	context = gtk_widget_get_pango_context (GTK_WIDGET (chart->priv->canvas));
 
-	context = gtk_widget_get_pango_context (canvas);
-	metrics = pango_context_get_metrics (context,
-					     gtk_widget_get_style (canvas)->font_desc, NULL);
-	f = 0.2 * pango_font_metrics_get_approximate_char_width (metrics) /
-		PANGO_SCALE;
+	metrics = pango_context_get_metrics (context, NULL, NULL);
+
+	font_width_factor = 0.2 * pango_font_metrics_get_approximate_char_width (metrics) / PANGO_SCALE;
+
 	pango_font_metrics_unref(metrics);
+
+	/* Re-layout with the new factor. */
+	usage_chart_set_zoom (PLANNER_USAGE_CHART (widget), chart->priv->zoom);
 }
 
 static void
