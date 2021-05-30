@@ -84,7 +84,6 @@ src/planner-print-dialog.c
 src/planner-print-job.c
 src/planner-project-properties.c
 src/planner-property-dialog.c
-src/planner-python-plugin.c
 src/planner-relation-arrow.c
 src/planner-resource-cmd.c
 src/planner-resource-dialog.c

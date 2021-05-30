@@ -104,16 +104,6 @@ if gda_dep.found()
   )
 endif
 
-if pygtk_dep.found() and python_dep.found()
-  libpython_plugin_srcs = [ 'planner-python-plugin.c' ]
-  libpython_plugin_module = shared_module('python-plugin', [libpython_plugin_srcs],
-    dependencies: [planner_deps, pygtk_dep, python_dep],
-    include_directories: [toplevel_inc],
-    install: true,
-    install_dir: planner_plugindir,
-  )
-endif
-
 if libeds_dep.found()
   libeds_plugin_srcs = [ 'planner-eds-plugin.c' ] + eds_plugin_resources
   libeds_plugin_module = shared_module('eds-plugin', [libeds_plugin_srcs],
