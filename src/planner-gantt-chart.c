@@ -574,8 +574,10 @@ gantt_chart_realize (GtkWidget *widget)
 {
 	PlannerGanttChart     *chart;
 	PlannerGanttChartPriv *priv;
-	GtkStyle              *style;
+	GtkCssProvider        *css_provider;
+	GtkStyleContext       *style_context;
 	GtkWidget             *canvas;
+	GError                *error = NULL;
 
 	chart = PLANNER_GANTT_CHART (widget);
 	priv = chart->priv;
@@ -587,10 +589,20 @@ gantt_chart_realize (GtkWidget *widget)
 	}
 
 	/* Set the background to white. */
-	style = gtk_style_copy (gtk_widget_get_style (canvas));
-	gdk_color_parse ("white", &style->bg[GTK_STATE_NORMAL]);
-	gtk_widget_set_style (canvas, style);
-	g_object_unref (style);
+	css_provider = gtk_css_provider_new ();
+	gtk_css_provider_load_from_data (css_provider,
+					 "@define-color theme_bg_color white;",
+					 -1, &error);
+	style_context = gtk_widget_get_style_context (canvas);
+	if (error == NULL) {
+		gtk_style_context_add_provider (style_context,
+						GTK_STYLE_PROVIDER (css_provider),
+						GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
+	} else {
+		g_warning ("%s: %s", G_STRFUNC, error->message);
+		g_clear_error (&error);
+	}
+	g_object_unref (css_provider);
 
 	gantt_chart_set_zoom (chart, priv->zoom);
 }
