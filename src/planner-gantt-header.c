@@ -479,13 +479,6 @@ gantt_header_realize (GtkWidget *widget)
 						   &attributes,
 						   attributes_mask);
 	gdk_window_set_user_data (header->priv->bin_window, widget);
-
-	/* TODO-GTK3: gtk_widget_set_style is a no-op in GTK3 */
-	gtk_widget_set_style (widget, gtk_style_attach (gtk_widget_get_style (widget), gtk_widget_get_window (widget)));
-	gdk_window_set_background (gtk_widget_get_window (widget),
-				   &gtk_widget_get_style (widget)->base[gtk_widget_get_state (widget)]);
-	gdk_window_set_background (header->priv->bin_window,
-				   &gtk_widget_get_style (widget)->base[gtk_widget_get_state (widget)]);
 }
 
 static void
@@ -543,6 +536,8 @@ gantt_header_draw (GtkWidget *widget,
 	gchar                  *str;
 	gint                    minor_width;
 	gint                    major_width;
+	GdkRGBA text_color = { 0.0, 0.0, 0.0, 1.0 }; /* Fallback to black */
+	GdkRGBA insensitive_fg_color = { 0.980392, 0.976471, 0.972549, 1.000000 }; /* Fallback to #faf9f8 */
 
 	header = PLANNER_GANTT_HEADER (widget);
 	priv = header->priv;
@@ -560,6 +555,12 @@ gantt_header_draw (GtkWidget *widget,
 	cairo_set_line_width (cr, 1.0);
 	cairo_set_line_cap (cr, CAIRO_LINE_CAP_SQUARE);
 
+	gtk_style_context_lookup_color (gtk_widget_get_style_context (widget),
+					"theme_text_color", &text_color);
+	/* TODO: Use same theming methods as GtkTreeView column headers do (they end up different shade of grey) */
+	gtk_style_context_lookup_color (gtk_widget_get_style_context (widget),
+					"insensitive_fg_color", &insensitive_fg_color);
+
 	t0 = floor ((priv->x1 + clip.x) / hscale + 0.5);
 	t1 = floor ((priv->x1 + clip.x + clip.width) / hscale + 0.5);
 
@@ -568,19 +569,16 @@ gantt_header_draw (GtkWidget *widget,
 	/* Draw background. We only draw over the exposed area, padding with +/-
 	 * 5 so we don't mess up the header with button edges all over.
 	 */
-	gtk_paint_box (gtk_widget_get_style (widget),
-		       cr,
-		       GTK_STATE_NORMAL,
-		       GTK_SHADOW_OUT,
-		       widget,
-		       "button",
-		       clip.x - 5,
-		       0,
-		       clip.width + 10,
-		       height);
+	/* TODO: Just leaving out this step seems to render OK result too - investigate */
+	gtk_render_background (gtk_widget_get_style_context (widget),
+			       cr,
+			       clip.x - 5,
+			       0,
+			       clip.width + 10,
+			       height);
 
 	// Horizontal full width line between week number and date rows
-	gdk_cairo_set_source_color (cr, &gtk_widget_get_style (widget)->fg[GTK_STATE_INSENSITIVE]);
+	gdk_cairo_set_source_rgba (cr, &insensitive_fg_color);
 	cairo_move_to (cr, clip.x + 0.5, height / 2 + 0.5);
 	cairo_line_to (cr, clip.x + clip.width + 0.5, height / 2 + 0.5);
 	cairo_stroke (cr);
@@ -606,7 +604,7 @@ gantt_header_draw (GtkWidget *widget,
 		x = floor (t * hscale - priv->x1 + 0.5);
 
 		// Vertical lines between different weeks
-		gdk_cairo_set_source_color (cr, &gtk_widget_get_style (widget)->fg[GTK_STATE_INSENSITIVE]);
+		gdk_cairo_set_source_rgba (cr, &insensitive_fg_color);
 		cairo_move_to (cr, x + 0.5, 0.5);
 		cairo_line_to (cr, x + 0.5, height / 2 + 1);
 		cairo_stroke (cr);
@@ -622,7 +620,8 @@ gantt_header_draw (GtkWidget *widget,
 		cairo_save (cr);
 		cairo_rectangle (cr, x, 0, major_width, height);
 		cairo_clip (cr);
-		gdk_cairo_set_source_color (cr, &gtk_widget_get_style (widget)->text[GTK_STATE_NORMAL]);
+
+		gdk_cairo_set_source_rgba (cr, &text_color);
 		cairo_move_to (cr, x + 3, 2);
 		pango_cairo_show_layout (cr, priv->layout);
 		cairo_restore (cr);
@@ -644,7 +643,7 @@ gantt_header_draw (GtkWidget *widget,
 		x = floor (t * hscale - priv->x1 + 0.5);
 
 		// NOTE: Vertical lines between dates
-		gdk_cairo_set_source_color (cr, &gtk_widget_get_style (widget)->fg[GTK_STATE_INSENSITIVE]);
+		gdk_cairo_set_source_rgba (cr, &insensitive_fg_color);
 		cairo_move_to (cr, x + 0.5, height / 2 + 0.5);
 		cairo_line_to (cr, x + 0.5, height + 0.5);
 		cairo_stroke (cr);
@@ -660,7 +659,7 @@ gantt_header_draw (GtkWidget *widget,
 		cairo_save (cr);
 		cairo_rectangle (cr, x, 0, minor_width, height);
 		cairo_clip (cr);
-		gdk_cairo_set_source_color (cr, &gtk_widget_get_style (widget)->text[GTK_STATE_NORMAL]);
+		gdk_cairo_set_source_rgba (cr, &text_color);
 		cairo_move_to (cr, x + 3, height / 2 + 2);
 		pango_cairo_show_layout (cr, priv->layout);
 		cairo_restore (cr);

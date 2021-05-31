@@ -571,6 +571,7 @@ gantt_background_draw (GnomeCanvasItem *item,
 	if (priv->project_start >= t0) {
 		gchar *str, *tmp;
 		gint   label_width;
+		GdkRGBA text_color = { 0.0, 0.0, 0.0, 1.0 }; /* Fallback to black */
 
 		/* i18n: project start, the date format is described in
 		 * libmrproject/docs/DateFormat. */
@@ -585,7 +586,9 @@ gantt_background_draw (GnomeCanvasItem *item,
 
 		pango_layout_get_pixel_size (priv->layout, &label_width, NULL);
 
-		gdk_cairo_set_source_color (cr, &gtk_widget_get_style (GTK_WIDGET (item->canvas))->text[GTK_STATE_NORMAL]);
+		gtk_style_context_lookup_color (gtk_widget_get_style_context (GTK_WIDGET (item->canvas)),
+						"theme_text_color", &text_color);
+		gdk_cairo_set_source_rgba (cr, &text_color);
 		cairo_move_to (cr, cx1 - label_width - 5 - x, 5 - y);
 		pango_cairo_show_layout (cr, priv->layout);
 	}

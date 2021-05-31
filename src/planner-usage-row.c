@@ -949,7 +949,7 @@ usage_row_draw_resource_ival (mrptime          start,
 
 	/* Interval separator. */
 	if (!(chunk & ROW_START)) {
-		gdk_cairo_set_source_color (cr, &gtk_widget_get_style (GTK_WIDGET (item->canvas))->white);
+		cairo_set_source_rgb (cr, 1.0, 1.0, 1.0); /* white */
 		cairo_move_to (cr, c_xstart + 0.5, rs_ystart + 0.5);
 		cairo_line_to (cr, c_xstart + 0.5, rr_yend + 0.5);
 		cairo_stroke (cr);
@@ -1222,18 +1222,12 @@ usage_row_draw_assignment (PlannerUsageRow *row,
         rx2 = MIN (cx2 + TEXT_PADDING + priv->text_width, width);
 
 	if (priv->layout != NULL && rx1 < rx2) {
-		/* TODO-GTK3: Use the below code for color (double-check about state)
-		GtkStyleContext *context;
-		GtkStateFlags    flags;
-		GdkRGBA rgba;
+		GdkRGBA text_color = { 0.0, 0.0, 0.0, 1.0 }; /* Fallback to black */
 
-		context = gtk_widget_get_style_context (GTK_WIDGET (item->canvas))
-		state = gtk_widget_get_state_flags (GTK_WIDGET (item->canvas));
-		gtk_style_context_get_color (context, state, &rgba);
-		gdk_cairo_set_source_rgba (cr, &rgba);
-		*/
-		/* Until then, use GtkStyle */
-		gdk_cairo_set_source_color (cr, &gtk_widget_get_style (GTK_WIDGET (item->canvas))->text[GTK_STATE_NORMAL]);
+		gtk_style_context_lookup_color (gtk_widget_get_style_context (GTK_WIDGET (item->canvas)),
+						"theme_text_color", &text_color);
+		gdk_cairo_set_source_rgba (cr, &text_color);
+
 		/* FIXME: Center the text vertically? */
 		cairo_move_to (cr, cx2 + TEXT_PADDING, cy1);
 		pango_cairo_show_layout (cr, priv->layout);

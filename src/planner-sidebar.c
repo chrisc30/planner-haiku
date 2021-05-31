@@ -343,6 +343,8 @@ sidebar_darken_color (GdkColor *color,
 static void
 sidebar_modify_bg (PlannerSidebar *bar)
 {
+/* TODO: Handle colors without deprecated GtkStyle, while rewriting to GtkStack and co */
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 	GList       *l;
 	GdkColor     normal_color;
 	GdkColor     prelight_color;
@@ -371,6 +373,7 @@ sidebar_modify_bg (PlannerSidebar *bar)
 
 		gtk_widget_modify_fg (entry->label, GTK_STATE_NORMAL, &style->white);
 	}
+G_GNUC_END_IGNORE_DEPRECATIONS
 }
 
 static void
