@@ -961,7 +961,7 @@ gantt_view_update_row_height (PlannerGanttView *view)
 	for (l = cols; l; l = l->next) {
 		col = l->data;
 
-		gtk_widget_size_request (gtk_tree_view_column_get_button (col), &req);
+		gtk_widget_get_preferred_size (gtk_tree_view_column_get_button (col), &req, NULL);
 		header_height = MAX (header_height, req.height);
 
 		gtk_tree_view_column_cell_get_size (col,

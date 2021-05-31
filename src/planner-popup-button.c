@@ -211,7 +211,7 @@ popup_button_position (PlannerPopupButton *button,
 	*y += allocation.height;
 	*x += allocation.width;
 
-	gtk_widget_size_request (priv->popup_widget, &popup_req);
+	gtk_widget_get_preferred_size (priv->popup_widget, &popup_req, NULL);
 
 	*x -= popup_req.width;
 
