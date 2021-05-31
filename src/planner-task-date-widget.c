@@ -230,7 +230,7 @@ mrptime
 planner_task_date_widget_get_date (PlannerTaskDateWidget *widget)
 {
 	PlannerTaskDateWidgetPrivate *priv;
-	gint                       year, month, day;
+	guint                         year, month, day;
 
 	priv = planner_task_date_widget_get_instance_private (widget);
 

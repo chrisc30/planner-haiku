@@ -651,7 +651,7 @@ mpp_start_save_date (GtkWidget *dialog)
 {
 	DialogData *data;
 	mrptime     start;
-	gint        year, month, day;
+	guint        year, month, day;
 
 	data = DIALOG_GET_DATA (dialog);
 
