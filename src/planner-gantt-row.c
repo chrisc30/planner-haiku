@@ -2867,8 +2867,8 @@ gantt_row_canvas_scroll (GtkWidget *widget,
 	GtkAdjustment *hadj, *vadj;
 	int            old_h_value, old_v_value;
 
-	hadj = gtk_layout_get_hadjustment (GTK_LAYOUT (widget));
-	vadj = gtk_layout_get_vadjustment (GTK_LAYOUT (widget));
+	hadj = gtk_scrollable_get_hadjustment (GTK_SCROLLABLE (widget));
+	vadj = gtk_scrollable_get_vadjustment (GTK_SCROLLABLE (widget));
 
 	/* Store the old adjustment values so we can tell if we ended up
 	 * actually scrolling. We may not have in a case where the resulting
