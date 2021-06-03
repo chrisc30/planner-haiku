@@ -1,0 +1,13 @@
+[Desktop Entry]
+Name=Planner
+GenericName=Project Management
+X-GNOME-FullName=Planner Project Management
+Comment=Handle the tasks, resources, and cost of your projects
+Keywords=Gantt;Chart;Critical path;Relationship;Dependency;WBS;
+Exec=planner %F
+Icon=gnome-planner
+Terminal=false
+Type=Application
+Categories=GNOME;GTK;Office;ProjectManagement;
+StartupNotify=true
+MimeType=application/x-planner;
