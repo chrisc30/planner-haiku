@@ -453,26 +453,6 @@ mcrd_day_selected (GtkWidget               *popup_window,
 	g_free (str);
 }
 
-static gboolean
-mcrd_grab_on_window (GdkWindow *window,
-		     guint32    activate_time)
-{
-	if ((gdk_pointer_grab (window, TRUE,
-			       GDK_BUTTON_PRESS_MASK | GDK_BUTTON_RELEASE_MASK |
-			       GDK_POINTER_MOTION_MASK,
-			       NULL, NULL, activate_time) == 0)) {
-		if (gdk_keyboard_grab (window, TRUE,
-			       activate_time) == 0)
-			return TRUE;
-		else {
-			gdk_pointer_ungrab (activate_time);
-			return FALSE;
-		}
-	}
-
-	return FALSE;
-}
-
 static void
 mcrd_constraint_activated_cb (GtkComboBox             *combo,
 			      PlannerCellRendererDate *cell)
@@ -500,11 +480,4 @@ mcrd_constraint_activated_cb (GtkComboBox             *combo,
 
 	gtk_widget_set_sensitive (cell->calendar, sensitive);
 	gtk_widget_set_sensitive (cell->today_button, sensitive);
-
-	/* A bit hackish. Grab focus on the popup window again when the
-	 * optionmenu is activated, since focus is transferred to the optionmenu
-	 * when it's popped up.
-	 */
-	mcrd_grab_on_window (gtk_widget_get_window (PLANNER_CELL_RENDERER_POPUP (cell)->popup_window),
-			     gtk_get_current_event_time ());
 }

@@ -120,25 +120,6 @@ task_date_day_selected_double_click_cb (GtkWidget             *calendar,
 	g_signal_emit (widget, signals[DATE_SELECTED], 0);
 }
 
-static gboolean
-grab_on_window (GdkWindow *window,
-		guint32    time)
-{
-	if ((gdk_pointer_grab (window, TRUE,
-			       GDK_BUTTON_PRESS_MASK | GDK_BUTTON_RELEASE_MASK |
-			       GDK_POINTER_MOTION_MASK,
-			       NULL, NULL, time) == 0)) {
-		if (gdk_keyboard_grab (window, TRUE, time) == 0)
-			return TRUE;
-		else {
-			gdk_pointer_ungrab (time);
-			return FALSE;
-		}
-	}
-
-	return FALSE;
-}
-
 static void
 task_date_widget_combo_changed_cb (GtkComboBox           *combo,
 				   PlannerTaskDateWidget *widget)
@@ -150,14 +131,6 @@ task_date_widget_combo_changed_cb (GtkComboBox           *combo,
 
 	type = planner_task_date_widget_get_constraint_type (widget);
 	gtk_widget_set_sensitive (priv->calendar, type != MRP_CONSTRAINT_ASAP);
-
-	/* A bit hackish. Grab focus on the popup widget again when the combo
-	 * has been used, since focus is transferred to the combo when it's
-	 * popped up.
-	 */
-	if (gtk_widget_get_window (GTK_WIDGET (widget))) {
-		grab_on_window (gtk_widget_get_window (GTK_WIDGET (widget)), gtk_get_current_event_time ());
-	}
 }
 
 static void
