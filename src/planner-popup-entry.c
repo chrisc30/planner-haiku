@@ -86,7 +86,7 @@ planner_popup_entry_init (PlannerPopupEntry *widget)
 	gtk_widget_show (widget->hbox);
 
 	widget->entry = g_object_new (GTK_TYPE_ENTRY, "has_frame", FALSE, NULL);
-	GTK_ENTRY (widget->entry)->is_cell_renderer = TRUE;
+	gtk_entry_set_visibility (GTK_ENTRY (widget->entry), TRUE);
 	gtk_widget_show (widget->entry);
 
 	widget->button = gtk_button_new ();
@@ -146,7 +146,7 @@ gtk_cell_editable_key_press_event (GtkEntry      *entry,
 				   GdkEventKey   *key_event,
 				   PlannerPopupEntry *widget)
 {
-	if (key_event->keyval == GDK_Escape) {
+	if (key_event->keyval == GDK_KEY_Escape) {
 		widget->editing_canceled = TRUE;
 
 		gtk_cell_editable_editing_done (GTK_CELL_EDITABLE (widget));
@@ -165,7 +165,7 @@ mpw_key_press_event (GtkWidget   *box,
 	PlannerPopupEntry *widget = PLANNER_POPUP_ENTRY (box);
 	GdkEvent       tmp_event;
 
-	if (key_event->keyval == GDK_Escape) {
+	if (key_event->keyval == GDK_KEY_Escape) {
 		widget->editing_canceled = TRUE;
 
 		gtk_cell_editable_editing_done (GTK_CELL_EDITABLE (widget));
@@ -179,7 +179,7 @@ mpw_key_press_event (GtkWidget   *box,
 	/* Hackish :/ Synthesize a key press event for the entry. */
 	memcpy (&tmp_event, key_event, sizeof (GdkEventKey));
 
-	tmp_event.key.window = widget->entry->window;
+	tmp_event.key.window = gtk_widget_get_window (widget->entry);
 	tmp_event.key.send_event = TRUE;
 
 	gtk_widget_event (widget->entry, &tmp_event);

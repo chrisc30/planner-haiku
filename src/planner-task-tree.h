@@ -101,4 +101,6 @@ PlannerCmd*  planner_task_tree_task_cmd_link          (PlannerTaskTree       *tr
 /* Temporal functions. We need to approve them. */
 PlannerWindow * planner_task_tree_get_window          (PlannerTaskTree       *tree);
 
+GtkUIManager * planner_task_tree_get_popup_ui_manager (PlannerTaskTree       *tree);
+
 #endif /* __PLANNER_TASK_TREE_H__ */

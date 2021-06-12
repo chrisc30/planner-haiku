@@ -439,13 +439,15 @@ static mrptime
 usage_chart_get_center (PlannerUsageChart * chart)
 {
 	PlannerUsageChartPriv *priv;
-	gint                    x1, width, x;
+	gint                   x1, width, x;
+	GtkAllocation          allocation;
 
 	priv = chart->priv;
 
 	gnome_canvas_get_scroll_offsets (priv->canvas, &x1, NULL);
 
-	width = GTK_WIDGET (priv->canvas)->allocation.width;
+	gtk_widget_get_allocation (GTK_WIDGET (priv->canvas), &allocation);
+	width = allocation.width;
 
 	x = x1 + width / 2 - PADDING;
 	x += floor (priv->project_start * SCALE (priv->zoom) + 0.5);
@@ -457,13 +459,15 @@ static void
 usage_chart_set_center (PlannerUsageChart *chart, mrptime t)
 {
 	PlannerUsageChartPriv *priv;
-	gint                    x1, width, x;
+	gint                   x1, width, x;
+	GtkAllocation          allocation;
 
 	priv = chart->priv;
 
 	x = floor (t * SCALE (priv->zoom) + 0.5);
 
-	width = GTK_WIDGET (priv->canvas)->allocation.width;
+	gtk_widget_get_allocation (GTK_WIDGET (priv->canvas), &allocation);
+	width = allocation.width;
 
 	x1 = x - width / 2 + PADDING;
 	x1 -= floor (priv->project_start * SCALE (priv->zoom) + 0.5);
@@ -535,6 +539,7 @@ planner_usage_chart_zoom_to_fit (PlannerUsageChart *chart)
 	gdouble                 t;
 	gdouble                 zoom;
 	gdouble                 alloc;
+	GtkAllocation           allocation;
 
 	g_return_if_fail (PLANNER_IS_USAGE_CHART (chart));
 
@@ -543,7 +548,8 @@ planner_usage_chart_zoom_to_fit (PlannerUsageChart *chart)
 		return;
 	}
 
-	alloc = GTK_WIDGET (chart)->allocation.width - PADDING * 2;
+	gtk_widget_get_allocation (GTK_WIDGET (chart), &allocation);
+	alloc = allocation.width - PADDING * 2;
 
 	zoom = planner_scale_clamp_zoom (ZOOM (alloc / t));
 	usage_chart_set_zoom (chart, zoom);
@@ -622,7 +628,7 @@ usage_chart_style_set (GtkWidget *widget, GtkStyle *prev_style)
 
 	context = gtk_widget_get_pango_context (canvas);
 	metrics = pango_context_get_metrics (context,
-					     canvas->style->font_desc, NULL);
+					     gtk_widget_get_style (canvas)->font_desc, NULL);
 	f = 0.2 * pango_font_metrics_get_approximate_char_width (metrics) /
 		PANGO_SCALE;
 	pango_font_metrics_unref(metrics);
@@ -647,9 +653,10 @@ usage_chart_realize (GtkWidget *widget)
 	}
 
 	/* Set the background to white. */
-	style = gtk_style_copy (canvas->style);
+	style = gtk_style_copy (gtk_widget_get_style (canvas));
 	colormap = gtk_widget_get_colormap (canvas);
-	gdk_color_white (colormap, &style->bg[GTK_STATE_NORMAL]);
+	gdk_color_parse ("white", &style->bg[GTK_STATE_NORMAL]);
+	gdk_colormap_alloc_color (colormap, &style->bg[GTK_STATE_NORMAL], FALSE, TRUE);
 	gtk_widget_set_style (canvas, style);
 	g_object_unref (style);
 
@@ -727,15 +734,13 @@ usage_chart_set_adjustments (PlannerUsageChart *chart,
 
 	if (priv->hadjustment != hadj) {
 		priv->hadjustment = hadj;
-		g_object_ref (priv->hadjustment);
-		gtk_object_sink (GTK_OBJECT (priv->hadjustment));
+		g_object_ref_sink (priv->hadjustment);
 		gtk_widget_set_scroll_adjustments (priv->header, hadj, NULL);
 		need_adjust = TRUE;
 	}
 	if (priv->vadjustment != vadj) {
 		priv->vadjustment = vadj;
-		g_object_ref (priv->vadjustment);
-		gtk_object_sink (GTK_OBJECT (priv->vadjustment));
+		g_object_ref_sink (priv->vadjustment);
 		need_adjust = TRUE;
 	}
 
@@ -818,7 +823,7 @@ usage_chart_reflow_idle (PlannerUsageChart *chart)
 		height = priv->height;
 	}
 
-	allocation = GTK_WIDGET (priv->canvas)->allocation;
+	gtk_widget_get_allocation (GTK_WIDGET (priv->canvas), &allocation);
 
 	t1 = priv->project_start;
 	t2 = priv->last_time;

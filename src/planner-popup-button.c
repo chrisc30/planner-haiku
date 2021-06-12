@@ -141,14 +141,14 @@ popup_button_press_event_cb (GtkWidget          *popup_window,
 	x = event->x_root;
 	y = event->y_root;
 
-	gdk_window_get_root_origin (popup_window->window,
+	gdk_window_get_root_origin (gtk_widget_get_window (popup_window),
 				    &xoffset,
 				    &yoffset);
 
-	xoffset += popup_window->allocation.x;
-	yoffset += popup_window->allocation.y;
+	gtk_widget_get_allocation (popup_window, &alloc);
+	xoffset += alloc.x;
+	yoffset += alloc.y;
 
-	alloc = popup_window->allocation;
 	x1 = alloc.x + xoffset;
 	y1 = alloc.y + yoffset;
 	x2 = x1 + alloc.width;
@@ -189,6 +189,7 @@ popup_button_position (PlannerPopupButton *button,
 {
 	PlannerPopupButtonPrivate *priv;
 	GtkWidget              *button_widget;
+	GtkAllocation           allocation;
 	GtkRequisition          popup_req;
 	GdkScreen              *screen;
 	gint                    monitor_num;
@@ -198,16 +199,17 @@ popup_button_position (PlannerPopupButton *button,
 
 	button_widget = GTK_WIDGET (button);
 
-	gdk_window_get_origin (button_widget->window, x, y);
+	gdk_window_get_origin (gtk_widget_get_window (button_widget), x, y);
 
+	gtk_widget_get_allocation (button_widget, &allocation);
 	if (! gtk_widget_get_has_window (button_widget)) {
-		*x += button_widget->allocation.x;
-		*y += button_widget->allocation.y;
+		*x += allocation.x;
+		*y += allocation.y;
 	}
 
 	/* The popup should be placed below the button, right-aligned to it. */
-	*y += button_widget->allocation.height;
-	*x += button_widget->allocation.width;
+	*y += allocation.height;
+	*x += allocation.width;
 
 	gtk_widget_size_request (priv->popup_widget, &popup_req);
 
@@ -216,7 +218,7 @@ popup_button_position (PlannerPopupButton *button,
 	/* Don't popup outside the monitor edges. */
 	screen = gtk_widget_get_screen (GTK_WIDGET (button));
 	monitor_num = gdk_screen_get_monitor_at_window (
-		screen, GTK_WIDGET (button)->window);
+		screen, gtk_widget_get_window (GTK_WIDGET (button)));
 	gdk_screen_get_monitor_geometry (screen, monitor_num, &monitor);
 
 	if (*x < monitor.x) {
@@ -226,8 +228,9 @@ popup_button_position (PlannerPopupButton *button,
 		*x = monitor.x + monitor.width - popup_req.width;
 	}
 
+	gtk_widget_get_allocation (button_widget, &allocation);
 	if (*y + popup_req.height > monitor.y + monitor.height) {
-		*y -= popup_req.height + button_widget->allocation.height;
+		*y -= popup_req.height + allocation.height;
 	}
 }
 
@@ -255,7 +258,7 @@ popup_button_popup (PlannerPopupButton *button)
 
         gtk_widget_grab_focus (priv->popup_widget);
 
-	if (!popup_button_grab_on_window (GTK_WIDGET (priv->popup_widget)->window,
+	if (!popup_button_grab_on_window (gtk_widget_get_window (GTK_WIDGET (priv->popup_widget)),
 					  gtk_get_current_event_time ())) {
 
 		popup_button_popdown (button, FALSE);

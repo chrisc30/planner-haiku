@@ -44,7 +44,7 @@ struct _PlannerCellRendererDate
 {
 	PlannerCellRendererPopup  parent;
 	GtkWidget                *calendar;
-	GtkWidget                *option_menu;
+	GtkWidget                *combo_box;
 	GtkWidget                *today_button;
 
 	gboolean                  use_constraint;

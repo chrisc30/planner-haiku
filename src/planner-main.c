@@ -46,6 +46,13 @@ static GOptionEntry options[] = {
 		{ NULL }
 	};
 
+static void
+migrate_gconf_settings ()
+{
+	g_spawn_command_line_sync ("gsettings-data-convert",
+				   NULL, NULL, NULL, NULL);
+}
+
 int
 main (int argc, char **argv)
 {
@@ -77,6 +84,7 @@ main (int argc, char **argv)
 
 	/* Migrate configuration if necessary */
 	migrate_config_to_xdg_dir ();
+	migrate_gconf_settings ();
 
 	filename = mrp_paths_get_image_dir ("gnome-planner.png");
 	gtk_window_set_default_icon_from_file (filename, NULL);

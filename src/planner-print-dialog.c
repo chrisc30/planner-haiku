@@ -276,10 +276,15 @@ print_dialog_create_page (PlannerWindow *window,
 		gtk_box_pack_start (GTK_BOX (vbox), w, FALSE, FALSE, 0);
 		g_object_set_data (G_OBJECT (w), "view", l->data);
 
-		str = g_strdup_printf ("/views/%s/print_enabled",
-				       planner_view_get_name (l->data));
-		state = planner_conf_get_bool (str, NULL);
-		g_free (str);
+		str = (gchar *) planner_view_get_name (l->data);
+		if (!strcmp (str, "gantt_view"))
+			state = planner_conf_get_bool ("print-enabled",
+						       "gantt");
+		else if (!strcmp (str, "resource_view"))
+			state = planner_conf_get_bool ("print-enabled", "res");
+		else
+			state = planner_conf_get_bool ("print-enabled", "task");
+
 		gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (w), state);
 
 		buttons = g_list_prepend (buttons, w);
@@ -300,7 +305,7 @@ planner_print_dialog_get_print_selection (GtkWidget *widget,
 	GList           *buttons, *l;
 	GList           *views = NULL;
 	PlannerView     *view;
-	gchar           *str;
+	const gchar     *str;
 
 	g_return_val_if_fail (GTK_IS_WIDGET (widget), NULL);
 
@@ -322,10 +327,19 @@ planner_print_dialog_get_print_selection (GtkWidget *widget,
 
 		str = g_strdup_printf ("/views/%s/print_enabled",
 				       planner_view_get_name (view));
-		planner_conf_set_bool (str,
-				       gtk_toggle_button_get_active (button),
-				       NULL);
-		g_free (str);
+		str = planner_view_get_name (view);
+		if (!strcmp (str, "gantt_view"))
+			planner_conf_set_bool ("print-enabled",
+					       gtk_toggle_button_get_active (button),
+					       "gantt");
+		else if (!strcmp (str, "resource_view"))
+			planner_conf_set_bool ("print-enabled",
+					       gtk_toggle_button_get_active (button),
+					       "res");
+		else
+			planner_conf_set_bool ("print-enabled",
+					       gtk_toggle_button_get_active (button),
+					       "task");
 	}
 
 	return views;

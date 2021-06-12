@@ -553,12 +553,14 @@ gantt_view_tree_view_scroll_event_cb (GtkWidget      *widget,
 	adj = gtk_tree_view_get_vadjustment (tv);
 
 	if (event->direction == GDK_SCROLL_UP) {
-		new_value = adj->value - adj->page_increment / 2;
+		new_value = gtk_adjustment_get_value (adj) - gtk_adjustment_get_page_increment (adj) / 2;
 	} else {
-		new_value = adj->value + adj->page_increment / 2;
+		new_value = gtk_adjustment_get_value (adj) + gtk_adjustment_get_page_increment (adj) / 2;
 	}
 
-	new_value = CLAMP (new_value, adj->lower, adj->upper - adj->page_size);
+	new_value = CLAMP (new_value,
+			   gtk_adjustment_get_lower (adj),
+			   gtk_adjustment_get_upper (adj) - gtk_adjustment_get_page_size (adj));
 	gtk_adjustment_set_value (adj, new_value);
 
 	return TRUE;
@@ -1232,60 +1234,20 @@ gantt_view_save_columns (PlannerGanttView *view)
 
 	priv = view->priv;
 
-	planner_view_column_save_helper (PLANNER_VIEW (view), GTK_TREE_VIEW (priv->tree));
+	planner_view_column_save_helper (PLANNER_VIEW (view),
+					 GTK_TREE_VIEW (priv->tree), "gantt");
 }
 
 static void
 gantt_view_load_columns (PlannerGanttView *view)
 {
 	PlannerGanttViewPriv *priv;
-	GList                *columns, *l;
-	GtkTreeViewColumn    *column;
-	const gchar          *id;
-	gint                  i;
 
 	priv = view->priv;
 
 	/* Load the columns. */
-	planner_view_column_load_helper (PLANNER_VIEW (view), GTK_TREE_VIEW (priv->tree));
-
-	/* Make things a bit more robust by setting defaults if we don't get any
-	 * visible columns. Should be done through a schema instead (but we'll
-	 * keep this since a lot of people get bad installations when installing
-	 * themselves).
-	 */
-	columns = gtk_tree_view_get_columns (GTK_TREE_VIEW (priv->tree));
-	i = 0;
-	for (l = columns; l; l = l->next) {
-		if (gtk_tree_view_column_get_visible (l->data)) {
-			i++;
-		}
-	}
-
-	if (i == 0) {
-		for (l = columns; l; l = l->next) {
-			column = l->data;
-
-			if (g_object_get_data (G_OBJECT (column), "custom")) {
-				continue;
-			}
-
-			id = g_object_get_data (G_OBJECT (column), "id");
-			if (!id) {
-				continue;
-			}
-
-			if (strcmp (id, "wbs") == 0 ||
-			    strcmp (id, "name") == 0 ||
-			    strcmp (id, "work") == 0) {
-				gtk_tree_view_column_set_visible (column, TRUE);
-			} else {
-				gtk_tree_view_column_set_visible (column, FALSE);
-			}
-		}
-	}
-
-	g_list_free (columns);
+	planner_view_column_load_helper (PLANNER_VIEW (view),
+					 GTK_TREE_VIEW (priv->tree), "gantt");
 }
 
 PlannerView *

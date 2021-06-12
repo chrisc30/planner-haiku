@@ -19,141 +19,139 @@
  */
 
 #include <config.h>
-#include <gconf/gconf-client.h>
+#include <gio/gio.h>
 
 #include "planner-conf.h"
 
-#define GCONF_PREFIX "/apps/planner"
-
-static GConfClient *  conf_get_gconf_client (void);
-static gchar *        conf_get_key          (const gchar *key);
-
-static GConfClient *
-conf_get_gconf_client (void)
+GSettings *
+planner_conf_get_gsettings (const gchar *set)
 {
-	static GConfClient *client = NULL;
+	static GSettings *gen_settings = NULL;
+	static GSettings *ui_settings = NULL;
+	static GSettings *gantt_settings = NULL;
+	static GSettings *task_settings = NULL;
+	static GSettings *res_settings = NULL;
+	static GSettings *usage_settings = NULL;
 
-	if (!client) {
-		client = gconf_client_get_default ();
+	if (!strcmp (set, "gen")) {
+		if (!gen_settings)
+			gen_settings = g_settings_new ("org.gnome.Planner");
+
+		return gen_settings;
 	}
 
-	return client;
-}
+	if (!strcmp (set, "ui")) {
+		if (!ui_settings)
+			ui_settings = g_settings_new ("org.gnome.Planner.ui");
 
-static gchar *
-conf_get_key (const gchar *key)
-{
-	return g_strconcat (GCONF_PREFIX, key, NULL);
+		return ui_settings;
+	}
+
+	if (!strcmp (set, "gantt")) {
+		if (!gantt_settings)
+			gantt_settings = g_settings_new ("org.gnome.Planner.views.gantt-view");
+
+		return gantt_settings;
+	}
+
+	if (!strcmp (set, "task")) {
+		if (!task_settings)
+			task_settings = g_settings_new ("org.gnome.Planner.views.task-view");
+
+		return task_settings;
+	}
+
+	if (!strcmp (set, "res")) {
+		if (!res_settings)
+			res_settings = g_settings_new ("org.gnome.Planner.views.resource-view");
+
+		return res_settings;
+	}
+
+	if (!strcmp (set, "usage")) {
+		if (!usage_settings)
+			usage_settings = g_settings_new ("org.gnome.Planner.views.resource-usage-view");
+
+		return usage_settings;
+	}
+
+	return NULL;
 }
 
 gboolean
-planner_conf_dir_exists (const gchar *dir, GError **error)
+planner_conf_get_bool (const gchar *key, const gchar *set)
 {
-	GConfClient *client;
-	gchar       *full_dir;
+	GSettings   *settings;
 	gboolean     ret_val;
 
-	client = conf_get_gconf_client ();
+	settings = planner_conf_get_gsettings (set);
 
-	full_dir = conf_get_key (dir);
-	ret_val = gconf_client_dir_exists (client, full_dir, error);
-	g_free (full_dir);
-
-	return ret_val;
-}
-
-gboolean
-planner_conf_get_bool (const gchar *key, GError **error)
-{
-	GConfClient *client;
-	gchar       *full_key;
-	gboolean     ret_val;
-
-	client = conf_get_gconf_client ();
-
-	full_key = conf_get_key (key);
-	ret_val = gconf_client_get_bool (client, full_key, error);
-	g_free (full_key);
+	ret_val = g_settings_get_boolean (settings, key);
 
 	return ret_val;
 }
 
 gchar *
-planner_conf_get_string (const gchar *key, GError **error)
+planner_conf_get_string (const gchar *key, const gchar *set)
 {
-	GConfClient *client;
-	gchar       *full_key;
+	GSettings   *settings;
 	gchar       *ret_val;
 
-	client = conf_get_gconf_client ();
+	settings = planner_conf_get_gsettings (set);
 
-	full_key = conf_get_key (key);
-	ret_val = gconf_client_get_string (client, full_key, error);
-	g_free (full_key);
+	ret_val = g_settings_get_string (settings, key);
 
 	return ret_val;
 }
 
 gint
-planner_conf_get_int (const gchar *key, GError **error)
+planner_conf_get_int (const gchar *key, const gchar *set)
 {
-	GConfClient *client;
-	gchar       *full_key;
+	GSettings   *settings;
 	gint         ret_val;
 
-	client = conf_get_gconf_client ();
+	settings = planner_conf_get_gsettings (set);
 
-	full_key = conf_get_key (key);
-	ret_val = gconf_client_get_int (client, full_key, error);
-	g_free (full_key);
+	ret_val = g_settings_get_int (settings, key);
 
 	return ret_val;
 }
 
 gboolean
-planner_conf_set_bool (const gchar *key, gboolean value, GError **error)
+planner_conf_set_bool (const gchar *key, gboolean value, const gchar *set)
 {
-	GConfClient *client;
-	gchar       *full_key;
+	GSettings   *settings;
 	gboolean     ret_val;
 
-	client = conf_get_gconf_client ();
+	settings = planner_conf_get_gsettings (set);
 
-	full_key = conf_get_key (key);
-	ret_val = gconf_client_set_bool (client, full_key, value, error);
-	g_free (full_key);
+	ret_val = g_settings_set_boolean (settings, key, value);
 
 	return ret_val;
 }
 
 gboolean
-planner_conf_set_string (const gchar *key, const gchar *value, GError **error)
+planner_conf_set_string (const gchar *key, const gchar *value, const gchar *set)
 {
-	GConfClient *client;
-	gchar       *full_key;
+	GSettings   *settings;
 	gboolean     ret_val;
 
-	client = conf_get_gconf_client ();
+	settings = planner_conf_get_gsettings (set);
 
-	full_key = conf_get_key (key);
-	ret_val = gconf_client_set_string (client, full_key, value, error);
-	g_free (full_key);
+	ret_val = g_settings_set_string (settings, key, value);
 
 	return ret_val;
 }
 
 gboolean
-planner_conf_set_int (const gchar *key, gint value, GError **error)
+planner_conf_set_int (const gchar *key, gint value, const gchar *set)
 {
-	GConfClient *client;
-	gchar       *full_key;
+	GSettings   *settings;
 	gboolean     ret_val;
 
-	client = conf_get_gconf_client ();
+	settings = planner_conf_get_gsettings (set);
 
-	full_key = conf_get_key (key);
-	ret_val = gconf_client_set_int (client, full_key, value, error);
-	g_free (full_key);
+	ret_val = g_settings_set_int (settings, key, value);
 
 	return ret_val;
 }

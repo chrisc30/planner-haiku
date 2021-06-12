@@ -4,12 +4,10 @@ libplanner_app_srcs = [
   'planner-application.c',
   'planner-assignment-model.c',
   'planner-conf-gconf.c',
-  'planner-calendar.c',
   'planner-calendar-dialog.c',
   'planner-calendar-selector.c',
   'planner-canvas-line.c',
   'planner-cell-renderer-date.c',
-  'planner-cell-renderer-list.c',
   'planner-cell-renderer-popup.c',
   'planner-cmd-manager.c',
   'planner-column-dialog.c',
@@ -78,7 +76,7 @@ planner_marshal_srcs = gnome.genmarshal('planner-marshal',
 planner_inc = include_directories('.')
 
 libplanner_app_library = static_library('libplannerapp',
-  [libplanner_app_srcs, gantt_task_srcs, resource_srcs, usage_srcs, planner_marshal_srcs],
+  [libplanner_app_srcs, gantt_task_srcs, resource_srcs, usage_srcs, planner_marshal_srcs, resources],
   dependencies: [planner_deps, m_dep],
   include_directories: [toplevel_inc, planner_inc],
   install: false,
@@ -97,7 +95,7 @@ planner_app = executable('planner',
 )
 
 if gda_dep.found()
-  libsql_plugin_srcs = [ 'planner-sql-plugin.c' ]
+  libsql_plugin_srcs = [ 'planner-sql-plugin.c' ] + sql_plugin_resources
   libsql_plugin_module = shared_module('sql-plugin', [libsql_plugin_srcs],
     dependencies: [planner_deps, gda_dep],
     include_directories: [toplevel_inc],
@@ -117,7 +115,7 @@ if pygtk_dep.found() and python_dep.found()
 endif
 
 if libeds_dep.found()
-  libeds_plugin_srcs = [ 'planner-eds-plugin.c' ]
+  libeds_plugin_srcs = [ 'planner-eds-plugin.c' ] + eds_plugin_resources
   libeds_plugin_module = shared_module('eds-plugin', [libeds_plugin_srcs],
     dependencies: [planner_deps, libeds_dep],
     include_directories: [toplevel_inc],
@@ -147,7 +145,7 @@ libxmlplanner_plugin_module = shared_module('xmlplanner-plugin',
 libmsp_plugin_srcs = [ 'planner-msp-plugin.c' ]
 libmsp_plugin_module = shared_module('msp-plugin',
   [libmsp_plugin_srcs],
-  dependencies: [planner_deps],
+  dependencies: [planner_deps, xslt_dep, exslt_dep],
   include_directories: [toplevel_inc],
   install: true,
   install_dir: planner_plugindir,

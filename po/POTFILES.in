@@ -1,26 +1,35 @@
 # List of source files containing translatable strings.
 # Please keep this file sorted alphabetically.
 
-data/glade/add-predecessor.glade
-data/glade/calendar-dialog.glade
-data/glade/column-dialog.glade
-data/glade/eds.glade
-data/glade/group-dialog.glade
-data/glade/new-property.glade
-data/glade/project-properties.glade
-data/glade/property-dialog.glade
-data/glade/resource-dialog.glade
-data/glade/resource-input-dialog.glade
-data/glade/sql.glade
-data/glade/task-date-widget.glade
-data/glade/task-dialog.glade
-data/glade/task-input-dialog.glade
-
 data/mime/planner.xml.in
 
 data/planner.desktop.in
-data/planner.schemas.in
+data/org.gnome.Planner.gschema.xml
 data/stylesheets/localizable.xml
+
+data/ui/add-predecessor.ui
+data/ui/calendar-dialog.ui
+data/ui/calendar-selector.ui
+data/ui/column-dialog.ui
+data/ui/day-type-dialog.ui
+data/ui/default-week-dialog.ui
+data/ui/eds.ui
+data/ui/group-dialog.ui
+data/ui/new-calendar-dialog.ui
+data/ui/new-day-dialog.ui
+data/ui/new-phase-dialog.ui
+data/ui/new-property.ui
+data/ui/phase-dialog.ui
+data/ui/project-properties.ui
+data/ui/property-dialog.ui
+data/ui/resource-dialog.ui
+data/ui/resource-input-dialog.ui
+data/ui/sql-open-dialog.ui
+data/ui/sql-select-dialog.ui
+data/ui/task-date-widget.ui
+data/ui/task-dialog.ui
+data/ui/task-input-dialog.ui
+data/ui/working-time-dialog.ui
 
 libplanner/mrp-assignment.c
 libplanner/mrp-calendar.c

@@ -21,13 +21,13 @@
  */
 
 #include <config.h>
-#include <glade/glade.h>
 #include <gtk/gtk.h>
 #include <glib/gi18n.h>
 #include "libplanner/mrp-paths.h"
 #include "planner-marshal.h"
 #include "planner-resource-input-dialog.h"
 #include "planner-resource-cmd.h"
+#include "planner-util.h"
 
 typedef struct {
 	MrpProject *project;
@@ -36,7 +36,7 @@ typedef struct {
 	GtkWidget     *name_entry;
 	GtkWidget     *short_name_entry;
 	GtkWidget     *email_entry;
-	GtkWidget     *group_option_menu;
+	GtkWidget     *group_combo_box;
 } DialogData;
 
 static void resource_input_dialog_setup_groups (DialogData *data);
@@ -52,80 +52,83 @@ resource_input_dialog_group_changed (MrpGroup   *group,
 }
 
 static MrpGroup *
-resource_input_dialog_get_selected (GtkWidget *option_menu)
+resource_input_dialog_get_selected (GtkWidget *combo)
 {
-	GtkWidget *menu;
-	GtkWidget *item;
-	MrpGroup  *ret;
+	GtkTreeIter iter;
+	MrpGroup  *group;
 
-	menu = gtk_option_menu_get_menu (GTK_OPTION_MENU (option_menu));
-	if (!menu) {
-		return NULL;
+	gtk_combo_box_get_active_iter (GTK_COMBO_BOX (combo), &iter);
+	gtk_tree_model_get (gtk_combo_box_get_model (GTK_COMBO_BOX (combo)),
+			    &iter,
+			    0, &group,
+			    -1);
+	return group;
+}
+
+static void
+menu_groups_name (GtkCellLayout   *layout,
+                  GtkCellRenderer *cell,
+                  GtkTreeModel    *model,
+                  GtkTreeIter     *iter,
+                  gpointer         user_data)
+{
+	MrpGroup *group;
+	const gchar *name;
+
+	gtk_tree_model_get (model, iter, 0, &group, -1);
+	if (!group) {
+		name = _("(None)");
+	} else {
+		name = mrp_group_get_name (group);
+		if (!name) {
+			name = _("(No name)");
+		}
 	}
-
-	item = gtk_menu_get_active (GTK_MENU (menu));
-
-	ret = g_object_get_data (G_OBJECT (item), "data");
-
-	return ret;
+	g_object_set (cell,
+		      "text", name,
+		      NULL);
 }
 
 static void
 resource_input_dialog_setup_groups (DialogData *data)
 {
-	MrpGroup  *selected_group;
-	GList     *groups;
-	GtkWidget *option_menu;
-	GtkWidget *menu;
-	GtkWidget *menu_item;
-	gchar     *name;
-	GList     *l;
-	gint       index;
+	MrpGroup     *selected_group;
+	GList        *groups;
+	GtkComboBox  *combo_box;
+	GtkListStore *store;
+	GtkTreeIter   iter;
+	GList        *l;
+	gint          index;
 
-	option_menu = data->group_option_menu;
+	selected_group = resource_input_dialog_get_selected (data->group_combo_box);
 
-	selected_group = resource_input_dialog_get_selected (option_menu);
+	combo_box = GTK_COMBO_BOX (data->group_combo_box);
 
 	groups = mrp_project_get_groups (data->project);
 
-	menu = gtk_option_menu_get_menu (GTK_OPTION_MENU (option_menu));
-
-	if (menu) {
-		gtk_widget_destroy (menu);
-	}
-
-	menu = gtk_menu_new ();
+	store = gtk_list_store_new (1, MRP_TYPE_GROUP);
+	gtk_combo_box_set_model (combo_box, GTK_TREE_MODEL (store));
+	g_object_unref (store);
 
 	/* Put "no group" at the top. */
-	menu_item = gtk_menu_item_new_with_label (_("(None)"));
-	gtk_widget_show (menu_item);
-	gtk_menu_shell_append (GTK_MENU_SHELL (menu), menu_item);
+	gtk_list_store_append (store, &iter);
+	gtk_list_store_set (store, &iter,
+			    0, NULL,
+			    -1);
 
 	for (l = groups; l; l = l->next) {
-		g_object_get (l->data,
-			      "name", &name,
-			      NULL);
+		MrpGroup *group = l->data;
 
-		if (name == NULL) {
-			name = g_strdup (_("(No name)"));
-		}
+		gtk_list_store_append (store, &iter);
+		gtk_list_store_set (store, &iter,
+				    0, group,
+				    -1);
 
-		menu_item = gtk_menu_item_new_with_label (name);
-		gtk_widget_show (menu_item);
-		gtk_menu_shell_append (GTK_MENU_SHELL (menu), menu_item);
-
-		g_object_set_data (G_OBJECT (menu_item),
-				   "data",
-				   l->data);
-
-		g_signal_connect (l->data,
+		g_signal_connect (group,
 				  "notify::name",
 				  G_CALLBACK (resource_input_dialog_group_changed),
 				  data);
 	}
-
-	gtk_widget_show (menu);
-	gtk_option_menu_set_menu (GTK_OPTION_MENU (option_menu), menu);
 
 	/* Select the right group. +1 is for the empty group at the top. */
 	if (groups != NULL && selected_group != NULL) {
@@ -134,7 +137,7 @@ resource_input_dialog_setup_groups (DialogData *data)
 		index = 0;
 	}
 
-	gtk_option_menu_set_history (GTK_OPTION_MENU (data->group_option_menu), index);
+	gtk_combo_box_set_active (combo_box, index);
 }
 
 static void
@@ -180,7 +183,7 @@ resource_input_dialog_response_cb (GtkWidget *button,
 		short_name = gtk_entry_get_text (GTK_ENTRY (data->short_name_entry));
 		email = gtk_entry_get_text (GTK_ENTRY (data->email_entry));
 
-		group = resource_input_dialog_get_selected (data->group_option_menu);
+		group = resource_input_dialog_get_selected (data->group_combo_box);
 
 		resource = g_object_new (MRP_TYPE_RESOURCE,
 					 "name", name,
@@ -221,9 +224,9 @@ planner_resource_input_dialog_new (PlannerWindow *main_window)
 {
 	GtkWidget  *dialog;
 	DialogData *data;
-	GladeXML   *gui;
+	GtkBuilder *builder;
 	MrpProject *project;
-	gchar      *filename;
+	GtkCellRenderer *renderer;
 
 	project = planner_window_get_project (main_window);
 
@@ -232,37 +235,42 @@ planner_resource_input_dialog_new (PlannerWindow *main_window)
 	data->project = g_object_ref (project);
 	data->main_window = g_object_ref (main_window);
 
-	filename = mrp_paths_get_glade_dir ("resource-input-dialog.glade");
-	gui = glade_xml_new (filename, NULL, NULL);
-	g_free (filename);
+	builder = planner_util_new_builder ("/org/gnome/Planner/ui/resource-input-dialog.ui");
 
-	dialog = glade_xml_get_widget (gui, "resource_input_dialog");
+	dialog = GTK_WIDGET (gtk_builder_get_object (builder, "resource_input_dialog"));
 	g_signal_connect (dialog,
 			  "response",
 			  G_CALLBACK (resource_input_dialog_response_cb),
 			  dialog);
 
-	data->name_entry = glade_xml_get_widget (gui, "name_entry");
+	data->name_entry = GTK_WIDGET (gtk_builder_get_object (builder, "name_entry"));
 	g_signal_connect (data->name_entry,
 			  "activate",
 			  G_CALLBACK (resource_input_dialog_activate_cb),
 			  dialog);
 
-	data->short_name_entry = glade_xml_get_widget (gui, "short_name_entry");
+	data->short_name_entry = GTK_WIDGET (gtk_builder_get_object (builder, "short_name_entry"));
 	g_signal_connect (data->short_name_entry,
 			  "activate",
 			  G_CALLBACK (resource_input_dialog_activate_cb),
 			  dialog);
 
-	data->email_entry = glade_xml_get_widget (gui, "email_entry");
+	data->email_entry = GTK_WIDGET (gtk_builder_get_object (builder, "email_entry"));
 	g_signal_connect (data->email_entry,
 			  "activate",
 			  G_CALLBACK (resource_input_dialog_activate_cb),
 			  dialog);
 
-	data->group_option_menu = glade_xml_get_widget (gui, "group_optionmenu");
+	data->group_combo_box = GTK_WIDGET (gtk_builder_get_object (builder, "group_combobox"));
 
 	resource_input_dialog_setup_groups (data);
+	renderer = gtk_cell_renderer_text_new ();
+	gtk_cell_layout_pack_start (GTK_CELL_LAYOUT (data->group_combo_box),
+				    renderer, TRUE);
+	gtk_cell_layout_set_cell_data_func (GTK_CELL_LAYOUT (data->group_combo_box),
+					    renderer,
+					    menu_groups_name,
+					    NULL, NULL);
 
 	g_signal_connect_object (project,
 				 "group_added",
@@ -281,5 +289,6 @@ planner_resource_input_dialog_new (PlannerWindow *main_window)
 				data,
 				resource_input_dialog_free);
 
-        return dialog;
+	g_object_unref (builder);
+	return dialog;
 }

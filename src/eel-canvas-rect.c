@@ -29,12 +29,8 @@
 #include <string.h>
 
 #include <glib.h>
+#include <cairo.h>
 #include <libgnomecanvas/gnome-canvas-util.h>
-
-/* FIXME: check for this in configure and use it. */
-#ifdef HAVE_RENDER
-#include <X11/extensions/Xrender.h>
-#endif
 
 /*
  * name			type		read/write	description
@@ -71,13 +67,6 @@ struct EelCanvasRectDetails {
 
 	ArtDRect last_update_rect;
 	ArtDRect last_outline_update_rect;
-	GdkGC *fill_gc;		/* GC for fill, lazily allocated */
-	GdkGC *outline_gc;	/* GC for outline */
-
-#ifdef HAVE_RENDER
-	gboolean use_render;
-	XRenderPictFormat *format;
-#endif
 };
 
 
@@ -86,61 +75,6 @@ G_DEFINE_TYPE (EelCanvasRect, eel_canvas_rect, GNOME_TYPE_CANVAS_ITEM);
 
 static ArtDRect  make_drect (double x0, double y0, double x1, double y1);
 static void      diff_rects (ArtDRect r1, ArtDRect r2, int *count, ArtDRect result[4]);
-
-static void
-eel_canvas_rect_update_fill_gc (EelCanvasRect *rect,
-				gboolean       create)
-{
-	EelCanvasRectDetails *details;
-	GnomeCanvasItem *item;
-	GdkColor c;
-
-	item = GNOME_CANVAS_ITEM (rect);
-
-	details = rect->details;
-
-	if (details->fill_gc == NULL) {
-		if (!create) {
-			return;
-		}
-		details->fill_gc =
-			gdk_gc_new (GTK_WIDGET (item->canvas)->window);
-	}
-
-	c.pixel = gnome_canvas_get_color_pixel (item->canvas,
-						details->fill_color);
-	gdk_gc_set_foreground (details->fill_gc, &c);
-}
-
-static void
-eel_canvas_rect_update_outline_gc (EelCanvasRect *rect,
-				   gboolean       create)
-{
-	EelCanvasRectDetails *details;
-	GnomeCanvasItem *item;
-	GdkColor c;
-
-	item = GNOME_CANVAS_ITEM (rect);
-
-	details = rect->details;
-
-	if (details->outline_gc == NULL) {
-		if (!create) {
-			return;
-		}
-		details->outline_gc =
-			gdk_gc_new (GTK_WIDGET (item->canvas)->window);
-	}
-
-	c.pixel = gnome_canvas_get_color_pixel (item->canvas,
-						details->outline_color);
-	gdk_gc_set_foreground (details->outline_gc, &c);
-	gdk_gc_set_line_attributes (details->outline_gc,
-				    details->width_pixels,
-				    GDK_LINE_SOLID,
-				    GDK_CAP_BUTT,
-				    GDK_JOIN_MITER);
-}
 
 
 static void
@@ -201,23 +135,16 @@ eel_canvas_rect_set_property (GObject      *object,
 
 	case PROP_FILL_COLOR_RGBA:
 		details->fill_color = g_value_get_uint (value);
-
-		eel_canvas_rect_update_fill_gc (rect, FALSE);
-
 		gnome_canvas_item_request_update (item);
 		break;
 
 	case PROP_OUTLINE_COLOR_RGBA:
 		details->outline_color = g_value_get_uint (value);
-
-		eel_canvas_rect_update_outline_gc (rect, FALSE);
-
 		gnome_canvas_item_request_update (item);
 		break;
 
 	case PROP_WIDTH_PIXELS:
 		details->width_pixels = g_value_get_uint (value);
-		eel_canvas_rect_update_outline_gc (rect, FALSE);
 		gnome_canvas_item_request_update (item);
 		break;
 
@@ -359,65 +286,6 @@ eel_canvas_rect_update (GnomeCanvasItem *item,
 }
 
 static void
-eel_canvas_rect_realize (GnomeCanvasItem *item)
-{
-	EelCanvasRect *rect = EEL_CANVAS_RECT (item);
-
-#ifdef HAVE_RENDER
-	EelCanvasRectDetails *details;
-	int event_base, error_base;
-
-	details = rect->details;
-#endif
-
-	eel_canvas_rect_update_outline_gc (rect, TRUE);
-
-#ifdef HAVE_RENDER
-	details->use_render = XRenderQueryExtension (gdk_display, &event_base, &error_base);
-
-	if (details->use_render) {
-		Display *dpy;
-		GdkVisual *gdk_visual;
-		Visual *visual;
-
-		dpy = gdk_x11_drawable_get_xdisplay (GTK_WIDGET (item->canvas)->window);
-		gdk_visual = gtk_widget_get_visual (GTK_WIDGET (item->canvas));
-		visual = gdk_x11_visual_get_xvisual (gdk_visual);
-
-		details->format = XRenderFindVisualFormat (dpy, visual);
-	}
-#endif
-
-	if (GNOME_CANVAS_ITEM_CLASS (eel_canvas_rect_parent_class)->realize) {
-		GNOME_CANVAS_ITEM_CLASS (eel_canvas_rect_parent_class)->realize (item);
-	}
-}
-
-static void
-eel_canvas_rect_unrealize (GnomeCanvasItem *item)
-{
-	EelCanvasRect *rect;
-	EelCanvasRectDetails *details;
-
-	rect = EEL_CANVAS_RECT (item);
-	details = rect->details;
-
-	if (details->outline_gc) {
-		g_object_unref (details->outline_gc);
-		details->outline_gc = NULL;
-	}
-
-	if (details->fill_gc) {
-		g_object_unref (details->fill_gc);
-		details->fill_gc = NULL;
-	}
-
-	if (GNOME_CANVAS_ITEM_CLASS (eel_canvas_rect_parent_class)->unrealize) {
-		GNOME_CANVAS_ITEM_CLASS (eel_canvas_rect_parent_class)->unrealize (item);
-	}
-}
-
-static void
 eel_canvas_rect_render (GnomeCanvasItem *item,
 			GnomeCanvasBuf  *buf)
 {
@@ -481,59 +349,12 @@ render_rect_alpha (EelCanvasRect *rect,
 	guchar *data;
 	int rowstride, i;
 	guchar r, g, b, a;
-
-#ifdef HAVE_RENDER
-	EelCanvasRectDetails *details;
-#endif
+	cairo_t *cr;
 
 	if (width <= 0 || height <= 0 ) {
 		return;
 	}
 
-	r = (rgba >> 24) & 0xff;
-	g = (rgba >> 16) & 0xff;
-	b = (rgba >> 8) & 0xff;
-	a = (rgba >> 0) & 0xff;
-
-#ifdef HAVE_RENDER
-	details = rect->details;
-
-	if (details->use_render) {
-		Display *dpy;
-		Picture  pict;
-		XRenderPictureAttributes attributes;
-		XRenderColor color;
-
-		dpy = gdk_x11_drawable_get_xdisplay (drawable);
-
-		pict = XRenderCreatePicture (dpy,
-					     gdk_x11_drawable_get_xid (drawable),
-					     details->format,
-					     0,
-					     &attributes);
-
-
-		/* Convert to premultiplied alpha: */
-		r = r * a / 255;
-		g = g * a / 255;
-		b = b * a / 255;
-
-		color.red = (r << 8) + r;
-		color.green = (g << 8) + g;
-		color.blue = (b << 8) + b;
-		color.alpha = (a << 8) + a;
-
-		XRenderFillRectangle (dpy,
-				      PictOpOver,
-				      pict,
-				      &color,
-				      x, y,
-				      width, height);
-		XRenderFreePicture (dpy, pict);
-
-		return;
-	}
-#endif
 	pixbuf = gdk_pixbuf_new (GDK_COLORSPACE_RGB, TRUE, 8, width, height);
 	data = gdk_pixbuf_get_pixels (pixbuf);
 	rowstride = gdk_pixbuf_get_rowstride (pixbuf);
@@ -554,14 +375,11 @@ render_rect_alpha (EelCanvasRect *rect,
 		memcpy (data + i*rowstride, data, width*4);
 	}
 
-	gdk_pixbuf_render_to_drawable_alpha (pixbuf,
-					     drawable,
-					     0, 0,
-					     x, y,
-					     width, height,
-					     GDK_PIXBUF_ALPHA_FULL,
-					     255,
-					     GDK_RGB_DITHER_NONE, 0, 0);
+	cr = gdk_cairo_create (drawable);
+	gdk_cairo_set_source_pixbuf (cr, pixbuf, x, y);
+	cairo_paint (cr);
+	cairo_destroy (cr);
+
 	g_object_unref (pixbuf);
 }
 
@@ -577,6 +395,7 @@ eel_canvas_rect_draw (GnomeCanvasItem *item,
 	double x1, y1, x2, y2;
 	int cx1, cy1, cx2, cy2;
 	double width_lt, width_rb;
+	cairo_t *cr;
 
 	rect = EEL_CANVAS_RECT (item);
 	details = rect->details;
@@ -603,34 +422,28 @@ eel_canvas_rect_draw (GnomeCanvasItem *item,
 	cx2 = MIN (width, cx2 - x);
 	cy2 = MIN (height, cy2 - y);
 
-	if ((details->fill_color & 0xff) != 255) {
-		render_rect_alpha (rect,
-				   drawable,
-				   cx1, cy1,
-				   cx2 - cx1, cy2 - cy1,
-				   details->fill_color);
-	} else {
-		if (details->fill_gc == NULL) {
-			eel_canvas_rect_update_fill_gc (rect, TRUE);
-		}
-		gdk_draw_rectangle (drawable,
-				    details->fill_gc,
-				    TRUE,
-				    cx1, cy1,
-				    cx2, cy2);
-	}
+	render_rect_alpha (rect,
+			   drawable,
+			   cx1, cy1,
+			   cx2 - cx1, cy2 - cy1,
+			   details->fill_color);
 
 	/* Box outline: */
 
 	gnome_canvas_w2c (item->canvas, x1, y1, &cx1, &cy1);
 	gnome_canvas_w2c (item->canvas, x2, y2, &cx2, &cy2);
 
-	/* FIXME: Doesn't handle alpha for outline. Nautilus doesn't currently use this */
-	gdk_draw_rectangle (drawable,
-			    details->outline_gc,
-			    FALSE,
-			    cx1 - x, cy1 - y,
-			    cx2 - cx1, cy2 - cy1);
+	cr = gdk_cairo_create (drawable);
+	cairo_set_line_width (cr, details->width_pixels);
+	cairo_set_source_rgb (cr,
+			      ((details->outline_color >> 24) & 0xff) / 255,
+			      ((details->outline_color >> 16) & 0xff) / 255,
+			      ((details->outline_color >> 8) & 0xff) / 255);
+	cairo_rectangle (cr,
+			 cx1 - x + 0.5, cy1 - y + 0.5,
+			 cx2 - cx1, cy2 - cy1);
+	cairo_stroke (cr);
+	cairo_destroy (cr);
 }
 
 static void
@@ -668,8 +481,6 @@ eel_canvas_rect_class_init (EelCanvasRectClass *class)
 	gobject_class->get_property = eel_canvas_rect_get_property;
 
 	item_class->update = eel_canvas_rect_update;
-	item_class->realize = eel_canvas_rect_realize;
-	item_class->unrealize = eel_canvas_rect_unrealize;
 	item_class->draw = eel_canvas_rect_draw;
 	item_class->point = eel_canvas_rect_point;
 	item_class->render = eel_canvas_rect_render;

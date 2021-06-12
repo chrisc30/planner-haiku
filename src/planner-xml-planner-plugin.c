@@ -22,7 +22,6 @@
 #include <config.h>
 #include <string.h>
 #include <glib.h>
-#include <glade/glade.h>
 #include <gtk/gtk.h>
 #include <glib/gi18n.h>
 #include <libplanner/mrp-paths.h>
@@ -30,8 +29,9 @@
 #include "planner-window.h"
 #include "planner-plugin.h"
 
-#define CONF_MAIN_LAST_XML_EXPORT_DIR "/plugins/xml_export/last_dir"
+#define SCHEMA "org.gnome.Planner.plugins.xml-export"
 
+static GSettings *settings;
 
 struct _PlannerPluginPriv {
 	GtkWidget      *dialog;
@@ -61,8 +61,12 @@ get_last_dir (void)
 {
 	gchar *last_dir;
 
-	last_dir = planner_conf_get_string (CONF_MAIN_LAST_XML_EXPORT_DIR, NULL);
-	if (last_dir == NULL) {
+	if (!settings)
+		settings = g_settings_new (SCHEMA);
+
+	last_dir = g_settings_get_string (settings, "last-dir");
+	if (!last_dir[0]) {
+		g_free (last_dir);
 		last_dir = g_strdup (g_get_user_special_dir (G_USER_DIRECTORY_DOCUMENTS));
 	}
 
@@ -152,8 +156,9 @@ xml_planner_plugin_export (GtkAction *action,
 	}
 
 	last_dir = g_path_get_dirname (real_filename);
-	planner_conf_set_string (CONF_MAIN_LAST_XML_EXPORT_DIR, last_dir, NULL);
+	g_settings_set_string (settings, "last-dir", last_dir);
 	g_free (last_dir);
+	g_object_unref (settings);
 
 	g_free (real_filename);
 	g_free (filename);

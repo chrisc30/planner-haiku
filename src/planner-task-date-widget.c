@@ -21,12 +21,12 @@
 #include <config.h>
 #include <gtk/gtk.h>
 #include <glib/gi18n.h>
-#include <glade/glade.h>
 #include "planner-marshal.h"
 #include "libplanner/mrp-time.h"
 #include "libplanner/mrp-task.h"
 #include "libplanner/mrp-paths.h"
 #include "planner-task-date-widget.h"
+#include "planner-util.h"
 
 typedef struct {
 	GtkWidget   *calendar;
@@ -155,8 +155,8 @@ task_date_widget_combo_changed_cb (GtkComboBox           *combo,
 	 * has been used, since focus is transferred to the combo when it's
 	 * popped up.
 	 */
-	if (GTK_WIDGET (widget)->window) {
-		grab_on_window (GTK_WIDGET (widget)->window, gtk_get_current_event_time ());
+	if (gtk_widget_get_window (GTK_WIDGET (widget))) {
+		grab_on_window (gtk_widget_get_window (GTK_WIDGET (widget)), gtk_get_current_event_time ());
 	}
 }
 
@@ -164,48 +164,40 @@ static void
 task_date_widget_setup (PlannerTaskDateWidget *widget)
 {
 	PlannerTaskDateWidgetPrivate *priv;
-	GladeXML                  *glade;
+	GtkBuilder                *builder;
 	GtkWidget                 *vbox;
 	GtkWidget                 *root_vbox;
 	GtkWidget                 *button;
-	gchar                     *filename;
 
 	priv = planner_task_date_widget_get_instance_private (widget);
 
 	vbox = gtk_vbox_new (FALSE, 0);
 	gtk_container_add (GTK_CONTAINER (widget), vbox);
 
-	filename = mrp_paths_get_glade_dir ("task-date-widget.glade");
-	glade = glade_xml_new (filename,
-			       "root_vbox",
-			       GETTEXT_PACKAGE);
-	g_free (filename);
-	if (!glade) {
-		g_assert_not_reached ();
-	}
+	builder = planner_util_new_builder ("/org/gnome/Planner/ui/task-date-widget.ui");
 
-	root_vbox = glade_xml_get_widget (glade, "root_vbox");
+	root_vbox = GTK_WIDGET (gtk_builder_get_object (builder, "root_vbox"));
 	gtk_container_add (GTK_CONTAINER (vbox), root_vbox);
 
-	priv->calendar = glade_xml_get_widget (glade, "schedule_calendar");
-	priv->combo = glade_xml_get_widget (glade, "schedule_combo");
+	priv->calendar = GTK_WIDGET (gtk_builder_get_object (builder, "schedule_calendar"));
+	priv->combo = GTK_WIDGET (gtk_builder_get_object (builder, "schedule_combo"));
 
 	g_signal_connect (priv->combo,
 			  "changed",
 			  G_CALLBACK (task_date_widget_combo_changed_cb),
 			  widget);
 
-	priv->today_button = glade_xml_get_widget (glade, "today_button");
+	priv->today_button = GTK_WIDGET (gtk_builder_get_object (builder, "today_button"));
 	g_signal_connect (priv->today_button, "clicked",
 			  G_CALLBACK (task_date_widget_today_clicked_cb),
 			  widget);
 
-	button = glade_xml_get_widget (glade, "cancel_button");
+	button = GTK_WIDGET (gtk_builder_get_object (builder, "cancel_button"));
 	g_signal_connect (button, "clicked",
 			  G_CALLBACK (task_date_widget_cancel_clicked_cb),
 			  widget);
 
-	button = glade_xml_get_widget (glade, "select_button");
+	button = GTK_WIDGET (gtk_builder_get_object (builder, "select_button"));
 	g_signal_connect (button, "clicked",
 			  G_CALLBACK (task_date_widget_select_clicked_cb),
 			  widget);
@@ -214,7 +206,8 @@ task_date_widget_setup (PlannerTaskDateWidget *widget)
 			  G_CALLBACK (task_date_day_selected_double_click_cb),
 			  widget);
 
-        gtk_widget_show_all (vbox);
+	gtk_widget_show_all (vbox);
+	g_object_unref (builder);
 }
 
 void

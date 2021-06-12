@@ -27,7 +27,6 @@
 #include <stdlib.h>
 #include <glib.h>
 #include <glib/gi18n.h>
-#include <glade/glade.h>
 #include <gtk/gtk.h>
 #include <libgda/libgda.h>
 #include <libgda/sql-parser/gda-sql-parser.h>
@@ -37,6 +36,7 @@
 #include "planner-window.h"
 #include "planner-application.h"
 #include "planner-plugin.h"
+#include "org.gnome.Planner.plugin.sql.h"
 
 #define SERVER     "sql-plugin-server"
 #define DATABASE   "sql-plugin-database"
@@ -774,6 +774,24 @@ out:
 	return NULL;
 }
 
+GtkBuilder *
+sql_plugin_new_builder (const gchar *resource_path)
+{
+	GtkBuilder    *builder;
+	GBytes        *res_bytes;
+	gconstpointer  res_data;
+	gsize          res_size;
+	GError        *error = NULL;
+
+	builder = gtk_builder_new ();
+	res_bytes = g_resource_lookup_data (sql_plugin_resources_get_resource (), resource_path, 0, NULL);
+	res_data = g_bytes_get_data (res_bytes, &res_size);
+	if (gtk_builder_add_from_string (builder, res_data, res_size, &error) == 0)
+		g_error ("Failed to load resources: %s", error->message);
+	g_bytes_unref (res_bytes);
+	return builder;
+}
+
 /**
  * Display a list with projects and let the user select one. Returns the project
  * id of the selected one.
@@ -789,7 +807,7 @@ sql_plugin_retrieve_project_id (PlannerPlugin *plugin,
 	GdaConnection     *conn;
 	GdaDataModel      *model;
 	gboolean           success;
-	GladeXML          *gui;
+	GtkBuilder        *builder;
 	GtkWidget         *dialog;
 	GtkWidget         *treeview;
 	GtkWidget         *ok_button;
@@ -802,7 +820,6 @@ sql_plugin_retrieve_project_id (PlannerPlugin *plugin,
 	GtkTreeSelection  *selection;
 	GtkTreeIter        iter;
 	const gchar       *dsn_name = "planner-auto";
-	gchar             *filename;
 
 	conn = sql_get_tested_connection (dsn_name, server, database, plugin);
 
@@ -832,18 +849,17 @@ sql_plugin_retrieve_project_id (PlannerPlugin *plugin,
 		return -1;
 	}
 
-	filename = mrp_paths_get_glade_dir ("sql.glade");
-	gui = glade_xml_new (filename, "select_dialog", NULL);
-	g_free (filename);
+	builder = sql_plugin_new_builder ("/org/gnome/Planner/plugin/sql/ui/sql-select-dialog.ui");
 
-	dialog = glade_xml_get_widget (gui, "select_dialog");
-	treeview = glade_xml_get_widget (gui, "project_treeview");
-	ok_button = glade_xml_get_widget (gui, "ok_button");
+	dialog = GTK_WIDGET (gtk_builder_get_object (builder, "select_dialog"));
+	treeview = GTK_WIDGET (gtk_builder_get_object (builder, "project_treeview"));
+	ok_button = GTK_WIDGET (gtk_builder_get_object (builder, "ok_button"));
 
-	g_object_unref (gui);
+	g_object_unref (builder);
 
 	liststore = gtk_list_store_new (4, G_TYPE_INT, G_TYPE_STRING, G_TYPE_STRING, G_TYPE_INT);
 	gtk_tree_view_set_model (GTK_TREE_VIEW (treeview), GTK_TREE_MODEL (liststore));
+	g_object_unref (liststore);
 
 	cell = gtk_cell_renderer_text_new ();
 	col = gtk_tree_view_column_new_with_attributes (_("ID"),
@@ -953,6 +969,7 @@ sql_plugin_retrieve_project_id (PlannerPlugin *plugin,
 	};
 
 	gtk_widget_destroy (dialog);
+	g_object_unref (builder);
 
 	return project_id;
 }
@@ -966,8 +983,7 @@ sql_plugin_retrieve_db_values (PlannerPlugin  *plugin,
 			       gchar         **login,
 			       gchar         **password)
 {
-	gchar              *filename;
-	GladeXML           *gui;
+	GtkBuilder         *builder;
 	GtkWidget          *dialog;
 	gchar              *str;
 	gint                response;
@@ -979,18 +995,16 @@ sql_plugin_retrieve_db_values (PlannerPlugin  *plugin,
 
 	planner_window_get_application (plugin->main_window);
 
-	filename = mrp_paths_get_glade_dir ("sql.glade");
-	gui = glade_xml_new (filename, "open_dialog" , NULL);
-	g_free (filename);
+	builder = sql_plugin_new_builder ("/org/gnome/Planner/plugin/sql/ui/sql-open-dialog.ui");
 
-	dialog = glade_xml_get_widget (gui, "open_dialog");
+	dialog = GTK_WIDGET (gtk_builder_get_object (builder, "open_dialog"));
 
 	gtk_window_set_title (GTK_WINDOW (dialog), title);
 
-	server_entry   = glade_xml_get_widget (gui, "server_entry");
-	db_entry       = glade_xml_get_widget (gui, "db_entry");
-	user_entry     = glade_xml_get_widget (gui, "user_entry");
-	password_entry = glade_xml_get_widget (gui, "password_entry");
+	server_entry   = GTK_WIDGET (gtk_builder_get_object (builder, "server_entry"));
+	db_entry       = GTK_WIDGET (gtk_builder_get_object (builder, "db_entry"));
+	user_entry     = GTK_WIDGET (gtk_builder_get_object (builder, "user_entry"));
+	password_entry = GTK_WIDGET (gtk_builder_get_object (builder, "password_entry"));
 
 	str = planner_conf_get_string (CONF_SERVER, NULL);
 	if (str) {
@@ -1010,7 +1024,7 @@ sql_plugin_retrieve_db_values (PlannerPlugin  *plugin,
 		g_free (str);
 	}
 
-	g_object_unref (gui);
+	g_object_unref (builder);
 
 	response = gtk_dialog_run (GTK_DIALOG (dialog));
 

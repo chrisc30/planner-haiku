@@ -53,9 +53,9 @@
 /* Font width factor. */
 static gdouble f = 1.0;
 
-#define CRITICAL_PATH_KEY  "/views/gantt_view/highlight_critical_path"
-#define NOSTDDAYS_PATH_KEY "/views/gantt_view/display_nonstandard_days"
-#define GUIDELINES_PATH_KEY "/views/gantt_view/show_guidelines"
+#define CRITICAL_PATH_KEY  "highlight-critical-path"
+#define NOSTDDAYS_PATH_KEY "display-nonstandard-days"
+#define GUIDELINES_PATH_KEY "show-guidelines"
 
 
 typedef struct _TreeNode TreeNode;
@@ -390,10 +390,10 @@ gantt_chart_init (PlannerGanttChart *chart)
 	priv->relation_hash = g_hash_table_new (NULL, NULL);
 
 	priv->highlight_critical = planner_conf_get_bool (CRITICAL_PATH_KEY,
-							  NULL);
+							  "gantt");
 	priv->nonstandard_days   = planner_conf_get_bool (NOSTDDAYS_PATH_KEY,
-							  NULL);
-	priv->guidelines = planner_conf_get_bool (GUIDELINES_PATH_KEY, NULL);
+							  "gantt");
+	priv->guidelines = planner_conf_get_bool (GUIDELINES_PATH_KEY, "gantt");
 
 	g_object_set (G_OBJECT(chart->priv->background),
 			"show_guidelines",
@@ -511,7 +511,7 @@ gantt_chart_style_set (GtkWidget *widget,
 	context = gtk_widget_get_pango_context (widget);
 
 	metrics = pango_context_get_metrics (context,
-					     widget->style->font_desc,
+					     gtk_widget_get_style (widget)->font_desc,
 					     NULL);
 
 	f = 0.2 * pango_font_metrics_get_approximate_char_width (metrics) / PANGO_SCALE;
@@ -541,9 +541,10 @@ gantt_chart_realize (GtkWidget *widget)
 	}
 
 	/* Set the background to white. */
-	style = gtk_style_copy (canvas->style);
+	style = gtk_style_copy (gtk_widget_get_style (canvas));
 	colormap = gtk_widget_get_colormap (canvas);
-	gdk_color_white (colormap, &style->bg[GTK_STATE_NORMAL]);
+	gdk_color_parse ("white", &style->bg[GTK_STATE_NORMAL]);
+	gdk_colormap_alloc_color (colormap, &style->bg[GTK_STATE_NORMAL], FALSE, TRUE);
 	gtk_widget_set_style (canvas, style);
 	g_object_unref (style);
 
@@ -624,8 +625,7 @@ gantt_chart_set_adjustments (PlannerGanttChart *chart,
 
 	if (priv->hadjustment != hadj) {
 		priv->hadjustment = hadj;
-		g_object_ref (priv->hadjustment);
-		gtk_object_sink (GTK_OBJECT (priv->hadjustment));
+		g_object_ref_sink (priv->hadjustment);
 
 		gtk_widget_set_scroll_adjustments (priv->header,
 						   hadj,
@@ -636,8 +636,7 @@ gantt_chart_set_adjustments (PlannerGanttChart *chart,
 
 	if (priv->vadjustment != vadj) {
 		priv->vadjustment = vadj;
-		g_object_ref (priv->vadjustment);
-		gtk_object_sink (GTK_OBJECT (priv->vadjustment));
+		g_object_ref_sink (priv->vadjustment);
 
 		need_adjust = TRUE;
 	}
@@ -973,7 +972,7 @@ gantt_chart_reflow_idle (PlannerGanttChart *chart)
 		height = priv->height;
 	}
 
-	allocation = GTK_WIDGET (priv->canvas)->allocation;
+	gtk_widget_get_allocation (GTK_WIDGET (priv->canvas), &allocation);
 
 	t1 = priv->project_start;
 	t2 = priv->last_time;
@@ -1065,7 +1064,6 @@ gantt_chart_insert_task (PlannerGanttChart *chart,
 				      "scale", SCALE (priv->zoom),
 				      "zoom", priv->zoom,
 				      NULL);
-	planner_gantt_row_init_menu (PLANNER_GANTT_ROW (item));
 
 	tree_node = gantt_chart_tree_node_new ();
 	tree_node->item = item;
@@ -1140,7 +1138,7 @@ planner_gantt_chart_new_with_model (GtkTreeModel *model)
 {
 	PlannerGanttChart *chart;
 
-	chart = PLANNER_GANTT_CHART (gtk_type_new (planner_gantt_chart_get_type ()));
+	chart = PLANNER_GANTT_CHART (g_object_new (PLANNER_TYPE_GANTT_CHART, NULL));
 
 	if (model) {
 		planner_gantt_chart_set_model (chart, model);
@@ -1750,12 +1748,14 @@ static mrptime
 gantt_chart_get_center (PlannerGanttChart *chart)
 {
 	PlannerGanttChartPriv *priv;
+	GtkAllocation          allocation;
 	gint                   x1, width, x;
 
 	priv = chart->priv;
 
 	gnome_canvas_get_scroll_offsets (priv->canvas, &x1, NULL);
-	width = GTK_WIDGET (priv->canvas)->allocation.width;
+	gtk_widget_get_allocation (GTK_WIDGET (priv->canvas), &allocation);
+	width = allocation.width;
 
 	x = x1 + width / 2 - PADDING;
 
@@ -1769,12 +1769,14 @@ gantt_chart_set_center (PlannerGanttChart *chart, mrptime t)
 {
 	PlannerGanttChartPriv *priv;
 	gint                   x, x1, width;
+	GtkAllocation          allocation;
 
 	priv = chart->priv;
 
 	x = floor (t * SCALE (priv->zoom) + 0.5);
 
-	width = GTK_WIDGET (priv->canvas)->allocation.width;
+	gtk_widget_get_allocation (GTK_WIDGET (priv->canvas), &allocation);
+	width = allocation.width;
 
 	x1 = x - width / 2 + PADDING;
 
@@ -1839,6 +1841,7 @@ planner_gantt_chart_zoom_to_fit (PlannerGanttChart *chart)
 	gdouble                t;
 	gdouble                zoom;
 	gdouble                alloc;
+	GtkAllocation          allocation;
 
 	g_return_if_fail (PLANNER_IS_GANTT_CHART (chart));
 
@@ -1847,7 +1850,8 @@ planner_gantt_chart_zoom_to_fit (PlannerGanttChart *chart)
 		return;
 	}
 
-	alloc = GTK_WIDGET (chart)->allocation.width - PADDING * 2;
+	gtk_widget_get_allocation (GTK_WIDGET (chart), &allocation);
+	alloc = allocation.width - PADDING * 2;
 
 	zoom = planner_scale_clamp_zoom (ZOOM (alloc / t));
 	gantt_chart_set_zoom (chart, zoom);
@@ -1916,7 +1920,7 @@ planner_gantt_chart_set_highlight_critical_tasks (PlannerGanttChart *chart,
 
 	gtk_widget_queue_draw (GTK_WIDGET (priv->canvas));
 
-	planner_conf_set_bool (CRITICAL_PATH_KEY, state, NULL);
+	planner_conf_set_bool (CRITICAL_PATH_KEY, state, "gantt");
 }
 
 void
@@ -1942,7 +1946,7 @@ planner_gantt_chart_set_show_guidelines (PlannerGanttChart *chart,
 
 	gtk_widget_queue_draw (GTK_WIDGET (priv->canvas));
 
-	planner_conf_set_bool (GUIDELINES_PATH_KEY, state, NULL);
+	planner_conf_set_bool (GUIDELINES_PATH_KEY, state, "gantt");
 }
 
 gboolean
@@ -1979,7 +1983,7 @@ planner_gantt_chart_set_nonstandard_days (PlannerGanttChart *chart,
 
 	gtk_widget_queue_draw (GTK_WIDGET (priv->canvas));
 
-	planner_conf_set_bool (NOSTDDAYS_PATH_KEY, state, NULL);
+	planner_conf_set_bool (NOSTDDAYS_PATH_KEY, state, "gantt");
 }
 
 gboolean

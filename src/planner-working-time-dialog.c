@@ -24,11 +24,11 @@
 #include <stdio.h>
 #include <config.h>
 #include <glib/gi18n.h>
-#include <glade/glade.h>
 #include <gtk/gtk.h>
 #include <libplanner/mrp-project.h>
 #include "libplanner/mrp-paths.h"
 #include "planner-working-time-dialog.h"
+#include "planner-util.h"
 
 #define RESPONSE_CLOSE  GTK_RESPONSE_CLOSE
 #define RESPONSE_APPLY  GTK_RESPONSE_APPLY
@@ -199,29 +199,19 @@ planner_working_time_dialog_new (PlannerWindow *window,
 				 MrpCalendar   *calendar)
 {
 	DialogData        *data;
-	GladeXML          *glade;
+	GtkBuilder        *builder;
 	GtkWidget         *dialog;
 	gint               i;
 	GtkTreeModel      *model;
 	GtkCellRenderer   *cell;
 	GtkTreeViewColumn *col;
 	GtkTreeSelection  *selection;
-	gchar             *filename;
 
 	g_return_val_if_fail (PLANNER_IS_WINDOW (window), NULL);
 
-	filename = mrp_paths_get_glade_dir ("calendar-dialog.glade");
-	glade = glade_xml_new (filename,
-			       "working_time_dialog",
-			       NULL);
-	g_free (filename);
+	builder = planner_util_new_builder ("/org/gnome/Planner/ui/working-time-dialog.ui");
 
-	if (!glade) {
-		g_warning ("Could not create working_time dialog.");
-		return NULL;
-	}
-
-	dialog = glade_xml_get_widget (glade, "working_time_dialog");
+	dialog = GTK_WIDGET (gtk_builder_get_object (builder, "working_time_dialog"));
 
 	data = g_new0 (DialogData, 1);
 
@@ -229,7 +219,7 @@ planner_working_time_dialog_new (PlannerWindow *window,
 	data->project = planner_window_get_project (window);
 	data->calendar = calendar;
 	data->dialog = dialog;
-	data->apply_button = glade_xml_get_widget (glade, "apply_button");
+	data->apply_button = GTK_WIDGET (gtk_builder_get_object (builder, "apply_button"));
 
 	g_signal_connect_object (window,
 				 "destroy",
@@ -249,7 +239,7 @@ planner_working_time_dialog_new (PlannerWindow *window,
 				 data->dialog,
 				 0);
 
-	data->tree_view = glade_xml_get_widget (glade, "treeview");
+	data->tree_view = GTK_WIDGET (gtk_builder_get_object (builder, "treeview"));
 
 	selection = gtk_tree_view_get_selection (GTK_TREE_VIEW (data->tree_view));
 
@@ -263,11 +253,11 @@ planner_working_time_dialog_new (PlannerWindow *window,
 		gchar *tmp;
 
 		tmp = g_strdup_printf ("from%d_entry", i + 1);
-		data->from_entry[i] = glade_xml_get_widget (glade, tmp);
+		data->from_entry[i] = GTK_WIDGET (gtk_builder_get_object (builder, tmp));
 		g_free (tmp);
 
 		tmp = g_strdup_printf ("to%d_entry", i + 1);
-		data->to_entry[i] = glade_xml_get_widget (glade, tmp);
+		data->to_entry[i] = GTK_WIDGET (gtk_builder_get_object (builder, tmp));
 		g_free (tmp);
 
 		g_signal_connect (data->from_entry[i],
@@ -287,6 +277,7 @@ planner_working_time_dialog_new (PlannerWindow *window,
 
 	model = working_time_dialog_create_model (data);
 	gtk_tree_view_set_model (GTK_TREE_VIEW (data->tree_view), model);
+	g_object_unref (model);
 
 	working_time_dialog_build_list (data);
 
@@ -303,6 +294,7 @@ planner_working_time_dialog_new (PlannerWindow *window,
 			  G_CALLBACK (working_time_dialog_response_cb),
 			  data);
 
+	g_object_unref (builder);
 	return dialog;
 }
 

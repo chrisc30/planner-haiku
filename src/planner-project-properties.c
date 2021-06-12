@@ -28,7 +28,6 @@
 #include <string.h>
 #include <stdlib.h>
 #include <time.h>
-#include <glade/glade.h>
 #include <gtk/gtk.h>
 #include <glib/gi18n.h>
 #include <libplanner/mrp-project.h>
@@ -38,6 +37,7 @@
 #include "planner-format.h"
 #include "planner-popup-button.h"
 #include "planner-project-properties.h"
+#include "planner-util.h"
 
 typedef struct {
 	PlannerWindow *main_window;
@@ -48,7 +48,7 @@ typedef struct {
 	GtkWidget     *manager_entry;
 	GtkWidget     *start_entry;
 	GtkWidget     *start_button;
-	GtkWidget     *phase_option_menu;
+	GtkWidget     *phase_combo_box_text;
 	GtkWidget     *calendar_label;
 
 	GtkWidget     *calendar;
@@ -132,13 +132,11 @@ static void     mpp_project_calendar_notify_cb        (MrpProject          *proj
 static void     mpp_project_calendar_notify_cb        (MrpProject          *project,
 						       GParamSpec          *pspec,
 						       GtkWidget           *dialog);
-static void     mpp_phase_option_menu_changed_cb      (GtkOptionMenu       *option_menu,
+static void     mpp_phase_combo_box_text_changed_cb   (GtkComboBoxText     *combo_box_text,
 						       GtkWidget           *dialog);
 static void     mpp_project_phases_notify_cb          (MrpProject          *project,
 						       GParamSpec          *pspec,
 						       GtkWidget           *dialog);
-static void     mpp_phase_set_from_widget             (GtkWidget           *dialog);
-
 static void     mpp_project_phase_notify_cb           (MrpProject          *project,
 						       GParamSpec          *pspec,
 						       GtkWidget           *dialog);
@@ -800,10 +798,15 @@ mpp_project_calendar_notify_cb (MrpProject *project,
 }
 
 static void
-mpp_phase_option_menu_changed_cb (GtkOptionMenu *option_menu,
-				  GtkWidget     *dialog)
+mpp_phase_combo_box_text_changed_cb (GtkComboBoxText *combo_box_text,
+				     GtkWidget       *dialog)
 {
-	mpp_phase_set_from_widget (dialog);
+	property_cmd_edit (DIALOG_GET_DATA (dialog),
+			   _("Edit Project Phase"), PROP_STRING, "phase",
+			   gtk_combo_box_get_active (GTK_COMBO_BOX (combo_box_text))
+			   ? gtk_combo_box_text_get_active_text (combo_box_text)
+			   : NULL, /* First item is always "None", meaning no phase is selected */
+			   0, NULL);
 }
 
 static void
@@ -813,33 +816,15 @@ mpp_project_phases_notify_cb (MrpProject  *project,
 {
 	DialogData *data = DIALOG_GET_DATA (dialog);
 
-	g_signal_handlers_block_by_func (data->phase_option_menu,
-					 mpp_phase_option_menu_changed_cb,
+	g_signal_handlers_block_by_func (data->phase_combo_box_text,
+					 mpp_phase_combo_box_text_changed_cb,
 					 dialog);
 
 	mpp_setup_phases (data);
 
-	g_signal_handlers_unblock_by_func (data->phase_option_menu,
-					   mpp_phase_option_menu_changed_cb,
+	g_signal_handlers_unblock_by_func (data->phase_combo_box_text,
+					   mpp_phase_combo_box_text_changed_cb,
 					   dialog);
-}
-
-static void
-mpp_phase_set_from_widget (GtkWidget *dialog)
-{
-	DialogData  *data;
-	GtkWidget    *menu;
-	GtkWidget    *item;
-	const gchar *phase;
-
-	data = DIALOG_GET_DATA (dialog);
-
-       	menu = gtk_option_menu_get_menu (GTK_OPTION_MENU (data->phase_option_menu));
-	item = gtk_menu_get_active (GTK_MENU (menu));
-
-	phase = g_object_get_data (G_OBJECT (item), "data");
-
-	property_cmd_edit (data, _("Edit Project Phase"), PROP_STRING, "phase", phase, 0, NULL);
 }
 
 static void
@@ -860,81 +845,58 @@ mpp_project_phase_notify_cb (MrpProject  *project,
 static void
 mpp_setup_phases (DialogData *data)
 {
-	GtkOptionMenu *option_menu;
-	GList         *phases, *l;
-	GtkWidget     *menu;
-	GtkWidget     *menu_item;
-	gchar         *phase;
+	GtkComboBoxText *combo_text;
+	GList           *phases, *l;
+	gchar           *phase;
 
 	phases = NULL;
 
-	g_object_get (data->project, "phases", &phases, NULL);
+	g_object_get (data->project,
+		      "phases", &phases,
+		      "phase", &phase,
+		      NULL);
 
-	option_menu = GTK_OPTION_MENU (data->phase_option_menu);
-	menu = gtk_option_menu_get_menu (option_menu);
+	combo_text = GTK_COMBO_BOX_TEXT (data->phase_combo_box_text);
+	/* TODO-GTK3: Use gtk_combo_box_text_remove_all */
+	gtk_list_store_clear (GTK_LIST_STORE (gtk_combo_box_get_model (GTK_COMBO_BOX (combo_text))));
 
-	if (menu) {
-		gtk_widget_destroy (menu);
-	}
-
-	menu = gtk_menu_new ();
-
-	menu_item = gtk_menu_item_new_with_label (_("None"));
-	gtk_widget_show (menu_item);
-	gtk_menu_shell_append (GTK_MENU_SHELL (menu), menu_item);
+	gtk_combo_box_text_append_text (combo_text, _("None"));
 
 	for (l = phases; l; l = l->next) {
-		menu_item = gtk_menu_item_new_with_label (l->data);
-		gtk_widget_show (menu_item);
-		gtk_menu_shell_append (GTK_MENU_SHELL (menu), menu_item);
-
-		g_object_set_data_full (G_OBJECT (menu_item),
-					"data",
-					g_strdup (l->data),
-					g_free);
+		gtk_combo_box_text_append_text (combo_text, (l->data));
 	}
 
-	gtk_widget_show (menu);
-	gtk_option_menu_set_menu (option_menu, menu);
-
-	mrp_string_list_free (phases);
-
-	g_object_get (data->project, "phase", &phase, NULL);
 	mpp_set_phase (data, phase);
+
 	g_free (phase);
+	mrp_string_list_free (phases);
 }
 
 static void
 mpp_set_phase (DialogData  *data,
 	       const gchar *phase)
 {
-	GtkOptionMenu *option_menu;
-	GtkWidget     *menu;
-	GtkWidget     *item;
-	GList         *children, *l;
-	gint           i;
-	gchar         *name;
-
-	option_menu = GTK_OPTION_MENU (data->phase_option_menu);
-
 	if (phase) {
-		menu = gtk_option_menu_get_menu (option_menu);
+		GtkComboBox  *combo;
+		GtkTreeModel *model;
+		GtkTreeIter   iter;
+		gchar        *name;
 
-		children = GTK_MENU_SHELL (menu)->children;
-		for (i = 0, l = children; l; i++, l = l->next) {
-			item = l->data;
+		combo = GTK_COMBO_BOX (data->phase_combo_box_text);
+		model = gtk_combo_box_get_model (combo);
+		gtk_tree_model_get_iter_first (model, &iter);
 
-			name = g_object_get_data (G_OBJECT (item), "data");
-
-			if (name && !strcmp (phase, name)) {
-				gtk_option_menu_set_history (option_menu, i);
+		while (gtk_tree_model_iter_next (model, &iter)) { /* Skips the first "None" item */
+			gtk_tree_model_get (model, &iter, 0, &name, -1);
+			if (!strcmp (phase, name)) {
+				gtk_combo_box_set_active_iter (combo, &iter);
 				return;
 			}
 		}
 	}
 
 	/* If we didn't match, set "None". */
-	gtk_option_menu_set_history (option_menu, 0);
+	gtk_combo_box_set_active (GTK_COMBO_BOX (data->phase_combo_box_text), 0);
 }
 
 static void
@@ -949,6 +911,7 @@ mpp_setup_properties_list (GtkWidget *dialog)
 	model = GTK_TREE_MODEL (
 		gtk_list_store_new (NUM_OF_COLS, G_TYPE_POINTER));
 	gtk_tree_view_set_model (data->properties_tree, model);
+	g_object_unref (model);
 
 	properties = mrp_project_get_properties_from_type (data->project,
 							   MRP_TYPE_PROJECT);
@@ -1243,73 +1206,70 @@ mpp_property_dialog_label_changed_cb (GtkWidget *label_entry,
 }
 
 static void
-mpp_property_dialog_setup_option_menu (GtkWidget     *option_menu,
-				       GCallback      func,
-				       gpointer       user_data,
-				       gconstpointer  str1, ...)
+type_combo_get_name (GtkCellLayout   *layout,
+                     GtkCellRenderer *cell,
+                     GtkTreeModel    *model,
+                     GtkTreeIter     *iter,
+                     gpointer         user_data)
 {
-	GtkWidget     *menu;
-	GtkWidget     *menu_item;
-	gint           i;
-	va_list        args;
-	gconstpointer  str;
-	gint           type;
-
-       	menu = gtk_option_menu_get_menu (GTK_OPTION_MENU (option_menu));
-	if (menu) {
-		gtk_widget_destroy (menu);
-	}
-
-	menu = gtk_menu_new ();
-
-	va_start (args, str1);
-	for (str = str1, i = 0; str != NULL; str = va_arg (args, gpointer), i++) {
-		menu_item = gtk_menu_item_new_with_label (str);
-		gtk_widget_show (menu_item);
-		gtk_menu_shell_append (GTK_MENU_SHELL (menu), menu_item);
-
-		type = va_arg (args, gint);
-
-		g_object_set_data (G_OBJECT (menu_item),
-				   "data",
-				   GINT_TO_POINTER (type));
-		if (func) {
-			g_signal_connect (menu_item,
-					  "activate",
-					  func,
-					  user_data);
-		}
-	}
-	va_end (args);
-
-	gtk_widget_show (menu);
-	gtk_option_menu_set_menu (GTK_OPTION_MENU (option_menu), menu);
-}
-
-static gint
-mpp_property_dialog_get_selected (GtkWidget *option_menu)
-{
-	GtkWidget *menu;
-	GtkWidget *item;
-	gint       ret;
-
-	menu = gtk_option_menu_get_menu (GTK_OPTION_MENU (option_menu));
-
-	item = gtk_menu_get_active (GTK_MENU (menu));
-
-	ret = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (item), "data"));
-
-	return ret;
+	gchar *name;
+	gtk_tree_model_get (model, iter, 0, &name, -1);
+	g_object_set (cell, "text", name, NULL);
 }
 
 static void
-mpp_property_dialog_type_selected_cb (GtkWidget *widget, GtkWidget *dialog)
+mpp_property_dialog_setup_combobox (GtkWidget     *combo,
+                                    gconstpointer  str1,
+                                    ...)
 {
-	gint type;
+	GtkListStore    *store;
+	GtkTreeIter      iter;
+	gint             i;
+	va_list          args;
+	gconstpointer    str;
+	gint             type;
+	GtkCellRenderer *renderer;
 
-	type = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (widget), "data"));
+	store = gtk_list_store_new (2, G_TYPE_STRING, G_TYPE_INT);
+	gtk_combo_box_set_model (GTK_COMBO_BOX (combo), GTK_TREE_MODEL (store));
+	g_object_unref (store);
 
-	g_object_set_data (G_OBJECT (dialog), "type", GINT_TO_POINTER (type));
+	va_start (args, str1);
+	for (str = str1, i = 0; str != NULL; str = va_arg (args, gpointer), i++) {
+		type = va_arg (args, gint);
+
+		gtk_list_store_append (store, &iter);
+		gtk_list_store_set (store, &iter,
+				    0, str,
+				    1, type,
+				    -1);
+	}
+	va_end (args);
+
+	gtk_combo_box_set_active (GTK_COMBO_BOX (combo), 0);
+
+	renderer = gtk_cell_renderer_text_new ();
+	gtk_cell_layout_pack_start (GTK_CELL_LAYOUT (combo),
+				    renderer, TRUE);
+	gtk_cell_layout_set_cell_data_func (GTK_CELL_LAYOUT (combo),
+					    renderer,
+					    type_combo_get_name,
+					    NULL, NULL);
+}
+
+static gint
+mpp_property_dialog_get_selected (GtkWidget *combo)
+{
+	GtkTreeIter iter;
+	gint        ret;
+
+	gtk_combo_box_get_active_iter (GTK_COMBO_BOX (combo), &iter);
+	gtk_tree_model_get (gtk_combo_box_get_model (GTK_COMBO_BOX (combo)),
+			    &iter,
+			    1, &ret,
+			    -1);
+
+	return ret;
 }
 
 static void
@@ -1320,35 +1280,28 @@ mpp_add_property_button_clicked_cb (GtkButton *button, GtkWidget *dialog)
 	const gchar     *label;
 	const gchar     *name;
 	const gchar     *description;
-	GladeXML        *glade;
+	GtkBuilder      *builder;
 	GtkWidget       *label_entry;
 	GtkWidget       *name_entry;
 	GtkWidget       *add_dialog;
 	GtkWidget       *w;
 	gint             response;
 	gboolean         finished = FALSE;
-	gchar           *filename;
 
-	filename = mrp_paths_get_glade_dir ("new-property.glade");
-	glade = glade_xml_new (filename,
-			       NULL,
-			       NULL);
-	g_free (filename);
+	builder = planner_util_new_builder ("/org/gnome/Planner/ui/new-property.ui");
 
-	add_dialog = glade_xml_get_widget (glade, "add_dialog");
+	add_dialog = GTK_WIDGET (gtk_builder_get_object (builder, "add_dialog"));
 
-	label_entry = glade_xml_get_widget (glade, "label_entry");
-	name_entry = glade_xml_get_widget (glade, "name_entry");
+	label_entry = GTK_WIDGET (gtk_builder_get_object (builder, "label_entry"));
+	name_entry = GTK_WIDGET (gtk_builder_get_object (builder, "name_entry"));
 
 	g_signal_connect (label_entry,
 			  "focus_out_event",
 			  G_CALLBACK (mpp_property_dialog_label_changed_cb),
 			  name_entry);
 
-	mpp_property_dialog_setup_option_menu (
-		glade_xml_get_widget (glade, "type_menu"),
-		G_CALLBACK (mpp_property_dialog_type_selected_cb),
-		add_dialog,
+	mpp_property_dialog_setup_combobox (
+		GTK_WIDGET (gtk_builder_get_object (builder, "type_menu")),
 		mrp_property_type_as_string (MRP_PROPERTY_TYPE_STRING),
 		MRP_PROPERTY_TYPE_STRING,
 		mrp_property_type_as_string (MRP_PROPERTY_TYPE_INT),
@@ -1397,10 +1350,10 @@ mpp_add_property_button_clicked_cb (GtkButton *button, GtkWidget *dialog)
 				break;
 			}
 
-			w = glade_xml_get_widget (glade, "description_entry");
+			w = GTK_WIDGET (gtk_builder_get_object (builder, "description_entry"));
 			description = gtk_entry_get_text (GTK_ENTRY (w));
 
-			w = glade_xml_get_widget (glade, "type_menu");
+			w = GTK_WIDGET (gtk_builder_get_object (builder, "type_menu"));
 
 			type = mpp_property_dialog_get_selected (w);
 
@@ -1428,7 +1381,8 @@ mpp_add_property_button_clicked_cb (GtkButton *button, GtkWidget *dialog)
 		}
 	}
 
- 	gtk_widget_destroy (add_dialog);
+	gtk_widget_destroy (add_dialog);
+	g_object_unref (builder);
 }
 
 static void
@@ -1535,7 +1489,7 @@ mpp_dialog_destroy_cb (GtkWidget *dialog,
 GtkWidget *
 planner_project_properties_new (PlannerWindow *window)
 {
-	GladeXML    *glade;
+	GtkBuilder  *builder;
 	GtkWidget   *dialog;
 	GtkWidget   *w;
 	DialogData  *data;
@@ -1543,22 +1497,12 @@ planner_project_properties_new (PlannerWindow *window)
 	gchar       *name, *org, *manager;
 	MrpCalendar *calendar;
 	GtkWidget   *hbox;
-	gchar       *filename;
 
 	g_return_val_if_fail (PLANNER_IS_WINDOW (window), NULL);
 
-	filename = mrp_paths_get_glade_dir ("project-properties.glade");
-	glade = glade_xml_new (filename,
-			       "project_properties",
-			       GETTEXT_PACKAGE);
-	g_free (filename);
+	builder = planner_util_new_builder ("/org/gnome/Planner/ui/project-properties.ui");
 
-	if (!glade) {
-		g_warning (_("Could not create properties dialog."));
-		return NULL;
-	}
-
-	dialog = glade_xml_get_widget (glade, "project_properties");
+	dialog = GTK_WIDGET (gtk_builder_get_object (builder, "project_properties"));
 
 	data = g_new0 (DialogData, 1);
 
@@ -1566,7 +1510,7 @@ planner_project_properties_new (PlannerWindow *window)
 	data->project = planner_window_get_project (window);
 	data->dialog = dialog;
 
-	g_signal_connect_object (glade_xml_get_widget (glade, "close_button"),
+	g_signal_connect_object (GTK_WIDGET (gtk_builder_get_object (builder, "close_button")),
 				 "clicked",
 				 G_CALLBACK (mpp_parent_destroy_cb),
 				 dialog,
@@ -1583,20 +1527,20 @@ planner_project_properties_new (PlannerWindow *window)
 			  G_CALLBACK (mpp_dialog_destroy_cb),
 			  NULL);
 
-	data->name_entry = glade_xml_get_widget (glade, "entry_name");
-	data->org_entry = glade_xml_get_widget (glade, "entry_org");
-	data->manager_entry = glade_xml_get_widget (glade, "entry_manager");
-	hbox = glade_xml_get_widget (glade, "hbox_start");
-	data->start_entry = glade_xml_get_widget (glade, "entry_start");
+	data->name_entry = GTK_WIDGET (gtk_builder_get_object (builder, "entry_name"));
+	data->org_entry = GTK_WIDGET (gtk_builder_get_object (builder, "entry_org"));
+	data->manager_entry = GTK_WIDGET (gtk_builder_get_object (builder, "entry_manager"));
+	hbox = GTK_WIDGET (gtk_builder_get_object (builder, "hbox_start"));
+	data->start_entry = GTK_WIDGET (gtk_builder_get_object (builder, "entry_start"));
 	data->start_button = planner_popup_button_new (_("Date..."));
-	data->phase_option_menu = glade_xml_get_widget (glade, "optionmenu_phase");
-	data->calendar_label = glade_xml_get_widget (glade, "label_calendar");
-	data->properties_tree = GTK_TREE_VIEW (glade_xml_get_widget (glade, "properties_tree"));
+	data->phase_combo_box_text = GTK_WIDGET (gtk_builder_get_object (builder, "comboboxtext_phase"));
+	data->calendar_label = GTK_WIDGET (gtk_builder_get_object (builder, "label_calendar"));
+	data->properties_tree = GTK_TREE_VIEW (gtk_builder_get_object (builder, "properties_tree"));
 
-	data->add_property_button = glade_xml_get_widget (glade,
-							  "add_property_button");
-	data->remove_property_button = glade_xml_get_widget (glade,
-							     "remove_property_button");
+	data->add_property_button = GTK_WIDGET (gtk_builder_get_object (builder,
+									"add_property_button"));
+	data->remove_property_button = GTK_WIDGET (gtk_builder_get_object (builder,
+									   "remove_property_button"));
 
 	gtk_box_pack_start (GTK_BOX (hbox), data->start_button, FALSE, FALSE, 0);
 
@@ -1653,9 +1597,9 @@ planner_project_properties_new (PlannerWindow *window)
 	/* Project phase. */
 	mpp_setup_phases (data);
 
-	g_signal_connect (data->phase_option_menu,
+	g_signal_connect (data->phase_combo_box_text,
 			  "changed",
-			  G_CALLBACK (mpp_phase_option_menu_changed_cb),
+			  G_CALLBACK (mpp_phase_combo_box_text_changed_cb),
 			  dialog);
 	g_signal_connect (data->add_property_button,
 			  "clicked",
@@ -1674,7 +1618,7 @@ planner_project_properties_new (PlannerWindow *window)
 	gtk_label_set_text (GTK_LABEL (data->calendar_label),
 			    mrp_calendar_get_name (calendar));
 
-	w = glade_xml_get_widget (glade, "button_calendar");
+	w = GTK_WIDGET (gtk_builder_get_object (builder, "button_calendar"));
 	g_signal_connect (w,
 			  "clicked",
 			  G_CALLBACK (mpp_select_calendar_clicked_cb),
@@ -1688,7 +1632,7 @@ planner_project_properties_new (PlannerWindow *window)
 
 	gtk_widget_show_all (dialog);
 
-	g_object_unref (glade);
+	g_object_unref (builder);
 
 	return dialog;
 }

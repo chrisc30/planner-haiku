@@ -33,7 +33,9 @@
 #include "planner-application.h"
 #include "planner-plugin.h"
 
-#define CONF_MSP_PLUGIN_LAST_DIR "/plugins/msp_plugin/last_dir"
+#define SCHEMA "org.gnome.Planner.plugins.msp-plugin"
+
+static GSettings *settings;
 
 struct _PlannerPluginPriv {
 	GtkActionGroup    *actions;
@@ -175,8 +177,12 @@ msp_plugin_get_last_dir (PlannerPlugin *plugin)
 {
 	gchar *dir;
 
-	dir = planner_conf_get_string (CONF_MSP_PLUGIN_LAST_DIR, NULL);
-	if (dir == NULL) {
+	if (!settings)
+		settings = g_settings_new (SCHEMA);
+
+	dir = g_settings_get_string (settings, "last-dir");
+	if (!dir[0]) {
+		g_free (dir);
 		dir = g_strdup (g_get_user_special_dir (G_USER_DIRECTORY_DOCUMENTS));
 	}
 
@@ -187,7 +193,8 @@ static void
 msp_plugin_set_last_dir (PlannerPlugin *plugin,
 			 const gchar   *dir)
 {
-	planner_conf_set_string (CONF_MSP_PLUGIN_LAST_DIR, dir, NULL);
+	g_settings_set_string (settings, "last-dir", dir);
+	g_object_unref (settings);
 }
 
 static gchar *

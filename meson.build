@@ -41,15 +41,16 @@ configure_file(
 toplevel_inc = include_directories('.')
 libplanner_inc = include_directories('libplanner')
 
+glib_req_version = '2.50'
+glib_req = '>= @0@'.format(glib_req_version)
 eds_req = '>= 3.6'
 
-glib_dep = dependency('glib-2.0', version: '>= 2.38.0')
+glib_dep = dependency('glib-2.0', version: glib_req)
 gmodule_dep = dependency('gmodule-2.0')
 gobject_dep = dependency('gobject-2.0')
+gio_dep = dependency('gobject-2.0')
 gtk_dep = dependency('gtk+-2.0', version: '>= 2.24.0')
 gnomecanvas_dep = dependency('libgnomecanvas-2.0', version: '>=2.10.0')
-glade_dep = dependency('libglade-2.0', version: '>= 2.3.0')
-gconf_dep = dependency('gconf-2.0', version: '>= 2.10.0')
 libxml_dep = dependency('libxml-2.0', version: '>= 2.6.27')
 xslt_dep = dependency('libxslt', version: '>= 1.1.23')
 exslt_dep = dependency('libexslt')
@@ -67,12 +68,21 @@ python_dep = python.dependency()
 libeds_dep = dependency('libebook-1.2', version: eds_req, required: get_option('eds'))
 
 libplanner_deps = [glib_dep, gmodule_dep, gobject_dep, libxml_dep, m_dep]
-planner_deps = [glib_dep, gobject_dep, gmodule_dep, gtk_dep, gnomecanvas_dep, glade_dep, gconf_dep]
+planner_deps = [glib_dep, gobject_dep, gmodule_dep, gio_dep, gtk_dep, gnomecanvas_dep]
+
+glib_version_arr = glib_req_version.split('.')
+glib_major_version = glib_version_arr[0]
+glib_minor_version = glib_version_arr[1]
+
+add_project_arguments([
+  '-DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_@0@_@1@'.format(glib_major_version, glib_minor_version),
+  '-DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_@0@_@1@'.format(glib_major_version, glib_minor_version),
+], language: 'c')
 
 subdir('po')
 subdir('libplanner')
-subdir('src')
 subdir('data')
+subdir('src')
 subdir('examples')
 subdir('tests')
 if python_dep.found() and pygobject_codegen.found()

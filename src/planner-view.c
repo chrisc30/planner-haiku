@@ -197,12 +197,13 @@ column_sort_func (gconstpointer a,
 
 void
 planner_view_column_load_helper (PlannerView *view,
-				 GtkTreeView *tree)
+				 GtkTreeView *tree,
+				 const gchar *set)
 {
 	GList             *columns, *l;
+	GSettings         *settings, *child;
 	GtkTreeViewColumn *column;
 	const gchar       *id;
-	gchar             *key;
 	gboolean           visible, order;
 	gint               width;
 
@@ -219,26 +220,20 @@ planner_view_column_load_helper (PlannerView *view,
 			continue;
 		}
 
-		key = g_strdup_printf ("/%s/columns/%s/visible",
-				       planner_view_get_name (view), id);
-		visible = planner_conf_get_bool (key, NULL);
+		settings = planner_conf_get_gsettings (set);
+		child = g_settings_get_child (settings, id);
+
+		visible = g_settings_get_boolean (child, "visible");
 		gtk_tree_view_column_set_visible (column, visible);
-		g_free (key);
 
-		key = g_strdup_printf ("/%s/columns/%s/order",
-				       planner_view_get_name (view), id);
-		order = planner_conf_get_int (key, NULL);
+		order = g_settings_get_int (child, "order");
 		g_object_set_data (G_OBJECT (column), "order", GINT_TO_POINTER (order));
-		g_free (key);
 
-		key = g_strdup_printf ("/%s/columns/%s/width",
-				       planner_view_get_name (view),
-				       id);
-		width = planner_conf_get_int (key, NULL);
+		width = g_settings_get_int (child, "width");
 		if (width > 0) {
 			gtk_tree_view_column_set_fixed_width (column, width);
 		}
-		g_free (key);
+		g_object_unref (child);
 	}
 
 	/* Sort the list of columns in the right order. */
@@ -257,12 +252,13 @@ planner_view_column_load_helper (PlannerView *view,
 
 void
 planner_view_column_save_helper (PlannerView *view,
-				 GtkTreeView *tree)
+				 GtkTreeView *tree,
+				 const gchar *set)
 {
 	GList             *columns, *l;
+	GSettings         *settings, *child;
 	GtkTreeViewColumn *column;
 	const gchar       *id;
-	gchar             *key;
 	gint               i;
 
 	columns = gtk_tree_view_get_columns (tree);
@@ -278,24 +274,20 @@ planner_view_column_save_helper (PlannerView *view,
 			continue;
 		}
 
-		key = g_strdup_printf ("/%s/columns/%s/visible",
-				       planner_view_get_name (view), id);
-		planner_conf_set_bool (key,
-				       gtk_tree_view_column_get_visible (column),
-				       NULL);
-		g_free (key);
+		settings = planner_conf_get_gsettings (set);
+		child = g_settings_get_child (settings, id);
+		g_settings_delay (child);
 
-		key = g_strdup_printf ("/%s/columns/%s/order",
-				       planner_view_get_name (view), id);
-		planner_conf_set_int (key, i, NULL);
-		g_free (key);
+		g_settings_set_boolean (child, "visible",
+					gtk_tree_view_column_get_visible (column));
 
-		key = g_strdup_printf ("/%s/columns/%s/width",
-				       planner_view_get_name (view), id);
-		planner_conf_set_int (key,
-				      gtk_tree_view_column_get_width (column),
-				      NULL);
-		g_free (key);
+		g_settings_set_int (child, "order", i);
+
+		g_settings_set_int (child, "width",
+				    gtk_tree_view_column_get_width (column));
+
+		g_settings_apply (child);
+		g_object_unref (child);
 	}
 
 	g_list_free (columns);

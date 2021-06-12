@@ -32,5 +32,11 @@
     <toolitem action="RemoveResource"/>
     <toolitem action="EditGroups"/>
   </toolbar>
+
+  <popup name="ResourceViewPopup">
+    <menuitem action="InsertResource"/>
+    <menuitem action="RemoveResource"/>
+    <menuitem action="EditResource"/>
+  </popup>
 </ui>
 
