@@ -208,10 +208,12 @@ gantt_view_chart_scroll_event (GtkWidget * gki, GdkEventScroll * event, PlannerG
 	gboolean dontpropagate = FALSE;
 	gboolean can_in, can_out;
 	PlannerGanttViewPriv *priv;
+	gdouble delta_y;
 
 	if (event->state & GDK_CONTROL_MASK) {
 		priv = view->priv;
 		planner_gantt_chart_can_zoom (PLANNER_GANTT_CHART (priv->gantt), &can_in, &can_out);
+		/* TODO: Why is the canvas area getting GDK_SCROLL_SMOOTH but header not? */
 		switch (event->direction) {
 			case GDK_SCROLL_UP: {
 				dontpropagate = TRUE;
@@ -223,7 +225,17 @@ gantt_view_chart_scroll_event (GtkWidget * gki, GdkEventScroll * event, PlannerG
 				dontpropagate = TRUE;
 				if (can_out)
 					gantt_view_zoom_out_cb  (NULL, view);
-			        break;
+				break;
+			case GDK_SCROLL_SMOOTH:
+				/* TODO: Test over with different input methods (that give values other than 1 or -1),
+				 * possibly gather deltas together to handle the smoothness */
+				/* TODO: First wheel event seems to carry a delta of zero and thus do nothing */
+				gdk_event_get_scroll_deltas ((GdkEvent *)event, NULL, &delta_y);
+				if (can_in && delta_y < 0)
+					gantt_view_zoom_in_cb (NULL, view);
+				else if (can_out && delta_y > 0)
+					gantt_view_zoom_out_cb (NULL, view);
+				break;
 			default:
 				break;
 		}

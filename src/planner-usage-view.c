@@ -128,24 +128,36 @@ usage_view_chart_scroll_event (GtkWidget * gki, GdkEventScroll * event, PlannerV
 
 	gboolean can_in, can_out;
 	PlannerUsageViewPriv *priv;
+	gdouble delta_y;
 
 	if (event->state & GDK_CONTROL_MASK) {
 		priv = PLANNER_USAGE_VIEW (view)->priv;
 		planner_usage_chart_can_zoom (priv->chart, &can_in, &can_out);
+		/* TODO: Why is the canvas area getting GDK_SCROLL_SMOOTH but header not? */
 		switch (event->direction) {
-      			case GDK_SCROLL_UP: {
+			case GDK_SCROLL_UP: {
 				dontpropagate = TRUE;
 				if (can_in)
 					usage_view_zoom_in_cb  (NULL, view);
-	        		break;
+				break;
 			}
 			case GDK_SCROLL_DOWN:
 				dontpropagate = TRUE;
 				if (can_out)
 					usage_view_zoom_out_cb  (NULL, view);
-			        break;
-		      default:
-        		break;
+				break;
+			case GDK_SCROLL_SMOOTH:
+				/* TODO: Test over with different input methods (that give values other than 1 or -1),
+				* possibly gather deltas together to handle the smoothness */
+				/* TODO: First wheel event seems to carry a delta of zero and thus do nothing */
+				gdk_event_get_scroll_deltas ((GdkEvent *)event, NULL, &delta_y);
+				if (can_in && delta_y < 0)
+					usage_view_zoom_in_cb (NULL, view);
+				else if (can_out && delta_y > 0)
+					usage_view_zoom_out_cb (NULL, view);
+				break;
+			default:
+				break;
 		}
     	}
 
