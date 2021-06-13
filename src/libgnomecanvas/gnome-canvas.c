@@ -84,7 +84,6 @@
 #include <cairo-gobject.h>
 #include "gailcanvas.h"
 #include "gnome-canvas.h"
-#include "gnome-canvas-i18n.h"
 #include "gnome-canvas-util.h"
 
 /* We must run our idle update handler *before* GDK wants to redraw. */
