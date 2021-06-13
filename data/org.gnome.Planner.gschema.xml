@@ -157,7 +157,7 @@
     <key name="highlight-critical-path" type="b">
       <default>false</default>
       <summary>Highlight critical path in Task view</summary>
-      <description>Whether to highlight the tasks along the cricital path in the Task view.</description>
+      <description>Whether to highlight the tasks along the critical path in the Task view.</description>
     </key>
     <key name="display-nonstandard-days" type="b">
       <default>false</default>
