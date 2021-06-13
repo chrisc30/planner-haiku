@@ -2041,6 +2041,22 @@ gantt_row_disconnect_all_resources (MrpTask *task, PlannerGanttRow *row)
 	g_list_free (resources);
 }
 
+static void
+gantt_row_get_window_pointer_position (GdkWindow *window,
+                                       gint      *x,
+                                       gint      *y)
+{
+	GdkDisplay       *display;
+	GdkDeviceManager *device_manager;
+	GdkDevice        *device;
+
+	display = gdk_window_get_display (window);
+	device_manager = gdk_display_get_device_manager (display);
+	device = gdk_device_manager_get_client_pointer (device_manager);
+
+	gdk_window_get_device_position (window, device, x, y, NULL);
+}
+
 static gboolean
 gantt_row_drag_item_to_pointer (PlannerGanttRow *row, gboolean scroll)
 {
@@ -2067,7 +2083,7 @@ gantt_row_drag_item_to_pointer (PlannerGanttRow *row, gboolean scroll)
 	/* Get the current mouse position so that we can decide if the pointer
 	 * is inside the viewport.
 	 */
-	gdk_window_get_pointer (gtk_widget_get_window (GTK_WIDGET (canvas)), &x, &y, NULL);
+	gantt_row_get_window_pointer_position (gtk_widget_get_window (GTK_WIDGET (canvas)), &x, &y);
 
 	gnome_canvas_get_scroll_offsets (canvas, &cx, &cy);
 
@@ -2550,7 +2566,7 @@ gantt_row_event (GnomeCanvasItem *item, GdkEvent *event)
 		if (event->motion.is_hint) {
 			gint x, y;
 
-			gdk_window_get_pointer (event->motion.window, &x, &y, NULL);
+			gantt_row_get_window_pointer_position (event->motion.window, &x, &y);
 			gnome_canvas_window_to_world(item->canvas, x, y, &event->motion.x, &event->motion.y);
 		}
 
