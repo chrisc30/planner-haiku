@@ -78,7 +78,7 @@ planner_marshal_srcs = gnome.genmarshal('planner-marshal',
 )
 
 libplanner_app_library = static_library('libplannerapp',
-  [libplanner_app_srcs, gantt_task_srcs, resource_srcs, usage_srcs, planner_marshal_srcs, resources],
+  [libplanner_app_srcs, gantt_task_srcs, resource_srcs, usage_srcs, planner_marshal_srcs],
   dependencies: [planner_deps, m_dep],
   include_directories: [toplevel_inc, src_inc],
   link_with: gnomecanvas_lib,
@@ -90,7 +90,7 @@ libplanner_app_dep = declare_dependency(
   dependencies: [planner_deps, libplanner_dep],
 )
 planner_app = executable('planner',
-  ['planner-main.c'],
+  ['planner-main.c', resources],
   dependencies: [libplanner_app_dep, planner_deps, libplanner_dep],
   export_dynamic: true,
   include_directories: [toplevel_inc],

@@ -478,7 +478,7 @@ planner_column_dialog_show (PlannerWindow *window,
 	GtkBuilder *builder;
 	GtkWidget  *close_button;
 
-	builder = planner_util_new_builder ("/org/gnome/Planner/ui/column-dialog.ui");
+	builder = gtk_builder_new_from_resource ("/org/gnome/Planner/ui/column-dialog.ui");
 
 	data = g_new0 (DialogData, 1);
 

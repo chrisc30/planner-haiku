@@ -774,24 +774,6 @@ out:
 	return NULL;
 }
 
-GtkBuilder *
-sql_plugin_new_builder (const gchar *resource_path)
-{
-	GtkBuilder    *builder;
-	GBytes        *res_bytes;
-	gconstpointer  res_data;
-	gsize          res_size;
-	GError        *error = NULL;
-
-	builder = gtk_builder_new ();
-	res_bytes = g_resource_lookup_data (sql_plugin_resources_get_resource (), resource_path, 0, NULL);
-	res_data = g_bytes_get_data (res_bytes, &res_size);
-	if (gtk_builder_add_from_string (builder, res_data, res_size, &error) == 0)
-		g_error ("Failed to load resources: %s", error->message);
-	g_bytes_unref (res_bytes);
-	return builder;
-}
-
 /**
  * Display a list with projects and let the user select one. Returns the project
  * id of the selected one.
@@ -849,7 +831,7 @@ sql_plugin_retrieve_project_id (PlannerPlugin *plugin,
 		return -1;
 	}
 
-	builder = sql_plugin_new_builder ("/org/gnome/Planner/plugin/sql/ui/sql-select-dialog.ui");
+	builder = gtk_builder_new_from_resource ("/org/gnome/Planner/plugin/sql/ui/sql-select-dialog.ui");
 
 	dialog = GTK_WIDGET (gtk_builder_get_object (builder, "select_dialog"));
 	treeview = GTK_WIDGET (gtk_builder_get_object (builder, "project_treeview"));
@@ -995,7 +977,7 @@ sql_plugin_retrieve_db_values (PlannerPlugin  *plugin,
 
 	planner_window_get_application (plugin->main_window);
 
-	builder = sql_plugin_new_builder ("/org/gnome/Planner/plugin/sql/ui/sql-open-dialog.ui");
+	builder = gtk_builder_new_from_resource ("/org/gnome/Planner/plugin/sql/ui/sql-open-dialog.ui");
 
 	dialog = GTK_WIDGET (gtk_builder_get_object (builder, "open_dialog"));
 

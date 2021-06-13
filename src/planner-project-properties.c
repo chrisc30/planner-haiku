@@ -1288,7 +1288,7 @@ mpp_add_property_button_clicked_cb (GtkButton *button, GtkWidget *dialog)
 	gint             response;
 	gboolean         finished = FALSE;
 
-	builder = planner_util_new_builder ("/org/gnome/Planner/ui/new-property.ui");
+	builder = gtk_builder_new_from_resource ("/org/gnome/Planner/ui/new-property.ui");
 
 	add_dialog = GTK_WIDGET (gtk_builder_get_object (builder, "add_dialog"));
 
@@ -1500,7 +1500,7 @@ planner_project_properties_new (PlannerWindow *window)
 
 	g_return_val_if_fail (PLANNER_IS_WINDOW (window), NULL);
 
-	builder = planner_util_new_builder ("/org/gnome/Planner/ui/project-properties.ui");
+	builder = gtk_builder_new_from_resource ("/org/gnome/Planner/ui/project-properties.ui");
 
 	dialog = GTK_WIDGET (gtk_builder_get_object (builder, "project_properties"));
 

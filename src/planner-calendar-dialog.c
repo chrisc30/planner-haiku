@@ -592,7 +592,7 @@ planner_calendar_dialog_new (PlannerWindow *window)
 
 	g_return_val_if_fail (PLANNER_IS_WINDOW (window), NULL);
 
-	builder = planner_util_new_builder ("/org/gnome/Planner/ui/calendar-dialog.ui");
+	builder = gtk_builder_new_from_resource ("/org/gnome/Planner/ui/calendar-dialog.ui");
 
 	dialog = GTK_WIDGET (gtk_builder_get_object (builder, "calendar_dialog"));
 
@@ -1252,7 +1252,7 @@ cal_dialog_new_dialog_run (DialogData *data)
 	const gchar      *name;
 	GtkTreePath      *path;
 
-	builder = planner_util_new_builder ("/org/gnome/Planner/ui/new-calendar-dialog.ui");
+	builder = gtk_builder_new_from_resource ("/org/gnome/Planner/ui/new-calendar-dialog.ui");
 
 	dialog = GTK_WIDGET (gtk_builder_get_object (builder, "new_calendar_dialog"));
 
