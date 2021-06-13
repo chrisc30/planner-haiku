@@ -41,7 +41,7 @@ libplanner_inc = include_directories('libplanner')
 
 glib_req_version = '2.50'
 glib_req = '>= @0@'.format(glib_req_version)
-gtk_req_version = '3.0'
+gtk_req_version = '3.2'
 gtk_req = '>= @0@'.format(gtk_req_version)
 eds_req = '>= 3.6'
 
