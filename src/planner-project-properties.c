@@ -721,7 +721,7 @@ mpp_start_button_popup_cb (PlannerPopupButton *popup_button,
 	frame = gtk_frame_new (NULL);
 	gtk_frame_set_shadow_type (GTK_FRAME (frame), GTK_SHADOW_OUT);
 
-	vbox = gtk_vbox_new (FALSE, 6);
+	vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 6);
 	gtk_container_add (GTK_CONTAINER (frame), vbox);
 	gtk_container_set_border_width (GTK_CONTAINER (vbox), 6);
 
@@ -731,7 +731,7 @@ mpp_start_button_popup_cb (PlannerPopupButton *popup_button,
 	start = mrp_project_get_project_start (data->project);
 	mpp_start_set_date (GTK_CALENDAR (data->calendar), start);
 
-	bbox = gtk_hbutton_box_new ();
+	bbox = gtk_button_box_new (GTK_ORIENTATION_HORIZONTAL);
 	gtk_box_set_spacing (GTK_BOX (bbox), 6);
 	gtk_box_pack_start (GTK_BOX (vbox), bbox, FALSE, FALSE, 0);
 

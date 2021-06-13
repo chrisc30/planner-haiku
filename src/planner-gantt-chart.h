@@ -40,13 +40,13 @@ typedef struct _PlannerGanttChartPriv       PlannerGanttChartPriv;
 
 struct _PlannerGanttChart
 {
-	GtkVBox                parent;
+	GtkBox                 parent;
 	PlannerGanttChartPriv *priv;
 };
 
 struct _PlannerGanttChartClass
 {
-	GtkVBoxClass parent_class;
+	GtkBoxClass parent_class;
 
 	void  (* set_scroll_adjustments) (PlannerGanttChart  *chart,
 					  GtkAdjustment *hadjustment,

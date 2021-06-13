@@ -39,12 +39,12 @@ typedef struct _PlannerUsageChartClass PlannerUsageChartClass;
 typedef struct _PlannerUsageChartPriv PlannerUsageChartPriv;
 
 struct _PlannerUsageChart {
-        GtkVBox                 parent_class;
+        GtkBox                 parent_class;
         PlannerUsageChartPriv *priv;
 };
 
 struct _PlannerUsageChartClass {
-        GtkVBoxClass           parent_class;
+        GtkBoxClass            parent_class;
 
         void (*set_scroll_adjustments) (PlannerUsageChart *chart,
                                         GtkAdjustment      *hadj,

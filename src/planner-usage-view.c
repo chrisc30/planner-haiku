@@ -429,7 +429,7 @@ usage_view_create_widget (PlannerView *view)
         model = planner_usage_model_new (project);
         tree = planner_usage_tree_new (view->main_window, model);
         priv->tree = tree;
-        hpaned = gtk_hpaned_new ();
+        hpaned = gtk_paned_new (GTK_ORIENTATION_HORIZONTAL);
 
 	sw = gtk_scrolled_window_new (NULL, NULL);
 	/* TODO: Consider changing vertical policy to GTK_POLICY_EXTERNAL once we depend on gtk 3.16 */

@@ -82,7 +82,7 @@ planner_popup_entry_init (PlannerPopupEntry *widget)
 {
 	GtkWidget *arrow;
 
-	widget->hbox = gtk_hbox_new (FALSE, 0);
+	widget->hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
 	gtk_widget_show (widget->hbox);
 
 	widget->entry = g_object_new (GTK_TYPE_ENTRY, "has_frame", FALSE, NULL);

@@ -206,7 +206,7 @@ static void      usage_chart_row_deleted           (GtkTreeModel            *mod
 
 
 static guint signals[LAST_SIGNAL];
-static GtkVBoxClass *parent_class = NULL;
+static GtkBoxClass *parent_class = NULL;
 
 GType
 planner_usage_chart_get_type (void)
@@ -232,7 +232,7 @@ planner_usage_chart_get_type (void)
 			NULL
 		};
 
-		type = g_type_register_static (GTK_TYPE_VBOX,
+		type = g_type_register_static (GTK_TYPE_BOX,
 					       "PlannerUsageChart", &info,
 					       0);
 
@@ -1019,7 +1019,9 @@ planner_usage_chart_new_with_model (GtkTreeModel *model)
 {
 	PlannerUsageChart *chart;
 
-	chart = g_object_new (PLANNER_TYPE_USAGE_CHART, NULL);
+	chart = g_object_new (PLANNER_TYPE_USAGE_CHART,
+			      "orientation", GTK_ORIENTATION_VERTICAL,
+			      NULL);
 
 	if (model) {
 		planner_usage_chart_set_model (chart, model);

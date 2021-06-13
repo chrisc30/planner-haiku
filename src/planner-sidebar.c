@@ -121,7 +121,7 @@ sidebar_init (PlannerSidebar *bar)
 			  G_CALLBACK (sidebar_event_box_realize_cb),
 			  bar);
 
-	bar->priv->vbox = gtk_vbox_new (FALSE, 0);
+	bar->priv->vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
 	gtk_widget_show (bar->priv->vbox);
 
 	gtk_container_add (GTK_CONTAINER (bar), bar->priv->event_box);
@@ -456,7 +456,7 @@ planner_sidebar_append (PlannerSidebar *sidebar,
 
 	entry = g_new0 (ButtonEntry, 1);
 
-	vbox = gtk_vbox_new (FALSE, 0);
+	vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
 
 	image = gtk_image_new_from_file (icon_filename);
 

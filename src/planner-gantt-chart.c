@@ -223,8 +223,8 @@ static void        gantt_chart_tree_traverse            (TreeNode           *nod
 							 TreeFunc            func,
 							 gpointer            data);
 
-static guint         signals[LAST_SIGNAL];
-static GtkVBoxClass *parent_class = NULL;
+static guint        signals[LAST_SIGNAL];
+static GtkBoxClass *parent_class = NULL;
 
 
 GType
@@ -251,7 +251,7 @@ planner_gantt_chart_get_type (void)
 			NULL
 		};
 
-		type = g_type_register_static (GTK_TYPE_VBOX, "PlannerGanttChart",
+		type = g_type_register_static (GTK_TYPE_BOX, "PlannerGanttChart",
 					       &info, 0);
 
 		g_type_add_interface_static (type, GTK_TYPE_SCROLLABLE, &scrollable_info);
@@ -1190,7 +1190,9 @@ planner_gantt_chart_new_with_model (GtkTreeModel *model)
 {
 	PlannerGanttChart *chart;
 
-	chart = PLANNER_GANTT_CHART (g_object_new (PLANNER_TYPE_GANTT_CHART, NULL));
+	chart = PLANNER_GANTT_CHART (g_object_new (PLANNER_TYPE_GANTT_CHART,
+						   "orientation", GTK_ORIENTATION_VERTICAL,
+						   NULL));
 
 	if (model) {
 		planner_gantt_chart_set_model (chart, model);

@@ -567,7 +567,7 @@ window_populate (PlannerWindow *window)
 
 	window_add_stock_icons ();
 
-	priv->ui_box = gtk_vbox_new (FALSE, 0);
+	priv->ui_box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
 	gtk_container_add (GTK_CONTAINER (window), priv->ui_box);
 
 	priv->actions = gtk_action_group_new ("Planner");
@@ -638,7 +638,7 @@ window_populate (PlannerWindow *window)
 	open_recent = gtk_ui_manager_get_widget (priv->ui_manager, "/MenuBar/File/FileOpenRecent");
 	gtk_menu_item_set_submenu (GTK_MENU_ITEM (open_recent), recent_view);
 
-	hbox = gtk_hbox_new (FALSE, 0);
+	hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
 
 	priv->sidebar = planner_sidebar_new ();
 	gtk_box_pack_start (GTK_BOX (hbox), priv->sidebar, FALSE, TRUE, 0);
@@ -1578,7 +1578,7 @@ window_create_dialog_button (const gchar *icon_name, const gchar *text)
 
 	gtk_label_set_mnemonic_widget (GTK_LABEL (label), GTK_WIDGET (button));
 
-	hbox = gtk_hbox_new (FALSE, 2);
+	hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 2);
 
 	align = gtk_alignment_new (0.5, 0.5, 0.0, 0.0);
 

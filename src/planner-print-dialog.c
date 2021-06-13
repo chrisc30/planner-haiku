@@ -241,7 +241,7 @@ print_dialog_create_page (PlannerWindow *window,
 	gchar     *str;
 	gboolean   state;
 
-	outer_vbox = gtk_vbox_new (FALSE, 4);
+	outer_vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 4);
 	gtk_container_set_border_width (GTK_CONTAINER (outer_vbox), 8);
 
 	str = g_strconcat ("<b>", _("Select the views to print:"), "</b>", NULL);
@@ -251,14 +251,14 @@ print_dialog_create_page (PlannerWindow *window,
 	gtk_label_set_use_markup (GTK_LABEL (w), TRUE);
 	gtk_misc_set_alignment (GTK_MISC (w), 0, 0.5);
 
-	hbox = gtk_hbox_new (FALSE, 0);
+	hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
 	gtk_widget_show (hbox);
 	gtk_box_pack_start (GTK_BOX (outer_vbox), hbox, TRUE, TRUE, 0);
 
 	w = gtk_label_new ("    ");
 	gtk_box_pack_start (GTK_BOX (hbox), w, FALSE, FALSE, 0);
 
-	vbox = gtk_vbox_new (FALSE, 0);
+	vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
 	gtk_box_pack_start (GTK_BOX (hbox), vbox, TRUE, TRUE, 0);
 
 /*	w = gtk_check_button_new_with_mnemonic (_("Project summary"));

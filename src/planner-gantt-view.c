@@ -665,7 +665,7 @@ gantt_view_create_widget (PlannerGanttView *view)
 	gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW (sw), GTK_SHADOW_IN);
 	gtk_container_add (GTK_CONTAINER (sw), tree);
 
-	hpaned = gtk_hpaned_new ();
+	hpaned = gtk_paned_new (GTK_ORIENTATION_HORIZONTAL);
 	gtk_paned_add1 (GTK_PANED (hpaned), sw);
 
 	/* TODO: Exclude the scrollbar from the gantt header, like the GtkTreeView does */

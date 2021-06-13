@@ -144,7 +144,7 @@ task_date_widget_setup (PlannerTaskDateWidget *widget)
 
 	priv = planner_task_date_widget_get_instance_private (widget);
 
-	vbox = gtk_vbox_new (FALSE, 0);
+	vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
 	gtk_container_add (GTK_CONTAINER (widget), vbox);
 
 	builder = planner_util_new_builder ("/org/gnome/Planner/ui/task-date-widget.ui");
