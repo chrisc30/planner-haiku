@@ -57,7 +57,6 @@ src/planner-assignment-model.c
 src/planner-calendar-dialog.c
 src/planner-canvas-line.c
 src/planner-cell-renderer-date.c
-src/planner-cell-renderer-list.c
 src/planner-cell-renderer-popup.c
 src/planner-cmd-manager.c
 src/planner-day-type-dialog.c
