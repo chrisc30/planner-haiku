@@ -42,13 +42,13 @@ mailing lists page (http://mail.gnome.org/mailman/listinfo).
 Note that you must be subscribed to the list to be able to post to it.
 
 If you find a bug or missing feature, you can let us know by filing a report in
-the GNOME Bugzilla (http://bugzilla.gnome.org/enter_bug.cgi?product=planner).
+our issue tracker (https://gitlab.gnome.org/World/planner/-/issues).
 
 See http://wiki.gnome.org/Apps/Planner for more information.
 
-You can download the latest tarball from the GNOME FTP server:
+You can download the latest tarball from the GNOME mirroring service:
 
-    http://ftp.gnome.org/pub/GNOME/sources/planner/
+    https://download.gnome.org/sources/planner/
 
 
 Installation
