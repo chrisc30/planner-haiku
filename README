@@ -56,14 +56,10 @@ Installation
 
 Dependencies:
 
-GLIB 2.38.0
-GTK 2.24.0
-LIBGNOMECANVAS 2.10.0
-LIBGLADE 2.3.0
-GCONF 2.10.0
+GLIB 2.50
+GTK 3.10
 LIBXML 2.6.27
 LIBXSLT 1.1.23
-PYGTK 2.6.0
 
 Simple install procedure:
 
