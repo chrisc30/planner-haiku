@@ -65,7 +65,6 @@ mcl_class_init (PlannerCanvasLineClass *klass)
 
 	item_class = GNOME_CANVAS_ITEM_CLASS (klass);
 
-	item_class->bounds = NULL;
 	item_class->point = mcl_point;
 }
 
