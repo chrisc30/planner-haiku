@@ -39,15 +39,20 @@
 #include "mrp-types.h"
 #include "mrp-marshal.h"
 #include "mrp-relation.h"
-#include "mrp-task.h"
 
-struct _MrpRelationPriv {
+struct _MrpRelation {
+	MrpObject parent_instance;
+};
+
+typedef struct {
 	MrpTask         *successor;
 	MrpTask         *predecessor;
 
 	MrpRelationType  type;
 	gint             lag;
-};
+} MrpRelationPrivate;
+
+G_DEFINE_TYPE_WITH_PRIVATE (MrpRelation, mrp_relation, MRP_TYPE_OBJECT)
 
 /* Properties */
 enum {
@@ -64,58 +69,122 @@ enum {
 	LAST_SIGNAL
 };
 
-
-static void   relation_class_init                (MrpRelationClass  *klass);
-static void   relation_init                      (MrpRelation       *relation);
-static void   relation_finalize                  (GObject          *object);
-static void   relation_set_property              (GObject          *object,
-						  guint             prop_id,
-						  const GValue     *value,
-						  GParamSpec       *pspec);
-static void   relation_get_property              (GObject          *object,
-						  guint             prop_id,
-						  GValue           *value,
-						  GParamSpec       *pspec);
-
-static MrpObjectClass *parent_class;
 static guint signals[LAST_SIGNAL];
 
-GType
-mrp_relation_get_type (void)
+static void
+mrp_relation_finalize (GObject *object)
 {
-	static GType object_type = 0;
+	MrpRelation *relation = MRP_RELATION (object);
+	MrpRelationPrivate *priv = mrp_relation_get_instance_private (relation);
 
-	if (!object_type) {
-		static const GTypeInfo object_info = {
-			sizeof (MrpRelationClass),
-			NULL,		/* base_init */
-			NULL,		/* base_finalize */
-			(GClassInitFunc) relation_class_init,
-			NULL,		/* class_finalize */
-			NULL,		/* class_data */
-			sizeof (MrpRelation),
-			0,              /* n_preallocs */
-			(GInstanceInitFunc) relation_init,
-		};
+	g_object_unref (priv->successor);
+	g_object_unref (priv->predecessor);
 
-		object_type = g_type_register_static (MRP_TYPE_OBJECT,
-						      "MrpRelation",
-						      &object_info, 0);
-	}
-
-	return object_type;
+	G_OBJECT_CLASS (mrp_relation_parent_class)->finalize (object);
 }
 
 static void
-relation_class_init (MrpRelationClass *klass)
+mrp_relation_set_property (GObject      *object,
+                           guint         prop_id,
+                           const GValue *value,
+                           GParamSpec   *pspec)
+{
+	MrpRelation     *relation;
+	MrpRelationPrivate *priv;
+	MrpTask         *task;
+	gboolean         changed = FALSE;
+
+	relation = MRP_RELATION (object);
+	priv = mrp_relation_get_instance_private (relation);
+
+	switch (prop_id) {
+	case PROP_SUCCESSOR:
+		priv->successor = g_value_get_object (value);
+		if (priv->successor) {
+			g_object_ref (priv->successor);
+			changed = TRUE;
+		}
+		break;
+
+	case PROP_PREDECESSOR:
+		priv->predecessor = g_value_get_object (value);
+		if (priv->predecessor) {
+			g_object_ref (priv->predecessor);
+			changed = TRUE;
+		}
+		break;
+
+	case PROP_TYPE:
+		priv->type = (MrpRelationType) g_value_get_enum (value);
+		changed = TRUE;
+		break;
+
+	case PROP_LAG:
+		priv->lag = g_value_get_int (value);
+		changed = TRUE;
+		break;
+
+	default:
+		break;
+	}
+
+	if (changed) {
+		task = mrp_relation_get_predecessor (relation);
+		/* If we get called from the constructor, we don't always have
+		 * one of these.
+		 */
+		if (task == NULL) {
+			task = mrp_relation_get_successor (relation);
+		}
+		if (task != NULL) {
+			mrp_object_changed (MRP_OBJECT (task));
+		}
+	}
+}
+
+static void
+mrp_relation_get_property (GObject    *object,
+                           guint       prop_id,
+                           GValue     *value,
+                           GParamSpec *pspec)
+{
+	MrpRelation     *relation;
+	MrpRelationPrivate *priv;
+
+	relation = MRP_RELATION (object);
+	priv = mrp_relation_get_instance_private (relation);
+
+	switch (prop_id) {
+	case PROP_SUCCESSOR:
+		g_value_set_object (value, priv->successor);
+		break;
+
+	case PROP_PREDECESSOR:
+		g_value_set_object (value, priv->predecessor);
+		break;
+
+	case PROP_TYPE:
+		g_value_set_enum (value, priv->type);
+		break;
+
+	case PROP_LAG:
+		g_value_set_int (value, priv->lag);
+		break;
+
+	default:
+		G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
+		break;
+	}
+}
+
+static void
+mrp_relation_class_init (MrpRelationClass *klass)
 {
 	GObjectClass *object_class = (GObjectClass *) klass;
 
-	parent_class = g_type_class_peek_parent (klass);
-
-	object_class->finalize     = relation_finalize;
-	object_class->set_property = relation_set_property;
-	object_class->get_property = relation_get_property;
+	object_class->finalize     = mrp_relation_finalize;
+	object_class->set_property = mrp_relation_set_property;
+	object_class->get_property = mrp_relation_get_property;
 
     /**
      * MrpRelation::changed:
@@ -170,123 +239,12 @@ relation_class_init (MrpRelationClass *klass)
 }
 
 static void
-relation_init (MrpRelation *relation)
+mrp_relation_init (MrpRelation *relation)
 {
-	MrpRelationPriv *priv;
-
-	relation->priv = g_new0 (MrpRelationPriv, 1);
-
-	priv = relation->priv;
+	MrpRelationPrivate *priv = mrp_relation_get_instance_private (relation);
 
 	priv->type = MRP_RELATION_FS;
 	priv->lag  = 0;
-}
-
-static void
-relation_finalize (GObject *object)
-{
-	MrpRelation *relation = MRP_RELATION (object);
-
-	g_object_unref (relation->priv->successor);
-	g_object_unref (relation->priv->predecessor);
-
-	if (G_OBJECT_CLASS (parent_class)->finalize) {
-		(* G_OBJECT_CLASS (parent_class)->finalize) (object);
-	}
-}
-
-static void
-relation_set_property (GObject      *object,
-		       guint         prop_id,
-		       const GValue *value,
-		       GParamSpec   *pspec)
-{
-	MrpRelation     *relation;
-	MrpRelationPriv *priv;
-	MrpTask         *task;
-	gboolean         changed = FALSE;
-
-	relation = MRP_RELATION (object);
-	priv    = relation->priv;
-
-	switch (prop_id) {
-	case PROP_SUCCESSOR:
-		priv->successor = g_value_get_object (value);
-		if (priv->successor) {
-			g_object_ref (priv->successor);
-			changed = TRUE;
-		}
-		break;
-
-	case PROP_PREDECESSOR:
-		priv->predecessor = g_value_get_object (value);
-		if (priv->predecessor) {
-			g_object_ref (priv->predecessor);
-			changed = TRUE;
-		}
-		break;
-
-	case PROP_TYPE:
-		priv->type = (MrpRelationType) g_value_get_enum (value);
-		changed = TRUE;
-		break;
-
-	case PROP_LAG:
-		priv->lag = g_value_get_int (value);
-		changed = TRUE;
-		break;
-
-	default:
-		break;
-	}
-
-	if (changed) {
-		task = mrp_relation_get_predecessor (relation);
-		/* If we get called from the constructor, we don't always have
-		 * one of these.
-		 */
-		if (task == NULL) {
-			task = mrp_relation_get_successor (relation);
-		}
-		if (task != NULL) {
-			mrp_object_changed (MRP_OBJECT (task));
-		}
-	}
-}
-
-static void
-relation_get_property (GObject    *object,
-		       guint       prop_id,
-		       GValue     *value,
-		       GParamSpec *pspec)
-{
-	MrpRelation     *relation;
-	MrpRelationPriv *priv;
-
-	relation = MRP_RELATION (object);
-	priv    = relation->priv;
-
-	switch (prop_id) {
-	case PROP_SUCCESSOR:
-		g_value_set_object (value, priv->successor);
-		break;
-
-	case PROP_PREDECESSOR:
-		g_value_set_object (value, priv->predecessor);
-		break;
-
-	case PROP_TYPE:
-		g_value_set_enum (value, priv->type);
-		break;
-
-	case PROP_LAG:
-		g_value_set_int (value, priv->lag);
-		break;
-
-	default:
-		G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
-		break;
-	}
 }
 
 /**
@@ -300,9 +258,11 @@ relation_get_property (GObject    *object,
 MrpTask *
 mrp_relation_get_predecessor (MrpRelation *relation)
 {
+	MrpRelationPrivate *priv = mrp_relation_get_instance_private (relation);
+
 	g_return_val_if_fail (MRP_IS_RELATION (relation), NULL);
 
-	return relation->priv->predecessor;
+	return priv->predecessor;
 }
 
 /**
@@ -316,9 +276,11 @@ mrp_relation_get_predecessor (MrpRelation *relation)
 MrpTask *
 mrp_relation_get_successor (MrpRelation *relation)
 {
+	MrpRelationPrivate *priv = mrp_relation_get_instance_private (relation);
+
 	g_return_val_if_fail (MRP_IS_RELATION (relation), NULL);
 
-	return relation->priv->successor;
+	return priv->successor;
 }
 
 /**
@@ -332,9 +294,11 @@ mrp_relation_get_successor (MrpRelation *relation)
 gint
 mrp_relation_get_lag (MrpRelation *relation)
 {
+	MrpRelationPrivate *priv = mrp_relation_get_instance_private (relation);
+
 	g_return_val_if_fail (MRP_IS_RELATION (relation), 0);
 
-	return relation->priv->lag;
+	return priv->lag;
 }
 
 /**
@@ -349,7 +313,9 @@ mrp_relation_get_lag (MrpRelation *relation)
 MrpRelationType
 mrp_relation_get_relation_type (MrpRelation *relation)
 {
+	MrpRelationPrivate *priv = mrp_relation_get_instance_private (relation);
+
 	g_return_val_if_fail (MRP_IS_RELATION (relation), MRP_RELATION_NONE);
 
-	return relation->priv->type;
+	return priv->type;
 }

@@ -30,6 +30,7 @@
 #include <libgda/sql-parser/gda-sql-parser.h>
 #include <libplanner/planner.h>
 #include <libplanner/mrp-private.h>
+#include <libplanner/mrp-relation.h>
 #include "mrp-storage-sql.h"
 #include "mrp-sql.h"
 

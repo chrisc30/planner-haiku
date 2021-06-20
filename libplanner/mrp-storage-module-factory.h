@@ -20,50 +20,35 @@
  * Boston, MA 02110-1301, USA.
  */
 
-#ifndef __MRP_STORAGE_MODULE_FACTORY_H__
-#define __MRP_STORAGE_MODULE_FACTORY_H__
+#pragma once
 
 #include <glib-object.h>
 #include <gmodule.h>
 #include <libplanner/mrp-storage-module.h>
 #include <libplanner/mrp-project.h>
 
+G_BEGIN_DECLS
 
 #define MRP_TYPE_STORAGE_MODULE_FACTORY		  (mrp_storage_module_factory_get_type ())
-#define MRP_STORAGE_MODULE_FACTORY(obj)		  (G_TYPE_CHECK_INSTANCE_CAST ((obj), MRP_TYPE_STORAGE_MODULE_FACTORY, MrpStorageModuleFactory))
-#define MRP_STORAGE_MODULE_FACTORY_CLASS(klass)	  (G_TYPE_CHECK_CLASS_CAST ((klass), MRP_TYPE_STORAGE_MODULE_FACTORY, MrpStorageModuleFactoryClass))
-#define MRP_IS_STORAGE_MODULE_FACTORY(obj)	  (G_TYPE_CHECK_INSTANCE_TYPE ((obj), MRP_TYPE_STORAGE_MODULE_FACTORY))
-#define MRP_IS_STORAGE_MODULE_FACTORY_CLASS(klass) (G_TYPE_CHECK_TYPE ((obj), MRP_TYPE_STORAGE_MODULE_FACTORY))
-#define MRP_STORAGE_MODULE_FACTORY_GET_CLASS(obj)  (G_TYPE_INSTANCE_GET_CLASS ((obj), MRP_TYPE_STORAGE_MODULE_FACTORY, MrpStorageModuleFactoryClass))
 
+G_DECLARE_DERIVABLE_TYPE (MrpStorageModuleFactory, mrp_storage_module_factory, MRP, STORAGE_MODULE_FACTORY, GTypeModule)
 
-typedef struct _MrpStorageModuleFactory      MrpStorageModuleFactory;
-typedef struct _MrpStorageModuleFactoryClass MrpStorageModuleFactoryClass;
-
-struct _MrpStorageModuleFactory
+/*struct _MrpStorageModuleFactory
 {
 	GTypeModule   parent;
 
 	GModule       *library;
 	gchar         *name;
 
-	/* Initialization and uninitialization. */
-	void		  (* init)	(GTypeModule      *module);
-	void		  (* exit)	(MrpStorageModule *module);
-	MrpStorageModule *(* new)	(void);
-};
+};*/
 
 struct _MrpStorageModuleFactoryClass
 {
 	GTypeModuleClass parent_class;
 };
 
-GType                    mrp_storage_module_factory_get_type	  (void) G_GNUC_CONST;
-
 MrpStorageModuleFactory *mrp_storage_module_factory_get	          (const gchar	    	   *name);
 
 MrpStorageModule        *mrp_storage_module_factory_create_module (MrpStorageModuleFactory *factory);
 
-
-#endif /* __MRP_STORAGE_MODULE_FACTORY_H__ */
-
+G_END_DECLS

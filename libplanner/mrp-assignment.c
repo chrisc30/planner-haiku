@@ -39,12 +39,19 @@
 #include "mrp-marshal.h"
 #include "mrp-assignment.h"
 
-struct _MrpAssignmentPriv {
+struct _MrpAssignment
+{
+  MrpObject parent_instance;
+};
+
+typedef struct {
 	MrpTask     *task;
 	MrpResource *resource;
 
 	gint         units;
-};
+} MrpAssignmentPrivate;
+
+G_DEFINE_TYPE_WITH_CODE (MrpAssignment, mrp_assignment, MRP_TYPE_OBJECT, G_ADD_PRIVATE (MrpAssignment))
 
 /* Properties */
 enum {
@@ -54,101 +61,11 @@ enum {
         PROP_UNITS
 };
 
-
-static void assignment_class_init        (MrpAssignmentClass *klass);
-static void assignment_init              (MrpAssignment      *assignment);
-static void assignment_finalize          (GObject            *object);
-static void assignment_set_property      (GObject            *object,
-					  guint               prop_id,
-					  const GValue       *value,
-					  GParamSpec         *pspec);
-static void assignment_get_property      (GObject            *object,
-					  guint               prop_id,
-					  GValue             *value,
-					  GParamSpec         *pspec);
-
-static MrpObjectClass *parent_class;
-
-GType
-mrp_assignment_get_type (void)
-{
-	static GType type = 0;
-
-	if (!type) {
-		static const GTypeInfo info = {
-			sizeof (MrpAssignmentClass),
-			NULL,		/* base_init */
-			NULL,		/* base_finalize */
-			(GClassInitFunc) assignment_class_init,
-			NULL,		/* class_finalize */
-			NULL,		/* class_data */
-			sizeof (MrpAssignment),
-			0,              /* n_preallocs */
-			(GInstanceInitFunc) assignment_init,
-		};
-
-		type = g_type_register_static (MRP_TYPE_OBJECT,
-					       "MrpAssignment",
-					       &info, 0);
-	}
-
-	return type;
-}
-
 static void
-assignment_class_init (MrpAssignmentClass *klass)
-{
-        GObjectClass   *object_class     = G_OBJECT_CLASS (klass);
-
-        parent_class = MRP_OBJECT_CLASS (g_type_class_peek_parent (klass));
-
-        object_class->finalize     = assignment_finalize;
-        object_class->set_property = assignment_set_property;
-        object_class->get_property = assignment_get_property;
-
-	/* Properties */
-        g_object_class_install_property (object_class,
-                                         PROP_TASK,
-                                         g_param_spec_object ("task",
-							      "Task",
-							      "The task",
-							      MRP_TYPE_TASK,
-							      G_PARAM_READWRITE));
-        g_object_class_install_property (object_class,
-                                         PROP_RESOURCE,
-                                         g_param_spec_object ("resource",
-							      "Resource",
-							      "The resource that is assigned to the task",
-							      MRP_TYPE_RESOURCE,
-							      G_PARAM_READWRITE));
-        g_object_class_install_property (object_class,
-                                         PROP_UNITS,
-                                         g_param_spec_int ("units",
-							   "Units",
-							   "Number of units assignment",
-							   -1,
-							   G_MAXINT,
-							   0,
-							   G_PARAM_READWRITE));
-}
-
-static void
-assignment_init (MrpAssignment *assignment)
-{
-        MrpAssignmentPriv *priv;
-
-        priv = g_new0 (MrpAssignmentPriv, 1);
-
-        assignment->priv = priv;
-}
-
-static void
-assignment_finalize (GObject *object)
+mrp_assignment_finalize (GObject *object)
 {
         MrpAssignment     *assignment = MRP_ASSIGNMENT (object);
-        MrpAssignmentPriv *priv;
-
-        priv = assignment->priv;
+	MrpAssignmentPrivate *priv = mrp_assignment_get_instance_private (assignment);
 
 	if (priv->task) {
 		g_object_unref (priv->task);
@@ -160,22 +77,17 @@ assignment_finalize (GObject *object)
 		priv->resource = NULL;
 	}
 
-        if (G_OBJECT_CLASS (parent_class)->finalize) {
-                (* G_OBJECT_CLASS (parent_class)->finalize) (object);
-        }
+	G_OBJECT_CLASS (mrp_assignment_parent_class)->finalize (object);
 }
 
 static void
-assignment_set_property (GObject      *object,
-			 guint         prop_id,
-			 const GValue *value,
-			 GParamSpec   *pspec)
+mrp_assignment_set_property (GObject      *object,
+                             guint         prop_id,
+                             const GValue *value,
+                             GParamSpec   *pspec)
 {
-	MrpAssignment     *assignment;
-	MrpAssignmentPriv *priv;
-
-	assignment = MRP_ASSIGNMENT (object);
-	priv       = assignment->priv;
+	MrpAssignment     *assignment = MRP_ASSIGNMENT (object);
+	MrpAssignmentPrivate *priv = mrp_assignment_get_instance_private (assignment);
 
 	/* FIXME: See bug #138368 about this. The assignment doesn't have a
 	 * project pointer so we can't emit changed on it. We cheat for now and
@@ -210,16 +122,13 @@ assignment_set_property (GObject      *object,
 }
 
 static void
-assignment_get_property (GObject    *object,
-			 guint       prop_id,
-			 GValue     *value,
-			 GParamSpec *pspec)
+mrp_assignment_get_property (GObject    *object,
+                             guint       prop_id,
+                             GValue     *value,
+                             GParamSpec *pspec)
 {
-	MrpAssignment     *assignment;
-	MrpAssignmentPriv *priv;
-
-	assignment = MRP_ASSIGNMENT (object);
-	priv       = assignment->priv;
+	MrpAssignment     *assignment = MRP_ASSIGNMENT (object);
+	MrpAssignmentPrivate *priv = mrp_assignment_get_instance_private (assignment);
 
 	switch (prop_id) {
 	case PROP_TASK:
@@ -235,6 +144,47 @@ assignment_get_property (GObject    *object,
 		G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
 		break;
 	}
+}
+
+
+static void
+mrp_assignment_class_init (MrpAssignmentClass *klass)
+{
+        GObjectClass   *object_class     = G_OBJECT_CLASS (klass);
+
+        object_class->finalize     = mrp_assignment_finalize;
+        object_class->set_property = mrp_assignment_set_property;
+        object_class->get_property = mrp_assignment_get_property;
+
+	/* Properties */
+        g_object_class_install_property (object_class,
+                                         PROP_TASK,
+                                         g_param_spec_object ("task",
+							      "Task",
+							      "The task",
+							      MRP_TYPE_TASK,
+							      G_PARAM_READWRITE));
+        g_object_class_install_property (object_class,
+                                         PROP_RESOURCE,
+                                         g_param_spec_object ("resource",
+							      "Resource",
+							      "The resource that is assigned to the task",
+							      MRP_TYPE_RESOURCE,
+							      G_PARAM_READWRITE));
+        g_object_class_install_property (object_class,
+                                         PROP_UNITS,
+                                         g_param_spec_int ("units",
+							   "Units",
+							   "Number of units assignment",
+							   -1,
+							   G_MAXINT,
+							   0,
+							   G_PARAM_READWRITE));
+}
+
+static void
+mrp_assignment_init (MrpAssignment *assignment)
+{
 }
 
 /**
@@ -267,9 +217,11 @@ mrp_assignment_new (void)
 MrpTask *
 mrp_assignment_get_task (MrpAssignment *assignment)
 {
+	MrpAssignmentPrivate *priv = mrp_assignment_get_instance_private (assignment);
+
 	g_return_val_if_fail (MRP_IS_ASSIGNMENT (assignment), NULL);
 
-	return assignment->priv->task;
+	return priv->task;
 }
 
 /**
@@ -284,9 +236,11 @@ mrp_assignment_get_task (MrpAssignment *assignment)
 MrpResource *
 mrp_assignment_get_resource (MrpAssignment *assignment)
 {
+	MrpAssignmentPrivate *priv = mrp_assignment_get_instance_private (assignment);
+
 	g_return_val_if_fail (MRP_IS_ASSIGNMENT (assignment), NULL);
 
-	return assignment->priv->resource;
+	return priv->resource;
 }
 
 /**
@@ -301,7 +255,9 @@ mrp_assignment_get_resource (MrpAssignment *assignment)
 gint
 mrp_assignment_get_units (MrpAssignment *assignment)
 {
+	MrpAssignmentPrivate *priv = mrp_assignment_get_instance_private (assignment);
+
 	g_return_val_if_fail (MRP_IS_ASSIGNMENT (assignment), -1);
 
-	return assignment->priv->units;
+	return priv->units;
 }

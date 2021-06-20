@@ -21,33 +21,17 @@
  * Boston, MA 02110-1301, USA.
  */
 
-#ifndef __MRP_RESOURCE_H__
-#define __MRP_RESOURCE_H__
+#pragma once
 
 #include <libplanner/mrp-object.h>
 #include <libplanner/mrp-task.h>
-
-
-#define MRP_TYPE_RESOURCE         (mrp_resource_get_type ())
-#define MRP_RESOURCE(o)           (G_TYPE_CHECK_INSTANCE_CAST ((o), MRP_TYPE_RESOURCE, MrpResource))
-#define MRP_RESOURCE_CLASS(k)     (G_TYPE_CHECK_CLASS_CAST((k), MRP_TYPE_RESOURCE, MrpResourceClass))
-#define MRP_IS_RESOURCE(o)        (G_TYPE_CHECK_INSTANCE_TYPE ((o), MRP_TYPE_RESOURCE))
-#define MRP_IS_RESOURCE_CLASS(k)  (G_TYPE_CHECK_CLASS_TYPE ((k), MRP_TYPE_RESOURCE))
-#define MRP_RESOURCE_GET_CLASS(o) (G_TYPE_INSTANCE_GET_CLASS ((o), MRP_TYPE_RESOURCE, MrpResourceClass))
-
-typedef struct _MrpResourceClass MrpResourceClass;
-typedef struct _MrpResourcePriv  MrpResourcePriv;
-
 #include <libplanner/mrp-calendar.h>
 
-struct _MrpResource {
-        MrpObject        parent;
-        MrpResourcePriv *priv;
-};
+G_BEGIN_DECLS
 
-struct _MrpResourceClass {
-        MrpObjectClass parent_class;
-};
+#define MRP_TYPE_RESOURCE         (mrp_resource_get_type ())
+
+G_DECLARE_FINAL_TYPE (MrpResource, mrp_resource, MRP, RESOURCE, MrpObject)
 
 /**
  * MrpResourceType:
@@ -63,29 +47,22 @@ typedef enum {
 	MRP_RESOURCE_TYPE_MATERIAL
 } MrpResourceType;
 
-GType           mrp_resource_get_type           (void) G_GNUC_CONST;
-MrpResource *   mrp_resource_new                (void);
-const gchar *   mrp_resource_get_name           (MrpResource     *resource);
-void            mrp_resource_set_name           (MrpResource     *resource,
-						 const gchar     *name);
-const gchar *   mrp_resource_get_short_name     (MrpResource     *resource);
-void            mrp_resource_set_short_name     (MrpResource     *resource,
-						 const gchar     *short_name);
-void            mrp_resource_assign             (MrpResource     *resource,
-						 MrpTask         *task,
-						 gint             units);
+MrpResource *mrp_resource_new                (void);
+const gchar *mrp_resource_get_name           (MrpResource   *resource);
+void         mrp_resource_set_name           (MrpResource   *resource,
+                                              const gchar   *name);
+const gchar *mrp_resource_get_short_name     (MrpResource   *resource);
+void         mrp_resource_set_short_name     (MrpResource   *resource,
+                                              const gchar   *short_name);
+void         mrp_resource_assign             (MrpResource   *resource,
+                                              MrpTask       *task,
+                                              gint           units);
+GList       *mrp_resource_get_assignments    (MrpResource   *resource);
+GList       *mrp_resource_get_assigned_tasks (MrpResource   *resource);
+gint         mrp_resource_compare            (gconstpointer  a,
+                                              gconstpointer  b);
+MrpCalendar *mrp_resource_get_calendar       (MrpResource   *resource);
+void         mrp_resource_set_calendar       (MrpResource   *resource,
+                                              MrpCalendar   *calendar);
 
-GList *         mrp_resource_get_assignments    (MrpResource     *resource);
-
-GList *         mrp_resource_get_assigned_tasks (MrpResource     *resource);
-
-gint            mrp_resource_compare            (gconstpointer    a,
-						 gconstpointer    b);
-
-MrpCalendar *   mrp_resource_get_calendar       (MrpResource     *resource);
-
-void            mrp_resource_set_calendar       (MrpResource     *resource,
-						 MrpCalendar     *calendar);
-
-
-#endif /* __MRP_RESOURCE_H__ */
+G_END_DECLS

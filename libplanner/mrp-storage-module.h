@@ -21,31 +21,23 @@
  * Boston, MA 02110-1301, USA.
  */
 
-#ifndef __MRP_STORAGE_MODULE_H__
-#define __MRP_STORAGE_MODULE_H__
+#pragma once
 
 #include <glib-object.h>
 #include <libplanner/mrp-error.h>
 #include <libplanner/mrp-project.h>
 
+G_BEGIN_DECLS
+
 #define MRP_TYPE_STORAGE_MODULE			(mrp_storage_module_get_type ())
+
+G_DECLARE_DERIVABLE_TYPE (MrpStorageModule, mrp_storage_module, MRP, STORAGE_MODULE, GObject)
+
 #define MRP_STORAGE_MODULE(obj)			(G_TYPE_CHECK_INSTANCE_CAST ((obj), MRP_TYPE_STORAGE_MODULE, MrpStorageModule))
 #define MRP_STORAGE_MODULE_CLASS(klass)		(G_TYPE_CHECK_CLASS_CAST ((klass), MRP_TYPE_STORAGE_MODULE, MrpStorageModuleClass))
 #define MRP_IS_STORAGE_MODULE(obj)		(G_TYPE_CHECK_INSTANCE_TYPE ((obj), MRP_TYPE_STORAGE_MODULE))
 #define MRP_IS_STORAGE_MODULE_CLASS(klass)	(G_TYPE_CHECK_TYPE ((obj), MRP_TYPE_STORAGE_MODULE))
 #define MRP_STORAGE_MODULE_GET_CLASS(obj)	(G_TYPE_INSTANCE_GET_CLASS ((obj), MRP_TYPE_STORAGE_MODULE, MrpStorageModuleClass))
-
-typedef struct _MrpStorageModule      MrpStorageModule;
-typedef struct _MrpStorageModuleClass MrpStorageModuleClass;
-
-struct _MrpStorageModule
-{
-	GObject parent;
-
-	/* <private> */
-
-	guint flags;
-};
 
 struct _MrpStorageModuleClass
 {
@@ -85,7 +77,6 @@ typedef enum {
 					   MRP_STORAGE_SUPPORTS_PRIMARY)
 } MrpStorageModuleFlags;
 
-GType    mrp_storage_module_get_type (void) G_GNUC_CONST;
 gboolean mrp_storage_module_load     (MrpStorageModule  *module,
 				      const gchar       *uri,
 				      GError           **error);
@@ -100,5 +91,4 @@ gboolean mrp_storage_module_from_xml (MrpStorageModule  *module,
 				      const gchar       *str,
 				      GError           **error);
 
-
-#endif /* __MRP_STORAGE_MODULE_H__ */
+G_END_DECLS

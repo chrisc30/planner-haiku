@@ -51,59 +51,55 @@
 #include "mrp-application.h"
 #include "mrp-paths.h"
 
-struct _MrpApplicationPriv {
+typedef struct {
 	GList *file_readers;
 	GList *file_writers;
 	GList *modules;
-};
+} MrpApplicationPrivate;
 
-static void application_class_init        (MrpApplicationClass    *klass);
-static void application_init              (MrpApplication         *app);
-static void application_finalize          (GObject                *object);
-
-static void application_init_gettext      (void);
-static void application_init_file_modules (MrpApplication         *app);
-static void application_finalize_file_modules
-					  (MrpApplication *app);
+G_DEFINE_TYPE_WITH_PRIVATE (MrpApplication, mrp_application, G_TYPE_OBJECT)
 
 static GObjectClass *parent_class;
 static guint         last_used_id;
 static GHashTable   *data_hash;
 
-GType
-mrp_application_get_type (void)
+static void
+mrp_application_finalize_file_modules (MrpApplication *app)
 {
-	static GType type = 0;
+	MrpApplicationPrivate *priv = mrp_application_get_instance_private (app);
+	g_list_foreach (priv->file_readers, (GFunc) g_free, NULL);
+	g_list_free (priv->file_readers);
+	priv->file_readers = NULL;
 
-	if (!type) {
-		static const GTypeInfo info = {
-			sizeof (MrpApplicationClass),
-			NULL,		/* base_init */
-			NULL,		/* base_finalize */
-			(GClassInitFunc) application_class_init,
-			NULL,		/* class_finalize */
-			NULL,		/* class_data */
-			sizeof (MrpApplication),
-			0,              /* n_preallocs */
-			(GInstanceInitFunc) application_init,
-		};
+	g_list_foreach (priv->file_writers, (GFunc) g_free, NULL);
+	g_list_free (priv->file_writers);
+	priv->file_writers = NULL;
 
-		type = g_type_register_static (G_TYPE_OBJECT,
-					       "MrpApplication",
-					       &info, 0);
-	}
-
-	return type;
+	g_list_foreach (priv->modules, (GFunc) g_free, NULL);
+	g_list_free (priv->modules);
+	priv->modules = NULL;
 }
 
 static void
-application_class_init (MrpApplicationClass *klass)
+mrp_application_finalize (GObject *object)
+{
+	MrpApplication *app = MRP_APPLICATION (object);
+
+	mrp_application_finalize_file_modules (app);
+
+	if (parent_class->finalize) {
+		parent_class->finalize (object);
+	}
+}
+
+static void
+mrp_application_class_init (MrpApplicationClass *klass)
 {
 	GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
 	parent_class = G_OBJECT_CLASS (g_type_class_peek_parent (klass));
 
-	object_class->finalize = application_finalize;
+	object_class->finalize = mrp_application_finalize;
 
 	data_hash = g_hash_table_new (NULL, NULL);
 
@@ -112,45 +108,7 @@ application_class_init (MrpApplicationClass *klass)
 }
 
 static void
-application_init (MrpApplication *app)
-{
-	MrpApplicationPriv *priv;
-	static gboolean     first = TRUE;
-
-	if (!first) {
-		g_error ("You can only create one instance of MrpApplication");
-		exit (1);
-	}
-
-	priv = g_new0 (MrpApplicationPriv, 1);
-	priv->file_readers = NULL;
-	priv->file_writers = NULL;
-
-	app->priv = priv;
-
-	application_init_gettext ();
-	application_init_file_modules (app);
-
-	first = FALSE;
-}
-
-static void
-application_finalize (GObject *object)
-{
-	MrpApplication *app = MRP_APPLICATION (object);
-
-	application_finalize_file_modules (app);
-
-	g_free (app->priv);
-	app->priv = NULL;
-
-	if (parent_class->finalize) {
-		parent_class->finalize (object);
-	}
-}
-
-static void
-application_init_gettext (void)
+mrp_application_init_gettext (void)
 {
 	gchar *locale_dir;
 
@@ -164,73 +122,71 @@ application_init_gettext (void)
 }
 
 static void
-application_init_file_modules (MrpApplication *app)
+mrp_application_init_file_modules (MrpApplication *app)
 {
-	app->priv->modules = mrp_file_module_load_all (app);
+	MrpApplicationPrivate *priv = mrp_application_get_instance_private (app);
+	priv->modules = mrp_file_module_load_all (app);
 }
 
 static void
-application_finalize_file_modules (MrpApplication *app)
+mrp_application_init (MrpApplication *app)
 {
-	g_list_foreach (app->priv->file_readers, (GFunc) g_free, NULL);
-	g_list_free (app->priv->file_readers);
-	app->priv->file_readers = NULL;
+	MrpApplicationPrivate *priv;
+	static gboolean     first = TRUE;
 
-	g_list_foreach (app->priv->file_writers, (GFunc) g_free, NULL);
-	g_list_free (app->priv->file_writers);
-	app->priv->file_writers = NULL;
+	if (!first) {
+		g_error ("You can only create one instance of MrpApplication");
+		exit (1);
+	}
 
-	g_list_foreach (app->priv->modules, (GFunc) g_free, NULL);
-	g_list_free (app->priv->modules);
-	app->priv->modules = NULL;
+	priv = mrp_application_get_instance_private (app);
+	priv->file_readers = NULL;
+	priv->file_writers = NULL;
+
+	mrp_application_init_gettext ();
+	mrp_application_init_file_modules (app);
+
+	first = FALSE;
 }
 
 void
-imrp_application_register_reader (MrpApplication *app, MrpFileReader *reader)
+mrp_application_register_reader (MrpApplication *app, MrpFileReader *reader)
 {
-	MrpApplicationPriv *priv;
+	MrpApplicationPrivate *priv = mrp_application_get_instance_private (app);
 
 	g_return_if_fail (MRP_IS_APPLICATION (app));
 	g_return_if_fail (reader != NULL);
-
-	priv = app->priv;
 
 	priv->file_readers = g_list_prepend (priv->file_readers, reader);
 }
 
 void
-imrp_application_register_writer (MrpApplication *app, MrpFileWriter *writer)
+mrp_application_register_writer (MrpApplication *app, MrpFileWriter *writer)
 {
-	MrpApplicationPriv *priv;
+	MrpApplicationPrivate *priv = mrp_application_get_instance_private (app);
 
 	g_return_if_fail (MRP_IS_APPLICATION (app));
 	g_return_if_fail (writer != NULL);
-
-	priv = app->priv;
 
 	priv->file_writers = g_list_prepend (priv->file_writers, writer);
 }
 
 GList *
-imrp_application_get_all_file_readers (MrpApplication *app)
+mrp_application_get_all_file_readers (MrpApplication *app)
 {
-	MrpApplicationPriv *priv;
+	MrpApplicationPrivate *priv = mrp_application_get_instance_private (app);
 
 	g_return_val_if_fail (MRP_IS_APPLICATION (app), NULL);
-
-	priv = app->priv;
 
 	return priv->file_readers;
 }
 
 GList *
-imrp_application_get_all_file_writers (MrpApplication *app)
+mrp_application_get_all_file_writers (MrpApplication *app)
 {
-	MrpApplicationPriv *priv;
+	MrpApplicationPrivate *priv = mrp_application_get_instance_private (app);
 
 	g_return_val_if_fail (MRP_IS_APPLICATION (app), NULL);
-
-	priv = app->priv;
 
 	return priv->file_writers;
 }
@@ -269,7 +225,7 @@ mrp_application_get_unique_id (void)
  * Return value: TRUE if the change has been done
  **/
 gboolean
-imrp_application_id_set_data (gpointer data,
+mrp_application_id_set_data (gpointer data,
 			      guint    data_id)
 {
 	g_assert (g_hash_table_lookup (data_hash, GUINT_TO_POINTER (data_id)) == NULL);
@@ -306,7 +262,7 @@ mrp_application_id_get_data (guint object_id)
  * Return value: a pointer to the data
  **/
 gboolean
-imrp_application_id_remove_data (guint object_id)
+mrp_application_id_remove_data (guint object_id)
 {
 	return g_hash_table_remove (data_hash, GUINT_TO_POINTER (object_id));
 }

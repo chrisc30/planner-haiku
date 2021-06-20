@@ -66,6 +66,7 @@
 #include "mrp-private.h"
 #include "mrp-resource.h"
 #include "mrp-error.h"
+#include "mrp-relation.h"
 
 /* Properties */
 enum {
@@ -98,7 +99,11 @@ enum {
 	LAST_SIGNAL
 };
 
-struct _MrpTaskPriv {
+struct _MrpTask {
+	MrpObject parent_instance;
+};
+
+typedef struct {
 	guint             critical : 1;
 
 	/* Used for topological order sorting. */
@@ -168,64 +173,22 @@ struct _MrpTaskPriv {
 
 	gfloat            cost;
 	gboolean          cost_cached;
-};
+} MrpTaskPrivate;
 
+G_DEFINE_TYPE_WITH_PRIVATE (MrpTask, mrp_task, MRP_TYPE_OBJECT)
 
-static void task_init                  (MrpTask            *module);
-static void task_class_init            (MrpTaskClass       *class);
-static void task_finalize              (GObject            *object);
-static void task_set_property          (GObject            *object,
-					guint               prop_id,
-					const GValue       *value,
-					GParamSpec         *pspec);
-static void task_get_property          (GObject            *object,
-					guint               prop_id,
-					GValue             *value,
-					GParamSpec         *pspec);
-static void task_removed               (MrpObject          *object);
 static void task_assignment_removed_cb (MrpAssignment      *assignment,
 					MrpTask            *task);
 static void task_remove_assignments    (MrpTask            *task);
 static void task_remove_relations      (MrpTask            *task);
 
 
-static MrpObjectClass *parent_class;
 static guint signals[LAST_SIGNAL];
 
-
-GType
-mrp_task_get_type (void)
-{
-	static GType object_type = 0;
-
-	if (!object_type) {
-		static const GTypeInfo object_info = {
-			sizeof (MrpTaskClass),
-			NULL,		/* base_init */
-			NULL,		/* base_finalize */
-			(GClassInitFunc) task_class_init,
-			NULL,		/* class_finalize */
-			NULL,		/* class_data */
-			sizeof (MrpTask),
-			0,              /* n_preallocs */
-			(GInstanceInitFunc) task_init,
-		};
-
-		object_type = g_type_register_static (MRP_TYPE_OBJECT,
-						      "MrpTask",
-						      &object_info, 0);
-	}
-
-	return object_type;
-}
-
 static void
-task_init (MrpTask *task)
+mrp_task_init (MrpTask *task)
 {
-	MrpTaskPriv *priv;
-
-	priv = g_new0 (MrpTaskPriv, 1);
-	task->priv = priv;
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
 
 	priv->name = g_strdup ("");
 	priv->node = g_node_new (task);
@@ -240,18 +203,262 @@ task_init (MrpTask *task)
 }
 
 static void
-task_class_init (MrpTaskClass *klass)
+mrp_task_finalize (GObject *object)
+{
+	MrpTask *task = MRP_TASK (object);
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
+	g_free (priv->name);
+	g_free (priv->note);
+
+	/* Make sure we aren't left hanging in the tree. */
+	g_assert (priv->node->parent == NULL);
+
+	/* Make sure we don't have dangling relations. */
+	g_assert (priv->predecessors == NULL);
+	g_assert (priv->successors == NULL);
+
+	g_node_destroy (priv->node);
+
+	G_OBJECT_CLASS (mrp_task_parent_class)->finalize (object);
+}
+
+static void
+mrp_task_set_property (GObject      *object,
+                       guint         prop_id,
+                       const GValue *value,
+                       GParamSpec   *pspec)
+{
+	MrpTask     *task = MRP_TASK (object);
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+	const gchar *str;
+	gint         i_val;
+	MrpTaskType  type;
+	gboolean     changed = FALSE;
+
+	switch (prop_id) {
+	case PROP_NAME:
+		str = g_value_get_string (value);
+
+		if (!priv->name || strcmp (priv->name, str)) {
+			g_free (priv->name);
+			priv->name = g_strdup (str);
+			changed = TRUE;
+		}
+
+		break;
+
+	case PROP_NOTE:
+		str = g_value_get_string (value);
+
+		if (!priv->note || strcmp (priv->note, str)) {
+			g_free (priv->note);
+			priv->note = g_strdup (str);
+			changed = TRUE;
+		}
+
+		break;
+
+	case PROP_START:
+		priv->start = g_value_get_long (value);
+		break;
+
+	case PROP_FINISH:
+		priv->finish = g_value_get_long (value);
+		break;
+
+	case PROP_DURATION:
+		if (mrp_task_get_n_children (task) > 0 ||
+		    priv->type == MRP_TASK_TYPE_MILESTONE) {
+			return;
+		}
+
+		if (priv->sched == MRP_TASK_SCHED_FIXED_WORK) {
+			return;
+		}
+
+		i_val = g_value_get_int (value);
+
+		if (priv->duration != i_val) {
+			priv->duration = i_val;
+
+			g_object_notify (object, "work");
+			changed = TRUE;
+
+			mrp_task_invalidate_cost (task);
+		}
+		break;
+
+	case PROP_WORK:
+		if (mrp_task_get_n_children (task) > 0 ||
+		    priv->type == MRP_TASK_TYPE_MILESTONE) {
+			return;
+		}
+
+		i_val = g_value_get_int (value);
+
+		if (priv->work != i_val) {
+			priv->work = i_val;
+
+			g_object_notify (object, "duration");
+			changed = TRUE;
+
+			mrp_task_invalidate_cost (task);
+		}
+		break;
+
+	case PROP_CRITICAL:
+		priv->critical = g_value_get_boolean (value);
+		break;
+
+	case PROP_TYPE:
+		type = g_value_get_enum (value);
+		if (type != priv->type) {
+			priv->type = type;
+
+			if (type == MRP_TASK_TYPE_MILESTONE) {
+				priv->duration = 0;
+				priv->work = 0;
+			} else {
+				/* FIXME: we need a way to specify a default
+				 * work/duration for tasks.
+				 */
+				priv->duration = 60*60*8;
+				priv->work = 60*60*8;
+			}
+
+			g_object_notify (G_OBJECT (task), "duration");
+			g_object_notify (G_OBJECT (task), "work");
+
+			changed = TRUE;
+		}
+		break;
+
+	case PROP_SCHED:
+		priv->sched = g_value_get_enum (value);
+		changed = TRUE;
+		break;
+
+	case PROP_CONSTRAINT:
+		/* FIXME: compare */
+		priv->constraint = *(MrpConstraint *) g_value_get_boxed (value);
+		changed = TRUE;
+		break;
+
+	case PROP_PERCENT_COMPLETE:
+		i_val = g_value_get_int (value);
+
+		if (priv->percent_complete != i_val) {
+			priv->percent_complete = i_val;
+			changed = TRUE;
+		}
+
+		break;
+
+	case PROP_PRIORITY:
+		i_val = g_value_get_int (value);
+
+		if (priv->priority != i_val) {
+			priv->priority = i_val;
+			changed = TRUE;
+		}
+
+		break;
+
+	default:
+		break;
+	}
+
+	if (changed) {
+		mrp_object_changed (MRP_OBJECT (object));
+	}
+}
+
+static void
+mrp_task_get_property (GObject    *object,
+                       guint       prop_id,
+                       GValue     *value,
+                       GParamSpec *pspec)
+{
+	MrpTask     *task = MRP_TASK (object);
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
+	switch (prop_id) {
+	case PROP_NAME:
+		g_value_set_string (value, priv->name);
+		break;
+	case PROP_NOTE:
+		g_value_set_string (value, priv->note);
+		break;
+	case PROP_START:
+		g_value_set_long (value, priv->start);
+		break;
+	case PROP_FINISH:
+		g_value_set_long (value, priv->finish);
+		break;
+	case PROP_LATEST_START:
+		g_value_set_long (value, priv->latest_start);
+		break;
+	case PROP_LATEST_FINISH:
+		g_value_set_long (value, priv->latest_finish);
+		break;
+	case PROP_DURATION:
+		g_value_set_int (value, priv->duration);
+		break;
+	case PROP_WORK:
+		g_value_set_int (value, priv->work);
+		break;
+	case PROP_CRITICAL:
+		g_value_set_boolean (value, priv->critical);
+		break;
+	case PROP_TYPE:
+		g_value_set_enum (value, priv->type);
+		break;
+	case PROP_SCHED:
+		g_value_set_enum (value, priv->sched);
+		break;
+	case PROP_CONSTRAINT:
+		g_value_set_boxed (value, &priv->constraint);
+		break;
+	case PROP_PERCENT_COMPLETE:
+		g_value_set_int (value, priv->percent_complete);
+		break;
+	case PROP_PRIORITY:
+		g_value_set_int (value, priv->priority);
+		break;
+	default:
+		G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
+		break;
+	}
+}
+
+static void
+mrp_task_removed (MrpObject *object)
+{
+	MrpTask     *task;
+
+	g_return_if_fail (MRP_IS_TASK (object));
+
+	task = MRP_TASK (object);
+
+	task_remove_assignments (task);
+	task_remove_relations (task);
+
+	if (MRP_OBJECT_CLASS (mrp_task_parent_class)->removed)
+		MRP_OBJECT_CLASS (mrp_task_parent_class)->removed (object);
+}
+
+static void
+mrp_task_class_init (MrpTaskClass *klass)
 {
 	GObjectClass   *object_class     = G_OBJECT_CLASS (klass);
 	MrpObjectClass *mrp_object_class = MRP_OBJECT_CLASS (klass);
 
-	parent_class = MRP_OBJECT_CLASS (g_type_class_peek_parent (klass));
+	object_class->finalize = mrp_task_finalize;
+	object_class->set_property = mrp_task_set_property;
+	object_class->get_property = mrp_task_get_property;
 
-	object_class->finalize = task_finalize;
-	object_class->set_property = task_set_property;
-	object_class->get_property = task_get_property;
-
-	mrp_object_class->removed  = task_removed;
+	mrp_object_class->removed  = mrp_task_removed;
 
     /**
      * MrpTask::task-moved:
@@ -491,275 +698,12 @@ task_class_init (MrpTaskClass *klass)
 }
 
 static void
-task_finalize (GObject *object)
-{
-	MrpTask     *task;
-	MrpTaskPriv *priv;
-
-	task = MRP_TASK (object);
-	priv = task->priv;
-
-	g_free (priv->name);
-	g_free (priv->note);
-
-	/* Make sure we aren't left hanging in the tree. */
-	g_assert (priv->node->parent == NULL);
-
-	/* Make sure we don't have dangling relations. */
-	g_assert (priv->predecessors == NULL);
-	g_assert (priv->successors == NULL);
-
-	g_node_destroy (priv->node);
-
-	g_free (priv);
-	task->priv = NULL;
-
-	if (G_OBJECT_CLASS (parent_class)->finalize) {
-		(* G_OBJECT_CLASS (parent_class)->finalize) (object);
-	}
-}
-
-static void
-task_set_property (GObject      *object,
-		   guint         prop_id,
-		   const GValue *value,
-		   GParamSpec   *pspec)
-{
-	MrpTask     *task;
-	MrpTaskPriv *priv;
-	const gchar *str;
-	gint         i_val;
-	MrpTaskType  type;
-	gboolean     changed = FALSE;
-
-	task = MRP_TASK (object);
-	priv = task->priv;
-
-	switch (prop_id) {
-	case PROP_NAME:
-		str = g_value_get_string (value);
-
-		if (!priv->name || strcmp (priv->name, str)) {
-			g_free (task->priv->name);
-			priv->name = g_strdup (str);
-			changed = TRUE;
-		}
-
-		break;
-
-	case PROP_NOTE:
-		str = g_value_get_string (value);
-
-		if (!priv->note || strcmp (priv->note, str)) {
-			g_free (task->priv->note);
-			priv->note = g_strdup (str);
-			changed = TRUE;
-		}
-
-		break;
-
-	case PROP_START:
-		priv->start = g_value_get_long (value);
-		break;
-
-	case PROP_FINISH:
-		priv->finish = g_value_get_long (value);
-		break;
-
-	case PROP_DURATION:
-		if (mrp_task_get_n_children (task) > 0 ||
-		    priv->type == MRP_TASK_TYPE_MILESTONE) {
-			return;
-		}
-
-		if (priv->sched == MRP_TASK_SCHED_FIXED_WORK) {
-			return;
-		}
-
-		i_val = g_value_get_int (value);
-
-		if (priv->duration != i_val) {
-			priv->duration = i_val;
-
-			g_object_notify (object, "work");
-			changed = TRUE;
-
-			mrp_task_invalidate_cost (task);
-		}
-		break;
-
-	case PROP_WORK:
-		if (mrp_task_get_n_children (task) > 0 ||
-		    priv->type == MRP_TASK_TYPE_MILESTONE) {
-			return;
-		}
-
-		i_val = g_value_get_int (value);
-
-		if (priv->work != i_val) {
-			priv->work = i_val;
-
-			g_object_notify (object, "duration");
-			changed = TRUE;
-
-			mrp_task_invalidate_cost (task);
-		}
-		break;
-
-	case PROP_CRITICAL:
-		priv->critical = g_value_get_boolean (value);
-		break;
-
-	case PROP_TYPE:
-		type = g_value_get_enum (value);
-		if (type != priv->type) {
-			priv->type = type;
-
-			if (type == MRP_TASK_TYPE_MILESTONE) {
-				priv->duration = 0;
-				priv->work = 0;
-			} else {
-				/* FIXME: we need a way to specify a default
-				 * work/duration for tasks.
-				 */
-				priv->duration = 60*60*8;
-				priv->work = 60*60*8;
-			}
-
-			g_object_notify (G_OBJECT (task), "duration");
-			g_object_notify (G_OBJECT (task), "work");
-
-			changed = TRUE;
-		}
-		break;
-
-	case PROP_SCHED:
-		priv->sched = g_value_get_enum (value);
-		changed = TRUE;
-		break;
-
-	case PROP_CONSTRAINT:
-		/* FIXME: compare */
-		priv->constraint = *(MrpConstraint *) g_value_get_boxed (value);
-		changed = TRUE;
-		break;
-
-	case PROP_PERCENT_COMPLETE:
-		i_val = g_value_get_int (value);
-
-		if (priv->percent_complete != i_val) {
-			priv->percent_complete = i_val;
-			changed = TRUE;
-		}
-
-		break;
-
-	case PROP_PRIORITY:
-		i_val = g_value_get_int (value);
-
-		if (priv->priority != i_val) {
-			priv->priority = i_val;
-			changed = TRUE;
-		}
-
-		break;
-
-	default:
-		break;
-	}
-
-	if (changed) {
-		mrp_object_changed (MRP_OBJECT (object));
-	}
-}
-
-static void
-task_get_property (GObject    *object,
-		   guint       prop_id,
-		   GValue     *value,
-		   GParamSpec *pspec)
-{
-	MrpTask     *task;
-	MrpTaskPriv *priv;
-
-	task = MRP_TASK (object);
-	priv = task->priv;
-
-	switch (prop_id) {
-	case PROP_NAME:
-		g_value_set_string (value, priv->name);
-		break;
-	case PROP_NOTE:
-		g_value_set_string (value, priv->note);
-		break;
-	case PROP_START:
-		g_value_set_long (value, priv->start);
-		break;
-	case PROP_FINISH:
-		g_value_set_long (value, priv->finish);
-		break;
-	case PROP_LATEST_START:
-		g_value_set_long (value, priv->latest_start);
-		break;
-	case PROP_LATEST_FINISH:
-		g_value_set_long (value, priv->latest_finish);
-		break;
-	case PROP_DURATION:
-		g_value_set_int (value, priv->duration);
-		break;
-	case PROP_WORK:
-		g_value_set_int (value, priv->work);
-		break;
-	case PROP_CRITICAL:
-		g_value_set_boolean (value, priv->critical);
-		break;
-	case PROP_TYPE:
-		g_value_set_enum (value, priv->type);
-		break;
-	case PROP_SCHED:
-		g_value_set_enum (value, priv->sched);
-		break;
-	case PROP_CONSTRAINT:
-		g_value_set_boxed (value, &priv->constraint);
-		break;
-	case PROP_PERCENT_COMPLETE:
-		g_value_set_int (value, priv->percent_complete);
-		break;
-	case PROP_PRIORITY:
-		g_value_set_int (value, priv->priority);
-		break;
-	default:
-		G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
-		break;
-	}
-}
-
-static void
-task_removed (MrpObject *object)
-{
-	MrpTask     *task;
-
-	g_return_if_fail (MRP_IS_TASK (object));
-
-	task = MRP_TASK (object);
-
-	task_remove_assignments (task);
-	task_remove_relations (task);
-
-        if (MRP_OBJECT_CLASS (parent_class)->removed) {
-                (* MRP_OBJECT_CLASS (parent_class)->removed) (object);
-        }
-}
-
-static void
 task_assignment_removed_cb (MrpAssignment *assignment, MrpTask *task)
 {
-	MrpTaskPriv *priv;
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
 
 	g_return_if_fail (MRP_IS_TASK (task));
 	g_return_if_fail (MRP_IS_ASSIGNMENT (assignment));
-
-	priv = task->priv;
 
 	priv->assignments = g_list_remove (priv->assignments, assignment);
 
@@ -776,13 +720,14 @@ task_remove_relations (MrpTask *task)
 	MrpRelation *relation;
 	MrpTask     *predecessor;
 	MrpTask     *successor;
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
 
 	g_return_if_fail (MRP_IS_TASK (task));
 
 	/* Cut relations involving the task (make sure to be robust when
 	 * removing during traversing).
 	 */
-	l = task->priv->predecessors;
+	l = priv->predecessors;
 	while (l) {
 		next = l->next;
 		relation = l->data;
@@ -794,7 +739,7 @@ task_remove_relations (MrpTask *task)
 		l = next;
 	}
 
-	l = task->priv->successors;
+	l = priv->successors;
 	while (l) {
 		next = l->next;
 		relation = l->data;
@@ -810,13 +755,11 @@ task_remove_relations (MrpTask *task)
 static void
 task_remove_assignments (MrpTask *task)
 {
-	MrpTaskPriv   *priv;
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
 	GList         *copy, *l;
 	MrpAssignment *assignment;
 
 	g_return_if_fail (MRP_IS_TASK (task));
-
-	priv = task->priv;
 
 	copy = g_list_copy (priv->assignments);
 
@@ -839,11 +782,8 @@ task_remove_assignments (MrpTask *task)
 static gboolean
 task_remove_subtree_cb (GNode *node, gpointer data)
 {
-	MrpTask     *task;
-	MrpTaskPriv *priv;
-
-	task = node->data;
-	priv = task->priv;
+	MrpTask     *task = node->data;
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
 
 	task_remove_relations (task);
 	task_remove_assignments (task);
@@ -861,12 +801,13 @@ void
 imrp_task_remove_subtree (MrpTask *task)
 {
 	MrpTask *parent;
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
 
 	g_return_if_fail (MRP_IS_TASK (task));
 
 	parent = NULL;
-	if (task->priv->node->parent) {
-		parent = task->priv->node->parent->data;
+	if (priv->node->parent) {
+		parent = priv->node->parent->data;
 	}
 
 	g_object_ref (task);
@@ -874,7 +815,7 @@ imrp_task_remove_subtree (MrpTask *task)
 	/* Remove the tasks one by one using post order so we don't mess with
 	 * the tree while traversing it.
 	 */
-	g_node_traverse (task->priv->node,
+	g_node_traverse (priv->node,
 			 G_POST_ORDER,
 			 G_TRAVERSE_ALL,
 			 -1,
@@ -892,11 +833,13 @@ imrp_task_remove_subtree (MrpTask *task)
 void
 imrp_task_detach (MrpTask *task)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
 	g_return_if_fail (MRP_IS_TASK (task));
 
 	/* FIXME: Do some extra checking. */
 
-	g_node_unlink (task->priv->node);
+	g_node_unlink (priv->node);
 }
 
 void
@@ -906,6 +849,9 @@ imrp_task_reattach (MrpTask  *task,
 		    gboolean  before)
 {
 	GNode *node;
+	MrpTaskPrivate *task_priv= mrp_task_get_instance_private (task);
+	MrpTaskPrivate *sibling_priv = mrp_task_get_instance_private (sibling);
+	MrpTaskPrivate *parent_priv = mrp_task_get_instance_private (parent);
 
 	g_return_if_fail (MRP_IS_TASK (task));
 	g_return_if_fail (sibling == NULL || MRP_IS_TASK (sibling));
@@ -913,8 +859,8 @@ imrp_task_reattach (MrpTask  *task,
 
 	/* FIXME: Do some extra checking. */
 
-	if (parent->priv->type == MRP_TASK_TYPE_MILESTONE &&
-	    !parent->priv->node->children) {
+	if (parent_priv->type == MRP_TASK_TYPE_MILESTONE &&
+	    !parent_priv->node->children) {
 		g_object_set (parent,
 			      "type", MRP_TASK_TYPE_NORMAL,
 			      "sched", MRP_TASK_SCHED_FIXED_WORK,
@@ -923,9 +869,9 @@ imrp_task_reattach (MrpTask  *task,
 
 	if (sibling == NULL) {
 		if (before) {
-			node = g_node_first_child (parent->priv->node);
+			node = g_node_first_child (parent_priv->node);
 		} else {
-			node = g_node_last_child (parent->priv->node);
+			node = g_node_last_child (parent_priv->node);
 		}
 
 		if (node) {
@@ -935,21 +881,21 @@ imrp_task_reattach (MrpTask  *task,
 
 	if (before) {
 		if (sibling != NULL) {
-			g_node_insert_before (parent->priv->node,
-					      sibling->priv->node,
-					      task->priv->node);
+			g_node_insert_before (parent_priv->node,
+					      sibling_priv->node,
+					      task_priv->node);
 		} else {
-			g_node_prepend (parent->priv->node,
-					task->priv->node);
+			g_node_prepend (parent_priv->node,
+					task_priv->node);
 		}
 	} else {
 		if (sibling != NULL) {
-			g_node_insert_after (parent->priv->node,
-					     sibling->priv->node,
-					     task->priv->node);
+			g_node_insert_after (parent_priv->node,
+					     sibling_priv->node,
+					     task_priv->node);
 		} else {
-			g_node_append (parent->priv->node,
-				       task->priv->node);
+			g_node_append (parent_priv->node,
+				       task_priv->node);
 		}
 	}
 }
@@ -959,15 +905,18 @@ imrp_task_reattach_pos (MrpTask  *task,
 			gint      pos,
 			MrpTask  *parent)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+	MrpTaskPrivate *parent_priv = mrp_task_get_instance_private (parent);
+
 	g_return_if_fail (MRP_IS_TASK (task));
 	g_return_if_fail (pos >= -1);
 	g_return_if_fail (MRP_IS_TASK (parent));
 
 	/* FIXME: Do some extra checking. */
 
-	g_node_insert (parent->priv->node,
+	g_node_insert (parent_priv->node,
 		       pos,
-		       task->priv->node);
+		       priv->node);
 }
 
 /**
@@ -998,9 +947,11 @@ mrp_task_new (void)
 const gchar *
 mrp_task_get_name (MrpTask *task)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
 	g_return_val_if_fail (MRP_IS_TASK (task), NULL);
 
-	return task->priv->name;
+	return priv->name;
 }
 
 /**
@@ -1023,20 +974,23 @@ imrp_task_insert_child (MrpTask *parent,
 			gint     position,
 			MrpTask *child)
 {
+	MrpTaskPrivate *parent_priv = mrp_task_get_instance_private (parent);
+	MrpTaskPrivate *child_priv = mrp_task_get_instance_private (child);
+
 	g_return_if_fail (MRP_IS_TASK (parent));
 	g_return_if_fail (MRP_IS_TASK (child));
 
-	if (child->priv->duration == -1) {
-		child->priv->duration = parent->priv->duration;
+	if (child_priv->duration == -1) {
+		child_priv->duration = parent_priv->duration;
 	}
 
-	g_node_insert (parent->priv->node,
+	g_node_insert (parent_priv->node,
 		       position,
-		       child->priv->node);
+		       child_priv->node);
 
 	mrp_task_invalidate_cost (parent);
 
-	if (parent->priv->type == MRP_TASK_TYPE_MILESTONE) {
+	if (parent_priv->type == MRP_TASK_TYPE_MILESTONE) {
 		g_object_set (parent,
 			      "type", MRP_TASK_TYPE_NORMAL,
 			      NULL);
@@ -1049,9 +1003,11 @@ static MrpRelation *
 task_get_predecessor_relation (MrpTask *task,
 			       MrpTask *predecessor)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
 	GList *l;
 
-	for (l = task->priv->predecessors; l; l = l->next) {
+	for (l = priv->predecessors; l; l = l->next) {
 		MrpRelation *relation = l->data;
 
 		if (mrp_relation_get_successor (relation) == task &&
@@ -1067,9 +1023,11 @@ static MrpRelation *
 task_get_successor_relation (MrpTask *task,
 			     MrpTask *successor)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
 	GList *l;
 
-	for (l = task->priv->successors; l; l = l->next) {
+	for (l = priv->successors; l; l = l->next) {
 		MrpRelation *relation = l->data;
 
 		if (mrp_relation_get_predecessor (relation) == task &&
@@ -1109,8 +1067,10 @@ mrp_task_has_relation_to (MrpTask *task_a, MrpTask *task_b)
 gboolean
 mrp_task_has_relation (MrpTask *task)
 {
-	return (task->priv->predecessors != NULL ||
-		task->priv->successors != NULL);
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
+	return (priv->predecessors != NULL ||
+		priv->successors != NULL);
 }
 
 /**
@@ -1134,6 +1094,9 @@ mrp_task_add_predecessor (MrpTask          *task,
 			  glong             lag,
 			  GError          **error)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+	MrpTaskPrivate *predecessor_priv = mrp_task_get_instance_private (predecessor);
+
 	MrpRelation             *relation;
 	MrpProject              *project;
 	MrpTaskManager          *manager;
@@ -1223,8 +1186,8 @@ mrp_task_add_predecessor (MrpTask          *task,
 				 "lag", lag,
 				 NULL);
 
-	task->priv->predecessors = g_list_prepend (task->priv->predecessors, relation);
-	predecessor->priv->successors = g_list_prepend (predecessor->priv->successors, relation);
+	priv->predecessors = g_list_prepend (priv->predecessors, relation);
+	predecessor_priv->successors = g_list_prepend (predecessor_priv->successors, relation);
 
 	g_signal_emit (task, signals[RELATION_ADDED], 0, relation);
 	g_signal_emit (predecessor, signals[RELATION_ADDED], 0, relation);
@@ -1246,6 +1209,9 @@ void
 mrp_task_remove_predecessor (MrpTask *task,
 			     MrpTask *predecessor)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+	MrpTaskPrivate *predecessor_priv = mrp_task_get_instance_private (predecessor);
+
 	MrpRelation *relation;
 
 	g_return_if_fail (MRP_IS_TASK (task));
@@ -1253,8 +1219,8 @@ mrp_task_remove_predecessor (MrpTask *task,
 
 	relation = task_get_predecessor_relation (task, predecessor);
 
-	task->priv->predecessors = g_list_remove (task->priv->predecessors, relation);
-	predecessor->priv->successors = g_list_remove (predecessor->priv->successors, relation);
+	priv->predecessors = g_list_remove (priv->predecessors, relation);
+	predecessor_priv->successors = g_list_remove (predecessor_priv->successors, relation);
 
 	/* Notify. */
 	mrp_object_removed (MRP_OBJECT (relation));
@@ -1345,9 +1311,11 @@ mrp_task_get_successor_relation (MrpTask *task, MrpTask *successor)
 GList *
 mrp_task_get_predecessor_relations (MrpTask *task)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
 	g_return_val_if_fail (MRP_IS_TASK (task), NULL);
 
-	return task->priv->predecessors;
+	return priv->predecessors;
 }
 
 /**
@@ -1361,9 +1329,11 @@ mrp_task_get_predecessor_relations (MrpTask *task)
 GList *
 mrp_task_get_successor_relations (MrpTask *task)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
 	g_return_val_if_fail (MRP_IS_TASK (task), NULL);
 
-	return task->priv->successors;
+	return priv->successors;
 }
 
 /**
@@ -1377,11 +1347,13 @@ mrp_task_get_successor_relations (MrpTask *task)
 MrpTask *
 mrp_task_get_parent (MrpTask *task)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
 	GNode *node;
 
 	g_return_val_if_fail (MRP_IS_TASK (task), NULL);
 
-	node = task->priv->node->parent;
+	node = priv->node->parent;
 	return node ? node->data : NULL;
 }
 
@@ -1396,11 +1368,13 @@ mrp_task_get_parent (MrpTask *task)
 MrpTask *
 mrp_task_get_first_child (MrpTask *task)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
 	GNode *node;
 
 	g_return_val_if_fail (MRP_IS_TASK (task), NULL);
 
-	node = g_node_first_child (task->priv->node);
+	node = g_node_first_child (priv->node);
 	return node ? node->data : NULL;
 }
 
@@ -1416,11 +1390,13 @@ mrp_task_get_first_child (MrpTask *task)
 MrpTask *
 mrp_task_get_next_sibling (MrpTask *task)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
 	GNode *node;
 
 	g_return_val_if_fail (MRP_IS_TASK (task), NULL);
 
-	node = g_node_next_sibling (task->priv->node);
+	node = g_node_next_sibling (priv->node);
 	return node ? node->data : NULL;
 }
 
@@ -1435,11 +1411,13 @@ mrp_task_get_next_sibling (MrpTask *task)
 MrpTask *
 mrp_task_get_prev_sibling (MrpTask *task)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
 	GNode *node;
 
 	g_return_val_if_fail (MRP_IS_TASK (task), NULL);
 
-	node = g_node_prev_sibling (task->priv->node);
+	node = g_node_prev_sibling (priv->node);
 	return node ? node->data : NULL;
 }
 
@@ -1454,9 +1432,11 @@ mrp_task_get_prev_sibling (MrpTask *task)
 guint
 mrp_task_get_n_children (MrpTask *task)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
 	g_return_val_if_fail (MRP_IS_TASK (task), 0);
 
-	return g_node_n_children (task->priv->node);
+	return g_node_n_children (priv->node);
 }
 
 /**
@@ -1471,11 +1451,13 @@ mrp_task_get_n_children (MrpTask *task)
 MrpTask *
 mrp_task_get_nth_child (MrpTask *task, guint n)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
 	GNode *node;
 
 	g_return_val_if_fail (MRP_IS_TASK (task), 0);
 
-	node = g_node_nth_child (task->priv->node, n);
+	node = g_node_nth_child (priv->node, n);
 	return node ? node->data : NULL;
 }
 
@@ -1490,14 +1472,16 @@ mrp_task_get_nth_child (MrpTask *task, guint n)
 gint
 mrp_task_get_position (MrpTask *task)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
 	GNode *parent;
 
 	g_return_val_if_fail (MRP_IS_TASK (task), 0);
-	g_return_val_if_fail (task->priv->node->parent != NULL, 0);
+	g_return_val_if_fail (priv->node->parent != NULL, 0);
 
-	parent = task->priv->node->parent;
+	parent = priv->node->parent;
 
-	return g_node_child_position (parent, task->priv->node);
+	return g_node_child_position (parent, priv->node);
 }
 
 /**
@@ -1510,12 +1494,10 @@ mrp_task_get_position (MrpTask *task)
 void
 imrp_task_add_assignment (MrpTask *task, MrpAssignment *assignment)
 {
-	MrpTaskPriv *priv;
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
 
 	g_return_if_fail (MRP_IS_TASK (task));
 	g_return_if_fail (MRP_IS_ASSIGNMENT (assignment));
-
-	priv = task->priv;
 
 	priv->assignments = g_list_prepend (priv->assignments,
 					    g_object_ref (assignment));
@@ -1541,9 +1523,11 @@ imrp_task_add_assignment (MrpTask *task, MrpAssignment *assignment)
 mrptime
 mrp_task_get_start (MrpTask *task)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
 	g_return_val_if_fail (MRP_IS_TASK (task), 0);
 
-	return task->priv->start;
+	return priv->start;
 }
 
 /**
@@ -1557,9 +1541,11 @@ mrp_task_get_start (MrpTask *task)
 mrptime
 mrp_task_get_finish (MrpTask *task)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
 	g_return_val_if_fail (MRP_IS_TASK (task), 0);
 
-	return task->priv->finish;
+	return priv->finish;
 }
 
 /**
@@ -1576,9 +1562,11 @@ mrp_task_get_finish (MrpTask *task)
 mrptime
 mrp_task_get_work_start (MrpTask *task)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
 	g_return_val_if_fail (MRP_IS_TASK (task), 0);
 
-	return task->priv->work_start;
+	return priv->work_start;
 }
 
 /**
@@ -1593,7 +1581,8 @@ mrp_task_get_work_start (MrpTask *task)
 mrptime
 mrp_task_get_latest_start (MrpTask *task)
 {
-	return task->priv->latest_start;
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+	return priv->latest_start;
 }
 
 /**
@@ -1608,7 +1597,8 @@ mrp_task_get_latest_start (MrpTask *task)
 mrptime
 mrp_task_get_latest_finish (MrpTask *task)
 {
-	return task->priv->latest_finish;
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+	return priv->latest_finish;
 }
 
 /**
@@ -1623,9 +1613,11 @@ mrp_task_get_latest_finish (MrpTask *task)
 gint
 mrp_task_get_duration (MrpTask *task)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
 	g_return_val_if_fail (MRP_IS_TASK (task), 0);
 
-	return task->priv->duration;
+	return priv->duration;
 }
 
 /**
@@ -1639,9 +1631,11 @@ mrp_task_get_duration (MrpTask *task)
 gint
 mrp_task_get_work (MrpTask *task)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
 	g_return_val_if_fail (MRP_IS_TASK (task), 0);
 
-	return task->priv->work;
+	return priv->work;
 }
 
 /**
@@ -1655,9 +1649,11 @@ mrp_task_get_work (MrpTask *task)
 gint
 mrp_task_get_priority (MrpTask *task)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
 	g_return_val_if_fail (MRP_IS_TASK (task), 0);
 
-	return task->priv->priority;
+	return priv->priority;
 }
 
 #ifdef WITH_SIMPLE_PRIORITY_SCHEDULING
@@ -1672,6 +1668,7 @@ mrp_task_get_priority (MrpTask *task)
 gboolean
 mrp_task_is_dominant (MrpTask *task)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
 	MrpConstraint constraint;
 
 	g_return_val_if_fail (MRP_IS_TASK (task), 0);
@@ -1681,7 +1678,7 @@ mrp_task_is_dominant (MrpTask *task)
 		return (FALSE);
 	}
 
-	if (task->priv->priority != MRP_DOMINANT_PRIORITY) {
+	if (priv->priority != MRP_DOMINANT_PRIORITY) {
 		return (FALSE);
 	}
 
@@ -1699,9 +1696,11 @@ mrp_task_is_dominant (MrpTask *task)
 GList *
 mrp_task_get_unit_ivals (MrpTask *task)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
 	g_return_val_if_fail (MRP_IS_TASK (task), 0);
 
-	return task->priv->unit_ivals;
+	return priv->unit_ivals;
 }
 
 /**
@@ -1716,16 +1715,18 @@ mrp_task_get_unit_ivals (MrpTask *task)
 GList *
 mrp_task_set_unit_ivals (MrpTask *task, GList *ivals)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
 	g_return_val_if_fail (MRP_IS_TASK (task), 0);
 
-	if (task->priv->unit_ivals) {
-		g_list_foreach (task->priv->unit_ivals, (GFunc) g_free, NULL);
-		g_list_free (task->priv->unit_ivals);
-		task->priv->unit_ivals = NULL;
+	if (priv->unit_ivals) {
+		g_list_foreach (priv->unit_ivals, (GFunc) g_free, NULL);
+		g_list_free (priv->unit_ivals);
+		priv->unit_ivals = NULL;
 	}
-	task->priv->unit_ivals = ivals;
+	priv->unit_ivals = ivals;
 
-	return task->priv->unit_ivals;
+	return priv->unit_ivals;
 }
 
 /**
@@ -1739,9 +1740,11 @@ mrp_task_set_unit_ivals (MrpTask *task, GList *ivals)
 GList *
 mrp_task_get_assignments (MrpTask *task)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
 	g_return_val_if_fail (MRP_IS_TASK (task), NULL);
 
-	return task->priv->assignments;
+	return priv->assignments;
 }
 
 /**
@@ -1779,12 +1782,13 @@ gint mrp_task_get_nres (MrpTask *task)
 MrpAssignment *
 mrp_task_get_assignment (MrpTask *task, MrpResource *resource)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
 	GList *l;
 
 	g_return_val_if_fail (MRP_IS_TASK (task), NULL);
 	g_return_val_if_fail (MRP_IS_RESOURCE (resource), NULL);
 
-	for (l = task->priv->assignments; l; l = l->next) {
+	for (l = priv->assignments; l; l = l->next) {
 		MrpAssignment *assignment = l->data;
 
 		if (mrp_assignment_get_resource (assignment) == resource) {
@@ -1807,12 +1811,13 @@ mrp_task_get_assignment (MrpTask *task, MrpResource *resource)
 GList *
 mrp_task_get_assigned_resources (MrpTask *task)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
 	GList *list = NULL;
 	GList *l;
 
 	g_return_val_if_fail (MRP_IS_TASK (task), NULL);
 
-	for (l = task->priv->assignments; l; l = l->next) {
+	for (l = priv->assignments; l; l = l->next) {
 		MrpAssignment *assignment = l->data;
 
 		list = g_list_prepend (
@@ -1836,7 +1841,10 @@ mrp_task_get_assigned_resources (MrpTask *task)
 gint
 mrp_task_compare (gconstpointer a, gconstpointer b)
 {
-	return strcmp (MRP_TASK (a)->priv->name, MRP_TASK (b)->priv->name);
+	MrpTaskPrivate *priv_a = mrp_task_get_instance_private (MRP_TASK ((gpointer *)a));
+	MrpTaskPrivate *priv_b = mrp_task_get_instance_private (MRP_TASK ((gpointer *)b));
+
+	return strcmp (priv_a->name, priv_b->name);
 }
 
 /**
@@ -1848,10 +1856,12 @@ mrp_task_compare (gconstpointer a, gconstpointer b)
 void
 mrp_task_reset_constraint (MrpTask *task)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
 	g_return_if_fail (MRP_IS_TASK (task));
 
-	if (task->priv->constraint.type != MRP_CONSTRAINT_ASAP) {
-		task->priv->constraint.type = MRP_CONSTRAINT_ASAP;
+	if (priv->constraint.type != MRP_CONSTRAINT_ASAP) {
+		priv->constraint.type = MRP_CONSTRAINT_ASAP;
 		g_object_notify (G_OBJECT (task), "constraint");
 	}
 }
@@ -1867,7 +1877,7 @@ mrp_task_reset_constraint (MrpTask *task)
 gfloat
 mrp_task_get_cost (MrpTask *task)
 {
-	MrpTaskPriv *priv;
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
 	GList       *assignments, *l;
 	MrpResource *resource;
 	gfloat       total = 0;
@@ -1875,8 +1885,6 @@ mrp_task_get_cost (MrpTask *task)
 	MrpTask     *child;
 
 	g_return_val_if_fail (MRP_IS_TASK (task), 0);
-
-	priv = task->priv;
 
 	if (priv->cost_cached) {
 		return priv->cost;
@@ -1915,12 +1923,14 @@ mrp_task_get_cost (MrpTask *task)
 void
 mrp_task_invalidate_cost (MrpTask *task)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
 	g_return_if_fail (MRP_IS_TASK (task));
 
-	task->priv->cost_cached = FALSE;
+	priv->cost_cached = FALSE;
 
-	if (task->priv->node->parent) {
-		mrp_task_invalidate_cost (task->priv->node->parent->data);
+	if (priv->node->parent) {
+		mrp_task_invalidate_cost (priv->node->parent->data);
 	}
 }
 
@@ -1956,129 +1966,158 @@ mrp_constraint_get_type (void)
 void
 imrp_task_set_visited (MrpTask *task, gboolean visited)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
 	g_return_if_fail (MRP_IS_TASK (task));
 
-	task->priv->visited = visited;
+	priv->visited = visited;
 }
 
 gboolean
 imrp_task_get_visited (MrpTask *task)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
 	g_return_val_if_fail (MRP_IS_TASK (task), FALSE);
 
-	return task->priv->visited;
+	return priv->visited;
 }
 
 void
 imrp_task_set_start (MrpTask *task, mrptime start)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
 	g_return_if_fail (MRP_IS_TASK (task));
 
-	task->priv->start = start;
+	priv->start = start;
 }
 
 void
 imrp_task_set_work_start (MrpTask *task, mrptime work_start)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
 	g_return_if_fail (MRP_IS_TASK (task));
 
-	task->priv->work_start = work_start;
+	priv->work_start = work_start;
 }
 
 void
 imrp_task_set_finish (MrpTask *task, mrptime finish)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
 	g_return_if_fail (MRP_IS_TASK (task));
 
-	task->priv->finish = finish;
+	priv->finish = finish;
 }
 
 void
 imrp_task_set_duration (MrpTask *task, gint duration)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
 	g_return_if_fail (MRP_IS_TASK (task));
 
-	task->priv->duration = duration;
+	priv->duration = duration;
 }
 
 void
 imrp_task_set_work (MrpTask *task, gint work)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
 	g_return_if_fail (MRP_IS_TASK (task));
 
-	task->priv->work = work;
+	priv->work = work;
 }
 
 void
 imrp_task_set_latest_start (MrpTask *task,
 			    mrptime  time)
 {
-	task->priv->latest_start = time;
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+	priv->latest_start = time;
 }
 
 void
 imrp_task_set_latest_finish (MrpTask *task,
 			     mrptime  time)
 {
-	task->priv->latest_finish = time;
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+	priv->latest_finish = time;
 }
 
 MrpConstraint
 imrp_task_get_constraint (MrpTask *task)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
 	MrpConstraint c = { 0 };
 
 	g_return_val_if_fail (MRP_IS_TASK (task), c);
 
-	return task->priv->constraint;
+	return priv->constraint;
 }
 
 void
 imrp_task_set_constraint (MrpTask *task, MrpConstraint constraint)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
 	g_return_if_fail (MRP_IS_TASK (task));
 
-	task->priv->constraint = constraint;
+	priv->constraint = constraint;
 }
 
 gint
 imrp_task_get_depth (MrpTask *task)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
 	g_return_val_if_fail (MRP_IS_TASK (task), 0);
 
-	return g_node_depth (task->priv->node);
+	return g_node_depth (priv->node);
 }
 
 GNode *
 imrp_task_get_node (MrpTask *task)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
 	g_return_val_if_fail (MRP_IS_TASK (task), NULL);
 
-	return task->priv->node;
+	return priv->node;
 }
 
 MrpTaskGraphNode *
 imrp_task_get_graph_node (MrpTask *task)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
 	g_return_val_if_fail (MRP_IS_TASK (task), NULL);
 
-	return task->priv->graph_node;
+	return priv->graph_node;
 }
 
 GList *
 imrp_task_peek_predecessors (MrpTask *task)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
 	g_return_val_if_fail (MRP_IS_TASK (task), NULL);
 
-	return task->priv->predecessors;
+	return priv->predecessors;
 }
 
 GList *
 imrp_task_peek_successors (MrpTask *task)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
 	g_return_val_if_fail (MRP_IS_TASK (task), NULL);
 
-	return task->priv->successors;
+	return priv->successors;
 }
 
 /**
@@ -2091,9 +2130,11 @@ imrp_task_peek_successors (MrpTask *task)
 MrpTaskType
 mrp_task_get_task_type (MrpTask *task)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
 	g_return_val_if_fail (MRP_IS_TASK (task), MRP_TASK_TYPE_NORMAL);
 
-	return task->priv->type;
+	return priv->type;
 }
 
 /**
@@ -2106,9 +2147,11 @@ mrp_task_get_task_type (MrpTask *task)
 MrpTaskSched
 mrp_task_get_sched (MrpTask *task)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
 	g_return_val_if_fail (MRP_IS_TASK (task), MRP_TASK_SCHED_FIXED_WORK);
 
-	return task->priv->sched;
+	return priv->sched;
 }
 
 /**
@@ -2121,9 +2164,11 @@ mrp_task_get_sched (MrpTask *task)
 gshort
 mrp_task_get_percent_complete (MrpTask *task)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
 	g_return_val_if_fail (MRP_IS_TASK (task), 0);
 
-	return task->priv->percent_complete;
+	return priv->percent_complete;
 }
 
 /**
@@ -2136,7 +2181,9 @@ mrp_task_get_percent_complete (MrpTask *task)
 gboolean
 mrp_task_get_critical (MrpTask *task)
 {
+	MrpTaskPrivate *priv = mrp_task_get_instance_private (task);
+
 	g_return_val_if_fail (MRP_IS_TASK (task), FALSE);
 
-	return task->priv->critical;
+	return priv->critical;
 }

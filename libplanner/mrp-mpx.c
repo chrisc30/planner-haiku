@@ -54,5 +54,5 @@ init (MrpFileModule *module, MrpApplication *application)
 
 	reader->read_string = mpx_read_string;
 
-        imrp_application_register_reader (application, reader);
+        mrp_application_register_reader (application, reader);
 }

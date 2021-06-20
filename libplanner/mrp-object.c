@@ -57,11 +57,13 @@
 #include "mrp-private.h"
 #include "mrp-object.h"
 
-struct _MrpObjectPriv {
+typedef struct {
 	MrpProject *project;
 	guint       id;
 	GHashTable *property_hash;
-};
+} MrpObjectPrivate;
+
+G_DEFINE_TYPE_WITH_PRIVATE (MrpObject, mrp_object, G_TYPE_OBJECT)
 
 /* Signals */
 enum {
@@ -77,62 +79,114 @@ enum {
 };
 
 
-static GObjectClass *parent_class;
 static guint         signals[LAST_SIGNAL];
 
 
-static void object_class_init          (MrpObjectClass      *klass);
-static void object_init                (MrpObject           *object);
-static void object_finalize            (GObject             *g_object);
-static void object_set_g_property      (GObject             *g_object,
-					guint                prop_id,
-					const GValue        *value,
-					GParamSpec          *pspec);
-static void object_get_g_property      (GObject             *g_object,
-					guint                prop_id,
-					GValue              *value,
-					GParamSpec          *pspec);
-static void object_property_removed_cb (MrpProject          *project,
-					MrpProperty         *property,
-					MrpObject           *object);
-
-
-GType
-mrp_object_get_type (void)
+static void
+mrp_object_init (MrpObject *object)
 {
-	static GType object_type = 0;
+	MrpObjectPrivate *priv = mrp_object_get_instance_private (object);
 
-	if (!object_type) {
-		static const GTypeInfo object_info = {
-			sizeof (MrpObjectClass),
-			NULL,		/* base_init */
-			NULL,		/* base_finalize */
-			(GClassInitFunc) object_class_init,
-			NULL,		/* class_finalize */
-			NULL,		/* class_data */
-			sizeof (MrpObject),
-			0,              /* n_preallocs */
-			(GInstanceInitFunc) object_init,
-		};
+	priv->id = mrp_application_get_unique_id ();
+	mrp_application_id_set_data (object, priv->id);
 
-		object_type = g_type_register_static (G_TYPE_OBJECT,
-                                                      "MrpObject",
-                                                      &object_info, 0);
-	}
-
-	return object_type;
+        priv->property_hash = g_hash_table_new (NULL, NULL);
 }
 
 static void
-object_class_init (MrpObjectClass *klass)
+mrp_object_finalize (GObject *g_object)
+{
+	G_OBJECT_CLASS (mrp_object_parent_class)->finalize (g_object);
+}
+
+static void
+object_property_removed_cb (MrpProject  *project,
+			    MrpProperty *property,
+			    MrpObject   *object)
+{
+	MrpObjectPrivate *priv = mrp_object_get_instance_private (object);
+	GValue        *value;
+
+	g_return_if_fail (MRP_IS_PROJECT (project));
+	g_return_if_fail (property != NULL);
+	g_return_if_fail (MRP_IS_OBJECT (object));
+
+	value = g_hash_table_lookup (priv->property_hash, property);
+
+	if (value) {
+		g_hash_table_steal (priv->property_hash, property);
+		g_value_unset (value);
+		g_free (value);
+		mrp_property_unref (property);
+	}
+}
+
+
+static void
+mrp_object_set_g_property (GObject        *g_object,
+		       guint           prop_id,
+		       const GValue   *value,
+		       GParamSpec     *pspec)
+{
+	MrpObject     *object = MRP_OBJECT (g_object);
+	MrpObjectPrivate *priv = mrp_object_get_instance_private (object);
+
+	g_return_if_fail (MRP_IS_OBJECT (g_object));
+
+	switch (prop_id) {
+	case PROP_PROJECT:
+		if (priv->project) {
+			g_signal_handlers_disconnect_by_func (priv->project,
+							      G_CALLBACK (object_property_removed_cb),
+							      object);
+			g_object_unref (priv->project);
+		}
+
+		priv->project = g_value_get_object (value);
+		if (priv->project) {
+			g_object_ref (priv->project);
+			g_signal_connect_object (priv->project,
+						 "property_removed",
+						 G_CALLBACK (object_property_removed_cb),
+						 object,
+						 G_CONNECT_AFTER);
+		}
+		break;
+	default:
+		G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
+		break;
+	}
+}
+
+static void
+mrp_object_get_g_property (GObject      *g_object,
+		       guint         prop_id,
+		       GValue       *value,
+		       GParamSpec   *pspec)
+{
+	MrpObject     *object = MRP_OBJECT (g_object);
+	MrpObjectPrivate *priv = mrp_object_get_instance_private (object);
+
+	g_return_if_fail (MRP_IS_OBJECT (g_object));
+
+	switch (prop_id) {
+	case PROP_PROJECT:
+		g_value_set_object (value, priv->project);
+		break;
+	default:
+		G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
+		break;
+	}
+}
+
+static void
+mrp_object_class_init (MrpObjectClass *klass)
 {
         GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
-        parent_class = G_OBJECT_CLASS (g_type_class_peek_parent (klass));
-
-        object_class->finalize     = object_finalize;
-        object_class->set_property = object_set_g_property;
-        object_class->get_property = object_get_g_property;
+        object_class->finalize     = mrp_object_finalize;
+        object_class->set_property = mrp_object_set_g_property;
+        object_class->get_property = mrp_object_get_g_property;
 
 	klass->removed             = NULL;
 
@@ -183,28 +237,6 @@ object_class_init (MrpObjectClass *klass)
 				     G_PARAM_READWRITE));
 }
 
-static void
-object_init (MrpObject *object)
-{
-        MrpObjectPriv *priv;
-
-        priv = g_new0 (MrpObjectPriv, 1);
-        object->priv = priv;
-
-	priv->id = mrp_application_get_unique_id ();
-	imrp_application_id_set_data (object, priv->id);
-
-        priv->property_hash = g_hash_table_new (NULL, NULL);
-}
-
-static void
-object_finalize (GObject *g_object)
-{
-        if (G_OBJECT_CLASS (parent_class)->finalize) {
-                (* G_OBJECT_CLASS (parent_class)->finalize) (g_object);
-        }
-}
-
 /**
  * mrp_object_set_property:
  * @object: an #MrpObject
@@ -217,12 +249,11 @@ object_finalize (GObject *g_object)
 void
 mrp_object_set_property (MrpObject *object, MrpProperty *property, GValue *value)
 {
-	MrpObjectPriv *priv;
+	MrpObjectPrivate *priv = mrp_object_get_instance_private (object);
 	GValue        *value_cpy;
 	GParamSpec    *pspec;
 	GValue        *tmp_value;
 
-	priv  = object->priv;
 	pspec = G_PARAM_SPEC (property);
 
 	value_cpy = g_new0 (GValue, 1);
@@ -263,10 +294,8 @@ mrp_object_set_property (MrpObject *object, MrpProperty *property, GValue *value
 void
 mrp_object_get_property (MrpObject *object, MrpProperty *property, GValue *value)
 {
-	MrpObjectPriv *priv;
+	MrpObjectPrivate *priv = mrp_object_get_instance_private (object);
 	GValue        *tmp_value;
-
-	priv = object->priv;
 
 	tmp_value = g_hash_table_lookup (priv->property_hash,
 					 property);
@@ -278,93 +307,6 @@ mrp_object_get_property (MrpObject *object, MrpProperty *property, GValue *value
 	}
 
 	g_value_copy (tmp_value, value);
-}
-
-static void
-object_set_g_property (GObject        *g_object,
-		       guint           prop_id,
-		       const GValue   *value,
-		       GParamSpec     *pspec)
-{
-	MrpObject     *object;
-	MrpObjectPriv *priv;
-
-	g_return_if_fail (MRP_IS_OBJECT (g_object));
-
-	object = MRP_OBJECT (g_object);
-	priv   = object->priv;
-
-	switch (prop_id) {
-	case PROP_PROJECT:
-		if (priv->project) {
-			g_signal_handlers_disconnect_by_func (priv->project,
-							      G_CALLBACK (object_property_removed_cb),
-							      object);
-			g_object_unref (priv->project);
-		}
-
-		priv->project = g_value_get_object (value);
-		if (priv->project) {
-			g_object_ref (priv->project);
-			g_signal_connect_object (priv->project,
-						 "property_removed",
-						 G_CALLBACK (object_property_removed_cb),
-						 object,
-						 G_CONNECT_AFTER);
-		}
-		break;
-	default:
-		G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
-		break;
-	}
-}
-
-static void
-object_get_g_property (GObject      *g_object,
-		       guint         prop_id,
-		       GValue       *value,
-		       GParamSpec   *pspec)
-{
-	MrpObject     *object;
-	MrpObjectPriv *priv;
-
-	g_return_if_fail (MRP_IS_OBJECT (g_object));
-
-	object = MRP_OBJECT (g_object);
-	priv   = object->priv;
-
-	switch (prop_id) {
-	case PROP_PROJECT:
-		g_value_set_object (value, priv->project);
-		break;
-	default:
-		G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
-		break;
-	}
-}
-
-static void
-object_property_removed_cb (MrpProject  *project,
-			    MrpProperty *property,
-			    MrpObject   *object)
-{
-	MrpObjectPriv *priv;
-	GValue        *value;
-
-	g_return_if_fail (MRP_IS_PROJECT (project));
-	g_return_if_fail (property != NULL);
-	g_return_if_fail (MRP_IS_OBJECT (object));
-
-	priv = object->priv;
-
-	value = g_hash_table_lookup (priv->property_hash, property);
-
-	if (value) {
-		g_hash_table_steal (priv->property_hash, property);
-		g_value_unset (value);
-		g_free (value);
-		mrp_property_unref (property);
-	}
 }
 
 /**
@@ -392,11 +334,9 @@ mrp_object_removed (MrpObject *object)
 void
 mrp_object_changed (MrpObject *object)
 {
-	MrpObjectPriv *priv;
+	MrpObjectPrivate *priv = mrp_object_get_instance_private (object);
 
 	g_return_if_fail (MRP_IS_OBJECT (object));
-
-	priv = object->priv;
 
 	if (priv->project) {
 		imrp_project_set_needs_saving (priv->project, TRUE);
@@ -420,22 +360,23 @@ mrp_object_set (gpointer     pobject,
 		...)
 {
 	MrpObject *object = MRP_OBJECT (pobject);
+	MrpObjectPrivate *priv = mrp_object_get_instance_private (object);
 	va_list    var_args;
 	gboolean   blocked = FALSE;
 
 	g_return_if_fail (MRP_IS_OBJECT (object));
 
-	if (object->priv->project) {
-		blocked = mrp_project_get_block_scheduling (object->priv->project);
-		mrp_project_set_block_scheduling (object->priv->project, TRUE);
+	if (priv->project) {
+		blocked = mrp_project_get_block_scheduling (priv->project);
+		mrp_project_set_block_scheduling (priv->project, TRUE);
 	}
 
 	va_start (var_args, first_property_name);
 	mrp_object_set_valist (object, first_property_name, var_args);
 	va_end (var_args);
 
-	if (object->priv->project) {
-		mrp_project_set_block_scheduling (object->priv->project, blocked);
+	if (priv->project) {
+		mrp_project_set_block_scheduling (priv->project, blocked);
 	}
 }
 
@@ -476,12 +417,10 @@ mrp_object_set_valist (MrpObject   *object,
 		       const gchar *first_property_name,
 		       va_list      var_args)
 {
-	MrpObjectPriv *priv;
+	MrpObjectPrivate *priv = mrp_object_get_instance_private (object);
 	const gchar   *name;
 
 	g_return_if_fail (MRP_IS_OBJECT (object));
-
-	priv = object->priv;
 
 	g_object_ref (object);
 
@@ -566,12 +505,10 @@ mrp_object_get_valist (MrpObject   *object,
 		       const gchar *first_property_name,
 		       va_list      var_args)
 {
-	MrpObjectPriv *priv;
+	MrpObjectPrivate *priv = mrp_object_get_instance_private (object);
 	const gchar   *name;
 
 	g_return_if_fail (MRP_IS_OBJECT (object));
-
-	priv = object->priv;
 
 	g_object_ref (object);
 
@@ -644,11 +581,9 @@ mrp_object_get_valist (MrpObject   *object,
 GList *
 mrp_object_get_properties (MrpObject *object)
 {
-	MrpObjectPriv *priv;
+	MrpObjectPrivate *priv = mrp_object_get_instance_private (object);
 
 	g_return_val_if_fail (MRP_IS_OBJECT (object), NULL);
-
-	priv = object->priv;
 
 	return mrp_project_get_properties_from_type (priv->project,
 						     G_OBJECT_TYPE (object));
@@ -665,11 +600,9 @@ mrp_object_get_properties (MrpObject *object)
 guint
 mrp_object_get_id (MrpObject *object)
 {
-	MrpObjectPriv *priv;
+	MrpObjectPrivate *priv = mrp_object_get_instance_private (object);
 
 	g_return_val_if_fail (MRP_IS_OBJECT (object), 0);
-
-	priv = object->priv;
 
 	return priv->id;
 }
@@ -689,13 +622,11 @@ gboolean
 mrp_object_set_id (MrpObject *object,
 		   guint      id)
 {
-	MrpObjectPriv *priv;
+	MrpObjectPrivate *priv = mrp_object_get_instance_private (object);
 
 	g_return_val_if_fail (MRP_IS_OBJECT (object), FALSE);
 
-	priv = object->priv;
-
-	if (imrp_application_id_set_data (object, id)) {
+	if (mrp_application_id_set_data (object, id)) {
 		priv->id = id;
 		return TRUE;
 	} else {
@@ -713,11 +644,9 @@ mrp_object_set_id (MrpObject *object,
 gpointer
 mrp_object_get_project (MrpObject *object)
 {
-	MrpObjectPriv *priv;
+	MrpObjectPrivate *priv = mrp_object_get_instance_private (object);
 
 	g_return_val_if_fail (MRP_IS_OBJECT (object), FALSE);
-
-	priv = object->priv;
 
 	return priv->project;
 }

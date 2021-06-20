@@ -20,47 +20,27 @@
  * Boston, MA 02110-1301, USA.
  */
 
-#ifndef __MRP_RELATION_H__
-#define __MRP_RELATION_H__
+#pragma once
 
 #include <glib-object.h>
+#include <libplanner/mrp-object.h>
+#include <libplanner/mrp-task.h>
+
+G_BEGIN_DECLS
 
 #define MRP_TYPE_RELATION         (mrp_relation_get_type ())
-#define MRP_RELATION(o)           (G_TYPE_CHECK_INSTANCE_CAST ((o), MRP_TYPE_RELATION, MrpRelation))
-#define MRP_RELATION_CLASS(k)     (G_TYPE_CHECK_CLASS_CAST((k), MRP_TYPE_RELATION, MrpRelationClass))
-#define MRP_IS_RELATION(o)	 (G_TYPE_CHECK_INSTANCE_TYPE ((o), MRP_TYPE_RELATION))
-#define MRP_IS_RELATION_CLASS(k)  (G_TYPE_CHECK_CLASS_TYPE ((k), MRP_TYPE_RELATION))
-#define MRP_RELATION_GET_CLASS(o) (G_TYPE_INSTANCE_GET_CLASS ((o), MRP_TYPE_RELATION, MrpRelationClass))
+
+G_DECLARE_FINAL_TYPE (MrpRelation, mrp_relation, MRP, RELATION, MrpObject)
 
 /**
  * MrpRelation:
  *
  * Object representing a predecessor relation between two tasks.
  */
-typedef struct _MrpRelation     MrpRelation;
-typedef struct _MrpRelationPriv MrpRelationPriv;
-
-#include <libplanner/mrp-task.h>
-
-struct _MrpRelation {
-	MrpObject        parent;
-	MrpRelationPriv *priv;
-};
-
-typedef struct {
-	MrpObjectClass   parent_class;
-} MrpRelationClass;
-
-
-GType            mrp_relation_get_type             (void) G_GNUC_CONST;
 
 MrpTask         *mrp_relation_get_predecessor      (MrpRelation     *relation);
-
 MrpTask         *mrp_relation_get_successor        (MrpRelation     *relation);
-
 gint             mrp_relation_get_lag              (MrpRelation     *relation);
-
 MrpRelationType  mrp_relation_get_relation_type    (MrpRelation     *relation);
 
-
-#endif /* __MRP_RELATION_H__ */
+G_END_DECLS

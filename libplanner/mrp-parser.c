@@ -45,7 +45,6 @@
 /* WARNING: This code is a hack just to have a file loader/saver for the old
  * format. Don't expect to understand any of the code or anything. It sucks.
  */
-
 typedef struct {
         xmlDocPtr   doc;
 

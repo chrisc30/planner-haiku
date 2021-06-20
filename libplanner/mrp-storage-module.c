@@ -27,48 +27,17 @@
 #include "mrp-project.h"
 #include "mrp-private.h"
 
-static void storage_module_init        (MrpStorageModule         *module);
-static void storage_module_class_init  (MrpStorageModuleClass    *class);
+G_DEFINE_TYPE (MrpStorageModule, mrp_storage_module, G_TYPE_OBJECT)
 
-static GObjectClass *parent_class;
-
-GType
-mrp_storage_module_get_type (void)
-{
-	static GType object_type = 0;
-
-	if (!object_type) {
-		static const GTypeInfo object_info = {
-			sizeof (MrpStorageModuleClass),
-			NULL,		/* base_init */
-			NULL,		/* base_finalize */
-			(GClassInitFunc) storage_module_class_init,
-			NULL,		/* class_finalize */
-			NULL,		/* class_data */
-			sizeof (MrpStorageModule),
-			0,              /* n_preallocs */
-			(GInstanceInitFunc) storage_module_init,
-		};
-
-		object_type = g_type_register_static (G_TYPE_OBJECT,
-						      "MrpStorageModule",
-						      &object_info, 0);
-	}
-
-	return object_type;
-}
 
 static void
-storage_module_init (MrpStorageModule *module)
+mrp_storage_module_init (MrpStorageModule *module)
 {
 }
 
 static void
-storage_module_class_init (MrpStorageModuleClass *klass)
+mrp_storage_module_class_init (MrpStorageModuleClass *klass)
 {
-	/*GObjectClass *object_class = G_OBJECT_CLASS (klass);*/
-
-	parent_class = G_OBJECT_CLASS (g_type_class_peek_parent (klass));
 }
 
 gboolean

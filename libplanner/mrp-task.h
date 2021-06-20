@@ -21,26 +21,21 @@
  * Boston, MA 02110-1301, USA.
  */
 
-#ifndef __MRP_TASK_H__
-#define __MRP_TASK_H__
+#pragma once
 
 #include <libplanner/mrp-object.h>
 #include <libplanner/mrp-types.h>
 #include <libplanner/mrp-time.h>
 #include <libplanner/mrp-assignment.h>
 
+G_BEGIN_DECLS
+
 #define MRP_TYPE_TASK                   (mrp_task_get_type ())
-#define MRP_TASK(obj)                   (G_TYPE_CHECK_INSTANCE_CAST ((obj), MRP_TYPE_TASK, MrpTask))
-#define MRP_TASK_CLASS(klass)           (G_TYPE_CHECK_CLASS_CAST ((klass), MRP_TYPE_TASK, MrpTaskClass))
-#define MRP_IS_TASK(obj)                (G_TYPE_CHECK_INSTANCE_TYPE ((obj), MRP_TYPE_TASK))
-#define MRP_IS_TASK_CLASS(klass)        (G_TYPE_CHECK_TYPE ((obj), MRP_TYPE_TASK))
-#define MRP_TASK_GET_CLASS(obj)         (G_TYPE_INSTANCE_GET_CLASS ((obj), MRP_TYPE_TASK, MrpTaskClass))
+
+G_DECLARE_FINAL_TYPE (MrpTask, mrp_task, MRP, TASK, MrpObject)
 
 #define MRP_TYPE_CONSTRAINT             (mrp_constraint_get_type ())
 #define MRP_TYPE_RELATION               (mrp_relation_get_type ())
-
-typedef struct _MrpTaskClass MrpTaskClass;
-typedef struct _MrpTaskPriv  MrpTaskPriv;
 
 /**
  * MrpUnitsInterval:
@@ -86,22 +81,9 @@ typedef struct {
 #define MRP_DOMINANT_PRIORITY           9999
 #endif
 
-#include <libplanner/mrp-relation.h>
+typedef struct _MrpRelation MrpRelation;
 
-struct _MrpTask
-{
-	MrpObject    parent;
-	MrpTaskPriv *priv;
-};
-
-struct _MrpTaskClass
-{
-	MrpObjectClass parent_class;
-};
-
-GType            mrp_task_get_type                  (void) G_GNUC_CONST;
 GType            mrp_constraint_get_type            (void) G_GNUC_CONST;
-GType            mrp_relation_get_type              (void) G_GNUC_CONST;
 MrpTask         *mrp_task_new                       (void);
 const gchar     *mrp_task_get_name                  (MrpTask          *task);
 void             mrp_task_set_name                  (MrpTask          *task,
@@ -170,5 +152,4 @@ MrpTaskSched     mrp_task_get_sched                 (MrpTask          *task);
 gshort           mrp_task_get_percent_complete      (MrpTask          *task);
 gboolean         mrp_task_get_critical              (MrpTask          *task);
 
-
-#endif /* __MRP_TASK_H__ */
+G_END_DECLS

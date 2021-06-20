@@ -32,6 +32,7 @@
 #include <libplanner/mrp-project.h>
 #include <libplanner/mrp-private.h>
 #include "libplanner/mrp-paths.h"
+#include <libplanner/mrp-relation.h>
 #include "planner-assignment-model.h"
 #include "planner-predecessor-model.h"
 #include "planner-task-cmd.h"

@@ -20,34 +20,21 @@
  * Boston, MA 02110-1301, USA.
  */
 
-#ifndef __MRP_OBJECT_H__
-#define __MRP_OBJECT_H__
+#pragma once
 
 #include <glib-object.h>
 #include <libplanner/mrp-property.h>
 
-#define MRP_TYPE_OBJECT         (mrp_object_get_type ())
-#define MRP_OBJECT(o)           (G_TYPE_CHECK_INSTANCE_CAST ((o), MRP_TYPE_OBJECT, MrpObject))
-#define MRP_OBJECT_CLASS(k)     (G_TYPE_CHECK_CLASS_CAST((k), MRP_TYPE_OBJECT, MrpObjectClass))
-#define MRP_IS_OBJECT(o)        (G_TYPE_CHECK_INSTANCE_TYPE ((o), MRP_TYPE_OBJECT))
-#define MRP_IS_OBJECT_CLASS(k)  (G_TYPE_CHECK_CLASS_TYPE ((k), MRP_TYPE_OBJECT))
-#define MRP_OBJECT_GET_CLASS(o) (G_TYPE_INSTANCE_GET_CLASS ((o), MRP_TYPE_OBJECT, MrpObjectClass))
+G_BEGIN_DECLS
 
+#define MRP_TYPE_OBJECT         (mrp_object_get_type ())
+
+G_DECLARE_DERIVABLE_TYPE (MrpObject, mrp_object, MRP, OBJECT, GObject)
 /**
  * MrpObject:
  *
  * The base class for objects in libmrproject.
  */
-typedef struct _MrpObject      MrpObject;
-typedef struct _MrpObjectClass MrpObjectClass;
-typedef struct _MrpObjectPriv  MrpObjectPriv;
-
-struct _MrpObject {
-        GObject        parent;
-
-        MrpObjectPriv *priv;
-};
-
 struct _MrpObjectClass {
         GObjectClass parent_class;
 
@@ -59,7 +46,6 @@ struct _MrpObjectClass {
 };
 
 
-GType       mrp_object_get_type       (void) G_GNUC_CONST;
 void        mrp_object_removed        (MrpObject   *object);
 void        mrp_object_changed        (MrpObject   *object);
 void        mrp_object_set            (gpointer     object,
@@ -88,5 +74,4 @@ gboolean    mrp_object_set_id         (MrpObject   *object,
 /* FIXME: Sucks but we have a circular dependency. Could fix properly later. */
 gpointer    mrp_object_get_project    (MrpObject   *object);
 
-
-#endif /* __MRP_OBJECT_H__ */
+G_END_DECLS

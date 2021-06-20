@@ -4,6 +4,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include "libplanner/mrp-project.h"
+#include "libplanner/mrp-relation.h"
 #include "self-check.h"
 
 #define DAY (60*60*8)

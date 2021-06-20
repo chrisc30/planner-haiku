@@ -24,6 +24,7 @@
 #include <config.h>
 #include <gtk/gtk.h>
 #include <glib/gi18n.h>
+#include <libplanner/mrp-relation.h>
 #include "planner-predecessor-model.h"
 
 struct _PlannerPredecessorModelPriv {

@@ -20,39 +20,21 @@
  * Boston, MA 02110-1301, USA.
  */
 
-#ifndef __MRP_ASSIGNMENT_H__
-#define __MRP_ASSIGNMENT_H__
+#pragma once
 
 #include <libplanner/mrp-object.h>
 #include <libplanner/mrp-time.h>
 #include <libplanner/mrp-types.h>
 
+G_BEGIN_DECLS
+
 #define MRP_TYPE_ASSIGNMENT         (mrp_assignment_get_type ())
-#define MRP_ASSIGNMENT(o)           (G_TYPE_CHECK_INSTANCE_CAST ((o), MRP_TYPE_ASSIGNMENT, MrpAssignment))
-#define MRP_ASSIGNMENT_CLASS(k)     (G_TYPE_CHECK_CLASS_CAST((k), MRP_TYPE_ASSIGNMENT, MrpAssignmentClass))
-#define MRP_IS_ASSIGNMENT(o)        (G_TYPE_CHECK_INSTANCE_TYPE ((o), MRP_TYPE_ASSIGNMENT))
-#define MRP_IS_ASSIGNMENT_CLASS(k)  (G_TYPE_CHECK_CLASS_TYPE ((k), MRP_TYPE_ASSIGNMENT))
-#define MRP_ASSIGNMENT_GET_CLASS(o) (G_TYPE_INSTANCE_GET_CLASS ((o), MRP_TYPE_ASSIGNMENT, MrpAssignmentClass))
 
-typedef struct _MrpAssignmentClass MrpAssignmentClass;
-typedef struct _MrpAssignmentPriv  MrpAssignmentPriv;
-
-struct _MrpAssignment {
-        MrpObject          parent;
-
-        MrpAssignmentPriv *priv;
-};
-
-struct _MrpAssignmentClass {
-        MrpObjectClass parent_class;
-};
-
-GType              mrp_assignment_get_type     (void) G_GNUC_CONST;
+G_DECLARE_FINAL_TYPE (MrpAssignment, mrp_assignment, MRP, ASSIGNMENT, MrpObject)
 
 MrpAssignment     *mrp_assignment_new          (void);
-
 MrpTask           *mrp_assignment_get_task     (MrpAssignment *assignment);
 MrpResource       *mrp_assignment_get_resource (MrpAssignment *assignment);
 gint               mrp_assignment_get_units    (MrpAssignment *assignment);
 
-#endif /* __MRP_ASSIGNMENT_H__ */
+G_END_DECLS

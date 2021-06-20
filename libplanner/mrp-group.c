@@ -42,12 +42,18 @@
 #include <glib/gi18n.h>
 #include "mrp-group.h"
 
-struct _MrpGroupPriv {
+struct _MrpGroup {
+	MrpObject parent_instance;
+};
+
+typedef struct {
 	gchar *name;
 	gchar *manager_name;
 	gchar *manager_phone;
 	gchar *manager_email;
-};
+} MrpGroupPrivate;
+
+G_DEFINE_TYPE_WITH_PRIVATE (MrpGroup, mrp_group, MRP_TYPE_OBJECT)
 
 /* Properties */
 enum {
@@ -58,115 +64,11 @@ enum {
 	PROP_MANAGER_EMAIL
 };
 
-
-static void group_class_init   (MrpGroupClass      *klass);
-static void group_init         (MrpGroup           *group);
-static void group_finalize     (GObject            *object);
-static void group_set_property (GObject            *object,
-				guint               prop_id,
-				const GValue       *value,
-				GParamSpec         *pspec);
-static void group_get_property (GObject            *object,
-				guint               prop_id,
-				GValue             *value,
-				GParamSpec         *pspec);
-
-
-static MrpObjectClass *parent_class;
-
-
-GType
-mrp_group_get_type (void)
-{
-	static GType object_type = 0;
-
-	if (!object_type) {
-		static const GTypeInfo object_info = {
-			sizeof (MrpGroupClass),
-			NULL,		/* base_init */
-			NULL,		/* base_finalize */
-			(GClassInitFunc) group_class_init,
-			NULL,		/* class_finalize */
-			NULL,		/* class_data */
-			sizeof (MrpGroup),
-			0,              /* n_preallocs */
-			(GInstanceInitFunc) group_init,
-		};
-
-		object_type = g_type_register_static (MRP_TYPE_OBJECT,
-                                                      "MrpGroup",
-                                                      &object_info, 0);
-	}
-
-	return object_type;
-}
-
 static void
-group_class_init (MrpGroupClass *klass)
-{
-        GObjectClass *object_class = G_OBJECT_CLASS (klass);
-
-        parent_class = MRP_OBJECT_CLASS (g_type_class_peek_parent (klass));
-
-        object_class->finalize     = group_finalize;
-        object_class->set_property = group_set_property;
-        object_class->get_property = group_get_property;
-
-        g_object_class_install_property (object_class,
-                                         PROP_NAME,
-                                         g_param_spec_string ("name",
-                                                              "Name",
-                                                              "Name of the group",
-                                                              "empty",
-                                                              G_PARAM_READWRITE));
-        g_object_class_install_property (object_class,
-                                         PROP_MANAGER_NAME,
-                                         g_param_spec_string ("manager_name",
-							      "Manager Name",
-							      "The name of the group manager",
-							      "empty",
-							      G_PARAM_READWRITE));
-        g_object_class_install_property (object_class,
-                                         PROP_MANAGER_PHONE,
-                                         g_param_spec_string ("manager_phone",
-							      "Manager Phone",
-							      "The phone number of the group manager",
-							      "empty",
-							      G_PARAM_READWRITE));
-
-        g_object_class_install_property (object_class,
-                                         PROP_MANAGER_EMAIL,
-                                         g_param_spec_string ("manager_email",
-							      "Manager Email",
-							      "The email address of the group manager",
-							      "empty",
-							      G_PARAM_READWRITE));
-
-}
-
-
-static void
-group_init (MrpGroup *group)
-{
-        MrpGroupPriv *priv;
-
-        priv = g_new0 (MrpGroupPriv, 1);
-
-	priv->name          = g_strdup ("");
-	priv->manager_name  = g_strdup ("");
-	priv->manager_phone = g_strdup ("");
-	priv->manager_email = g_strdup ("");
-
-        group->priv = priv;
-}
-
-static void
-group_finalize (GObject *object)
+mrp_group_finalize (GObject *object)
 {
         MrpGroup     *group = MRP_GROUP (object);
-        MrpGroupPriv *priv;
-
-        priv = group->priv;
+	MrpGroupPrivate *priv = mrp_group_get_instance_private (group);
 
         g_free (priv->name);
         priv->name = NULL;
@@ -180,26 +82,24 @@ group_finalize (GObject *object)
         g_free (priv->manager_email);
         priv->manager_email = NULL;
 
-        if (G_OBJECT_CLASS (parent_class)->finalize) {
-                (* G_OBJECT_CLASS (parent_class)->finalize) (object);
-        }
+	G_OBJECT_CLASS (mrp_group_parent_class)->finalize (object);
 }
 
 static void
-group_set_property (GObject        *object,
-		    guint           prop_id,
-		    const GValue   *value,
-		    GParamSpec     *pspec)
+mrp_group_set_property (GObject      *object,
+                        guint         prop_id,
+                        const GValue *value,
+                        GParamSpec   *pspec)
 {
 	MrpGroup     *group;
-	MrpGroupPriv *priv;
+	MrpGroupPrivate *priv;
 	gboolean      changed = FALSE;
 	const gchar  *str;
 
 	g_return_if_fail (MRP_IS_GROUP (object));
 
 	group = MRP_GROUP (object);
-	priv  = group->priv;
+	priv = mrp_group_get_instance_private (group);
 
 	switch (prop_id) {
 	case PROP_NAME:
@@ -251,18 +151,18 @@ group_set_property (GObject        *object,
 }
 
 static void
-group_get_property (GObject      *object,
-		    guint         prop_id,
-		    GValue       *value,
-		    GParamSpec   *pspec)
+mrp_group_get_property (GObject    *object,
+                        guint       prop_id,
+                        GValue     *value,
+                        GParamSpec *pspec)
 {
 	MrpGroup     *group;
-	MrpGroupPriv *priv;
+	MrpGroupPrivate *priv;
 
 	g_return_if_fail (MRP_IS_GROUP (object));
 
 	group = MRP_GROUP (object);
-	priv  = group->priv;
+	priv = mrp_group_get_instance_private (group);
 
 	switch (prop_id) {
 	case PROP_NAME:
@@ -281,6 +181,60 @@ group_get_property (GObject      *object,
 		G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
 		break;
 	}
+}
+
+
+static void
+mrp_group_class_init (MrpGroupClass *klass)
+{
+        GObjectClass *object_class = G_OBJECT_CLASS (klass);
+
+        object_class->finalize     = mrp_group_finalize;
+        object_class->set_property = mrp_group_set_property;
+        object_class->get_property = mrp_group_get_property;
+
+        g_object_class_install_property (object_class,
+                                         PROP_NAME,
+                                         g_param_spec_string ("name",
+                                                              "Name",
+                                                              "Name of the group",
+                                                              "empty",
+                                                              G_PARAM_READWRITE));
+        g_object_class_install_property (object_class,
+                                         PROP_MANAGER_NAME,
+                                         g_param_spec_string ("manager_name",
+							      "Manager Name",
+							      "The name of the group manager",
+							      "empty",
+							      G_PARAM_READWRITE));
+        g_object_class_install_property (object_class,
+                                         PROP_MANAGER_PHONE,
+                                         g_param_spec_string ("manager_phone",
+							      "Manager Phone",
+							      "The phone number of the group manager",
+							      "empty",
+							      G_PARAM_READWRITE));
+
+        g_object_class_install_property (object_class,
+                                         PROP_MANAGER_EMAIL,
+                                         g_param_spec_string ("manager_email",
+							      "Manager Email",
+							      "The email address of the group manager",
+							      "empty",
+							      G_PARAM_READWRITE));
+
+}
+
+
+static void
+mrp_group_init (MrpGroup *group)
+{
+	MrpGroupPrivate *priv = mrp_group_get_instance_private (group);
+
+	priv->name          = g_strdup ("");
+	priv->manager_name  = g_strdup ("");
+	priv->manager_phone = g_strdup ("");
+	priv->manager_email = g_strdup ("");
 }
 
 /**
@@ -313,9 +267,11 @@ mrp_group_new (void)
 const gchar *
 mrp_group_get_name (MrpGroup *group)
 {
+	MrpGroupPrivate *priv = mrp_group_get_instance_private (group);
+
 	g_return_val_if_fail (MRP_IS_GROUP (group), NULL);
 
-	return group->priv->name;
+	return priv->name;
 }
 
 /**

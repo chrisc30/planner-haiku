@@ -27,6 +27,7 @@
 #include <libplanner/mrp-project.h>
 #include <libplanner/mrp-task.h>
 #include <libplanner/mrp-resource.h>
+#include <libplanner/mrp-relation.h>
 #include <glib/gi18n.h>
 #include "planner-print-job.h"
 #include "planner-format.h"

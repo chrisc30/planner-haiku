@@ -40,7 +40,7 @@
 #include "planner-gantt-model.h"
 #include "planner-task-popup.h"
 #include "planner-util.h"
-
+#include <libplanner/mrp-relation.h>
 
 #define WARN_TASK_DIALOGS 10
 #define MAX_TASK_DIALOGS 25
