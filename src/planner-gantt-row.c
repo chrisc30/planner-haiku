@@ -2482,7 +2482,7 @@ gantt_row_event (GnomeCanvasItem *item, GdkEvent *event)
 								   "arrow_shape_b", 6.0,
 								   "arrow_shape_c", 3.0,
 								   "fill_color", "black",
-								   "width_pixels", (guint) 0,
+								   "width_pixels", (guint) 1,
 								   "join_style", CAIRO_LINE_JOIN_MITER,
 								   NULL);
 				gnome_canvas_item_hide (drag_item);
