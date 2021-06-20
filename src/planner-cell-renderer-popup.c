@@ -42,8 +42,8 @@ mcrp_start_editing                       (GtkCellRenderer          *cell,
 					  GdkEvent                 *event,
 					  GtkWidget                *widget,
 					  const gchar              *path,
-					  GdkRectangle             *background_area,
-					  GdkRectangle             *cell_area,
+					  const GdkRectangle       *background_area,
+					  const GdkRectangle       *cell_area,
 					  GtkCellRendererState      flags);
 static void      mcrp_show_popup         (PlannerCellRendererPopup      *cell,
 					  const gchar              *path,
@@ -54,7 +54,7 @@ static void      mcrp_show_popup         (PlannerCellRendererPopup      *cell,
 static void      mcrp_hide_popup         (PlannerCellRendererPopup      *cell);
 static void      mcrp_get_size           (GtkCellRenderer          *cell,
 					  GtkWidget                *widget,
-					  GdkRectangle             *cell_area,
+					  const GdkRectangle       *cell_area,
 					  gint                     *x_offset,
 					  gint                     *y_offset,
 					  gint                     *width,
@@ -351,8 +351,8 @@ mcrp_start_editing (GtkCellRenderer      *cell,
 		    GdkEvent             *event,
 		    GtkWidget            *widget,
 		    const gchar          *path,
-		    GdkRectangle         *background_area,
-		    GdkRectangle         *cell_area,
+		    const GdkRectangle   *background_area,
+		    const GdkRectangle   *cell_area,
 		    GtkCellRendererState  flags)
 {
 	PlannerCellRendererPopup *popup;
@@ -414,13 +414,13 @@ planner_cell_renderer_popup_hide (PlannerCellRendererPopup *cell)
 }
 
 static void
-mcrp_get_size (GtkCellRenderer *cell,
-	       GtkWidget       *widget,
-	       GdkRectangle    *cell_area,
-	       gint            *x_offset,
-	       gint            *y_offset,
-	       gint            *width,
-	       gint            *height)
+mcrp_get_size (GtkCellRenderer    *cell,
+               GtkWidget          *widget,
+               const GdkRectangle *cell_area,
+               gint               *x_offset,
+               gint               *y_offset,
+               gint               *width,
+               gint               *height)
 {
 	PlannerCellRendererPopup *popup;
 

@@ -28,8 +28,6 @@ void planner_util_show_help (GtkWindow    *parent);
 void planner_util_show_url  (GtkWindow    *parent,
                              const gchar  *url);
 
-GtkBuilder *planner_util_new_builder (const gchar *resource_path);
-
 void planner_util_menu_position_on_current_cell (GtkMenu  *menu,
                                                  gint     *x,
                                                  gint     *y,

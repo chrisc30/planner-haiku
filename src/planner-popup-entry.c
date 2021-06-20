@@ -82,7 +82,7 @@ planner_popup_entry_init (PlannerPopupEntry *widget)
 {
 	GtkWidget *arrow;
 
-	widget->hbox = gtk_hbox_new (FALSE, 0);
+	widget->hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
 	gtk_widget_show (widget->hbox);
 
 	widget->entry = g_object_new (GTK_TYPE_ENTRY, "has_frame", FALSE, NULL);
@@ -253,7 +253,7 @@ planner_popup_get_button_width (void)
 	gtk_window_move (GTK_WINDOW (window), -500, -500);
 	gtk_widget_show (window);
 
-	gtk_widget_size_request (window, &req);
+	gtk_widget_get_preferred_size (window, &req, NULL);
 
 	width = req.width;
 

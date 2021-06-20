@@ -1828,7 +1828,7 @@ task_dialog_predecessor_dialog_new (MrpTask       *task,
 
 	mrp_object_get (task, "project", &project, NULL);
 
-	builder = planner_util_new_builder ("/org/gnome/Planner/ui/add-predecessor.ui");
+	builder = gtk_builder_new_from_resource ("/org/gnome/Planner/ui/add-predecessor.ui");
 
 	dialog = GTK_WIDGET (gtk_builder_get_object (builder, "add_predecessor_dialog"));
 
@@ -2888,7 +2888,7 @@ planner_task_dialog_new (PlannerWindow *window,
 		return dialog;
 	}
 
-	builder = planner_util_new_builder ("/org/gnome/Planner/ui/task-dialog.ui");
+	builder = gtk_builder_new_from_resource ("/org/gnome/Planner/ui/task-dialog.ui");
 
 	dialog = GTK_WIDGET (gtk_builder_get_object (builder, "task_dialog"));
 

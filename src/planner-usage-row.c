@@ -112,7 +112,7 @@ struct _PlannerUsageRowPriv {
 
 static void     usage_row_class_init                   (PlannerUsageRowClass  *class);
 static void     usage_row_init                         (PlannerUsageRow       *row);
-static void     usage_row_destroy                      (GtkObject              *object);
+static void     usage_row_dispose                      (GObject               *object);
 static void     usage_row_set_property                 (GObject                *object,
 							 guint                   param_id,
 							 const GValue           *value,
@@ -122,21 +122,19 @@ static void     usage_row_get_property                 (GObject                *
 							 GValue                 *value,
 							 GParamSpec             *pspec);
 static void     usage_row_update                       (GnomeCanvasItem        *item,
-							 double                 *affine,
-							 ArtSVP                 *clip_path,
-							 int                     flags);
+							const cairo_matrix_t  *i2c,
+							int                     flags);
 static void     usage_row_draw                         (GnomeCanvasItem        *item,
-							 GdkDrawable            *drawable,
+							 cairo_t               *cr,
 							 gint                    x,
 							 gint                    y,
 							 gint                    width,
 							 gint                    height);
-static double   usage_row_point                        (GnomeCanvasItem        *item,
+static GnomeCanvasItem * usage_row_point               (GnomeCanvasItem        *item,
 							 double                  x,
 							 double                  y,
 							 gint                    cx,
-							 gint                    cy,
-							 GnomeCanvasItem       **actual_item);
+							 gint                    cy);
 static void     usage_row_bounds                       (GnomeCanvasItem        *item,
 							 double                 *x1,
 							 double                 *y1,
@@ -193,11 +191,9 @@ static void
 usage_row_class_init (PlannerUsageRowClass * class)
 {
         GObjectClass         *gobject_class;
-        GtkObjectClass       *object_class;
         GnomeCanvasItemClass *item_class;
 
         gobject_class = (GObjectClass *) class;
-        object_class = (GtkObjectClass *) class;
         item_class = (GnomeCanvasItemClass *) class;
 
         parent_class = g_type_class_peek_parent (class);
@@ -277,7 +273,7 @@ usage_row_class_init (PlannerUsageRowClass * class)
                  g_param_spec_boolean ("highlight", NULL, NULL,
                                        FALSE, G_PARAM_READWRITE));
 
-        object_class->destroy = usage_row_destroy;
+        gobject_class->dispose = usage_row_dispose;
 
         item_class->update = usage_row_update;
         item_class->draw = usage_row_draw;
@@ -307,7 +303,7 @@ usage_row_init (PlannerUsageRow * row)
 }
 
 static void
-usage_row_destroy (GtkObject * object)
+usage_row_dispose (GObject *object)
 {
         PlannerUsageRow     *row;
         PlannerUsageRowPriv *priv;
@@ -327,8 +323,8 @@ usage_row_destroy (GtkObject * object)
                 row->priv = NULL;
         }
 
-        if (GTK_OBJECT_CLASS (parent_class)->destroy) {
-                (*GTK_OBJECT_CLASS (parent_class)->destroy) (object);
+        if (G_OBJECT_CLASS (parent_class)->dispose) {
+                G_OBJECT_CLASS (parent_class)->dispose (object);
         }
 }
 
@@ -681,10 +677,9 @@ usage_row_update_resources (PlannerUsageRow *row)
 }
 
 static void
-usage_row_update (GnomeCanvasItem *item,
-                   double          *affine,
-		   ArtSVP          *clip_path,
-		   gint             flags)
+usage_row_update (GnomeCanvasItem      *item,
+                  const cairo_matrix_t *i2c,
+                  gint                  flags)
 {
         PlannerUsageRow *row;
         double            x1, y1, x2, y2;
@@ -692,8 +687,8 @@ usage_row_update (GnomeCanvasItem *item,
         row = PLANNER_USAGE_ROW (item);
 
         GNOME_CANVAS_ITEM_CLASS (parent_class)->update (item,
-                                                        affine,
-                                                        clip_path, flags);
+                                                        i2c,
+                                                        flags);
 
         usage_row_ensure_layout (row);
         usage_row_get_bounds (row, &x1, &y1, &x2, &y2);
@@ -782,7 +777,7 @@ usage_row_draw_resource_ival (mrptime          start,
                                mrptime          end,
                                gint             units,
                                RowChunk         chunk,
-                               GdkDrawable     *drawable,
+                               cairo_t         *cr,
                                GnomeCanvasItem *item,
                                gint             x,
 			       gint             y,
@@ -791,7 +786,6 @@ usage_row_draw_resource_ival (mrptime          start,
 {
         PlannerUsageRow     *row;
         PlannerUsageRowPriv *priv;
-        cairo_t             *cr;
 
         /* World coord */
         gdouble               xoffset, yoffset;
@@ -876,7 +870,7 @@ usage_row_draw_resource_ival (mrptime          start,
                 return;
         }
 
-        cr = gdk_cairo_create (drawable);
+        cairo_save (cr);
         cairo_set_line_width (cr, 1.0);
         cairo_set_line_cap (cr, CAIRO_LINE_CAP_SQUARE);
 
@@ -955,7 +949,7 @@ usage_row_draw_resource_ival (mrptime          start,
 
 	/* Interval separator. */
 	if (!(chunk & ROW_START)) {
-		gdk_cairo_set_source_color (cr, &gtk_widget_get_style (GTK_WIDGET (item->canvas))->white);
+		cairo_set_source_rgb (cr, 1.0, 1.0, 1.0); /* white */
 		cairo_move_to (cr, c_xstart + 0.5, rs_ystart + 0.5);
 		cairo_line_to (cr, c_xstart + 0.5, rr_yend + 0.5);
 		cairo_stroke (cr);
@@ -988,17 +982,17 @@ usage_row_draw_resource_ival (mrptime          start,
 	}
 
         cairo_stroke (cr);
-        cairo_destroy (cr);
+        cairo_restore (cr);
 }
 
 static void
 usage_row_draw_resource (PlannerUsageRow *row,
-                          GdkDrawable      *drawable,
-                          GnomeCanvasItem  *item,
-                          gint              x,
-			  gint              y,
-			  gint              width,
-			  gint              height)
+                         cairo_t         *cr,
+                         GnomeCanvasItem *item,
+                         gint             x,
+                         gint             y,
+                         gint             width,
+                         gint             height)
 {
         GList         *dates;
         MrpResource   *resource;
@@ -1066,7 +1060,7 @@ usage_row_draw_resource (PlannerUsageRow *row,
                                                        date->time,
                                                        units,
                                                        chunk,
-                                                       drawable, item,
+                                                       cr, item,
                                                        x, y, width, height);
 
                         chunk &= ~ROW_START;
@@ -1088,7 +1082,7 @@ usage_row_draw_resource (PlannerUsageRow *row,
                                                finish,
                                                units,
                                                chunk,
-                                               drawable, item,
+                                               cr, item,
                                                x, y, width, height);
         }
 }
@@ -1097,14 +1091,13 @@ static void
 usage_row_draw_assignment (PlannerUsageRow *row,
                             MrpAssignment    *assign,
                             GnomeCanvasItem  *item,
-                            GdkDrawable      *drawable,
+                            cairo_t          *cr,
                             gint              x,
 			    gint              y,
 			    gint              width,
 			    gint              height)
 {
         PlannerUsageRowPriv  *priv;
-        cairo_t              *cr;
         MrpTask              *task;
         gdouble               i2w_dx;
         gdouble               i2w_dy;
@@ -1146,7 +1139,7 @@ usage_row_draw_assignment (PlannerUsageRow *row,
                 return;
         }
 
-        cr = gdk_cairo_create (drawable);
+        cairo_save (cr);
         cairo_set_line_width (cr, 1.0);
         cairo_set_line_cap (cr, CAIRO_LINE_CAP_SQUARE);
 
@@ -1229,29 +1222,23 @@ usage_row_draw_assignment (PlannerUsageRow *row,
         rx2 = MIN (cx2 + TEXT_PADDING + priv->text_width, width);
 
 	if (priv->layout != NULL && rx1 < rx2) {
-		/* TODO-GTK3: Use the below code for color (double-check about state)
-		GtkStyleContext *context;
-		GtkStateFlags    flags;
-		GdkRGBA rgba;
+		GdkRGBA text_color = { 0.0, 0.0, 0.0, 1.0 }; /* Fallback to black */
 
-		context = gtk_widget_get_style_context (GTK_WIDGET (item->canvas))
-		state = gtk_widget_get_state_flags (GTK_WIDGET (item->canvas));
-		gtk_style_context_get_color (context, state, &rgba);
-		gdk_cairo_set_source_rgba (cr, &rgba);
-		*/
-		/* Until then, use GtkStyle */
-		gdk_cairo_set_source_color (cr, &gtk_widget_get_style (GTK_WIDGET (item->canvas))->text[GTK_STATE_NORMAL]);
+		gtk_style_context_lookup_color (gtk_widget_get_style_context (GTK_WIDGET (item->canvas)),
+						"theme_text_color", &text_color);
+		gdk_cairo_set_source_rgba (cr, &text_color);
+
 		/* FIXME: Center the text vertically? */
 		cairo_move_to (cr, cx2 + TEXT_PADDING, cy1);
 		pango_cairo_show_layout (cr, priv->layout);
 	}
 
-        cairo_destroy (cr);
+        cairo_restore (cr);
 }
 
 static void
 usage_row_draw (GnomeCanvasItem *item,
-                 GdkDrawable     *drawable,
+                 cairo_t        *cr,
                  gint             x,
 		 gint             y,
 		 gint             width,
@@ -1265,31 +1252,27 @@ usage_row_draw (GnomeCanvasItem *item,
                 usage_row_draw_assignment (row,
                                             row->priv->assignment,
                                             item,
-                                            drawable, x, y, width, height);
+                                            cr, x, y, width, height);
         }
 	else if (row->priv->resource) {
-                usage_row_draw_resource (row, drawable, item, x, y, width, height);
+                usage_row_draw_resource (row, cr, item, x, y, width, height);
         }
 }
 
-static double
+static GnomeCanvasItem *
 usage_row_point (GnomeCanvasItem  *item,
                   double            x,
                   double            y,
 		  gint              cx,
-		  gint              cy,
-		  GnomeCanvasItem **actual_item)
+		  gint              cy)
 {
         PlannerUsageRow     *row;
         PlannerUsageRowPriv *priv;
         gint                  text_width;
         gdouble               x1, y1, x2, y2;
-        gdouble               dx, dy;
 
         row = PLANNER_USAGE_ROW (item);
         priv = row->priv;
-
-        *actual_item = item;
 
         text_width = priv->text_width;
         if (text_width > 0) {
@@ -1302,29 +1285,11 @@ usage_row_point (GnomeCanvasItem  *item,
         y2 = y1 + priv->height;
 
         if (x > x1 && x < x2 && y > y1 && y < y2) {
-                return 0.0;
+                return item;
         }
 
         /* Point is outside rectangle */
-        if (x < x1) {
-                dx = x1 - x;
-        }
-	else if (x > x2) {
-                dx = x - x2;
-        } else {
-                dx = 0.0;
-        }
-
-        if (y < y1) {
-                dy = y1 - y;
-        }
-	else if (y > y2) {
-                dy = y - y2;
-        } else {
-                dy = 0.0;
-        }
-
-        return sqrt (dx * dx + dy * dy);
+        return NULL;
 }
 
 static void

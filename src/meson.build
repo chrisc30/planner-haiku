@@ -1,3 +1,6 @@
+src_inc = include_directories('.')
+subdir('libgnomecanvas')
+
 libplanner_app_srcs = [
   'eel-canvas-rect.c',
   'dummy-canvas-item.c',
@@ -73,21 +76,21 @@ planner_marshal_srcs = gnome.genmarshal('planner-marshal',
   sources: 'planner-marshal.list',
   prefix: 'planner_marshal',
 )
-planner_inc = include_directories('.')
 
 libplanner_app_library = static_library('libplannerapp',
-  [libplanner_app_srcs, gantt_task_srcs, resource_srcs, usage_srcs, planner_marshal_srcs, resources],
+  [libplanner_app_srcs, gantt_task_srcs, resource_srcs, usage_srcs, planner_marshal_srcs],
   dependencies: [planner_deps, m_dep],
-  include_directories: [toplevel_inc, planner_inc],
+  include_directories: [toplevel_inc, src_inc],
+  link_with: gnomecanvas_lib,
   install: false,
 )
 libplanner_app_dep = declare_dependency(
   link_with: libplanner_app_library,
-  include_directories: planner_inc,
+  include_directories: src_inc,
   dependencies: [planner_deps, libplanner_dep],
 )
 planner_app = executable('planner',
-  ['planner-main.c'],
+  ['planner-main.c', resources],
   dependencies: [libplanner_app_dep, planner_deps, libplanner_dep],
   export_dynamic: true,
   include_directories: [toplevel_inc],
@@ -98,16 +101,6 @@ if gda_dep.found()
   libsql_plugin_srcs = [ 'planner-sql-plugin.c' ] + sql_plugin_resources
   libsql_plugin_module = shared_module('sql-plugin', [libsql_plugin_srcs],
     dependencies: [planner_deps, gda_dep],
-    include_directories: [toplevel_inc],
-    install: true,
-    install_dir: planner_plugindir,
-  )
-endif
-
-if pygtk_dep.found() and python_dep.found()
-  libpython_plugin_srcs = [ 'planner-python-plugin.c' ]
-  libpython_plugin_module = shared_module('python-plugin', [libpython_plugin_srcs],
-    dependencies: [planner_deps, pygtk_dep, python_dep],
     include_directories: [toplevel_inc],
     install: true,
     install_dir: planner_plugindir,

@@ -99,13 +99,13 @@ typedef enum
 
 struct _PlannerGanttRowPriv {
 	/* FIXME: Don't need those per gantt row. */
-	GdkColor     color_normal;
-	GdkColor     color_normal_light;
-	GdkColor     color_normal_dark;
+	GdkRGBA      color_normal;
+	GdkRGBA      color_normal_light;
+	GdkRGBA      color_normal_dark;
 
-	GdkColor     color_critical;
-	GdkColor     color_critical_light;
-	GdkColor     color_critical_dark;
+	GdkRGBA      color_critical;
+	GdkRGBA      color_critical_light;
+	GdkRGBA      color_critical_dark;
 
 	/* FIXME: Don't need this per gantt row? */
 	PangoLayout *layout;
@@ -147,7 +147,7 @@ struct _PlannerGanttRowPriv {
 
 static void     gantt_row_class_init                  (PlannerGanttRowClass  *class);
 static void     gantt_row_init                        (PlannerGanttRow       *row);
-static void     gantt_row_destroy                     (GtkObject             *object);
+static void     gantt_row_dispose                     (GObject               *object);
 static void     gantt_row_set_property                (GObject               *object,
 						       guint                  param_id,
 						       const GValue          *value,
@@ -157,21 +157,19 @@ static void     gantt_row_get_property                (GObject               *ob
 						       GValue                *value,
 						       GParamSpec            *pspec);
 static void     gantt_row_update                      (GnomeCanvasItem       *item,
-						       double                *affine,
-						       ArtSVP                *clip_path,
+						       const cairo_matrix_t  *i2c,
 						       int                    flags);
 static void     gantt_row_draw                        (GnomeCanvasItem       *item,
-						       GdkDrawable           *drawable,
+						       cairo_t               *cr,
 						       gint                   x,
 						       gint                   y,
 						       gint                   width,
 						       gint                   height);
-static double   gantt_row_point                       (GnomeCanvasItem       *item,
+static GnomeCanvasItem * gantt_row_point              (GnomeCanvasItem       *item,
 						       double                 x,
 						       double                 y,
 						       gint                   cx,
-						       gint                   cy,
-						       GnomeCanvasItem      **actual_item);
+						       gint                   cy);
 static void     gantt_row_bounds                      (GnomeCanvasItem       *item,
 						       double                *x1,
 						       double                *y1,
@@ -292,11 +290,9 @@ static void
 gantt_row_class_init (PlannerGanttRowClass *class)
 {
 	GObjectClass         *gobject_class;
-	GtkObjectClass       *object_class;
 	GnomeCanvasItemClass *item_class;
 
 	gobject_class = (GObjectClass *) class;
-	object_class = (GtkObjectClass *) class;
 	item_class = (GnomeCanvasItemClass *) class;
 
 	parent_class = g_type_class_peek_parent (class);
@@ -377,7 +373,7 @@ gantt_row_class_init (PlannerGanttRowClass *class)
 				   -1, G_MAXINT, -1,
 				   G_PARAM_WRITABLE));
 
-	object_class->destroy = gantt_row_destroy;
+	gobject_class->dispose = gantt_row_dispose;
 
 	item_class->update = gantt_row_update;
 	item_class->draw = gantt_row_draw;
@@ -405,16 +401,16 @@ gantt_row_init (PlannerGanttRow *row)
 	priv->mouse_over_index = -1;
 	priv->resource_widths = g_array_new (TRUE, FALSE, sizeof (gint));
 
-	gdk_color_parse ("LightSkyBlue3", &priv->color_normal);
-	gdk_color_parse ("#9ac7e0", &priv->color_normal_light);
-	gdk_color_parse ("#7da1b5", &priv->color_normal_dark);
-	gdk_color_parse ("indian red", &priv->color_critical);
-	gdk_color_parse ("#de6464", &priv->color_critical_light);
-	gdk_color_parse ("#ba5454", &priv->color_critical_dark);
+	gdk_rgba_parse (&priv->color_normal, "LightSkyBlue3");
+	gdk_rgba_parse (&priv->color_normal_light, "#9ac7e0");
+	gdk_rgba_parse (&priv->color_normal_dark, "#7da1b5");
+	gdk_rgba_parse (&priv->color_critical, "indian red");
+	gdk_rgba_parse (&priv->color_critical_light, "#de6464");
+	gdk_rgba_parse (&priv->color_critical_dark, "#ba5454");
 }
 
 static void
-gantt_row_destroy (GtkObject *object)
+gantt_row_dispose (GObject *object)
 {
 	PlannerGanttRow     *row;
 	PlannerGanttRowPriv *priv;
@@ -436,8 +432,8 @@ gantt_row_destroy (GtkObject *object)
 		row->priv = NULL;
 	}
 
-	if (GTK_OBJECT_CLASS (parent_class)->destroy) {
-		(* GTK_OBJECT_CLASS (parent_class)->destroy) (object);
+	if (G_OBJECT_CLASS (parent_class)->dispose) {
+		G_OBJECT_CLASS (parent_class)->dispose (object);
 	}
 }
 
@@ -784,8 +780,7 @@ gantt_row_update_resources (PlannerGanttRow *row)
 
 static void
 gantt_row_update (GnomeCanvasItem *item,
-		  double          *affine,
-		  ArtSVP          *clip_path,
+		  const cairo_matrix_t  *i2c,
 		  gint             flags)
 {
 	PlannerGanttRow *row;
@@ -794,8 +789,7 @@ gantt_row_update (GnomeCanvasItem *item,
 	row = PLANNER_GANTT_ROW (item);
 
 	GNOME_CANVAS_ITEM_CLASS (parent_class)->update (item,
-							affine,
-							clip_path,
+							i2c,
 							flags);
 
 	gantt_row_ensure_layout (row);
@@ -984,10 +978,10 @@ static gboolean gantt_draw_tasktime(cairo_t *cr,
 	ttime_x2 -= x;  ttime_y2 -= y;
 
 	if (ttime_x2 > ttime_x1) {
-		GdkColor color;
+		GdkRGBA color;
 
-		gdk_color_parse (colorname, &color);
-		gdk_cairo_set_source_color (cr, &color);
+		gdk_rgba_parse (&color, colorname);
+		gdk_cairo_set_source_rgba (cr, &color);
 
 		if (is_up) {
 			cairo_rectangle (cr,
@@ -995,8 +989,8 @@ static gboolean gantt_draw_tasktime(cairo_t *cr,
 					 ttime_x2 - ttime_x1, cy1 - ttime_y1);
 			cairo_fill (cr);
 
-			gdk_color_parse ("gray40", &color);
-			gdk_cairo_set_source_color (cr, &color);
+			gdk_rgba_parse (&color, "gray40");
+			gdk_cairo_set_source_rgba (cr, &color);
 
 			cairo_move_to (cr, ttime_x1 + 0.5, ttime_y1 + 0.5);
 			cairo_line_to (cr, ttime_x2 - 1 + 0.5, ttime_y1 + 0.5);
@@ -1010,8 +1004,8 @@ static gboolean gantt_draw_tasktime(cairo_t *cr,
 					 ttime_x2 - ttime_x1, ttime_y2 - cy2 - 1);
 			cairo_fill (cr);
 
-			gdk_color_parse ("gray40", &color);
-			gdk_cairo_set_source_color (cr, &color);
+			gdk_rgba_parse (&color, "gray40");
+			gdk_cairo_set_source_rgba (cr, &color);
 
 			cairo_move_to (cr, ttime_x1 + 0.5, ttime_y2 + 0.5);
 			cairo_line_to (cr, ttime_x2 - 1 + 0.5, ttime_y2 + 0.5);
@@ -1029,7 +1023,7 @@ static gboolean gantt_draw_tasktime(cairo_t *cr,
 
 static void
 gantt_row_draw (GnomeCanvasItem *item,
-		GdkDrawable     *drawable,
+		cairo_t         *cr,
 		gint             x,
 		gint             y,
 		gint             width,
@@ -1038,7 +1032,6 @@ gantt_row_draw (GnomeCanvasItem *item,
 	PlannerGanttRow     *row;
 	PlannerGanttRowPriv *priv;
 	PlannerGanttChart   *chart;
-	cairo_t             *cr;
 	gdouble              i2w_dx;
 	gdouble              i2w_dy;
 	gdouble              dx1, dy1, dx2, dy2, dshay1, dshay2;
@@ -1060,7 +1053,7 @@ gantt_row_draw (GnomeCanvasItem *item,
 
 	GList               *unit_ivals, *cal_ivals, *cur_unit;
 	GList		    *cur_cal = NULL;
-	GdkColor             color;
+	GdkRGBA              color;
 	gint                 x_start, x_end, y_dumb, is_a_gap, is_a_subgap;
 	MrpUnitsInterval    *unit_ival, ival_buf;
         MrpInterval         *ival_subbuf = NULL, *cal_ival = NULL;
@@ -1169,7 +1162,7 @@ gantt_row_draw (GnomeCanvasItem *item,
 		return;
 	}
 
-	cr = gdk_cairo_create (drawable);
+	cairo_save (cr);
 	cairo_set_line_width (cr, 1.0);
 	cairo_set_line_cap (cr, CAIRO_LINE_CAP_SQUARE);
 
@@ -1202,8 +1195,8 @@ gantt_row_draw (GnomeCanvasItem *item,
 		if (assignments) {
 			/* #define DRAW_BACKGROUND_CHECK 1 */
 #ifdef DRAW_BACKGROUND_CHECK
-			gdk_color_parse ("indian red", &color);
-			gdk_cairo_set_source_color (cr, &color);
+			gdk_rgba_parse (&color, "indian red");
+			gdk_cairo_set_source_rgba (cr, &color);
 			cairo_rectangle (cr, rx1, cy1, rx2 - rx1, cy2 - cy1);
 			cairo_fill (cr);
 #endif
@@ -1467,9 +1460,9 @@ gantt_row_draw (GnomeCanvasItem *item,
 
 				topy = floor ((cy1 + ((1.0 - (double)delta) * (double)(cy2 - cy1 - 3))) + 0.5);
 				if (!highlight_critical || !critical) {
-					gdk_cairo_set_source_color (cr, &priv->color_normal);
+					gdk_cairo_set_source_rgba (cr, &priv->color_normal);
 				} else {
-					gdk_cairo_set_source_color (cr, &priv->color_critical);
+					gdk_cairo_set_source_rgba (cr, &priv->color_critical);
 				}
 
 				if (wunits_draw_it) {
@@ -1489,8 +1482,8 @@ gantt_row_draw (GnomeCanvasItem *item,
 						cairo_fill (cr);
 					}
 					if (topy  - cy1 > 0) {
-						gdk_color_parse ("white", &color);
-						gdk_cairo_set_source_color (cr, &color);
+						gdk_rgba_parse (&color, "white");
+						gdk_cairo_set_source_rgba (cr, &color);
 						cairo_rectangle (cr, wunits_x_start,
 								 cy1+2,
 								 x_end - wunits_x_start,
@@ -1598,9 +1591,9 @@ gantt_row_draw (GnomeCanvasItem *item,
 		}
 		else { /* if (assignments) ... */
 			if (!highlight_critical || !critical) {
-				gdk_cairo_set_source_color (cr, &priv->color_normal);
+				gdk_cairo_set_source_rgba (cr, &priv->color_normal);
 			} else {
-				gdk_cairo_set_source_color (cr, &priv->color_critical);
+				gdk_cairo_set_source_rgba (cr, &priv->color_critical);
 			}
 			cairo_rectangle (cr,
 					 rx1,
@@ -1618,8 +1611,8 @@ gantt_row_draw (GnomeCanvasItem *item,
 		if (rx1 <= complete_x2) {
 			/* TODO: This and many other things code duplicated in planner-usage-row.c */
 			/* TODO: Improve design of completed percentage bar; perhaps add borders? */
-			gdk_color_parse ("LightSkyBlue1", &color);
-			gdk_cairo_set_source_color (cr, &color);
+			gdk_rgba_parse (&color, "LightSkyBlue1");
+			gdk_cairo_set_source_rgba (cr, &color);
 			cairo_rectangle (cr, rx1, cy1 + 5,
 					 complete_x2 - rx1, cy2 - cy1 - 9);
 			cairo_fill (cr);
@@ -1629,7 +1622,7 @@ gantt_row_draw (GnomeCanvasItem *item,
 #ifdef WITH_SIMPLE_PRIORITY_SCHEDULING
 		for (i = 0 ; i < (is_dominant && !(!summary && priv->highlight) ? 2 : 1) ; ++i) {
 			if (i == 1) {
-				gdk_cairo_set_source_color (cr, &priv->color_critical);
+				gdk_cairo_set_source_rgba (cr, &priv->color_critical);
 				gantt_row_setup_frame_dashes (row, cr, TRUE);
 				cairo_move_to (cr, rx1 + 0.5, cy1 + 0.5);
 				cairo_line_to (cr, rx2 + 0.5, cy1 + 0.5);
@@ -1638,8 +1631,8 @@ gantt_row_draw (GnomeCanvasItem *item,
 				cairo_stroke (cr);
 			} else {
 #endif
-				gdk_color_parse ("black", &color);
-				gdk_cairo_set_source_color (cr, &color);
+				gdk_rgba_parse (&color, "black");
+				gdk_cairo_set_source_rgba (cr, &color);
 				gantt_row_setup_frame_dashes (row, cr, priv->highlight);
 				cairo_move_to (cr, rx1 + 0.5, cy1 + 0.5);
 				cairo_line_to (cr, rx2 + 0.5, cy1 + 0.5);
@@ -1654,9 +1647,9 @@ gantt_row_draw (GnomeCanvasItem *item,
 		gantt_row_setup_frame_dashes (row, cr, FALSE);
 
 		if (!highlight_critical || !critical) {
-			gdk_cairo_set_source_color (cr, &priv->color_normal_light);
+			gdk_cairo_set_source_rgba (cr, &priv->color_normal_light);
 		} else {
-			gdk_cairo_set_source_color (cr, &priv->color_critical_light);
+			gdk_cairo_set_source_rgba (cr, &priv->color_critical_light);
 		}
 
 		cairo_move_to (cr, rx1 + 0 + 0.5, cy1 + 1 + 0.5);
@@ -1670,9 +1663,9 @@ gantt_row_draw (GnomeCanvasItem *item,
 		cairo_stroke (cr);
 
 		if (!highlight_critical || !critical) {
-			gdk_cairo_set_source_color (cr, &priv->color_normal_dark);
+			gdk_cairo_set_source_rgba (cr, &priv->color_normal_dark);
 		} else {
-			gdk_cairo_set_source_color (cr, &priv->color_critical_dark);
+			gdk_cairo_set_source_rgba (cr, &priv->color_critical_dark);
 		}
 
 		cairo_move_to (cr, rx1 + 0 + 0.5, cy2 - 1 + 0.5);
@@ -1688,12 +1681,12 @@ gantt_row_draw (GnomeCanvasItem *item,
 #ifdef WITH_SIMPLE_PRIORITY_SCHEDULING
 		for (i = 0 ; i < (is_dominant && !(!summary && priv->highlight) ? 2 : 1) ; ++i) {
 			if (i == 1) {
-				gdk_cairo_set_source_color (cr, &priv->color_critical);
+				gdk_cairo_set_source_rgba (cr, &priv->color_critical);
 				gantt_row_setup_frame_dashes (row, cr, TRUE);
 			} else {
 #endif
-				gdk_color_parse ("black", &color);
-				gdk_cairo_set_source_color (cr, &color);
+				gdk_rgba_parse (&color, "black");
+				gdk_cairo_set_source_rgba (cr, &color);
 				gantt_row_setup_frame_dashes (row, cr, priv->highlight);
 #ifdef WITH_SIMPLE_PRIORITY_SCHEDULING
 			}
@@ -1741,12 +1734,16 @@ gantt_row_draw (GnomeCanvasItem *item,
 	rx2 = MIN (cx2 + TEXT_PADDING + priv->text_width, width);
 
 	if (priv->layout != NULL && rx1 < rx2) {
+		GdkRGBA text_color = { 0.0, 0.0, 0.0, 1.0 }; /* Fallback to black */
+
+		gtk_style_context_lookup_color (gtk_widget_get_style_context (GTK_WIDGET (item->canvas)),
+						"theme_text_color", &text_color);
 		/* NOTE: cy1 is the pixel coordinate of the top of the bar.
 			 subtract round(priv->bar_top) to bring us to the top of the row
 			 add priv->height / 2 to get to the center of the row
 			 subtract priv->text_height / 2 to get to the top of the text */
 
-		gdk_cairo_set_source_color (cr, &gtk_widget_get_style (GTK_WIDGET (item->canvas))->text[GTK_STATE_NORMAL]);
+		gdk_cairo_set_source_rgba (cr, &text_color);
 		cairo_move_to (cr,
 			       cx2 + TEXT_PADDING,
 			       cy1 - (gint)(priv->bar_top + 0.5) + (priv->height - priv->text_height) / 2);
@@ -1765,34 +1762,30 @@ gantt_row_draw (GnomeCanvasItem *item,
 			x1 += cx2 + TEXT_PADDING;
 			x2 += cx2 + TEXT_PADDING;
 
-			gdk_cairo_set_source_color (cr, &gtk_widget_get_style (GTK_WIDGET (item->canvas))->text[GTK_STATE_NORMAL]);
+			gdk_cairo_set_source_rgba (cr, &text_color);
 			cairo_move_to (cr, x1 + 0.5, cy2 + 2 + 0.5);
 			cairo_line_to (cr, x2 + 0.5, cy2 + 2 + 0.5);
 			cairo_stroke (cr);
 		}
 	}
 
-	cairo_destroy (cr);
+	cairo_restore (cr);
 }
 
-static double
+static GnomeCanvasItem *
 gantt_row_point (GnomeCanvasItem  *item,
 		 double            x,
 		 double            y,
 		 gint              cx,
-		 gint              cy,
-		 GnomeCanvasItem **actual_item)
+		 gint              cy)
 {
 	PlannerGanttRow     *row;
 	PlannerGanttRowPriv *priv;
 	gint                 text_width;
 	gdouble              x1, y1, x2, y2;
-	gdouble              dx, dy;
 
 	row = PLANNER_GANTT_ROW (item);
 	priv = row->priv;
-
-	*actual_item = item;
 
 	text_width = priv->text_width;
 	if (text_width > 0) {
@@ -1805,29 +1798,11 @@ gantt_row_point (GnomeCanvasItem  *item,
 	y2 = y1 + priv->height;
 
 	if (x > x1 && x < x2 && y > y1 && y < y2) {
-		return 0.0;
+		return item;
 	}
 
 	/* Point is outside rectangle */
-	if (x < x1) {
-		dx = x1 - x;
-	}
-	else if (x > x2) {
-		dx = x - x2;
-	} else {
-		dx = 0.0;
-	}
-
-	if (y < y1) {
-		dy = y1 - y;
-	}
-	else if (y > y2) {
-		dy = y - y2;
-	} else {
-		dy = 0.0;
-	}
-
-	return sqrt (dx * dx + dy * dy);
+	return NULL;
 }
 
 static void
@@ -2066,6 +2041,22 @@ gantt_row_disconnect_all_resources (MrpTask *task, PlannerGanttRow *row)
 	g_list_free (resources);
 }
 
+static void
+gantt_row_get_window_pointer_position (GdkWindow *window,
+                                       gint      *x,
+                                       gint      *y)
+{
+	GdkDisplay       *display;
+	GdkDeviceManager *device_manager;
+	GdkDevice        *device;
+
+	display = gdk_window_get_display (window);
+	device_manager = gdk_display_get_device_manager (display);
+	device = gdk_device_manager_get_client_pointer (device_manager);
+
+	gdk_window_get_device_position (window, device, x, y, NULL);
+}
+
 static gboolean
 gantt_row_drag_item_to_pointer (PlannerGanttRow *row, gboolean scroll)
 {
@@ -2092,7 +2083,7 @@ gantt_row_drag_item_to_pointer (PlannerGanttRow *row, gboolean scroll)
 	/* Get the current mouse position so that we can decide if the pointer
 	 * is inside the viewport.
 	 */
-	gdk_window_get_pointer (gtk_widget_get_window (GTK_WIDGET (canvas)), &x, &y, NULL);
+	gantt_row_get_window_pointer_position (gtk_widget_get_window (GTK_WIDGET (canvas)), &x, &y);
 
 	gnome_canvas_get_scroll_offsets (canvas, &cx, &cy);
 
@@ -2491,8 +2482,8 @@ gantt_row_event (GnomeCanvasItem *item, GdkEvent *event)
 								   "arrow_shape_b", 6.0,
 								   "arrow_shape_c", 3.0,
 								   "fill_color", "black",
-								   "width_pixels", (guint) 0,
-								   "join_style", GDK_JOIN_MITER,
+								   "width_pixels", (guint) 1,
+								   "join_style", CAIRO_LINE_JOIN_MITER,
 								   NULL);
 				gnome_canvas_item_hide (drag_item);
 
@@ -2542,7 +2533,8 @@ gantt_row_event (GnomeCanvasItem *item, GdkEvent *event)
 						GDK_BUTTON_PRESS_MASK |
 						GDK_BUTTON_RELEASE_MASK,
 						NULL,
-						event->button.time);
+						gdk_event_get_device (event),
+						gdk_event_get_time (event));
 
 			drag_wx1 = event->button.x;
 			drag_wy1 = event->button.y;
@@ -2574,7 +2566,7 @@ gantt_row_event (GnomeCanvasItem *item, GdkEvent *event)
 		if (event->motion.is_hint) {
 			gint x, y;
 
-			gdk_window_get_pointer (event->motion.window, &x, &y, NULL);
+			gantt_row_get_window_pointer_position (event->motion.window, &x, &y);
 			gnome_canvas_window_to_world(item->canvas, x, y, &event->motion.x, &event->motion.y);
 		}
 
@@ -2587,14 +2579,14 @@ gantt_row_event (GnomeCanvasItem *item, GdkEvent *event)
 					cursor = gdk_cursor_new (GDK_RIGHT_SIDE);
 					gdk_window_set_cursor (gtk_widget_get_window (canvas_widget), cursor);
 					if (cursor) {
-						gdk_cursor_unref (cursor);
+						g_object_unref (cursor);
 					}
 				}
 				else { /* DRAG_COMPLETE_SPOT */
 					cursor = gdk_cursor_new (GDK_HAND2);
 					gdk_window_set_cursor (gtk_widget_get_window (canvas_widget), cursor);
 					if (cursor) {
-						gdk_cursor_unref (cursor);
+						g_object_unref (cursor);
 					}
 				}
 			} else { /* Mouse over resource names (or short_name) ? */
@@ -2614,7 +2606,7 @@ gantt_row_event (GnomeCanvasItem *item, GdkEvent *event)
 				}
 				gdk_window_set_cursor (gtk_widget_get_window (canvas_widget), cursor);
 				if (cursor) {
-					gdk_cursor_unref (cursor);
+					g_object_unref (cursor);
 				}
 			}
 			return TRUE;
@@ -2683,9 +2675,9 @@ gantt_row_event (GnomeCanvasItem *item, GdkEvent *event)
 				      "work", work,
 				      NULL);
 			*/
-			gtk_object_destroy (GTK_OBJECT (drag_item));
+			g_object_run_dispose (G_OBJECT (drag_item));
 			drag_item = NULL;
-			gtk_object_destroy (GTK_OBJECT (scroll_region_extender));
+			g_object_run_dispose (G_OBJECT (scroll_region_extender));
 			scroll_region_extender = NULL;
 
 			planner_gantt_chart_status_updated (chart, NULL);
@@ -2711,7 +2703,7 @@ gantt_row_event (GnomeCanvasItem *item, GdkEvent *event)
 				priv->scroll_timeout_id = 0;
 			}
 
-			gtk_object_destroy (GTK_OBJECT (drag_item));
+			g_object_run_dispose (G_OBJECT (drag_item));
 			drag_item = NULL;
 
 			planner_gantt_chart_status_updated (chart, NULL);
@@ -2730,7 +2722,7 @@ gantt_row_event (GnomeCanvasItem *item, GdkEvent *event)
 				priv->scroll_timeout_id = 0;
 			}
 
-			gtk_object_destroy (GTK_OBJECT (drag_item));
+			g_object_run_dispose (G_OBJECT (drag_item));
 			drag_item = NULL;
 
 			target_item = gnome_canvas_get_item_at (item->canvas,
@@ -2891,8 +2883,8 @@ gantt_row_canvas_scroll (GtkWidget *widget,
 	GtkAdjustment *hadj, *vadj;
 	int            old_h_value, old_v_value;
 
-	hadj = gtk_layout_get_hadjustment (GTK_LAYOUT (widget));
-	vadj = gtk_layout_get_vadjustment (GTK_LAYOUT (widget));
+	hadj = gtk_scrollable_get_hadjustment (GTK_SCROLLABLE (widget));
+	vadj = gtk_scrollable_get_vadjustment (GTK_SCROLLABLE (widget));
 
 	/* Store the old adjustment values so we can tell if we ended up
 	 * actually scrolling. We may not have in a case where the resulting

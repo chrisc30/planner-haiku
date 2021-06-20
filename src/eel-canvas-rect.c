@@ -32,6 +32,18 @@
 #include <cairo.h>
 #include <libgnomecanvas/gnome-canvas-util.h>
 
+/* TODO: Old libart_lgpl remnants compat - refactor them out */
+typedef struct _EelDRect EelDRect;
+
+struct _EelDRect {
+	double x0, y0, x1, y1;
+};
+
+static int
+_eel_drect_empty (const EelDRect *src) {
+	return (src->x1 <= src->x0 || src->y1 <= src->y0);
+}
+
 /*
  * name			type		read/write	description
  * ------------------------------------------------------------------------------------------
@@ -65,16 +77,16 @@ struct EelCanvasRectDetails {
 	guint outline_color;
 	guint width_pixels;
 
-	ArtDRect last_update_rect;
-	ArtDRect last_outline_update_rect;
+	EelDRect last_update_rect;
+	EelDRect last_outline_update_rect;
 };
 
 
 G_DEFINE_TYPE (EelCanvasRect, eel_canvas_rect, GNOME_TYPE_CANVAS_ITEM);
 
 
-static ArtDRect  make_drect (double x0, double y0, double x1, double y1);
-static void      diff_rects (ArtDRect r1, ArtDRect r2, int *count, ArtDRect result[4]);
+static EelDRect  make_drect (double x0, double y0, double x1, double y1);
+static void      diff_rects (EelDRect r1, EelDRect r2, int *count, EelDRect result[4]);
 
 
 static void
@@ -203,7 +215,7 @@ eel_canvas_rect_get_property (GObject     *object,
 
 static void
 request_redraw_borders (GnomeCanvas *canvas,
-			ArtDRect    *update_rect,
+			EelDRect    *update_rect,
 			double       width)
 {
 	gnome_canvas_request_redraw (canvas,
@@ -221,16 +233,15 @@ request_redraw_borders (GnomeCanvas *canvas,
 }
 
 static void
-eel_canvas_rect_update (GnomeCanvasItem *item,
-			double *affine,
-			ArtSVP *clip_path,
-			int flags)
+eel_canvas_rect_update (GnomeCanvasItem      *item,
+                        const cairo_matrix_t *i2c,
+                        int                   flags)
 {
 	EelCanvasRect *rect;
 	EelCanvasRectDetails *details;
 	double x1, y1, x2, y2;
 	int cx1, cy1, cx2, cy2;
-	ArtDRect update_rect, repaint_rects[4];
+	EelDRect update_rect, repaint_rects[4];
 	int repaint_rects_count, i;
 	double width_lt, width_rb;
 
@@ -238,12 +249,12 @@ eel_canvas_rect_update (GnomeCanvasItem *item,
 	details = rect->details;
 
 	if (GNOME_CANVAS_ITEM_CLASS (eel_canvas_rect_parent_class)->update) {
-		GNOME_CANVAS_ITEM_CLASS (eel_canvas_rect_parent_class)->update (item, affine, clip_path, flags);
+		GNOME_CANVAS_ITEM_CLASS (eel_canvas_rect_parent_class)->update (item, i2c, flags);
 	}
 
 	/* Update bounding box: */
-	width_lt = floor (details->width_pixels / 2.0) / item->canvas->pixels_per_unit;
-	width_rb = ceil (details->width_pixels / 2.0) / item->canvas->pixels_per_unit;
+	width_lt = floor (details->width_pixels / 2.0);
+	width_rb = ceil (details->width_pixels / 2.0);
 
 	x1 = details->x1;
 	y1 = details->y1;
@@ -274,9 +285,9 @@ eel_canvas_rect_update (GnomeCanvasItem *item,
 
 	update_rect = make_drect (cx1, cy1, cx2, cy2);
 	request_redraw_borders (item->canvas, &details->last_outline_update_rect,
-				(width_lt + width_rb)*item->canvas->pixels_per_unit);
+				(width_lt + width_rb));
 	request_redraw_borders (item->canvas, &update_rect,
-				(width_lt + width_rb)*item->canvas->pixels_per_unit);
+				(width_lt + width_rb));
 	details->last_outline_update_rect = update_rect;
 
 	item->x1 = cx1;
@@ -285,31 +296,22 @@ eel_canvas_rect_update (GnomeCanvasItem *item,
 	item->y2 = cy2;
 }
 
-static void
-eel_canvas_rect_render (GnomeCanvasItem *item,
-			GnomeCanvasBuf  *buf)
-{
-	g_assert_not_reached ();
-}
-
-static double
+static GnomeCanvasItem *
 eel_canvas_rect_point (GnomeCanvasItem *item,
-		       double x, double y,
-		       int cx, int cy,
-		       GnomeCanvasItem **actual_item)
+                       double           x,
+                       double           y,
+                       int              cx,
+                       int              cy)
 {
 	EelCanvasRect *rect;
 	EelCanvasRectDetails *details;
 	double x1, y1, x2, y2;
 	double hwidth;
-	double dx, dy;
 
 	rect = EEL_CANVAS_RECT (item);
 	details = rect->details;
 
-	*actual_item = item;
-
-	hwidth = (details->width_pixels / item->canvas->pixels_per_unit) / 2.0;
+	hwidth = details->width_pixels / 2.0;
 	x1 = details->x1 - hwidth;
 	y1 = details->y1 - hwidth;
 	x2 = details->x2 + hwidth;
@@ -317,30 +319,16 @@ eel_canvas_rect_point (GnomeCanvasItem *item,
 
 
 	if ((x >= x1) && (y >= y1) && (x <= x2) && (y <= y2)) {
-		return 0.0;
+		return item;
 	}
 
 	/* Point is outside rectangle */
-	if (x < x1)
-		dx = x1 - x;
-	else if (x > x2)
-		dx = x - x2;
-	else
-		dx = 0.0;
-
-	if (y < y1)
-		dy = y1 - y;
-	else if (y > y2)
-		dy = y - y2;
-	else
-		dy = 0.0;
-
-	return sqrt (dx * dx + dy * dy);
+	return NULL;
 }
 
 static void
 render_rect_alpha (EelCanvasRect *rect,
-		   GdkDrawable *drawable,
+		   cairo_t *cr,
 		   int x, int y,
 		   int width, int height,
 		   guint32 rgba)
@@ -349,7 +337,6 @@ render_rect_alpha (EelCanvasRect *rect,
 	guchar *data;
 	int rowstride, i;
 	guchar r, g, b, a;
-	cairo_t *cr;
 
 	if (width <= 0 || height <= 0 ) {
 		return;
@@ -375,10 +362,10 @@ render_rect_alpha (EelCanvasRect *rect,
 		memcpy (data + i*rowstride, data, width*4);
 	}
 
-	cr = gdk_cairo_create (drawable);
+	cairo_save (cr);
 	gdk_cairo_set_source_pixbuf (cr, pixbuf, x, y);
 	cairo_paint (cr);
-	cairo_destroy (cr);
+	cairo_restore (cr);
 
 	g_object_unref (pixbuf);
 }
@@ -386,23 +373,24 @@ render_rect_alpha (EelCanvasRect *rect,
 
 static void
 eel_canvas_rect_draw (GnomeCanvasItem *item,
-		      GdkDrawable *drawable,
-		      int x, int y,
-		      int width, int height)
+                      cairo_t         *cr,
+                      int              x,
+                      int              y,
+                      int              width,
+                      int              height)
 {
 	EelCanvasRect *rect;
 	EelCanvasRectDetails *details;
 	double x1, y1, x2, y2;
 	int cx1, cy1, cx2, cy2;
 	double width_lt, width_rb;
-	cairo_t *cr;
 
 	rect = EEL_CANVAS_RECT (item);
 	details = rect->details;
 
 	/* Update bounding box: */
-	width_lt = floor (details->width_pixels / 2.0) / item->canvas->pixels_per_unit;
-	width_rb = ceil (details->width_pixels / 2.0) / item->canvas->pixels_per_unit;
+	width_lt = floor (details->width_pixels / 2.0);
+	width_rb = ceil (details->width_pixels / 2.0);
 
 	x1 = details->x1;
 	y1 = details->y1;
@@ -423,7 +411,7 @@ eel_canvas_rect_draw (GnomeCanvasItem *item,
 	cy2 = MIN (height, cy2 - y);
 
 	render_rect_alpha (rect,
-			   drawable,
+			   cr,
 			   cx1, cy1,
 			   cx2 - cx1, cy2 - cy1,
 			   details->fill_color);
@@ -433,7 +421,7 @@ eel_canvas_rect_draw (GnomeCanvasItem *item,
 	gnome_canvas_w2c (item->canvas, x1, y1, &cx1, &cy1);
 	gnome_canvas_w2c (item->canvas, x2, y2, &cx2, &cy2);
 
-	cr = gdk_cairo_create (drawable);
+	cairo_save (cr);
 	cairo_set_line_width (cr, details->width_pixels);
 	cairo_set_source_rgb (cr,
 			      ((details->outline_color >> 24) & 0xff) / 255,
@@ -443,7 +431,7 @@ eel_canvas_rect_draw (GnomeCanvasItem *item,
 			 cx1 - x + 0.5, cy1 - y + 0.5,
 			 cx2 - cx1, cy2 - cy1);
 	cairo_stroke (cr);
-	cairo_destroy (cr);
+	cairo_restore (cr);
 }
 
 static void
@@ -483,7 +471,6 @@ eel_canvas_rect_class_init (EelCanvasRectClass *class)
 	item_class->update = eel_canvas_rect_update;
 	item_class->draw = eel_canvas_rect_draw;
 	item_class->point = eel_canvas_rect_point;
-	item_class->render = eel_canvas_rect_render;
 	item_class->bounds = eel_canvas_rect_bounds;
 
         g_object_class_install_property (gobject_class,
@@ -525,10 +512,10 @@ eel_canvas_rect_class_init (EelCanvasRectClass *class)
 }
 
 
-static ArtDRect
+static EelDRect
 make_drect (double x0, double y0, double x1, double y1)
 {
-	ArtDRect r;
+	EelDRect r;
 
 	r.x0 = x0;
 	r.y0 = y0;
@@ -538,7 +525,7 @@ make_drect (double x0, double y0, double x1, double y1)
 }
 
 static gboolean
-rects_intersect (ArtDRect r1, ArtDRect r2)
+rects_intersect (EelDRect r1, EelDRect r2)
 {
 	if (r1.x0 >= r2.x1) {
 		return FALSE;
@@ -556,7 +543,7 @@ rects_intersect (ArtDRect r1, ArtDRect r2)
 }
 
 static void
-diff_rects_guts (ArtDRect ra, ArtDRect rb, int *count, ArtDRect result[4])
+diff_rects_guts (EelDRect ra, EelDRect rb, int *count, EelDRect result[4])
 {
 	if (ra.x0 < rb.x0) {
 		result[(*count)++] = make_drect (ra.x0, ra.y0, rb.x0, ra.y1);
@@ -573,7 +560,7 @@ diff_rects_guts (ArtDRect ra, ArtDRect rb, int *count, ArtDRect result[4])
 }
 
 static void
-diff_rects (ArtDRect r1, ArtDRect r2, int *count, ArtDRect result[4])
+diff_rects (EelDRect r1, EelDRect r2, int *count, EelDRect result[4])
 {
 	g_assert (count != NULL);
 	g_assert (result != NULL);
@@ -584,10 +571,10 @@ diff_rects (ArtDRect r1, ArtDRect r2, int *count, ArtDRect result[4])
 		diff_rects_guts (r1, r2, count, result);
 		diff_rects_guts (r2, r1, count, result);
 	} else {
-		if (!art_drect_empty (&r1)) {
+		if (!_eel_drect_empty (&r1)) {
 			result[(*count)++] = r1;
 		}
-		if (!art_drect_empty (&r2)) {
+		if (!_eel_drect_empty (&r2)) {
 			result[(*count)++] = r2;
 		}
 	}

@@ -179,7 +179,7 @@ planner_default_week_dialog_new (PlannerWindow *window,
 
 	g_return_val_if_fail (PLANNER_IS_WINDOW (window), NULL);
 
-	builder = planner_util_new_builder ("/org/gnome/Planner/ui/default-week-dialog.ui");
+	builder = gtk_builder_new_from_resource ("/org/gnome/Planner/ui/default-week-dialog.ui");
 
 	dialog = GTK_WIDGET (gtk_builder_get_object (builder, "default_week_dialog"));
 

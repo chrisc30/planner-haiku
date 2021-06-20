@@ -127,21 +127,19 @@ static void    relation_arrow_set_property (GObject               *object,
 					    const GValue          *value,
 					    GParamSpec            *pspec);
 static void    relation_arrow_update       (GnomeCanvasItem       *item,
-					    gdouble               *affine,
-					    ArtSVP                *clip_path,
+					    const cairo_matrix_t  *i2c,
 					    gint                   flags);
 static void    relation_arrow_draw         (GnomeCanvasItem       *item,
-					    GdkDrawable           *drawable,
+					    cairo_t               *cr,
 					    gint                   x,
 					    gint                   y,
 					    gint                   width,
 					    gint                   height);
-static gdouble relation_arrow_point        (GnomeCanvasItem       *item,
-					    gdouble                x,
-					    gdouble                y,
-					    gint                   cx,
-					    gint                   cy,
-					    GnomeCanvasItem      **actual_item);
+static GnomeCanvasItem * relation_arrow_point (GnomeCanvasItem  *item,
+                                               gdouble           x,
+                                               gdouble           y,
+                                               gint              cx,
+                                               gint              cy);
 
 /* Properties */
 enum {
@@ -636,10 +634,9 @@ relation_arrow_get_bounds (PlannerRelationArrow *arrow,
 }
 
 static void
-relation_arrow_update (GnomeCanvasItem *item,
-		       double          *affine,
-		       ArtSVP          *clip_path,
-		       gint             flags)
+relation_arrow_update (GnomeCanvasItem      *item,
+                       const cairo_matrix_t *i2c,
+                       gint                  flags)
 {
 	PlannerRelationArrow *arrow;
 	gdouble               x1, y1, x2, y2;
@@ -647,8 +644,7 @@ relation_arrow_update (GnomeCanvasItem *item,
 	arrow = PLANNER_RELATION_ARROW (item);
 
 	GNOME_CANVAS_ITEM_CLASS (parent_class)->update (item,
-							affine,
-							clip_path,
+							i2c,
 							flags);
 
 	relation_arrow_get_bounds (arrow, &x1, &y1, &x2, &y2);
@@ -695,7 +691,7 @@ relation_arrow_setup_arrow (PlannerArrowDir dir,
 
 static void
 relation_arrow_draw (GnomeCanvasItem *item,
-		     GdkDrawable     *drawable,
+		     cairo_t         *cr,
 		     gint             x,
 		     gint             y,
 		     gint             width,
@@ -707,13 +703,12 @@ relation_arrow_draw (GnomeCanvasItem *item,
 	gdouble                   i2w_dy;
 	gdouble                   dx1, dy1, dx2, dy2;
 	gint                      cx1, cy1, cx2, cy2;
-	cairo_t                  *cr;
 	gint                      i;
 
 	arrow = PLANNER_RELATION_ARROW (item);
 	priv = arrow->priv;
 
-	cr = gdk_cairo_create (drawable);
+	cairo_save (cr);
 	cairo_set_line_width (cr, 1.0);
 	cairo_set_line_cap (cr, CAIRO_LINE_CAP_SQUARE);
 	cairo_set_line_join (cr, CAIRO_LINE_JOIN_MITER);
@@ -761,19 +756,18 @@ relation_arrow_draw (GnomeCanvasItem *item,
 				    cx2 + 0.5, cy2 + 0.5);
 	cairo_fill (cr);
 
-	cairo_destroy (cr);
+	cairo_restore (cr);
 }
 
-static double
+static GnomeCanvasItem *
 relation_arrow_point (GnomeCanvasItem  *item,
 		      gdouble           x,
 		      gdouble           y,
 		      gint              cx,
-		      gint              cy,
-		      GnomeCanvasItem **actual_item)
+		      gint              cy)
 {
-	*actual_item = item;
-
-	return 10.0;
+	/* TODO: Test over the behaviour from gnomecanvas gtk3 port;
+	 * it was reporting distance of 10.0 before */
+	return NULL;
 }
 

@@ -121,7 +121,7 @@ sidebar_init (PlannerSidebar *bar)
 			  G_CALLBACK (sidebar_event_box_realize_cb),
 			  bar);
 
-	bar->priv->vbox = gtk_vbox_new (FALSE, 0);
+	bar->priv->vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
 	gtk_widget_show (bar->priv->vbox);
 
 	gtk_container_add (GTK_CONTAINER (bar), bar->priv->event_box);
@@ -343,6 +343,8 @@ sidebar_darken_color (GdkColor *color,
 static void
 sidebar_modify_bg (PlannerSidebar *bar)
 {
+/* TODO: Handle colors without deprecated GtkStyle, while rewriting to GtkStack and co */
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 	GList       *l;
 	GdkColor     normal_color;
 	GdkColor     prelight_color;
@@ -371,6 +373,7 @@ sidebar_modify_bg (PlannerSidebar *bar)
 
 		gtk_widget_modify_fg (entry->label, GTK_STATE_NORMAL, &style->white);
 	}
+G_GNUC_END_IGNORE_DEPRECATIONS
 }
 
 static void
@@ -453,7 +456,7 @@ planner_sidebar_append (PlannerSidebar *sidebar,
 
 	entry = g_new0 (ButtonEntry, 1);
 
-	vbox = gtk_vbox_new (FALSE, 0);
+	vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
 
 	image = gtk_image_new_from_file (icon_filename);
 

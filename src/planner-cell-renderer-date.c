@@ -62,8 +62,8 @@ GtkCellEditable *mcrd_start_editing          (GtkCellRenderer         *cell,
 					      GdkEvent                *event,
 					      GtkWidget               *widget,
 					      const gchar             *path,
-					      GdkRectangle            *background_area,
-					      GdkRectangle            *cell_area,
+					      const GdkRectangle      *background_area,
+					      const GdkRectangle      *cell_area,
 					      GtkCellRendererState     flags);
 static void     mcrd_show                    (PlannerCellRendererPopup     *cell,
 					      const gchar             *path,
@@ -119,7 +119,7 @@ mcrd_init (PlannerCellRendererDate *date)
 	gtk_container_add (GTK_CONTAINER (popup->popup_window), frame);
 	gtk_frame_set_shadow_type (GTK_FRAME (frame), GTK_SHADOW_OUT);
 
-	vbox = gtk_vbox_new (FALSE, 6);
+	vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 6);
 	gtk_container_add (GTK_CONTAINER (frame), vbox);
 	gtk_container_set_border_width (GTK_CONTAINER (vbox), 6);
 
@@ -127,10 +127,10 @@ mcrd_init (PlannerCellRendererDate *date)
 	popup->focus_window = date->calendar;
 	gtk_box_pack_start (GTK_BOX (vbox), date->calendar, TRUE, TRUE, 0);
 
-	date->constraint_vbox = gtk_vbox_new (FALSE, 0);
+	date->constraint_vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
 	gtk_box_pack_start (GTK_BOX (vbox), date->constraint_vbox, FALSE, FALSE, 0);
 
-	hbox = gtk_hbox_new (FALSE, 6);
+	hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 6);
 	/* I18n: the verb "schedule" here. */
 	gtk_box_pack_start (GTK_BOX (hbox), gtk_label_new (_("Schedule:")),
 			    FALSE, FALSE, 0);
@@ -150,10 +150,10 @@ mcrd_init (PlannerCellRendererDate *date)
 
 	gtk_box_pack_start (GTK_BOX (date->constraint_vbox), hbox, TRUE, TRUE, 0);
 
-	hbox = gtk_hbox_new (FALSE, 0);
+	hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
 	gtk_box_pack_start (GTK_BOX (date->constraint_vbox), hbox, FALSE, FALSE, 0);
 
-	bbox = gtk_hbutton_box_new ();
+	bbox = gtk_button_box_new (GTK_ORIENTATION_HORIZONTAL);
 	gtk_box_set_spacing (GTK_BOX (bbox), 6);
 	gtk_box_pack_start (GTK_BOX (vbox), bbox, FALSE, FALSE, 0);
 
@@ -273,8 +273,8 @@ mcrd_start_editing (GtkCellRenderer      *cell,
 		    GdkEvent             *event,
 		    GtkWidget            *widget,
 		    const gchar          *path,
-		    GdkRectangle         *background_area,
-		    GdkRectangle         *cell_area,
+		    const GdkRectangle   *background_area,
+		    const GdkRectangle   *cell_area,
 		    GtkCellRendererState  flags)
 {
 	PLANNER_CELL_RENDERER_POPUP (cell)->editing_canceled = TRUE;
@@ -453,26 +453,6 @@ mcrd_day_selected (GtkWidget               *popup_window,
 	g_free (str);
 }
 
-static gboolean
-mcrd_grab_on_window (GdkWindow *window,
-		     guint32    activate_time)
-{
-	if ((gdk_pointer_grab (window, TRUE,
-			       GDK_BUTTON_PRESS_MASK | GDK_BUTTON_RELEASE_MASK |
-			       GDK_POINTER_MOTION_MASK,
-			       NULL, NULL, activate_time) == 0)) {
-		if (gdk_keyboard_grab (window, TRUE,
-			       activate_time) == 0)
-			return TRUE;
-		else {
-			gdk_pointer_ungrab (activate_time);
-			return FALSE;
-		}
-	}
-
-	return FALSE;
-}
-
 static void
 mcrd_constraint_activated_cb (GtkComboBox             *combo,
 			      PlannerCellRendererDate *cell)
@@ -500,11 +480,4 @@ mcrd_constraint_activated_cb (GtkComboBox             *combo,
 
 	gtk_widget_set_sensitive (cell->calendar, sensitive);
 	gtk_widget_set_sensitive (cell->today_button, sensitive);
-
-	/* A bit hackish. Grab focus on the popup window again when the
-	 * optionmenu is activated, since focus is transferred to the optionmenu
-	 * when it's popped up.
-	 */
-	mcrd_grab_on_window (gtk_widget_get_window (PLANNER_CELL_RENDERER_POPUP (cell)->popup_window),
-			     gtk_get_current_event_time ());
 }

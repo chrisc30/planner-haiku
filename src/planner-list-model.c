@@ -227,7 +227,7 @@ mlm_get_path (GtkTreeModel *tree_model,
 
         for (node = priv->data_list; node; node = node->next)
         {
-                if ((gpointer)node->data == (gpointer)iter->user_data)
+                if ((gpointer)node == (gpointer)iter->user_data)
                         break;
                 i++;
         }
