@@ -206,5 +206,6 @@ void         mrp_time2_copy              (MrpTime     *dst,
 void         mrp_time2_clear             (MrpTime     *t);
 gint         mrp_time2_compare           (MrpTime     *t1,
 					  MrpTime     *t2);
+void         imrp_time_init (void);
 
 #endif /* __MRP_TIME_H__ */

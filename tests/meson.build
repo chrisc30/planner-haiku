@@ -1,3 +1,5 @@
+subdir('libplanner')
+
 libselfcheck_srcs = [ 'self-check.c' ]
 #test_inc = include_directories('.')
 libselfcheck_library = static_library('selfcheck',
