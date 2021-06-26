@@ -343,7 +343,31 @@ test_mrp_time_format (void)
 
   gchar *formatstr = mrp_time_format ("%Y-%m-%d %H:%M:%S", t);
   g_assert_cmpstr (formatstr, ==, "2010-12-01 12:00:00");
-  // TODO: enhance for more cases
+  g_free (formatstr);
+
+  formatstr = mrp_time_format ("%b", t);
+  g_assert_cmpstr (formatstr, ==, "Dec");
+  g_free (formatstr);
+
+  formatstr = mrp_time_format ("%B", t);
+  g_assert_cmpstr (formatstr, ==, "December");
+  g_free (formatstr);
+
+  formatstr = mrp_time_format ("%e", t);
+  g_assert_cmpstr (formatstr, ==, " 1");
+  g_free (formatstr);
+
+  formatstr = mrp_time_format ("%R", t);
+  g_assert_cmpstr (formatstr, ==, "12:00");
+  g_free (formatstr);
+
+  formatstr = mrp_time_format ("%a", t);
+  g_assert_cmpstr (formatstr, ==, "Wed");
+  g_free (formatstr);
+
+  formatstr = mrp_time_format ("%A", t);
+  g_assert_cmpstr (formatstr, ==, "Wednesday");
+  g_free (formatstr);
 }
 
 gint
