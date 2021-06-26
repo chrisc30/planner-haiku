@@ -21,7 +21,7 @@ subdir('images')
 subdir('ui')
 subdir('dtd')
 subdir('stylesheets')
-#subdir('mime')
+subdir('mime')
 subdir('sql')
 install_man('planner.1')
 i18n.merge_file(
@@ -33,10 +33,6 @@ i18n.merge_file(
   install_dir: planner_datadir / 'applications',
 )
 
-intltool_merge = find_program('intltool-merge')
-intltool_cache = po_dir / '.intltool-merge-cache'
-intltool_xml_cmd = [intltool_merge, '-x', '-u', '-c', intltool_cache, po_dir, '@INPUT@', '@OUTPUT@']
-
 schema_file = 'org.gnome.Planner.gschema.xml'
 install_data(
   schema_file,
@@ -47,5 +43,3 @@ install_data(
   'planner.convert',
   install_dir: planner_datadir / 'GConf' / 'gsettings',
 )
-
-subdir('mime') # relies on intltool variables from above
