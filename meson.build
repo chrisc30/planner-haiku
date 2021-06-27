@@ -15,6 +15,7 @@ planner_datadir = planner_prefix / get_option('datadir')
 planner_pkgdatadir = planner_datadir / 'planner'
 planner_localedir = planner_prefix / get_option('localedir')
 planner_sysconfdir = get_option('sysconfdir')
+its_dir = meson.source_root() / 'gettext'
 po_dir = meson.source_root() / 'po'
 
 cc = meson.get_compiler('c')
