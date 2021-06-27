@@ -78,18 +78,15 @@ typedef struct {
 
 
 /* These are wrapper functions around the xmlChar type,
- * to prevent signedness conversion wwarnings.
+ * to prevent signedness conversion warnings.
  */
-xmlChar * xmlGetProp_ (xmlNodePtr, const gchar *);
-int strcmp_ (const xmlChar *, const gchar *);
-
-xmlChar *
+static xmlChar *
 xmlGetProp_ (xmlNodePtr node, const gchar * x)
 {
 	return xmlGetProp (node, (const xmlChar *) x);
 };
 
-int
+static int
 strcmp_ (const xmlChar * x, const gchar * y)
 {
 	return strcmp ((const char *) x, (const char *) y);

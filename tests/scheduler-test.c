@@ -20,10 +20,8 @@ typedef struct {
 } TaskData;
 
 /* These are wrapper functions around the xmlChar type,
- * to prevent signedness conversion wwarnings.
+ * to prevent signedness conversion warnings.
  */
-int strcmp_ (const xmlChar *, const gchar *);
-
 int
 strcmp_ (const xmlChar * x, const gchar * y)
 {

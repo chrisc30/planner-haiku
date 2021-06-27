@@ -82,18 +82,15 @@ typedef struct {
 
 
 /* These are wrapper functions around the xmlChar type,
- * to prevent the signedness conversion wwarnings.
+ * to prevent the signedness conversion warnings.
  */
-void xmlSetProp_ (xmlNodePtr, const gchar *, const gchar *);
-xmlNodePtr xmlNewChild_ (xmlNodePtr, void *, const gchar *, void *);
-
-void
+static void
 xmlSetProp_ (xmlNodePtr node, const gchar * x, const gchar * y)
 {
 	xmlSetProp (node, (const xmlChar *) x, (const xmlChar *) y);
 };
 
-xmlNodePtr
+static xmlNodePtr
 xmlNewChild_ (xmlNodePtr node, void * a, const gchar * x, void * b)
 {
 	/* a and b are NULL wherever it's called, just a dummy arg's */
