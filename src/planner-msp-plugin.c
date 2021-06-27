@@ -61,7 +61,7 @@ xml_validate (xmlDoc *doc, const gchar *dtd_path)
 	gboolean      ret_val;
 
 	memset (&cvp, 0, sizeof (cvp));
-	dtd = xmlParseDTD (NULL, dtd_path);
+	dtd = xmlParseDTD (NULL, (const xmlChar *) dtd_path);
 	ret_val = xmlValidateDtd (&cvp, doc, dtd);
 	xmlFreeDtd (dtd);
 
@@ -87,7 +87,7 @@ msp_plugin_transform (PlannerPlugin *plugin,
         exsltRegisterAll ();
 
 	filename = mrp_paths_get_stylesheet_dir ("msp2planner.xsl");
-        stylesheet = xsltParseStylesheetFile (filename);
+        stylesheet = xsltParseStylesheetFile ((const xmlChar *) filename);
 	g_free (filename);
 
 	doc = xmlParseFile (input_filename);

@@ -19,6 +19,14 @@ typedef struct {
 	gint       work;
 } TaskData;
 
+/* These are wrapper functions around the xmlChar type,
+ * to prevent signedness conversion warnings.
+ */
+int
+strcmp_ (const xmlChar * x, const gchar * y)
+{
+	return strcmp ((const char *) x, (const char *) y);
+};
 
 
 /* Get a value for a node either carried as an attibute or as
@@ -32,7 +40,7 @@ old_xml_get_value (xmlNodePtr node, const char *name)
 	gchar      *val;
 	xmlNodePtr  child;
 
-	val = (gchar *) xmlGetProp (node, name);
+	val = (gchar *) xmlGetProp (node, (const xmlChar *) name);
 
 	if (val != NULL) {
 		return val;
@@ -41,11 +49,11 @@ old_xml_get_value (xmlNodePtr node, const char *name)
 	child = node->children;
 
 	while (child != NULL) {
-		if (!strcmp (child->name, name)) {
+		if (!strcmp_ (child->name, name)) {
 		        /*
 			 * !!! Inefficient, but ...
 			 */
-			val = xmlNodeGetContent(child);
+			val = (gchar *) xmlNodeGetContent (child);
 			if (val != NULL) {
 				return val;
 			}
@@ -108,7 +116,7 @@ old_xml_search_child (xmlNodePtr node, const gchar *name)
 
 	child = node->children;
 	while (child != NULL) {
-		if (!strcmp (child->name, name))
+		if (!strcmp_ (child->name, name))
 			return child;
 		child = child->next;
 	}
@@ -146,7 +154,7 @@ read_tasks (ProjectData *data, xmlNodePtr node)
 	TaskData   *task_data;
 
 	for (task = node->children; task; task = task->next) {
-		if (strcmp (task->name, "task") == 0){
+		if (strcmp_ (task->name, "task") == 0){
 			task_data = read_task (task);
 
 			if (g_hash_table_lookup (data->task_hash, task_data->name)) {

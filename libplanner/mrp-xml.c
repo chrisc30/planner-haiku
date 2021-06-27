@@ -152,7 +152,7 @@ xml_validate (xmlDoc *doc, const gchar *dtd_path)
 
 	memset (&cvp, 0, sizeof (cvp));
 
-	dtd = xmlParseDTD (NULL, dtd_path);
+	dtd = xmlParseDTD (NULL, (const xmlChar *) dtd_path);
 
 	ret_val = xmlValidateDtd (&cvp, doc, dtd);
 

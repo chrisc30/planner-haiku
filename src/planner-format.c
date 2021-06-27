@@ -37,7 +37,7 @@ planner_format_int (gint number)
 	struct lconv *locality;
 	gint          char_length = 0;
 	gint          group_count = 0;
-	guchar       *grouping;
+	gchar        *grouping;
 	int           last_count = 3;
 	int           divider;
 	char         *value;
