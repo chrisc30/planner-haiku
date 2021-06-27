@@ -5,6 +5,7 @@
  * Copyright (C) 2002-2003 Richard Hult <richard@imendio.com>
  * Copyright (C) 2002      Mikael Hallendal <micke@imendio.com>
  * Copyright (C) 2002-2004 Alvaro del Castillo <acs@barrapunto.com>
+ * Copyright (C) 2021-2022 Mart Raudsepp <mart@leio.tech>
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License as
@@ -31,6 +32,7 @@
 #include <glib/gi18n.h>
 #include "planner-format.h"
 #include "planner-marshal.h"
+#include "planner-cell-renderer-calendar.h"
 #include "planner-cell-renderer-date.h"
 #include "planner-task-dialog.h"
 #include "planner-task-cmd.h"
@@ -70,6 +72,9 @@ struct _PlannerTaskTreePriv {
 	 */
 	GHashTable     *task_dialogs;
 	GtkTreePath    *anchor;
+
+	/* Old constraint before current cell renderer popover started */
+	MrpConstraint   old_constraint;
 };
 
 typedef struct {
@@ -626,14 +631,27 @@ task_cmd_constraint_free (PlannerCmd *cmd_base)
 }
 
 
-static PlannerCmd *
-task_cmd_constraint (PlannerTaskTree *tree,
-		     MrpTask         *task,
-		     MrpConstraint    constraint)
+static void
+task_cmd_constraint_if_changed (PlannerTaskTree *tree,
+                                MrpTask         *task,
+                                MrpConstraint    constraint,
+                                MrpConstraint    old_constraint)
 {
 	PlannerTaskTreePriv *priv = tree->priv;
 	PlannerCmd          *cmd_base;
 	TaskCmdConstraint   *cmd;
+
+	if (constraint.time == old_constraint.time &&
+	    constraint.type == old_constraint.type) {
+		/* Constraint remained the same, no undo stack */
+		return;
+	}
+
+	if (constraint.type == MRP_CONSTRAINT_ASAP &&
+	    old_constraint.type == MRP_CONSTRAINT_ASAP) {
+		/* Constraint effectively the same, as ASAP ignores time */
+		return;
+	}
 
 	cmd_base = planner_cmd_new (TaskCmdConstraint,
 				    _("Apply constraint to task"),
@@ -647,14 +665,12 @@ task_cmd_constraint (PlannerTaskTree *tree,
 	cmd->constraint = g_new0 (MrpConstraint, 1);
 	cmd->constraint->time = constraint.time;
 	cmd->constraint->type = constraint.type;
-
-	g_object_get (task, "constraint",
-		      &cmd->constraint_old, NULL);
+	cmd->constraint_old = g_new0 (MrpConstraint, 1);
+	cmd->constraint_old->time = old_constraint.time;
+	cmd->constraint_old->type = old_constraint.type;
 
 	planner_cmd_manager_insert_and_do (planner_window_get_cmd_manager (priv->main_window),
 					   cmd_base);
-
-	return cmd_base;
 }
 
 static gboolean
@@ -1739,56 +1755,18 @@ task_tree_complete_edited (GtkCellRendererText *cell,
 }
 
 static void
-task_tree_start_edited (GtkCellRendererText *cell,
-			gchar               *path_string,
-			gchar               *new_text,
-			gpointer             data)
+task_tree_start_configure_popover_cb (PlannerCellRendererCalendar *cell,
+                                      const gchar                 *path_string,
+                                      GtkTreeView                 *tree_view)
 {
-	PlannerTaskTree         *tree = data;
-	PlannerCellRendererDate *date;
-	GtkTreeView             *view;
-	GtkTreeModel            *model;
-	GtkTreePath             *path;
-	GtkTreeIter              iter;
-	MrpTask                 *task;
-	MrpConstraint            constraint;
-
-	view = GTK_TREE_VIEW (data);
-	model = gtk_tree_view_get_model (view);
-	date = PLANNER_CELL_RENDERER_DATE (cell);
-
-	path = gtk_tree_path_new_from_string (path_string);
-	gtk_tree_model_get_iter (model, &iter, path);
-
-	gtk_tree_model_get (model, &iter,
-			    COL_TASK, &task,
-			    -1);
-
-	constraint.time = date->time;
-	constraint.type = date->type;
-
-	task_cmd_constraint (tree, task, constraint);
-
-	/* g_object_set (task, "constraint", &constraint, NULL); */
-
-	gtk_tree_path_free (path);
-}
-
-static void
-task_tree_start_show_popup (PlannerCellRendererDate *cell,
-			    const gchar        *path_string,
-			    gint                x1,
-			    gint                y1,
-			    gint                x2,
-			    gint                y2,
-			    GtkTreeView        *tree_view)
-{
-	GtkTreeModel  *model;
-	GtkTreeIter    iter;
-	GtkTreePath   *path;
-	MrpTask       *task;
-	mrptime        start;
-	MrpConstraint *constraint;
+	GtkTreeModel    *model;
+	GtkTreeIter      iter;
+	GtkTreePath     *path;
+	MrpTask         *task;
+	mrptime          start;
+	gint             year, month, day;
+	MrpConstraint   *constraint;
+	PlannerTaskTree *task_tree = PLANNER_TASK_TREE (tree_view);
 
 	model = gtk_tree_view_get_model (tree_view);
 
@@ -1802,16 +1780,115 @@ task_tree_start_show_popup (PlannerCellRendererDate *cell,
 		      "constraint", &constraint,
 		      NULL);
 
-	cell->type = constraint->type;
+	task_tree->priv->old_constraint.time = constraint->time;
+	task_tree->priv->old_constraint.type = constraint->type;
 
-	if (cell->type == MRP_CONSTRAINT_ASAP) {
+	if (constraint->type == MRP_CONSTRAINT_ASAP) {
 		start = mrp_task_get_start (task);
-		cell->time = start;
 	} else {
-		cell->time = constraint->time;
+		start = constraint->time;
 	}
 
+	mrp_time_decompose (start, &year, &month, &day, NULL, NULL, NULL);
+
+	g_object_set (cell,
+		      "constraint-type", constraint->type,
+		      "mrptime", start,
+		      NULL);
+
 	g_free (constraint);
+	gtk_tree_path_free (path);
+}
+
+static void
+task_tree_start_mrptime_changed_cb (PlannerCellRendererCalendar *cell,
+                                    const gchar                 *path_string,
+                                    mrptime                      t,
+                                    GtkTreeView                 *tree_view)
+{
+	GtkTreeModel      *model;
+	GtkTreeIter        iter;
+	GtkTreePath       *path;
+	MrpTask           *task;
+	MrpConstraintType  constraint_type;
+	MrpConstraint      constraint;
+
+	model = gtk_tree_view_get_model (tree_view);
+
+	path = gtk_tree_path_new_from_string (path_string);
+	gtk_tree_model_get_iter (model, &iter, path);
+	gtk_tree_model_get (model, &iter,
+			    COL_TASK, &task,
+			    -1);
+
+	g_object_get (cell, "constraint-type", &constraint_type, NULL);
+
+	constraint.time = t;
+	constraint.type = constraint_type;
+
+	g_object_set (task, "constraint", &constraint, NULL);
+
+	gtk_tree_path_free (path);
+}
+
+static void
+task_tree_start_constraint_type_changed_cb (PlannerCellRendererCalendar *cell,
+                                            const gchar                 *path_string,
+                                            MrpConstraintType            constraint_type,
+                                            GtkTreeView                 *tree_view)
+{
+	GtkTreeModel  *model;
+	GtkTreeIter    iter;
+	GtkTreePath   *path;
+	MrpTask       *task;
+	mrptime        t;
+	MrpConstraint  constraint;
+
+	model = gtk_tree_view_get_model (tree_view);
+
+	path = gtk_tree_path_new_from_string (path_string);
+	gtk_tree_model_get_iter (model, &iter, path);
+	gtk_tree_model_get (model, &iter,
+			    COL_TASK, &task,
+			    -1);
+
+	g_object_get (cell, "mrptime", &t, NULL);
+	constraint.time = t;
+	constraint.type = constraint_type;
+
+	g_object_set (task, "constraint", &constraint, NULL);
+
+	gtk_tree_path_free (path);
+}
+
+static void
+task_tree_start_calendar_closed_cb (PlannerCellRendererCalendar *cell,
+                                    const gchar                 *path_string,
+                                    GtkTreeView                 *tree_view)
+{
+	GtkTreeModel      *model;
+	GtkTreeIter        iter;
+	GtkTreePath       *path;
+	MrpTask           *task;
+	MrpConstraint      constraint;
+	PlannerTaskTree   *task_tree = PLANNER_TASK_TREE (tree_view);
+
+	model = gtk_tree_view_get_model (tree_view);
+
+	path = gtk_tree_path_new_from_string (path_string);
+	gtk_tree_model_get_iter (model, &iter, path);
+	gtk_tree_model_get (model, &iter,
+			    COL_TASK, &task,
+			    -1);
+
+	g_object_get (cell,
+		      "mrptime", &constraint.time,
+		      "constraint-type", &constraint.type,
+		      NULL);
+
+	task_cmd_constraint_if_changed (PLANNER_TASK_TREE (tree_view), task,
+					constraint, task_tree->priv->old_constraint);
+
 	gtk_tree_path_free (path);
 }
 
@@ -2349,14 +2426,24 @@ task_tree_add_column (PlannerTaskTree *tree,
 		break;
 
 	case COL_START:
-		cell = planner_cell_renderer_date_new (TRUE);
+	{
+		cell = GTK_CELL_RENDERER (planner_cell_renderer_calendar_new (TRUE));
+
 		g_signal_connect (cell,
-				  "edited",
-				  G_CALLBACK (task_tree_start_edited),
+				  "calendar-activated",
+				  G_CALLBACK (task_tree_start_configure_popover_cb),
 				  GTK_TREE_VIEW (tree));
 		g_signal_connect (cell,
-				  "show-popup",
-				  G_CALLBACK (task_tree_start_show_popup),
+				  "calendar-mrptime-changed",
+				  G_CALLBACK (task_tree_start_mrptime_changed_cb),
+				  GTK_TREE_VIEW (tree));
+		g_signal_connect (cell,
+				  "calendar-constraint-type-changed",
+				  G_CALLBACK (task_tree_start_constraint_type_changed_cb),
+				  GTK_TREE_VIEW (tree));
+		g_signal_connect (cell,
+				  "calendar-closed",
+				  G_CALLBACK (task_tree_start_calendar_closed_cb),
 				  GTK_TREE_VIEW (tree));
 
 		col = gtk_tree_view_column_new_with_attributes (title,
@@ -2372,6 +2459,7 @@ task_tree_add_column (PlannerTaskTree *tree,
 				   "data-func", task_tree_start_data_func);
 		g_object_set_data (G_OBJECT (col), "id", "start");
 		break;
+	}
 
 	case COL_DURATION:
 		cell = gtk_cell_renderer_text_new ();
@@ -2435,10 +2523,10 @@ task_tree_add_column (PlannerTaskTree *tree,
 		break;
 
 	case COL_FINISH:
-		cell = planner_cell_renderer_date_new (FALSE);
+		cell = GTK_CELL_RENDERER (planner_cell_renderer_calendar_new (FALSE));
 		g_signal_connect (cell,
-				  "show-popup",
-				  G_CALLBACK (task_tree_start_show_popup),
+				  "calendar-activated",
+				  G_CALLBACK (task_tree_start_configure_popover_cb),
 				  GTK_TREE_VIEW (tree));
 
 		col = gtk_tree_view_column_new_with_attributes (title,

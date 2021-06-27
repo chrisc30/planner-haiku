@@ -55,6 +55,8 @@ libplanner/mrp-xsl.c
 src/planner-application.c
 src/planner-assignment-model.c
 src/planner-calendar-dialog.c
+src/planner-calendar-popover.c
+src/planner-calendar-popover.ui
 src/planner-canvas-line.c
 src/planner-cell-renderer-date.c
 src/planner-cell-renderer-popup.c
