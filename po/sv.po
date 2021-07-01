@@ -1,19 +1,19 @@
 # Swedish messages for Planner.
-# Copyright © 2001-2011, 2014 Free Software Foundation, Inc.
+# Copyright © 2001-2021 Free Software Foundation, Inc.
 # Richard Hult <richard@imendio.com>, 2001, 2002, 2004.
 # Christian Rose <menthos@menthos.com>, 2002, 2003, 2004, 2005.
 # Daniel Nylander <po@danielnylander.se>, 2006, 2007, 2008, 2009, 2010, 2011.
-# Anders Jonsson <anders.jonsson@norsjovallen.se>, 2014.
+# Anders Jonsson <anders.jonsson@norsjovallen.se>, 2014, 2021.
+# Luna Jernberg <droidbittin@gmail.com>, 2021.
 #
 # OBS: "task" ska översättas med "aktivitet".
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: planner\n"
-"Report-Msgid-Bugs-To: http://bugzilla.gnome.org/enter_bug.cgi?"
-"product=planner&keywords=I18N+L10N&component=general\n"
-"POT-Creation-Date: 2014-11-25 21:50+0000\n"
-"PO-Revision-Date: 2014-12-05 22:39+0100\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/planner/issues\n"
+"POT-Creation-Date: 2021-06-27 18:34+0000\n"
+"PO-Revision-Date: 2021-07-01 13:45+0200\n"
 "Last-Translator: Anders Jonsson <anders.jonsson@norsjovallen.se>\n"
 "Language-Team: Swedish <tp-sv@listor.tp-sv.se>\n"
 "Language: sv\n"
@@ -21,40 +21,230 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 1.6.10\n"
+"X-Generator: Poedit 2.4.2\n"
 
-#: ../data/glade/add-predecessor.glade.h:1
+#: data/mime/org.gnome.Planner.xml.in:5
+msgid "Planner project plan"
+msgstr "Planner-projektplan"
+
+#: data/planner.desktop.in:3
+msgid "Planner"
+msgstr "Planner"
+
+#: data/planner.desktop.in:4
+msgid "Project Management"
+msgstr "Projekthantering"
+
+#: data/planner.desktop.in:6
+msgid "Handle the tasks, resources, and cost of your projects"
+msgstr "Hantera dina projekts aktiviteter, resurser och kostnad"
+
+#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
+#: data/planner.desktop.in:8
+msgid "Gantt;Chart;Critical path;Relationship;Dependency;WBS;"
+msgstr "Gantt;Schema;Diagram;Kritisk väg;Relation;Beroende;WBS;"
+
+#: data/org.gnome.Planner.gschema.xml:19
+msgid "Highlight critical path in Gantt view"
+msgstr "Visa kritiska aktiviteter i Gantt-vyn"
+
+#: data/org.gnome.Planner.gschema.xml:20
+msgid ""
+"Whether to highlight the tasks along the critical path in the Gantt view."
+msgstr "Huruvida aktiviteter längs den kritiska vägen ska visas i Gantt-vyn."
+
+#: data/org.gnome.Planner.gschema.xml:24
+msgid "Display nonstandard days in Gantt view"
+msgstr "Visa icke-standarddagar i Gantt-vyn"
+
+#: data/org.gnome.Planner.gschema.xml:25
+msgid "Whether to display nonstandard days in the Gantt view."
+msgstr "Huruvida icke-standarddagar ska visas i Gantt-vyn."
+
+#: data/org.gnome.Planner.gschema.xml:29
+msgid "Print the Gantt view"
+msgstr "Skriv ut Gantt-vyn"
+
+#: data/org.gnome.Planner.gschema.xml:30
+msgid "Whether printing of the Gantt view is enabled."
+msgstr "Huruvida utskrift av Gantt-vyn är aktiverad."
+
+#: data/org.gnome.Planner.gschema.xml:159
+msgid "Highlight critical path in Task view"
+msgstr "Visa kritiska aktiviteter i aktivitetsvyn"
+
+#: data/org.gnome.Planner.gschema.xml:160
+msgid ""
+"Whether to highlight the tasks along the critical path in the Task view."
+msgstr ""
+"Huruvida aktiviteter längs den kritiska vägen ska visas i aktivitetsvyn."
+
+#: data/org.gnome.Planner.gschema.xml:164
+msgid "Display nonstandard days in Task view"
+msgstr "Visa icke-standarddagar i aktivitetsvyn"
+
+#: data/org.gnome.Planner.gschema.xml:165
+msgid "Whether to display nonstandard days in the Task view."
+msgstr "Huruvida icke-standarddagar ska visas i aktivitetsvyn."
+
+#: data/org.gnome.Planner.gschema.xml:169
+msgid "Print the Task view"
+msgstr "Skriv ut aktivitetsvyn"
+
+#: data/org.gnome.Planner.gschema.xml:170
+msgid "Whether printing of the Task view is enabled."
+msgstr "Huruvida utskrift av aktivitetsvyn är aktiverad."
+
+#: data/org.gnome.Planner.gschema.xml:296
+msgid "Print the Resource view"
+msgstr "Skriv ut resursvyn"
+
+#: data/org.gnome.Planner.gschema.xml:297
+msgid "Whether printing of the Resource view is enabled."
+msgstr "Huruvida utskrift av resursvyn är aktiverad."
+
+#: data/org.gnome.Planner.gschema.xml:401
+msgid "The active view"
+msgstr "Den aktiva vyn"
+
+#: data/org.gnome.Planner.gschema.xml:402
+msgid "Which view to display in the user interface."
+msgstr "Vilken vy som ska visas i användargränssnittet."
+
+#: data/ui/add-predecessor.ui:7
 msgid "Add Predecessor"
 msgstr "Lägg till föregångare"
 
-#: ../data/glade/add-predecessor.glade.h:2
-#: ../data/glade/calendar-dialog.glade.h:36
-#: ../data/glade/new-property.glade.h:2
-#: ../data/glade/project-properties.glade.h:2
-#: ../data/glade/resource-dialog.glade.h:1
-#: ../data/glade/resource-input-dialog.glade.h:3
-#: ../data/glade/task-dialog.glade.h:1
-#: ../data/glade/task-input-dialog.glade.h:3
+#: data/ui/add-predecessor.ui:70 data/ui/new-day-dialog.ui:60
+#: data/ui/new-phase-dialog.ui:68 data/ui/new-property.ui:61
+#: data/ui/project-properties.ui:67 data/ui/resource-dialog.ui:62
+#: data/ui/resource-input-dialog.ui:112 data/ui/task-dialog.ui:89
+#: data/ui/task-input-dialog.ui:112
 msgid "_Name:"
 msgstr "_Namn:"
 
-#: ../data/glade/add-predecessor.glade.h:3
+#: data/ui/add-predecessor.ui:97
 msgid "_Relation type:"
 msgstr "_Relationstyp:"
 
-#: ../data/glade/add-predecessor.glade.h:4
+#: data/ui/add-predecessor.ui:139
 msgid "_Lag:"
 msgstr "_Fördröjning:"
 
-#: ../data/glade/calendar-dialog.glade.h:1
+#: data/ui/calendar-dialog.ui:5
+msgid "Calendar Editor"
+msgstr "Kalenderredigerare"
+
+#: data/ui/calendar-dialog.ui:57
+msgid "_New..."
+msgstr "_Ny…"
+
+#: data/ui/calendar-dialog.ui:96
+msgid "Working time..."
+msgstr "Arbetstid…"
+
+#: data/ui/calendar-dialog.ui:106
+msgid "Default week..."
+msgstr "Standardvecka…"
+
+#: data/ui/calendar-dialog.ui:211
+msgid "Use working time from derived calendar"
+msgstr "Använd arbetstid från deriverad kalender"
+
+#: data/ui/calendar-dialog.ui:233
+msgid "Set day type to:"
+msgstr "Ställ in typ av dag till:"
+
+#: data/ui/calendar-dialog.ui:272
+msgid "Custom working time"
+msgstr "Anpassad arbetstid"
+
+#: data/ui/calendar-dialog.ui:319
+msgid "<b>Working time</b>"
+msgstr "<b>Arbetstid</b>"
+
+#: data/ui/calendar-dialog.ui:357 data/ui/calendar-dialog.ui:380
+#: data/ui/calendar-dialog.ui:403 data/ui/calendar-dialog.ui:426
+#: data/ui/calendar-dialog.ui:647 data/ui/working-time-dialog.ui:170
+#: data/ui/working-time-dialog.ui:193 data/ui/working-time-dialog.ui:216
+#: data/ui/working-time-dialog.ui:239 data/ui/working-time-dialog.ui:451
+msgid "-"
+msgstr "-"
+
+#: data/ui/calendar-dialog.ui:456 data/ui/calendar-dialog.ui:478
+#: data/ui/calendar-dialog.ui:500 data/ui/calendar-dialog.ui:522
+#: data/ui/calendar-dialog.ui:544 data/ui/calendar-dialog.ui:566
+#: data/ui/calendar-dialog.ui:588 data/ui/calendar-dialog.ui:610
+#: data/ui/calendar-dialog.ui:632 data/ui/calendar-dialog.ui:677
+#: data/ui/eds.ui:140 data/ui/new-calendar-dialog.ui:151
+#: data/ui/new-day-dialog.ui:88 data/ui/new-property.ui:139
+#: data/ui/new-property.ui:159 data/ui/new-property.ui:217
+#: data/ui/resource-dialog.ui:216 data/ui/resource-dialog.ui:237
+#: data/ui/resource-dialog.ui:258 data/ui/resource-dialog.ui:303
+#: data/ui/resource-input-dialog.ui:167 data/ui/resource-input-dialog.ui:187
+#: data/ui/resource-input-dialog.ui:271 data/ui/sql-open-dialog.ui:140
+#: data/ui/sql-open-dialog.ui:160 data/ui/sql-open-dialog.ui:180
+#: data/ui/sql-open-dialog.ui:224 data/ui/task-input-dialog.ui:167
+#: data/ui/task-input-dialog.ui:187 data/ui/working-time-dialog.ui:268
+#: data/ui/working-time-dialog.ui:289 data/ui/working-time-dialog.ui:310
+#: data/ui/working-time-dialog.ui:331 data/ui/working-time-dialog.ui:352
+#: data/ui/working-time-dialog.ui:373 data/ui/working-time-dialog.ui:394
+#: data/ui/working-time-dialog.ui:415 data/ui/working-time-dialog.ui:436
+#: data/ui/working-time-dialog.ui:480
+msgid "*"
+msgstr "*"
+
+#: data/ui/calendar-dialog.ui:692
+msgid "From:"
+msgstr "Från:"
+
+#: data/ui/calendar-dialog.ui:738
+msgid "To:"
+msgstr "Till:"
+
+#: data/ui/calendar-dialog.ui:775
+msgid "Apply"
+msgstr "Verkställ"
+
+#: data/ui/calendar-selector.ui:6
+msgid "Select a Calendar"
+msgstr "Välj en kalender"
+
+#: data/ui/column-dialog.ui:61
+msgid "Hidden columns:"
+msgstr "Dolda kolumner:"
+
+#: data/ui/column-dialog.ui:127 data/ui/column-dialog.ui:151
+#: data/ui/column-dialog.ui:347 data/ui/default-week-dialog.ui:265
+#: data/ui/task-dialog.ui:323
+msgid "    "
+msgstr "    "
+
+#: data/ui/column-dialog.ui:230
+msgid "_Show"
+msgstr "_Visa"
+
+#: data/ui/column-dialog.ui:299
+msgid "_Hide"
+msgstr "_Dölj"
+
+#: data/ui/column-dialog.ui:383
+msgid "Visible columns:"
+msgstr "Synliga kolumner:"
+
+#: data/ui/day-type-dialog.ui:6
+msgid "Edit Day Types"
+msgstr "Redigera dagtyper"
+
+#: data/ui/default-week-dialog.ui:6
 msgid "Default Week"
 msgstr "Standardvecka"
 
-#: ../data/glade/calendar-dialog.glade.h:2
+#: data/ui/default-week-dialog.ui:63
 msgid "<b>Calendar:</b>"
 msgstr "<b>Kalender:</b>"
 
-#: ../data/glade/calendar-dialog.glade.h:3
+#: data/ui/default-week-dialog.ui:120
 msgid ""
 "Select a weekday and the day type to use for that day in the default week "
 "for this calendar.\n"
@@ -62,15 +252,15 @@ msgstr ""
 "Välj en veckodag och dagtypen att använda i standardveckan för denna "
 "kalender.\n"
 
-#: ../data/glade/calendar-dialog.glade.h:5
+#: data/ui/default-week-dialog.ui:151
 msgid "Week day:"
 msgstr "Veckodag:"
 
-#: ../data/glade/calendar-dialog.glade.h:6
+#: data/ui/default-week-dialog.ui:194
 msgid "Day type:"
 msgstr "Dagtyp:"
 
-#: ../data/glade/calendar-dialog.glade.h:7
+#: data/ui/default-week-dialog.ui:239
 msgid ""
 "\n"
 "The selected day type has the following working hours:"
@@ -78,672 +268,435 @@ msgstr ""
 "\n"
 "Den valda dagtypen har följande arbetstid:"
 
-#: ../data/glade/calendar-dialog.glade.h:9
-#: ../data/glade/column-dialog.glade.h:2 ../data/glade/task-dialog.glade.h:9
-msgid "    "
-msgstr "    "
-
-#: ../data/glade/calendar-dialog.glade.h:10
-msgid "Edit Working Time"
-msgstr "Redigera arbetstid"
-
-#: ../data/glade/calendar-dialog.glade.h:11
-msgid "<b>Day types</b>"
-msgstr "<b>Dagtyper</b>"
-
-#: ../data/glade/calendar-dialog.glade.h:12
-msgid "<b>Working hours</b>"
-msgstr "<b>Arbetstimmar</b>"
-
-#: ../data/glade/calendar-dialog.glade.h:13
-msgid "-"
-msgstr "-"
-
-#: ../data/glade/calendar-dialog.glade.h:14 ../data/glade/eds.glade.h:4
-#: ../data/glade/new-property.glade.h:5
-#: ../data/glade/resource-dialog.glade.h:6
-#: ../data/glade/resource-input-dialog.glade.h:5 ../data/glade/sql.glade.h:5
-#: ../data/glade/task-input-dialog.glade.h:5
-msgid "*"
-msgstr "*"
-
-#: ../data/glade/calendar-dialog.glade.h:15
-msgid "Calendar Editor"
-msgstr "Kalenderredigerare"
-
-#: ../data/glade/calendar-dialog.glade.h:16
-msgid "_New..."
-msgstr "_Ny…"
-
-#: ../data/glade/calendar-dialog.glade.h:17
-msgid "Working time..."
-msgstr "Arbetstid…"
-
-#: ../data/glade/calendar-dialog.glade.h:18
-msgid "Default week..."
-msgstr "Standardvecka…"
-
-#: ../data/glade/calendar-dialog.glade.h:19
-msgid "Use working time from derived calendar"
-msgstr "Använd arbetstid från deriverad kalender"
-
-#: ../data/glade/calendar-dialog.glade.h:20
-msgid "Set day type to:"
-msgstr "Ställ in typ av dag till:"
-
-#: ../data/glade/calendar-dialog.glade.h:21
-msgid "Custom working time"
-msgstr "Anpassad arbetstid"
-
-#: ../data/glade/calendar-dialog.glade.h:22
-msgid "<b>Working time</b>"
-msgstr "<b>Arbetstid</b>"
-
-#: ../data/glade/calendar-dialog.glade.h:23
-msgid "From:"
-msgstr "Från:"
-
-#: ../data/glade/calendar-dialog.glade.h:24
-msgid "To:"
-msgstr "Till:"
-
-#: ../data/glade/calendar-dialog.glade.h:25
-msgid "Apply"
-msgstr "Verkställ"
-
-#: ../data/glade/calendar-dialog.glade.h:26
-msgid "New Calendar"
-msgstr "Ny kalender"
-
-#: ../data/glade/calendar-dialog.glade.h:27
-msgid "C_reate"
-msgstr "S_kapa"
-
-#: ../data/glade/calendar-dialog.glade.h:28
-msgid "_Existing calendars:"
-msgstr "_Befintliga kalendrar:"
-
-#: ../data/glade/calendar-dialog.glade.h:29
-msgid "_Name of the new calendar:"
-msgstr "_Namn på ny kalender:"
-
-#: ../data/glade/calendar-dialog.glade.h:30
-msgid "_Derive from a calendar"
-msgstr "_Derivera från en kalender"
-
-#: ../data/glade/calendar-dialog.glade.h:31
-msgid "C_opy an existing calendar"
-msgstr "K_opiera en befintlig kalender"
-
-#: ../data/glade/calendar-dialog.glade.h:32
-msgid "Create an _empty calendar"
-msgstr "Skapa en _tom kalender"
-
-#: ../data/glade/calendar-dialog.glade.h:33
-msgid "Select a Calendar"
-msgstr "Välj en kalender"
-
-#: ../data/glade/calendar-dialog.glade.h:34
-msgid "Edit Day Types"
-msgstr "Redigera dagtyper"
-
-#: ../data/glade/calendar-dialog.glade.h:35
-msgid "Add Day Type"
-msgstr "Lägg till dagtyp"
-
-#: ../data/glade/column-dialog.glade.h:1
-msgid "Hidden columns:"
-msgstr "Gömda kolumner:"
-
-#: ../data/glade/column-dialog.glade.h:3
-msgid "_Show"
-msgstr "_Visa"
-
-#: ../data/glade/column-dialog.glade.h:4
-msgid "_Hide"
-msgstr "_Göm"
-
-#: ../data/glade/column-dialog.glade.h:5
-msgid "Visible columns:"
-msgstr "Synliga kolumner:"
-
-#: ../data/glade/eds.glade.h:1
+#: data/ui/eds.ui:6
 msgid "dialog1"
 msgstr "dialog1"
 
-#: ../data/glade/eds.glade.h:2
+#: data/ui/eds.ui:71
 msgid "Select group"
 msgstr "Välj grupp"
 
-#: ../data/glade/eds.glade.h:3
+#: data/ui/eds.ui:114
 msgid "Search"
 msgstr "Sök"
 
-#: ../data/glade/eds.glade.h:5
+#: data/ui/eds.ui:205
 msgid "Select All"
 msgstr "Markera alla"
 
-#: ../data/glade/eds.glade.h:6
+#: data/ui/eds.ui:274
 msgid "Unselect All"
 msgstr "Avmarkera alla"
 
-#: ../data/glade/eds.glade.h:7
+#: data/ui/eds.ui:353
 msgid "Loading resource data"
 msgstr "Läser in resursdata"
 
-#: ../data/glade/group-dialog.glade.h:1
+#: data/ui/group-dialog.ui:7
 msgid "Group Editor"
 msgstr "Gruppredigerare"
 
-#: ../data/glade/new-property.glade.h:1
-msgid "Add Property"
-msgstr "Lägg till egenskap"
+#: data/ui/new-calendar-dialog.ui:6
+msgid "New Calendar"
+msgstr "Ny kalender"
 
-#: ../data/glade/new-property.glade.h:3
-msgid "_Description:"
-msgstr "_Beskrivning:"
+#: data/ui/new-calendar-dialog.ui:38
+msgid "C_reate"
+msgstr "S_kapa"
 
-#: ../data/glade/new-property.glade.h:4
-#: ../data/glade/resource-dialog.glade.h:2
-msgid "_Type:"
-msgstr "_Typ:"
+#: data/ui/new-calendar-dialog.ui:65
+msgid "_Existing calendars:"
+msgstr "_Befintliga kalendrar:"
 
-#: ../data/glade/new-property.glade.h:6
-msgid "_Label:"
-msgstr "_Etikett:"
+#: data/ui/new-calendar-dialog.ui:124
+msgid "_Name of the new calendar:"
+msgstr "_Namn på ny kalender:"
 
-#: ../data/glade/project-properties.glade.h:1
-msgid "Project Properties"
-msgstr "Projektegenskaper"
+#: data/ui/new-calendar-dialog.ui:184
+msgid "_Derive from a calendar"
+msgstr "_Derivera från en kalender"
 
-#: ../data/glade/project-properties.glade.h:3
-msgid "_Start:"
-msgstr "_Start:"
+#: data/ui/new-calendar-dialog.ui:201
+msgid "C_opy an existing calendar"
+msgstr "K_opiera en befintlig kalender"
 
-#: ../data/glade/project-properties.glade.h:4
-msgid "_Organization:"
-msgstr "_Organisation:"
+#: data/ui/new-calendar-dialog.ui:219
+msgid "Create an _empty calendar"
+msgstr "Skapa en _tom kalender"
 
-#: ../data/glade/project-properties.glade.h:5
-msgid "_Manager:"
-msgstr "_Ledare:"
+#: data/ui/new-day-dialog.ui:6
+msgid "Add Day Type"
+msgstr "Lägg till dagtyp"
 
-#: ../data/glade/project-properties.glade.h:6
-msgid "_Calendar:"
-msgstr "_Kalender:"
-
-#: ../data/glade/project-properties.glade.h:7
-msgid "Select..."
-msgstr "Välj…"
-
-#: ../data/glade/project-properties.glade.h:8
-msgid "_Phase:"
-msgstr "_Fas:"
-
-#: ../data/glade/project-properties.glade.h:9
-#: ../data/glade/resource-dialog.glade.h:9
-#: ../data/glade/task-dialog.glade.h:14
-msgid "General"
-msgstr "Allmänt"
-
-#: ../data/glade/project-properties.glade.h:10
-msgid "Custom"
-msgstr "Egna"
-
-#: ../data/glade/project-properties.glade.h:11
-msgid "Edit Project Phases"
-msgstr "Redigera projektfaser"
-
-#: ../data/glade/project-properties.glade.h:12
+#: data/ui/new-phase-dialog.ui:7
 msgid "New Project Phase"
 msgstr "Ny projektfas"
 
-#: ../data/glade/property-dialog.glade.h:1
+#: data/ui/new-property.ui:6
+msgid "Add Property"
+msgstr "Lägg till egenskap"
+
+#: data/ui/new-property.ui:85
+msgid "_Description:"
+msgstr "_Beskrivning:"
+
+#: data/ui/new-property.ui:109 data/ui/resource-dialog.ui:86
+msgid "_Type:"
+msgstr "_Typ:"
+
+#: data/ui/new-property.ui:187
+msgid "_Label:"
+msgstr "_Etikett:"
+
+#: data/ui/phase-dialog.ui:6
+msgid "Edit Project Phases"
+msgstr "Redigera projektfaser"
+
+#: data/ui/project-properties.ui:6
+msgid "Project Properties"
+msgstr "Projektegenskaper"
+
+#: data/ui/project-properties.ui:95
+msgid "_Start:"
+msgstr "_Start:"
+
+#: data/ui/project-properties.ui:123
+msgid "_Organization:"
+msgstr "_Organisation:"
+
+#: data/ui/project-properties.ui:192
+msgid "_Manager:"
+msgstr "_Ledare:"
+
+#: data/ui/project-properties.ui:240
+msgid "_Calendar:"
+msgstr "_Kalender:"
+
+#: data/ui/project-properties.ui:298
+msgid "Select..."
+msgstr "Välj…"
+
+#: data/ui/project-properties.ui:323
+msgid "_Phase:"
+msgstr "_Fas:"
+
+#: data/ui/project-properties.ui:405 data/ui/resource-dialog.ui:323
+#: data/ui/task-dialog.ui:678
+msgid "General"
+msgstr "Allmänt"
+
+#: data/ui/project-properties.ui:508
+msgid "Custom"
+msgstr "Egna"
+
+#: data/ui/property-dialog.ui:6
 msgid "Custom Properties"
 msgstr "Egna egenskaper"
 
-#: ../data/glade/resource-dialog.glade.h:3
-#: ../data/glade/resource-input-dialog.glade.h:4
+#: data/ui/resource-dialog.ui:110 data/ui/resource-input-dialog.ui:136
 msgid "_Email:"
 msgstr "_E-post:"
 
-#: ../data/glade/resource-dialog.glade.h:4
-#: ../data/glade/resource-input-dialog.glade.h:6
+#: data/ui/resource-dialog.ui:134 data/ui/resource-input-dialog.ui:201
 msgid "_Group:"
 msgstr "_Grupp:"
 
-#: ../data/glade/resource-dialog.glade.h:5
+#: data/ui/resource-dialog.ui:158
 msgid "C_ost:"
 msgstr "_Kostnad:"
 
-#: ../data/glade/resource-dialog.glade.h:7
-#: ../data/glade/resource-input-dialog.glade.h:7
+#: data/ui/resource-dialog.ui:272 data/ui/resource-input-dialog.ui:239
 msgid "_Short name:"
 msgstr "_Kort namn:"
 
-#: ../data/glade/resource-dialog.glade.h:8
-#: ../data/glade/resource-input-dialog.glade.h:8
+#: data/ui/resource-dialog.ui:296 data/ui/resource-input-dialog.ui:263
 msgid "Optional - overrides resource name in Gantt view."
 msgstr "Valfritt - åsidosätter resursnamnet i Gantt-vyn."
 
-#: ../data/glade/resource-dialog.glade.h:10
+#: data/ui/resource-dialog.ui:344
 msgid ""
 "Select the calendar to use for this resource. If you want to use the default "
 "calendar of the project, select 'None'. "
 msgstr ""
 "Välj en kalender att använda för resursen. Om du vill använda projektets "
-"standardkalender, välj ”Ingen”."
+"standardkalender, välj ”Ingen”. "
 
-#: ../data/glade/resource-dialog.glade.h:11
+#: data/ui/resource-dialog.ui:395
 msgid "Edit Calendars..."
 msgstr "Redigera kalendrar…"
 
-#: ../data/glade/resource-dialog.glade.h:12
+#: data/ui/resource-dialog.ui:422
 msgid "Calendar"
 msgstr "Kalender"
 
-#: ../data/glade/resource-dialog.glade.h:13
+#: data/ui/resource-dialog.ui:513
 msgid "_Insert time stamp"
 msgstr "_Infoga tidsstämpel"
 
 # "Notes" är översatt med "anteckningar" på andra ställen. /menthos
-#: ../data/glade/resource-dialog.glade.h:14
-#: ../data/glade/task-dialog.glade.h:18
+#: data/ui/resource-dialog.ui:552 data/ui/task-dialog.ui:963
 msgid "Notes"
 msgstr "Anteckningar"
 
-#: ../data/glade/resource-input-dialog.glade.h:1
+#: data/ui/resource-input-dialog.ui:6
 msgid "Insert Resource"
 msgstr "Infoga resurs"
 
-#: ../data/glade/resource-input-dialog.glade.h:2
-#: ../data/glade/task-input-dialog.glade.h:2
+#: data/ui/resource-input-dialog.ui:69 data/ui/task-input-dialog.ui:69
 msgid "_Insert"
 msgstr "_Infoga"
 
-#: ../data/glade/sql.glade.h:1
+#: data/ui/sql-open-dialog.ui:6
 msgid "Open Database"
 msgstr "Öppna databas"
 
-#: ../data/glade/sql.glade.h:2
+#: data/ui/sql-open-dialog.ui:62
 msgid "_Server:"
 msgstr "_Server:"
 
-#: ../data/glade/sql.glade.h:3
+#: data/ui/sql-open-dialog.ui:86
 msgid "_Username:"
 msgstr "_Användarnamn:"
 
-#: ../data/glade/sql.glade.h:4
+#: data/ui/sql-open-dialog.ui:110
 msgid "_Password:"
 msgstr "_Lösenord:"
 
-#: ../data/glade/sql.glade.h:6
+#: data/ui/sql-open-dialog.ui:194
 msgid "_Database:"
 msgstr "_Databas:"
 
-#: ../data/glade/sql.glade.h:7
+#: data/ui/sql-select-dialog.ui:6
 msgid "Select a Project"
 msgstr "Välj ett projekt"
 
-#: ../data/glade/sql.glade.h:8
+#: data/ui/sql-select-dialog.ui:59
 msgid "The database contains the following projects. Select a project to open:"
 msgstr "Databasen innehåller följande projekt. Välj ett projekt att öppna:"
 
-#: ../data/glade/task-date-widget.glade.h:1
-msgid "window"
-msgstr "window"
+#: data/ui/task-date-widget.ui:10 src/planner-cell-renderer-date.c:140
+#: src/planner-task-dialog.c:1429
+msgid "As soon as possible"
+msgstr "Så tidigt som möjligt"
+
+#: data/ui/task-date-widget.ui:13 src/planner-cell-renderer-date.c:142
+msgid "No earlier than"
+msgstr "Inte tidigare än"
+
+#: data/ui/task-date-widget.ui:16 src/planner-cell-renderer-date.c:144
+msgid "On fixed date"
+msgstr "På fast datum"
 
 #. The verb "schedule".
 #. This is the verb "schedule"
 #. I18n: the verb "schedule" here.
-#: ../data/glade/task-date-widget.glade.h:3
-#: ../data/glade/task-dialog.glade.h:13
-#: ../src/planner-cell-renderer-date.c:139
+#: data/ui/task-date-widget.ui:45 data/ui/task-dialog.ui:569
+#: src/planner-cell-renderer-date.c:135
 msgid "Schedule:"
 msgstr "Schemalägg:"
 
-#: ../data/glade/task-date-widget.glade.h:4
-msgid ""
-"As soon as possible\n"
-"No earlier than\n"
-"On fixed date"
-msgstr ""
-"Så tidigt som möjligt\n"
-"Inte tidigare än\n"
-"På fast datum"
-
-#: ../data/glade/task-date-widget.glade.h:7
-#: ../src/planner-cell-renderer-date.c:161
-#: ../src/planner-project-properties.c:740
+#: data/ui/task-date-widget.ui:102 src/planner-cell-renderer-date.c:160
+#: src/planner-project-properties.c:738
 msgid "Today"
 msgstr "Idag"
 
-#: ../data/glade/task-date-widget.glade.h:8
-#: ../src/planner-cell-renderer-date.c:167
-#: ../src/planner-project-properties.c:747
+#: data/ui/task-date-widget.ui:113 src/planner-cell-renderer-date.c:166
+#: src/planner-project-properties.c:745
 msgid "Cancel"
 msgstr "Avbryt"
 
-#: ../data/glade/task-date-widget.glade.h:9
-#: ../src/planner-cell-renderer-date.c:174
+#: data/ui/task-date-widget.ui:124 src/planner-cell-renderer-date.c:173
 msgid "Select"
 msgstr "Välj"
 
-#: ../data/glade/task-dialog.glade.h:2
-#: ../data/glade/task-input-dialog.glade.h:4
+#: data/ui/task-dialog.ui:117 data/ui/task-input-dialog.ui:136
 msgid "_Work:"
 msgstr "_Arbete:"
 
-#: ../data/glade/task-dialog.glade.h:3
+#: data/ui/task-dialog.ui:145
 msgid "_Duration:"
 msgstr "_Varaktighet:"
 
-#: ../data/glade/task-dialog.glade.h:4
+#: data/ui/task-dialog.ui:173
 msgid "C_omplete:"
 msgstr "_Utförd:"
 
-#: ../data/glade/task-dialog.glade.h:5
+#: data/ui/task-dialog.ui:201
 msgid "_Priority:"
 msgstr "Pr_ioritet:"
 
-#: ../data/glade/task-dialog.glade.h:7
-#, no-c-format
+#: data/ui/task-dialog.ui:269
 msgid "%"
 msgstr "%"
 
-#: ../data/glade/task-dialog.glade.h:8
+#: data/ui/task-dialog.ui:296 data/ui/task-dialog.ui:401
+#: data/ui/task-dialog.ui:448 data/ui/task-dialog.ui:475
+#: data/ui/task-dialog.ui:502 data/ui/task-dialog.ui:638
 msgid "  "
 msgstr "  "
 
-#: ../data/glade/task-dialog.glade.h:10
+#: data/ui/task-dialog.ui:356
 msgid "_Milestone"
 msgstr "_Milstolpe"
 
-#: ../data/glade/task-dialog.glade.h:11
+#: data/ui/task-dialog.ui:374
 msgid "_Fixed duration"
 msgstr "_Fast varaktighet"
 
-#: ../data/glade/task-dialog.glade.h:15 ../src/planner-resource-view.c:457
+#: data/ui/task-dialog.ui:725 src/planner-resource-view.c:405
 msgid "Resources"
 msgstr "Resurser"
 
-#: ../data/glade/task-dialog.glade.h:16
+#: data/ui/task-dialog.ui:818
 msgid "Predecessors"
 msgstr "Föregångare"
 
-#: ../data/glade/task-dialog.glade.h:17
+#: data/ui/task-dialog.ui:920
 msgid "_Insert Time Stamp"
 msgstr "_Infoga tidsstämpel"
 
-#: ../data/glade/task-input-dialog.glade.h:1
+#: data/ui/task-input-dialog.ui:6
 msgid "Insert Task"
 msgstr "Infoga aktivitet"
 
-#: ../data/mime/planner.keys.in.h:1
-msgid "Project Plan"
-msgstr "Projektplan"
+#: data/ui/working-time-dialog.ui:5
+msgid "Edit Working Time"
+msgstr "Redigera arbetstid"
 
-#: ../data/mime/planner.keys.in.h:2
-msgid "Documents/Project Management"
-msgstr "Dokument/Projekthantering"
+#: data/ui/working-time-dialog.ui:62
+msgid "<b>Day types</b>"
+msgstr "<b>Dagtyper</b>"
 
-#: ../data/mime/planner.xml.in.h:1
-msgid "Planner project plan"
-msgstr "Planner-projektplan"
+#: data/ui/working-time-dialog.ui:142
+msgid "<b>Working hours</b>"
+msgstr "<b>Arbetstimmar</b>"
 
-#: ../data/planner.desktop.in.in.h:1
-msgid "Planner"
-msgstr "Planner"
-
-#: ../data/planner.desktop.in.in.h:2
-msgid "Project Management"
-msgstr "Projekthantering"
-
-#: ../data/planner.desktop.in.in.h:3
-msgid "Planner Project Management"
-msgstr "Planner projekthantering"
-
-#: ../data/planner.desktop.in.in.h:4
-msgid "Handle the tasks, resources, and cost of your projects"
-msgstr "Hantera dina projekts aktiviteter, resurser och kostnad"
-
-#: ../data/planner.desktop.in.in.h:5
-msgid "Gantt;Chart;Critical path;Relationship;Dependency;WBS;"
-msgstr "Gantt;Schema;Diagram;Kritisk väg;Relation;Beroende;WBS;"
-
-#: ../data/planner.schemas.in.h:1
-msgid "Highlight critical path in Gantt view"
-msgstr "Visa kritiska aktiviteter i ganttvyn"
-
-#: ../data/planner.schemas.in.h:2
-msgid ""
-"Whether to highlight the tasks along the critical path in the Gantt view."
-msgstr "Huruvida aktiviteter längs den kritiska vägen ska visas i ganttvyn."
-
-#: ../data/planner.schemas.in.h:3
-msgid "Display nonstandard days in Gantt view"
-msgstr "Visa ickestandard dagar i Gantt-vy"
-
-#: ../data/planner.schemas.in.h:4
-msgid "Whether to display nonstandard days in the Gantt view."
-msgstr "Huruvida ickestandard dagar ska visas i Gantt-vyn."
-
-#: ../data/planner.schemas.in.h:5
-msgid "Highlight critical path in Task view"
-msgstr "Visa kritiska aktiviteter i aktivitetsvyn"
-
-#: ../data/planner.schemas.in.h:6
-msgid ""
-"Whether to highlight the tasks along the critical path in the Task view."
-msgstr ""
-"Huruvida aktiviteter längs den kritiska vägen ska visas i aktivitetsvyn."
-
-#: ../data/planner.schemas.in.h:7
-msgid "Print the Gantt view"
-msgstr "Skriv ut ganttvyn"
-
-#: ../data/planner.schemas.in.h:8
-msgid "Whether printing of the Gantt view is enabled."
-msgstr "Huruvida utskrift av ganttvyn är aktiverad."
-
-#: ../data/planner.schemas.in.h:9
-msgid "Print the Task view"
-msgstr "Skriv ut aktivitetsvyn"
-
-#: ../data/planner.schemas.in.h:10
-msgid "Whether printing of the Task view is enabled."
-msgstr "Huruvida utskrift av aktivitetsvyn är aktiverad."
-
-#: ../data/planner.schemas.in.h:11
-msgid "Print the Resource view"
-msgstr "Skriv ut resursvyn"
-
-#: ../data/planner.schemas.in.h:12
-msgid "Whether printing of the Resource view is enabled."
-msgstr "Huruvida utskrift av resursvyn är aktiverad."
-
-#: ../data/planner.schemas.in.h:13
-msgid "The active view"
-msgstr "Den aktiva vyn"
-
-#: ../data/planner.schemas.in.h:14
-msgid "Which view to display in the user interface."
-msgstr "Vilken vy som ska visas i användargränssnittet."
-
-#: ../data/stylesheets/localizable.xml.h:1
-msgid "Company:"
-msgstr "Företag:"
-
-#: ../data/stylesheets/localizable.xml.h:2
-msgid "Manager:"
-msgstr "Ledare:"
-
-#: ../data/stylesheets/localizable.xml.h:3
-msgid "Start:"
-msgstr "Start:"
-
-#: ../data/stylesheets/localizable.xml.h:4
-msgid "Finish:"
-msgstr "Färdig:"
-
-#: ../data/stylesheets/localizable.xml.h:5
-msgid "Report Date:"
-msgstr "Rapportdatum:"
-
-#: ../data/stylesheets/localizable.xml.h:6
-msgid "Week"
-msgstr "Vecka"
-
-#: ../data/stylesheets/localizable.xml.h:7
-msgid "Priority"
-msgstr "Prioritet"
-
-#: ../data/stylesheets/localizable.xml.h:8
-msgid "Complete"
-msgstr "Komplett"
-
-#: ../data/stylesheets/localizable.xml.h:9
-msgid "This file was generated by"
-msgstr "Den här filen genererades av"
-
-#: ../data/stylesheets/localizable.xml.h:10
-msgid "Gantt Chart"
-msgstr "Ganttschema"
-
-#: ../data/stylesheets/localizable.xml.h:11
-msgid "Phase:"
-msgstr "Fas:"
-
-#: ../data/stylesheets/localizable.xml.h:12
-msgid "Unnamed Project"
-msgstr "Namnlöst projekt"
-
-#: ../libplanner/mrp-day.c:54
+#: libplanner/mrp-day.c:64
 msgid "Working"
 msgstr "Arbete"
 
-#: ../libplanner/mrp-day.c:55
+#: libplanner/mrp-day.c:65
 msgid "A default working day"
 msgstr "En standardarbetsdag"
 
-#: ../libplanner/mrp-day.c:57
+#: libplanner/mrp-day.c:67
 msgid "Nonworking"
 msgstr "Ledigt"
 
-#: ../libplanner/mrp-day.c:58
+#: libplanner/mrp-day.c:68
 msgid "A default non working day"
 msgstr "En ledig standarddag"
 
-#: ../libplanner/mrp-day.c:60
+#: libplanner/mrp-day.c:70
 msgid "Use base"
 msgstr "Använd bas"
 
-#: ../libplanner/mrp-day.c:61
+#: libplanner/mrp-day.c:71
 msgid "Use day from base calendar"
 msgstr "Använd dag från baskalender"
 
-#: ../libplanner/mrp-file-module.c:125
+#: libplanner/mrp-file-module.c:125
 #, c-format
 msgid "This format does not support reading"
 msgstr "Detta format stödjer inte läsning"
 
-#: ../libplanner/mrp-parser.c:1060 ../libplanner/mrp-parser.c:1155
+#: libplanner/mrp-parser.c:1077 libplanner/mrp-parser.c:1172
 #, c-format
 msgid "Could not create XML tree"
 msgstr "Kunde inte skapa XML-träd"
 
-#: ../libplanner/mrp-parser.c:1121
+#: libplanner/mrp-parser.c:1138
 #, c-format
 msgid "Could not write XML file"
 msgstr "Kunde inte skriva XML-fil"
 
-#: ../libplanner/mrp-project.c:437 ../src/planner-group-dialog.c:842
+#: libplanner/mrp-project.c:582 src/planner-group-dialog.c:840
 msgid "Default"
 msgstr "Standard"
 
-#: ../libplanner/mrp-project.c:715
+#: libplanner/mrp-project.c:860
 #, c-format
 msgid "Invalid URI: '%s'"
 msgstr "Ogiltig URI: ”%s”"
 
-#: ../libplanner/mrp-project.c:758
+#: libplanner/mrp-project.c:903
 #, c-format
 msgid "Couldn't find a suitable file module for loading '%s'"
 msgstr "Kunde inte hitta en lämplig filmodul för inläsning av ”%s”"
 
-#: ../libplanner/mrp-project.c:779 ../libplanner/mrp-project.c:1063
+#: libplanner/mrp-project.c:924 libplanner/mrp-project.c:1208
 #, c-format
 msgid "No support for SQL storage built into this version of Planner."
 msgstr "Inget stöd för SQL-lager är inbyggt i denna version av Planner."
 
-#: ../libplanner/mrp-project.c:816
+#: libplanner/mrp-project.c:961
 #, c-format
 msgid "Invalid URI."
 msgstr "Ogiltig URI."
 
-#: ../libplanner/mrp-project.c:957
+#: libplanner/mrp-project.c:1102
 #, c-format
 msgid "Unable to find file writer identified by '%s'"
 msgstr "Kan inte hitta filskrivare som identifieras av ”%s”"
 
-#: ../libplanner/mrp-project.c:1020
+#: libplanner/mrp-project.c:1165
 #, c-format
 msgid "Couldn't find a suitable file module for loading project"
 msgstr "Kunde inte hitta en lämplig filmodul för inläsning av projekt"
 
-#: ../libplanner/mrp-property.c:365
+#: libplanner/mrp-property.c:376
 msgid "Text"
 msgstr "Text"
 
-#: ../libplanner/mrp-property.c:367
+#: libplanner/mrp-property.c:378
 msgid "String list"
 msgstr "Stränglista"
 
-#: ../libplanner/mrp-property.c:369
+#: libplanner/mrp-property.c:380
 msgid "Integer number"
 msgstr "Heltal"
 
-#: ../libplanner/mrp-property.c:371
+#: libplanner/mrp-property.c:382
 msgid "Floating-point number"
 msgstr "Flyttal"
 
-#: ../libplanner/mrp-property.c:373
+#: libplanner/mrp-property.c:384
 msgid "Date"
 msgstr "Datum"
 
-#: ../libplanner/mrp-property.c:375 ../src/planner-gantt-view.c:628
-#: ../src/planner-task-view.c:371
+#: libplanner/mrp-property.c:386 src/planner-gantt-view.c:602
+#: src/planner-task-view.c:366
 msgid "Duration"
 msgstr "Varaktighet"
 
-#: ../libplanner/mrp-property.c:377 ../src/planner-gantt-view.c:630
-#: ../src/planner-resource-view.c:1343 ../src/planner-task-view.c:373
+#: libplanner/mrp-property.c:388 src/planner-gantt-view.c:604
+#: src/planner-resource-view.c:1286 src/planner-task-view.c:368
 msgid "Cost"
 msgstr "Kostnad"
 
-#: ../libplanner/mrp-property.c:380 ../src/planner-project-properties.c:882
+#: libplanner/mrp-property.c:391 src/planner-project-properties.c:863
 msgid "None"
 msgstr "Ingen"
 
-#: ../libplanner/mrp-sql.c:280 ../src/planner-sql-plugin.c:151
+#: libplanner/mrp-sql.c:288 src/planner-sql-plugin.c:199
 msgid "Can't connect to database server"
 msgstr "Kan inte ansluta till databasserver"
 
-#: ../libplanner/mrp-sql.c:285 ../src/planner-sql-plugin.c:156
+#: libplanner/mrp-sql.c:293 src/planner-sql-plugin.c:204
 msgid "No errors reported."
 msgstr "Inga fel rapporterade."
 
 #. Give up.
-#: ../libplanner/mrp-sql.c:374 ../src/planner-sql-plugin.c:225
+#: libplanner/mrp-sql.c:388 src/planner-sql-plugin.c:273
 msgid "Invalid Unicode"
 msgstr "Ogiltig Unicode"
 
-#: ../libplanner/mrp-sql.c:2258
+#: libplanner/mrp-sql.c:2282
 #, c-format
 msgid "Connection to database '%s' failed.\n"
 msgstr "Anslutning till databas ”%s” misslyckades.\n"
 
-#: ../libplanner/mrp-sql.c:2263
+#: libplanner/mrp-sql.c:2287
 #, c-format
 msgid ""
 "Connection to database '%s' failed.\n"
@@ -752,16 +705,12 @@ msgstr ""
 "Anslutning till databas ”%s” misslyckades.\n"
 "%s"
 
-#: ../libplanner/mrp-sql.c:2272 ../libplanner/mrp-sql.c:3711
-msgid "Failed to create a dictionary for the database connection.\n"
-msgstr "Misslyckades med att skapa en ordbok för databasanslutningen.\n"
-
-#: ../libplanner/mrp-sql.c:2286
+#: libplanner/mrp-sql.c:2302
 #, c-format
 msgid "BEGIN command failed %s."
 msgstr "BEGIN-kommando misslyckades %s."
 
-#: ../libplanner/mrp-sql.c:2455
+#: libplanner/mrp-sql.c:2468
 #, c-format
 msgid ""
 "The project '%s' has been changed by the user '%s' since you opened it. Do "
@@ -770,27 +719,27 @@ msgstr ""
 "Projektet ”%s” har ändrats av användaren ”%s” sedan du öppnade det. Vill du "
 "spara ändå?"
 
-#: ../libplanner/mrp-sql.c:3704
+#: libplanner/mrp-sql.c:3723
 #, c-format
 msgid "Connection to database '%s' failed."
 msgstr "Anslutning till databasen ”%s” misslyckades."
 
-#: ../libplanner/mrp-storage-sql.c:206
+#: libplanner/mrp-storage-sql.c:206
 #, c-format
 msgid "Invalid SQL URI (must start with 'sql://' and contain '#')."
 msgstr "Ogiltig SQL-URI (måste börja med ”sql://” och innehålla ”#”)."
 
-#: ../libplanner/mrp-storage-sql.c:275
+#: libplanner/mrp-storage-sql.c:277
 #, c-format
 msgid "Invalid SQL URI (invalid project id)."
-msgstr "Ogiltig SQL-URI (ogiltigt projektid)."
+msgstr "Ogiltig SQL-URI (ogiltigt projekt-ID)."
 
-#: ../libplanner/mrp-storage-sql.c:283
+#: libplanner/mrp-storage-sql.c:285
 #, c-format
 msgid "Invalid SQL URI (no database name specified)."
 msgstr "Ogiltig SQL-URI (inget databasnamn angivet)."
 
-#: ../libplanner/mrp-task.c:1068
+#: libplanner/mrp-task.c:1153
 #, c-format
 msgid ""
 "Could not add a predecessor relation, because the tasks are already related."
@@ -798,17 +747,17 @@ msgstr ""
 "Kan inte lägga till en föregångarrelation, eftersom aktiviteterna redan är "
 "släkt."
 
-#: ../libplanner/mrp-task.c:1079
+#: libplanner/mrp-task.c:1164
 msgid "Start to Finish relation type cannot be combined with other relations."
 msgstr ""
 "Relationstypen Start till slut kan inte kombineras med andra relationer."
 
-#: ../libplanner/mrp-task.c:1081
+#: libplanner/mrp-task.c:1166
 msgid "Finish to Finish relation type cannot be combined with other relations."
 msgstr ""
 "Relationstypen Slut till slut kan inte kombineras med andra relationer."
 
-#: ../libplanner/mrp-task.c:1098
+#: libplanner/mrp-task.c:1183
 msgid ""
 "Start to Finish relation type cannot be combined with Start No Earlier Than "
 "constraint."
@@ -816,7 +765,7 @@ msgstr ""
 "Relationstypen Start till slut kan inte kombineras med Starta inte tidigare "
 "än."
 
-#: ../libplanner/mrp-task.c:1100
+#: libplanner/mrp-task.c:1185
 msgid ""
 "Finish to Finish relation type cannot be combined with Start No Earlier Than "
 "constraint."
@@ -824,7 +773,7 @@ msgstr ""
 "Relationstypen Slut till slut kan inte kombineras med Starta inte tidigare "
 "än."
 
-#: ../libplanner/mrp-task.c:1124
+#: libplanner/mrp-task.c:1209
 #, c-format
 msgid ""
 "Start to Finish relation cannot be set. Predecessor starts on project start "
@@ -833,228 +782,215 @@ msgstr ""
 "Relationen Start till slut kan inte ställas in. Föregångare startar på "
 "projektets startdatum."
 
-#: ../libplanner/mrp-task-manager.c:2603
+#: libplanner/mrp-task-manager.c:2603
 #, c-format
 msgid "Cannot add a predecessor, because it would result in a loop."
 msgstr ""
 "Kan inte lägga till en föregångare, eftersom det skulle resultera i en "
 "slinga."
 
-#: ../libplanner/mrp-task-manager.c:2647
+#: libplanner/mrp-task-manager.c:2647
 #, c-format
 msgid "Cannot move the task, because it would result in a loop."
 msgstr ""
 "Kan inte flytta aktiviteten, eftersom det skulle resultera i en slinga."
 
 #. Translators: Example output: October 9, 2006
-#: ../libplanner/mrp-xsl.c:93
+#: libplanner/mrp-xsl.c:95
 msgid "%B %e, %Y"
 msgstr "%e %B %Y"
 
-#: ../libplanner/mrp-xsl.c:157 ../libplanner/mrp-xsl.c:205
+#: libplanner/mrp-xsl.c:159 libplanner/mrp-xsl.c:207
 #, c-format
 msgid "Export to HTML failed"
 msgstr "Export till HTML misslyckades"
 
-#: ../src/planner-application.c:54 ../src/planner-application.c:110
+#: src/planner-application.c:54 src/planner-application.c:110
 msgid "Insert"
 msgstr "Infoga"
 
-#: ../src/planner-application.c:61 ../src/planner-application.c:117
+#: src/planner-application.c:61 src/planner-application.c:117
 msgid "Remove"
 msgstr "Ta bort"
 
-#: ../src/planner-application.c:68
+#: src/planner-application.c:68
 msgid "Unlink"
 msgstr "Avlänka"
 
 # Hoppas detta är verbet...
-#: ../src/planner-application.c:75
+#: src/planner-application.c:75
 msgid "Link"
 msgstr "Länka"
 
-#: ../src/planner-application.c:82
+#: src/planner-application.c:82
 msgid "Indent"
 msgstr "Dra in"
 
-#: ../src/planner-application.c:89
+#: src/planner-application.c:89
 msgid "Unindent"
 msgstr "Dra ut"
 
-#: ../src/planner-application.c:96
+#: src/planner-application.c:96
 msgid "Move up"
 msgstr "Flytta uppåt"
 
-#: ../src/planner-application.c:103
+#: src/planner-application.c:103
 msgid "Move down"
 msgstr "Flytta nedåt"
 
-#: ../src/planner-application.c:124
+#: src/planner-application.c:124
 msgid "Edit"
 msgstr "Redigera"
 
-#: ../src/planner-calendar-dialog.c:184
+#: src/planner-calendar-dialog.c:183
 msgid "Change day type"
 msgstr "Ändra dagtyp"
 
-#: ../src/planner-calendar-dialog.c:306
+#: src/planner-calendar-dialog.c:305
 msgid "Remove calendar"
 msgstr "Ta bort kalender"
 
-#: ../src/planner-calendar-dialog.c:398
+#: src/planner-calendar-dialog.c:397
 msgid "Add new calendar"
 msgstr "Skapa ny kalender"
 
-#: ../src/planner-cell-renderer-date.c:146 ../src/planner-task-dialog.c:1485
-msgid "As soon as possible"
-msgstr "Så tidigt som möjligt"
-
-#: ../src/planner-cell-renderer-date.c:147
-msgid "No earlier than"
-msgstr "Inte tidigare än"
-
-#: ../src/planner-cell-renderer-date.c:148
-msgid "On fixed date"
-msgstr "På fast datum"
-
-#: ../src/planner-cmd-manager.c:227
+#: src/planner-cmd-manager.c:227
 #, c-format
 msgid "Undo '%s'"
 msgstr "Ångra ”%s”"
 
-#: ../src/planner-cmd-manager.c:229
+#: src/planner-cmd-manager.c:229
 msgid "Undo"
 msgstr "Ångra"
 
-#: ../src/planner-cmd-manager.c:239
+#: src/planner-cmd-manager.c:239
 #, c-format
 msgid "Redo '%s'"
 msgstr "Gör om ”%s”"
 
-#: ../src/planner-cmd-manager.c:241
+#: src/planner-cmd-manager.c:241
 msgid "Redo"
 msgstr "Gör om"
 
-#: ../src/planner-day-type-dialog.c:499
+#: src/planner-day-type-dialog.c:486
 #, c-format
 msgid "Add day type \"%s\""
 msgstr "Lägg till dagtypen ”%s”"
 
-#: ../src/planner-day-type-dialog.c:560
+#: src/planner-day-type-dialog.c:547
 #, c-format
 msgid "Remove day type \"%s\""
 msgstr "Ta bort dagtypen ”%s”"
 
-#: ../src/planner-default-week-dialog.c:42
+#: src/planner-default-week-dialog.c:42
 msgid "Monday"
 msgstr "Måndag"
 
-#: ../src/planner-default-week-dialog.c:43
+#: src/planner-default-week-dialog.c:43
 msgid "Tuesday"
 msgstr "Tisdag"
 
-#: ../src/planner-default-week-dialog.c:44
+#: src/planner-default-week-dialog.c:44
 msgid "Wednesday"
 msgstr "Onsdag"
 
-#: ../src/planner-default-week-dialog.c:45
+#: src/planner-default-week-dialog.c:45
 msgid "Thursday"
 msgstr "Torsdag"
 
-#: ../src/planner-default-week-dialog.c:46
+#: src/planner-default-week-dialog.c:46
 msgid "Friday"
 msgstr "Fredag"
 
-#: ../src/planner-default-week-dialog.c:47
+#: src/planner-default-week-dialog.c:47
 msgid "Saturday"
 msgstr "Lördag"
 
-#: ../src/planner-default-week-dialog.c:48
+#: src/planner-default-week-dialog.c:48
 msgid "Sunday"
 msgstr "Söndag"
 
-#: ../src/planner-default-week-dialog.c:288
+#: src/planner-default-week-dialog.c:304
 msgid "No working time"
 msgstr "Ingen arbetstid"
 
-#: ../src/planner-default-week-dialog.c:299
-#: ../src/planner-default-week-dialog.c:303
+#: src/planner-default-week-dialog.c:315 src/planner-default-week-dialog.c:319
 msgid "%H:%M"
 msgstr "%H:%M"
 
-#: ../src/planner-default-week-dialog.c:555
+#: src/planner-default-week-dialog.c:533
 msgid "Edit default week"
 msgstr "Redigera standardvecka"
 
-#: ../src/planner-eds-plugin.c:155
+#: src/planner-eds-plugin.c:150
 msgid "EDS"
 msgstr "EDS"
 
-#: ../src/planner-eds-plugin.c:156
+#: src/planner-eds-plugin.c:151
 msgid "Import resources from Evolution Data Server"
 msgstr "Importera resurser från Evolution dataserver"
 
-#: ../src/planner-eds-plugin.c:384 ../src/planner-gantt-print.c:191
-#: ../src/planner-gantt-view.c:624 ../src/planner-group-dialog.c:818
-#: ../src/planner-property-dialog.c:475 ../src/planner-resource-view.c:1200
-#: ../src/planner-task-dialog.c:2610 ../src/planner-task-dialog.c:2684
-#: ../src/planner-task-view.c:367
+#: src/planner-eds-plugin.c:379 src/planner-gantt-print.c:191
+#: src/planner-gantt-view.c:598 src/planner-group-dialog.c:816
+#: src/planner-property-dialog.c:458 src/planner-resource-view.c:1133
+#: src/planner-task-dialog.c:2589 src/planner-task-dialog.c:2659
+#: src/planner-task-view.c:362
 msgid "Name"
 msgstr "Namn"
 
-#: ../src/planner-eds-plugin.c:404 ../src/planner-resource-view.c:1316
+#: src/planner-eds-plugin.c:399 src/planner-resource-view.c:1259
 msgid "Email"
 msgstr "E-post"
 
-#: ../src/planner-eds-plugin.c:425
+#: src/planner-eds-plugin.c:420
 msgid "Import"
 msgstr "Importera"
 
-#: ../src/planner-eds-plugin.c:435
+#: src/planner-eds-plugin.c:430
 msgid "Photo"
 msgstr "Foto"
 
-#: ../src/planner-eds-plugin.c:664
+#: src/planner-eds-plugin.c:666
 msgid "Imported from Evolution Data Server"
 msgstr "Importerad från Evolution dataserver"
 
-#: ../src/planner-eds-plugin.c:665
+#: src/planner-eds-plugin.c:667
 msgid "Updated from Evolution Data Server"
 msgstr "Uppdaterad från Evolution dataserver"
 
-#: ../src/planner-eds-plugin.c:850
+#: src/planner-eds-plugin.c:852
 msgid "Query cancelled."
 msgstr "Förfrågan avbruten."
 
-#: ../src/planner-eds-plugin.c:911
+#: src/planner-eds-plugin.c:913
 msgid "Evolution Data Server UID"
 msgstr "Evolution dataserver UID"
 
-#: ../src/planner-eds-plugin.c:912
+#: src/planner-eds-plugin.c:914
 msgid "Identifier used by Evolution Data Server for resources"
 msgstr "Identifierare använd av Evolution dataserver för resurser"
 
-#: ../src/planner-format.c:153
+#: src/planner-format.c:153
 #, c-format
 msgid "%dd %dh"
 msgstr "%dd %dt"
 
-#: ../src/planner-format.c:156
+#: src/planner-format.c:156
 #, c-format
 msgid "%dd"
 msgstr "%dd"
 
-#: ../src/planner-format.c:161
+#: src/planner-format.c:161
 #, c-format
 msgid "%dh %dmin"
 msgstr "%dh %dmin"
 
-#: ../src/planner-format.c:164
+#: src/planner-format.c:164
 #, c-format
 msgid "%dh"
 msgstr "%dt"
 
-#: ../src/planner-format.c:168
+#: src/planner-format.c:168
 #, c-format
 msgid "%dmin"
 msgstr "%dmin"
@@ -1063,277 +999,278 @@ msgstr "%dmin"
 #. * e.g. in the date cells in the task tree. See
 #. * libmrproject/docs/DateFormat.
 #.
-#: ../src/planner-format.c:203
+#: src/planner-format.c:203
 msgid "%b %e"
 msgstr "%e %b"
 
-#: ../src/planner-format.c:387
+#: src/planner-format.c:387
 msgid "mon"
 msgstr "mån"
 
 #. month unit variant accepted in input
-#: ../src/planner-format.c:388
+#: src/planner-format.c:388
 msgid "month"
 msgstr "månad"
 
 #. month unit variant accepted in input
-#: ../src/planner-format.c:389
+#: src/planner-format.c:389
 msgid "months"
 msgstr "månader"
 
 #. month unit variant accepted in input
-#: ../src/planner-format.c:390
+#: src/planner-format.c:390
 msgid "w"
 msgstr "v"
 
 #. week unit variant accepted in input
-#: ../src/planner-format.c:391
+#: src/planner-format.c:391
 msgid "week"
 msgstr "vecka"
 
 #. week unit variant accepted in input
-#: ../src/planner-format.c:392
+#: src/planner-format.c:392
 msgid "weeks"
 msgstr "veckor"
 
 #. week unit variant accepted in input
-#: ../src/planner-format.c:393
+#: src/planner-format.c:393
 msgid "d"
 msgstr "d"
 
 #. day unit variant accepted in input
-#: ../src/planner-format.c:394
+#: src/planner-format.c:394
 msgid "day"
 msgstr "dag"
 
 #. day unit variant accepted in input
-#: ../src/planner-format.c:395
+#: src/planner-format.c:395
 msgid "days"
 msgstr "dagar"
 
 #. day unit variant accepted in input
-#: ../src/planner-format.c:396
+#: src/planner-format.c:396
 msgid "h"
 msgstr "t"
 
 #. hour unit variant accepted in input
-#: ../src/planner-format.c:397
+#: src/planner-format.c:397
 msgid "hour"
 msgstr "timme"
 
 #. hour unit variant accepted in input
-#: ../src/planner-format.c:398
+#: src/planner-format.c:398
 msgid "hours"
 msgstr "timmar"
 
 #. hour unit variant accepted in input
-#: ../src/planner-format.c:399
+#: src/planner-format.c:399
 msgid "min"
 msgstr "min"
 
 #. minute unit variant accepted in input
-#: ../src/planner-format.c:400
+#: src/planner-format.c:400
 msgid "minute"
 msgstr "minut"
 
 #. minute unit variant accepted in input
-#: ../src/planner-format.c:401
+#: src/planner-format.c:401
 msgid "minutes"
 msgstr "minuter"
 
+#. Fallback to black
 #. i18n: project start, the date format is described in
 #. * libmrproject/docs/DateFormat.
-#: ../src/planner-gantt-background.c:643
+#: src/planner-gantt-background.c:578
 msgid "%Y %b %d"
 msgstr "%d %b %Y"
 
-#: ../src/planner-gantt-background.c:645
+#: src/planner-gantt-background.c:580
 msgid "Project start"
 msgstr "Projektstart"
 
-#: ../src/planner-gantt-header.c:659
+#: src/planner-gantt-header.c:687
 msgid "%a, %e %b %Y"
 msgstr "%a, %e %b %Y"
 
-#: ../src/planner-gantt-print.c:199 ../src/planner-gantt-view.c:627
-#: ../src/planner-resource-dialog.c:1836 ../src/planner-resource-view.c:790
-#: ../src/planner-resource-view.c:806 ../src/planner-resource-view.c:1760
-#: ../src/planner-task-view.c:370
+#: src/planner-gantt-print.c:199 src/planner-gantt-view.c:601
+#: src/planner-resource-dialog.c:255 src/planner-resource-view.c:744
+#: src/planner-resource-view.c:760 src/planner-resource-view.c:1684
+#: src/planner-task-view.c:365
 msgid "Work"
 msgstr "Arbete"
 
-#: ../src/planner-gantt-print.c:546 ../src/planner-gantt-row.c:771
-#: ../src/planner-html-plugin.c:120 ../src/planner-task-tree.c:1584
-#: ../src/planner-window.c:1805
+#: src/planner-gantt-print.c:546 src/planner-gantt-row.c:738
+#: src/planner-html-plugin.c:120 src/planner-task-tree.c:1555
+#: src/planner-window.c:1784
 msgid "Unnamed"
 msgstr "Namnlös"
 
-#: ../src/planner-gantt-row.c:2350
+#: src/planner-gantt-row.c:2124
 #, c-format
 msgid "Change work to %s"
 msgstr "Ändra arbete till %s"
 
-#: ../src/planner-gantt-row.c:2366
+#: src/planner-gantt-row.c:2140
 #, c-format
 msgid "Change progress to %u%% complete"
 msgstr "Ändra förlopp till %u%% färdigt"
 
-#: ../src/planner-gantt-row.c:2405 ../src/planner-gantt-row.c:2408
+#: src/planner-gantt-row.c:2179 src/planner-gantt-row.c:2182
 msgid "No name"
 msgstr "Inget namn"
 
-#: ../src/planner-gantt-row.c:2411
+#: src/planner-gantt-row.c:2185
 #, c-format
 msgid "Make task '%s' a predecessor of '%s'"
 msgstr "Gör aktivitet ”%s” till föregångare till ”%s”"
 
-#: ../src/planner-gantt-row.c:3443 ../src/planner-task-dialog.c:455
-#: ../src/planner-task-tree.c:259 ../src/planner-task-tree.c:941
+#: src/planner-gantt-row.c:3206 src/planner-task-dialog.c:399
+#: src/planner-task-tree.c:260 src/planner-task-tree.c:942
 msgid "Edit task property"
 msgstr "Redigera aktivitetsegenskap"
 
-#: ../src/planner-gantt-view.c:138 ../src/planner-task-view.c:119
+#: src/planner-gantt-view.c:138 src/planner-task-view.c:119
 msgid "_Insert Task"
 msgstr "_Infoga aktivitet"
 
-#: ../src/planner-gantt-view.c:139 ../src/planner-task-view.c:120
+#: src/planner-gantt-view.c:139 src/planner-task-view.c:120
 msgid "Insert a new task"
 msgstr "Infoga en ny aktivitet"
 
-#: ../src/planner-gantt-view.c:141 ../src/planner-task-view.c:122
+#: src/planner-gantt-view.c:141 src/planner-task-view.c:122
 msgid "In_sert Tasks..."
 msgstr "In_foga aktiviteter…"
 
-#: ../src/planner-gantt-view.c:144 ../src/planner-task-view.c:125
+#: src/planner-gantt-view.c:144 src/planner-task-view.c:125
 msgid "_Remove Task"
 msgstr "_Ta bort aktivitet"
 
-#: ../src/planner-gantt-view.c:145 ../src/planner-task-view.c:126
+#: src/planner-gantt-view.c:145 src/planner-task-view.c:126
 msgid "Remove the selected tasks"
 msgstr "Ta bort de markerade aktiviteterna"
 
-#: ../src/planner-gantt-view.c:147
+#: src/planner-gantt-view.c:147
 msgid "_Edit Task Properties..."
 msgstr "_Redigera aktivitetsegenskaper…"
 
-#: ../src/planner-gantt-view.c:150 ../src/planner-resource-view.c:248
-#: ../src/planner-task-view.c:131
+#: src/planner-gantt-view.c:150 src/planner-resource-view.c:241
+#: src/planner-task-view.c:131
 msgid "Select _All"
 msgstr "Markera _alla"
 
-#: ../src/planner-gantt-view.c:151 ../src/planner-resource-view.c:249
-#: ../src/planner-task-view.c:132
+#: src/planner-gantt-view.c:151 src/planner-resource-view.c:242
+#: src/planner-task-view.c:132
 msgid "Select all tasks"
 msgstr "Markera alla aktiviteter"
 
-#: ../src/planner-gantt-view.c:153 ../src/planner-task-view.c:134
+#: src/planner-gantt-view.c:153 src/planner-task-view.c:134
 msgid "_Unlink Task"
 msgstr "_Avlänka aktivitet"
 
-#: ../src/planner-gantt-view.c:154 ../src/planner-task-view.c:135
+#: src/planner-gantt-view.c:154 src/planner-task-view.c:135
 msgid "Unlink the selected tasks"
 msgstr "Avlänka de markerade aktiviteterna"
 
-#: ../src/planner-gantt-view.c:156 ../src/planner-task-view.c:137
+#: src/planner-gantt-view.c:156 src/planner-task-view.c:137
 msgid "_Link Tasks"
 msgstr "_Länka aktiviteter"
 
-#: ../src/planner-gantt-view.c:157 ../src/planner-task-view.c:138
+#: src/planner-gantt-view.c:157 src/planner-task-view.c:138
 msgid "Link the selected tasks"
 msgstr "Länka de markerade aktiviteterna"
 
-#: ../src/planner-gantt-view.c:159 ../src/planner-task-view.c:140
+#: src/planner-gantt-view.c:159 src/planner-task-view.c:140
 msgid "I_ndent Task"
 msgstr "_Drag in aktivitet"
 
-#: ../src/planner-gantt-view.c:160 ../src/planner-task-view.c:141
+#: src/planner-gantt-view.c:160 src/planner-task-view.c:141
 msgid "Indent the selected tasks"
 msgstr "Dra in de markerade aktiviteterna"
 
-#: ../src/planner-gantt-view.c:162 ../src/planner-task-view.c:143
+#: src/planner-gantt-view.c:162 src/planner-task-view.c:143
 msgid "Unin_dent Task"
 msgstr "Dra _ut aktivitet"
 
-#: ../src/planner-gantt-view.c:163 ../src/planner-task-view.c:144
+#: src/planner-gantt-view.c:163 src/planner-task-view.c:144
 msgid "Unindent the selected tasks"
 msgstr "Dra ut de markerade aktiviteterna"
 
-#: ../src/planner-gantt-view.c:165 ../src/planner-task-view.c:146
+#: src/planner-gantt-view.c:165 src/planner-task-view.c:146
 msgid "Move Task _Up"
 msgstr "Flytta _uppåt"
 
-#: ../src/planner-gantt-view.c:166 ../src/planner-task-view.c:147
+#: src/planner-gantt-view.c:166 src/planner-task-view.c:147
 msgid "Move the selected tasks upwards"
 msgstr "Flytta de markerade aktiviteterna uppåt"
 
-#: ../src/planner-gantt-view.c:168 ../src/planner-task-view.c:149
+#: src/planner-gantt-view.c:168 src/planner-task-view.c:149
 msgid "Move Task Do_wn"
 msgstr "Flytta _nedåt"
 
-#: ../src/planner-gantt-view.c:169 ../src/planner-task-view.c:150
+#: src/planner-gantt-view.c:169 src/planner-task-view.c:150
 msgid "Move the selected tasks downwards"
 msgstr "Flytta de markerade aktiviteterna nedåt"
 
-#: ../src/planner-gantt-view.c:171 ../src/planner-task-view.c:152
+#: src/planner-gantt-view.c:171 src/planner-task-view.c:152
 msgid "Reset _Constraint"
 msgstr "Återställ _restriktion"
 
-#: ../src/planner-gantt-view.c:174
+#: src/planner-gantt-view.c:174
 msgid "Zoom To _Fit"
 msgstr "Zooma _hela"
 
-#: ../src/planner-gantt-view.c:175 ../src/planner-usage-view.c:115
+#: src/planner-gantt-view.c:175 src/planner-usage-view.c:115
 msgid "Zoom to fit the entire project"
 msgstr "Zooma så att hela projektet passar"
 
-#: ../src/planner-gantt-view.c:177
+#: src/planner-gantt-view.c:177
 msgid "_Zoom In"
 msgstr "_Zooma in"
 
-#: ../src/planner-gantt-view.c:178 ../src/planner-usage-view.c:111
-#: ../src/planner-usage-view.c:112
+#: src/planner-gantt-view.c:178 src/planner-usage-view.c:111
+#: src/planner-usage-view.c:112
 msgid "Zoom in"
 msgstr "Zooma in"
 
-#: ../src/planner-gantt-view.c:180
+#: src/planner-gantt-view.c:180
 msgid "Zoom _Out"
 msgstr "Zooma _ut"
 
-#: ../src/planner-gantt-view.c:181 ../src/planner-usage-view.c:108
-#: ../src/planner-usage-view.c:109
+#: src/planner-gantt-view.c:181 src/planner-usage-view.c:108
+#: src/planner-usage-view.c:109
 msgid "Zoom out"
 msgstr "Zooma ut"
 
-#: ../src/planner-gantt-view.c:183 ../src/planner-resource-view.c:254
-#: ../src/planner-task-view.c:158 ../src/planner-usage-view.c:117
+#: src/planner-gantt-view.c:183 src/planner-resource-view.c:247
+#: src/planner-task-view.c:158 src/planner-usage-view.c:117
 msgid "Edit _Visible Columns"
 msgstr "Redigera _synliga kolumner"
 
-#: ../src/planner-gantt-view.c:184 ../src/planner-resource-view.c:255
-#: ../src/planner-task-view.c:159 ../src/planner-usage-view.c:118
+#: src/planner-gantt-view.c:184 src/planner-resource-view.c:248
+#: src/planner-task-view.c:159 src/planner-usage-view.c:118
 msgid "Edit visible columns"
 msgstr "Redigera synliga kolumner"
 
-#: ../src/planner-gantt-view.c:189 ../src/planner-task-view.c:164
+#: src/planner-gantt-view.c:189 src/planner-task-view.c:164
 msgid "_Highlight Critical Tasks"
 msgstr "_Visa kritiska aktiviteter"
 
-#: ../src/planner-gantt-view.c:192
+#: src/planner-gantt-view.c:192
 msgid "_Show Guide Lines"
 msgstr "Visa _riktlinjer"
 
-#: ../src/planner-gantt-view.c:195 ../src/planner-task-view.c:166
+#: src/planner-gantt-view.c:195 src/planner-task-view.c:166
 msgid "_Nonstandard Days"
-msgstr "_Ickestandard dagar"
+msgstr "_Icke-standarddagar"
 
 #. i18n: Label used for the sidebar. Please try to make it short and use
 #. * a linebreak if necessary/possible.
 #.
-#: ../src/planner-gantt-view.c:379
+#: src/planner-gantt-view.c:391
 msgid "Gantt"
 msgstr "Gantt"
 
-#: ../src/planner-gantt-view.c:385
+#: src/planner-gantt-view.c:397
 msgid "_Gantt Chart"
 msgstr "_Ganttschema"
 
@@ -1345,26 +1282,26 @@ msgstr "_Ganttschema"
 #. * project management term. You might want to leave it
 #. * untranslated unless there is a localized term for it.
 #.
-#: ../src/planner-gantt-view.c:623 ../src/planner-task-view.c:366
+#: src/planner-gantt-view.c:597 src/planner-task-view.c:361
 msgid "WBS"
 msgstr "WBS"
 
-#: ../src/planner-gantt-view.c:625 ../src/planner-task-view.c:368
+#: src/planner-gantt-view.c:599 src/planner-task-view.c:363
 msgid "Start"
 msgstr "Start"
 
-#: ../src/planner-gantt-view.c:626 ../src/planner-task-view.c:369
+#: src/planner-gantt-view.c:600 src/planner-task-view.c:364
 msgid "Finish"
 msgstr "Slut"
 
 # Slack brukar kallas slack på svenska inom projekthantering (av det jag
 # sett i litteratur iaf). Glapp kallas ibland det som vi kallar
 # fördröjning (lag).
-#: ../src/planner-gantt-view.c:629 ../src/planner-task-view.c:372
+#: src/planner-gantt-view.c:603 src/planner-task-view.c:367
 msgid "Slack"
 msgstr "Slack"
 
-#: ../src/planner-gantt-view.c:631 ../src/planner-task-view.c:374
+#: src/planner-gantt-view.c:605 src/planner-task-view.c:369
 msgid "Assigned to"
 msgstr "Tilldelad till"
 
@@ -1372,86 +1309,86 @@ msgstr "Tilldelad till"
 #. * of a column containing values from 0 upto 100, indicating
 #. * what part of a task has been completed.
 #.
-#: ../src/planner-gantt-view.c:637 ../src/planner-task-view.c:380
+#: src/planner-gantt-view.c:611 src/planner-task-view.c:375
 #, no-c-format
 msgid "% Complete"
 msgstr "% komplett"
 
-#: ../src/planner-gantt-view.c:991
+#: src/planner-gantt-view.c:948
 msgid "Edit Gantt Columns"
-msgstr "Redigera ganttkolumner"
+msgstr "Redigera Gantt-kolumner"
 
-#: ../src/planner-group-dialog.c:304
+#: src/planner-group-dialog.c:302
 msgid "Insert group"
 msgstr "Infoga grupp"
 
-#: ../src/planner-group-dialog.c:431
+#: src/planner-group-dialog.c:429
 msgid "Remove group"
 msgstr "Ta bort grupp"
 
-#: ../src/planner-group-dialog.c:525
+#: src/planner-group-dialog.c:523
 msgid "Default group"
 msgstr "Standardgrupp"
 
-#: ../src/planner-group-dialog.c:643
+#: src/planner-group-dialog.c:641
 msgid "Edit group property"
 msgstr "Redigera gruppegenskap"
 
-#: ../src/planner-group-dialog.c:824
+#: src/planner-group-dialog.c:822
 msgid "Manager name"
 msgstr "Ledares namn"
 
-#: ../src/planner-group-dialog.c:830
+#: src/planner-group-dialog.c:828
 msgid "Manager phone"
 msgstr "Ledares tel"
 
-#: ../src/planner-group-dialog.c:836
+#: src/planner-group-dialog.c:834
 msgid "Manager email"
 msgstr "Ledares e-post"
 
-#: ../src/planner-html-plugin.c:46
+#: src/planner-html-plugin.c:46
 msgid "HTML"
 msgstr "HTML"
 
-#: ../src/planner-html-plugin.c:47
+#: src/planner-html-plugin.c:47
 msgid "Export project to HTML"
 msgstr "Exportera projektet till HTML"
 
-#: ../src/planner-html-plugin.c:79
+#: src/planner-html-plugin.c:79
 msgid "Could not export to HTML"
 msgstr "Kunde inte exportera till HTML"
 
-#: ../src/planner-html-plugin.c:105
+#: src/planner-html-plugin.c:105
 msgid "Export to HTML"
 msgstr "Exportera till HTML"
 
-#: ../src/planner-html-plugin.c:149
+#: src/planner-html-plugin.c:149
 msgid "Show result in browser"
 msgstr "Visa resultatet i webbläsare"
 
-#: ../src/planner-html-plugin.c:168 ../src/planner-window.c:1532
-#: ../src/planner-xml-planner-plugin.c:124
+#: src/planner-html-plugin.c:168 src/planner-window.c:1511
+#: src/planner-xml-planner-plugin.c:128
 #, c-format
 msgid "File \"%s\" exists, do you want to overwrite it?"
 msgstr "Filen ”%s” finns redan, vill du skriva över den?"
 
-#: ../src/planner-main.c:44
+#: src/planner-main.c:44
 msgid "Create the initial window with the given geometry."
 msgstr "Skapa det första fönstret med den angivna geometrin."
 
-#: ../src/planner-main.c:44
+#: src/planner-main.c:44
 msgid "GEOMETRY"
 msgstr "GEOMETRI"
 
-#: ../src/planner-main.c:45
+#: src/planner-main.c:45
 msgid "FILES|URIs"
 msgstr "FILER|URI:er"
 
-#: ../src/planner-main.c:68
+#: src/planner-main.c:75
 msgid "- Planner project management"
 msgstr "- Planner projekthantering"
 
-#: ../src/planner-main.c:72
+#: src/planner-main.c:79
 #, c-format
 msgid ""
 "%s\n"
@@ -1461,348 +1398,329 @@ msgstr ""
 "Kör ”%s --help” för att se en komplett lista över tillgängliga "
 "kommandoradsflaggor.\n"
 
-#: ../src/planner-main.c:99
+#: src/planner-main.c:107
 #, c-format
 msgid "Invalid geometry string \"%s\"\n"
 msgstr "Ogiltig geometristräng ”%s”\n"
 
-#: ../src/planner-msp-plugin.c:49
+#: src/planner-msp-plugin.c:51
 msgid "MS Project XML..."
 msgstr "MS Project XML…"
 
-#: ../src/planner-msp-plugin.c:49
+#: src/planner-msp-plugin.c:51
 msgid "Import an MS Project XML file"
 msgstr "Importera en MS Project XML-fil"
 
-#: ../src/planner-msp-plugin.c:117
+#: src/planner-msp-plugin.c:119
 msgid "Couldn't import file."
 msgstr "Kunde inte importera fil."
 
-#: ../src/planner-msp-plugin.c:205
+#: src/planner-msp-plugin.c:212
 msgid "Import a File"
 msgstr "Importera en fil"
 
-#: ../src/planner-msp-plugin.c:213
+#: src/planner-msp-plugin.c:220
 msgid "XML Files"
 msgstr "XML-filer"
 
-#: ../src/planner-msp-plugin.c:218 ../src/planner-window.c:878
+#: src/planner-msp-plugin.c:225 src/planner-window.c:875
 msgid "All Files"
 msgstr "Alla filer"
 
-#: ../src/planner-phase-dialog.c:540
+#: src/planner-phase-dialog.c:527
 msgid "Insert phase"
 msgstr "Infoga fas"
 
-#: ../src/planner-phase-dialog.c:639
+#: src/planner-phase-dialog.c:626
 msgid "Remove phase"
 msgstr "Ta bort fas"
 
-#: ../src/planner-plugin-loader.c:40
+#: src/planner-plugin-loader.c:40
 #, c-format
 msgid "Could not open plugin file '%s'\n"
 msgstr "Kunde inte öppna insticksfilen ”%s”\n"
 
-#: ../src/planner-predecessor-model.c:191 ../src/planner-task-dialog.c:2211
+#. i18n: finish-to-start, not sure if it should be translated...
+#: src/planner-predecessor-model.c:191 src/planner-task-dialog.c:2159
 msgid "FS"
 msgstr "FS"
 
-#: ../src/planner-predecessor-model.c:194 ../src/planner-task-dialog.c:2212
+#: src/planner-predecessor-model.c:194 src/planner-task-dialog.c:2165
 msgid "FF"
 msgstr "FF"
 
-#: ../src/planner-predecessor-model.c:197 ../src/planner-task-dialog.c:2213
+#: src/planner-predecessor-model.c:197 src/planner-task-dialog.c:2171
 msgid "SS"
 msgstr "SS"
 
-#: ../src/planner-predecessor-model.c:200 ../src/planner-task-dialog.c:2214
+#: src/planner-predecessor-model.c:200 src/planner-task-dialog.c:2177
 msgid "SF"
 msgstr "SF"
 
-#: ../src/planner-print-dialog.c:247
+#: src/planner-print-dialog.c:247
 msgid "Select the views to print:"
 msgstr "Välj de vyer som ska skrivas ut:"
 
-#: ../src/planner-print-job.c:168
+#: src/planner-print-job.c:168
 msgid "Select views"
 msgstr "Välj vyer"
 
-#: ../src/planner-project-properties.c:387
+#: src/planner-project-properties.c:385
 msgid "Select a calendar to use for this project:"
 msgstr "Välj en kalender att använda för projektet:"
 
-#: ../src/planner-project-properties.c:487
+#: src/planner-project-properties.c:485
 msgid "Edit Project Name"
 msgstr "Redigera projektnamn"
 
-#: ../src/planner-project-properties.c:523
+#: src/planner-project-properties.c:521
 msgid "Edit Organization"
 msgstr "Redigera organisation"
 
-#: ../src/planner-project-properties.c:559
+#: src/planner-project-properties.c:557
 msgid "Edit Manager"
 msgstr "Redigera ledare"
 
-#: ../src/planner-project-properties.c:631
-#: ../src/planner-project-properties.c:665
+#: src/planner-project-properties.c:629 src/planner-project-properties.c:663
 msgid "Edit Project Start"
 msgstr "Redigera projektstart"
 
-#: ../src/planner-project-properties.c:754
+#: src/planner-project-properties.c:752
 msgid "OK"
 msgstr "OK"
 
-#: ../src/planner-project-properties.c:842
+#: src/planner-project-properties.c:805
 msgid "Edit Project Phase"
 msgstr "Redigera projektfas"
 
-#: ../src/planner-project-properties.c:975
+#: src/planner-project-properties.c:938
 msgid "Property"
 msgstr "Egenskap"
 
-#: ../src/planner-project-properties.c:986
+#: src/planner-project-properties.c:949
 msgid "Value"
 msgstr "Värde"
 
-#: ../src/planner-project-properties.c:1391
-#: ../src/planner-property-dialog.c:323
+#: src/planner-project-properties.c:1344 src/planner-property-dialog.c:306
 msgid "The name of the custom property needs to start with a letter."
 msgstr "Egenskapsnamnet måste börja med en bokstav."
 
-#: ../src/planner-project-properties.c:1462
-#: ../src/planner-property-dialog.c:393
+#: src/planner-project-properties.c:1416 src/planner-property-dialog.c:376
 #, c-format
 msgid "Do you really want to remove the property '%s' from the project?"
 msgstr "Vill du verkligen ta bort egenskapen ”%s” från projektet?"
 
-#: ../src/planner-project-properties.c:1557
-msgid "Could not create properties dialog."
-msgstr "Kunde inte skapa egenskapsdialog."
-
-#: ../src/planner-project-properties.c:1591
+#: src/planner-project-properties.c:1535
 msgid "Date..."
 msgstr "Datum…"
 
-#: ../src/planner-project-properties.c:1935
+#: src/planner-project-properties.c:1879
 msgid "Add project property"
 msgstr "Lägg till projektegenskap"
 
-#: ../src/planner-project-properties.c:2045
+#: src/planner-project-properties.c:1989
 msgid "Remove project property"
 msgstr "Ta bort projektegenskap"
 
-#: ../src/planner-project-properties.c:2138
+#: src/planner-project-properties.c:2082
 msgid "Edit project property value"
 msgstr "Redigera projektegenskapsvärde"
 
-#: ../src/planner-property-dialog.c:492
+#: src/planner-property-dialog.c:475
 msgid "Label"
 msgstr "Etikett"
 
-#: ../src/planner-property-dialog.c:504 ../src/planner-resource-view.c:1253
-#: ../src/planner-task-dialog.c:2716
+#: src/planner-property-dialog.c:487 src/planner-resource-view.c:1195
+#: src/planner-task-dialog.c:2683
 msgid "Type"
 msgstr "Typ"
 
-#: ../src/planner-property-dialog.c:661
+#: src/planner-property-dialog.c:640
 msgid "Add property"
 msgstr "Lägg till egenskap"
 
-#: ../src/planner-property-dialog.c:806
+#: src/planner-property-dialog.c:785
 msgid "Remove property"
 msgstr "Ta bort egenskap"
 
-#: ../src/planner-property-dialog.c:899
+#: src/planner-property-dialog.c:878
 msgid "Edit property label"
 msgstr "Redigera egenskapsetikett"
 
-#: ../src/planner-resource-cmd.c:75
+#: src/planner-resource-cmd.c:75
 msgid "Insert resource"
 msgstr "Infoga resurs"
 
-#. Put "no group" at the top.
-#: ../src/planner-resource-dialog.c:312
-#: ../src/planner-resource-input-dialog.c:100
-#: ../src/planner-resource-view.c:1967
+#: src/planner-resource-dialog.c:256 src/planner-resource-view.c:747
+#: src/planner-resource-view.c:761 src/planner-resource-view.c:1689
+msgid "Material"
+msgstr "Material"
+
+#: src/planner-resource-dialog.c:271 src/planner-resource-input-dialog.c:80
+#: src/planner-resource-view.c:1863
 msgid "(None)"
 msgstr "(Ingen)"
 
-#: ../src/planner-resource-dialog.c:322
-#: ../src/planner-resource-input-dialog.c:110 ../src/planner-task-dialog.c:385
+#: src/planner-resource-dialog.c:275 src/planner-resource-input-dialog.c:84
+#: src/planner-task-dialog.c:328
 msgid "(No name)"
 msgstr "(Inget namn)"
 
-#: ../src/planner-resource-dialog.c:495
+#: src/planner-resource-dialog.c:472
 msgid "Edit resource calendar"
 msgstr "Redigera resurskalender"
 
-#: ../src/planner-resource-dialog.c:576
+#: src/planner-resource-dialog.c:553
 msgid "Edit resource note"
 msgstr "Redigera resursanteckning"
 
-#: ../src/planner-resource-dialog.c:643
+#: src/planner-resource-dialog.c:620
 msgid "Edit resource cost"
 msgstr "Redigera resurskostnad"
 
-#: ../src/planner-resource-dialog.c:711 ../src/planner-resource-dialog.c:752
-#: ../src/planner-resource-view.c:1442 ../src/planner-resource-view.c:1523
+#: src/planner-resource-dialog.c:688 src/planner-resource-dialog.c:729
+#: src/planner-resource-view.c:1385 src/planner-resource-view.c:1466
 msgid "Edit resource property"
 msgstr "Redigera resursegenskap"
 
 #. i18n: time stamp format for notes in task dialog, see strftime(3) for
 #. * a detailed description.
-#: ../src/planner-resource-dialog.c:1396 ../src/planner-task-dialog.c:1800
+#: src/planner-resource-dialog.c:1373 src/planner-task-dialog.c:1744
 msgid "%a %d %b %Y, %H:%M\n"
 msgstr "%a %d %b %Y, %H:%M\n"
 
-#: ../src/planner-resource-dialog.c:1512
+#: src/planner-resource-dialog.c:1489
 msgid "None (use project default)"
 msgstr "Ingen (använd projektstandard)"
 
-#: ../src/planner-resource-dialog.c:1634 ../src/planner-resource-dialog.c:1636
+#: src/planner-resource-dialog.c:1611 src/planner-resource-dialog.c:1613
 msgid "Edit resource properties"
 msgstr "Redigera resursegenskaper"
 
-#: ../src/planner-resource-dialog.c:1837 ../src/planner-resource-view.c:793
-#: ../src/planner-resource-view.c:807 ../src/planner-resource-view.c:1761
-msgid "Material"
-msgstr "Material"
-
-#: ../src/planner-resource-view.c:233
+#: src/planner-resource-view.c:226
 msgid "_Insert Resource"
 msgstr "_Infoga resurs"
 
-#: ../src/planner-resource-view.c:234
+#: src/planner-resource-view.c:227
 msgid "Insert a new resource"
 msgstr "Infoga en ny resurs"
 
-#: ../src/planner-resource-view.c:236
+#: src/planner-resource-view.c:229
 msgid "In_sert Resources..."
 msgstr "_Infoga resurser…"
 
-#: ../src/planner-resource-view.c:239
+#: src/planner-resource-view.c:232
 msgid "_Remove Resource"
 msgstr "_Ta bort resurs"
 
-#: ../src/planner-resource-view.c:240
+#: src/planner-resource-view.c:233
 msgid "Remove the selected resource"
 msgstr "Ta bort den markerade resursen"
 
-#: ../src/planner-resource-view.c:242
+#: src/planner-resource-view.c:235
 msgid "_Edit Resource Properties..."
 msgstr "_Redigera resursegenskaper…"
 
-#: ../src/planner-resource-view.c:245
+#: src/planner-resource-view.c:238
 msgid "Edit _Groups"
 msgstr "Redigera _grupper"
 
-#: ../src/planner-resource-view.c:246
+#: src/planner-resource-view.c:239
 msgid "Edit resource groups"
 msgstr "Redigera resursgrupper"
 
-#: ../src/planner-resource-view.c:251
+#: src/planner-resource-view.c:244
 msgid "Edit _Custom Properties..."
 msgstr "Redigera _egna egenskaper…"
 
-#: ../src/planner-resource-view.c:269
-msgid "/_Insert resource"
-msgstr "/_Infoga resurs"
-
-#: ../src/planner-resource-view.c:272
-msgid "/_Remove resource"
-msgstr "/_Ta bort resurs"
-
-#: ../src/planner-resource-view.c:275 ../src/planner-usage-tree.c:102
-msgid "/_Edit resource..."
-msgstr "/_Redigera resurs…"
-
-#: ../src/planner-resource-view.c:463
+#: src/planner-resource-view.c:411
 msgid "_Resources"
 msgstr "_Resurser"
 
-#: ../src/planner-resource-view.c:980
+#: src/planner-resource-view.c:910
 msgid "Remove resource"
 msgstr "Ta bort resurs"
 
-#: ../src/planner-resource-view.c:1049
+#: src/planner-resource-view.c:979
 msgid "Edit Resource Columns"
 msgstr "Redigera resurskolumner"
 
-#: ../src/planner-resource-view.c:1084
+#: src/planner-resource-view.c:1014
 msgid "Edit custom resource properties"
 msgstr "Redigera egenskaper för egen resurs"
 
-#: ../src/planner-resource-view.c:1226
+#: src/planner-resource-view.c:1159
 msgid "Short name"
 msgstr "Kort namn"
 
-#: ../src/planner-resource-view.c:1282
+#: src/planner-resource-view.c:1233
 msgid "Group"
 msgstr "Grupp"
 
 #. i18n: Short "Week", preferably 2 letters.
-#: ../src/planner-scale-utils.c:129
+#: src/planner-scale-utils.c:129
 #, c-format
 msgid "Wk %d"
 msgstr "V %d"
 
-#: ../src/planner-scale-utils.c:133
+#: src/planner-scale-utils.c:133
 #, c-format
 msgid "Week %d"
 msgstr "Vecka %d"
 
-#: ../src/planner-scale-utils.c:139
+#. i18n: Week, year.
+#: src/planner-scale-utils.c:139
 #, c-format
 msgid "Week %d, %d"
 msgstr "Vecka %d, %d"
 
 #. i18n: Short "Quarter", preferably 1 letter.
-#: ../src/planner-scale-utils.c:170
+#: src/planner-scale-utils.c:170
 #, c-format
 msgid "Q%d"
 msgstr "K%d"
 
 #. i18n: Short "Quarter", preferably 2-3 letters.
-#: ../src/planner-scale-utils.c:174
+#: src/planner-scale-utils.c:174
 #, c-format
 msgid "Qtr %d"
 msgstr "Kv %d"
 
 #. i18n: Year, short "Quarter", preferably 2-3 letters.
-#: ../src/planner-scale-utils.c:178
+#: src/planner-scale-utils.c:178
 #, c-format
 msgid "%d, Qtr %d"
 msgstr "%d, kv %d"
 
 #. i18n: Short "Half year", preferably 1 letter.
-#: ../src/planner-scale-utils.c:191
+#: src/planner-scale-utils.c:191
 #, c-format
 msgid "H%d"
 msgstr "H%d"
 
 #. i18n: Year, short "Half year", preferably 1 letter.
-#: ../src/planner-scale-utils.c:196
+#: src/planner-scale-utils.c:196
 #, c-format
 msgid "%04d, H%d"
 msgstr "%04d, H%d"
 
-#: ../src/planner-sql-plugin.c:93
+#: src/planner-sql-plugin.c:93
 msgid "Open from Database..."
 msgstr "Öppna från databas…"
 
-#: ../src/planner-sql-plugin.c:94
+#: src/planner-sql-plugin.c:94
 msgid "Open a project from a database"
 msgstr "Öppna ett projekt från en databas"
 
-#: ../src/planner-sql-plugin.c:96 ../src/planner-sql-plugin.c:1141
+#: src/planner-sql-plugin.c:96 src/planner-sql-plugin.c:1208
 msgid "Save to Database"
 msgstr "Spara till databas"
 
-#: ../src/planner-sql-plugin.c:97
+#: src/planner-sql-plugin.c:97
 msgid "Save the current project to a database"
 msgstr "Spara det aktuella projektet till en databas"
 
-#: ../src/planner-sql-plugin.c:523
+#: src/planner-sql-plugin.c:570
 #, c-format
 msgid ""
 "Database %s needs to be upgraded from version %s to version %s.\n"
@@ -1811,11 +1729,11 @@ msgstr ""
 "Databasen %s behöver uppgraderas från version %s till version %s.\n"
 "Tag en säkerhetskopia på databasen innan uppgraderingen görs."
 
-#: ../src/planner-sql-plugin.c:530
+#: src/planner-sql-plugin.c:577
 msgid "Upgrade"
 msgstr "Uppgradera"
 
-#: ../src/planner-sql-plugin.c:544
+#: src/planner-sql-plugin.c:591
 #, c-format
 msgid ""
 "Could not upgrade database %s.\n"
@@ -1830,191 +1748,191 @@ msgstr ""
 "Databasfel: \n"
 "%s"
 
-#: ../src/planner-sql-plugin.c:584
+#: src/planner-sql-plugin.c:631
 #, c-format
 msgid "Can't create tables in database %s"
 msgstr "Kan inte skapa tabeller i databasen %s"
 
-#: ../src/planner-sql-plugin.c:646
+#: src/planner-sql-plugin.c:694
 #, c-format
 msgid "Database %s is not setup for Planner. Do you want to do that?"
 msgstr "Databasen %s är inte förberedd för Planner. Vill du göra det?"
 
-#: ../src/planner-sql-plugin.c:689
+#: src/planner-sql-plugin.c:736
 #, c-format
 msgid "Connection to database '%s@%s' failed."
 msgstr "Anslutning till databasen ”%s@%s” misslyckades."
 
-#: ../src/planner-sql-plugin.c:708
+#: src/planner-sql-plugin.c:759
 #, c-format
 msgid "Test to tables in database '%s' failed."
 msgstr "Anslutning till databasen ”%s” misslyckades."
 
-#: ../src/planner-sql-plugin.c:810
+#: src/planner-sql-plugin.c:847
 msgid "ID"
 msgstr "ID"
 
-#: ../src/planner-sql-plugin.c:818
+#: src/planner-sql-plugin.c:855
 msgid "Project"
 msgstr "Projekt"
 
-#: ../src/planner-sql-plugin.c:826
+#: src/planner-sql-plugin.c:863
 msgid "Phase"
 msgstr "Fas"
 
-#: ../src/planner-sql-plugin.c:834
+#: src/planner-sql-plugin.c:871
 msgid "Revision"
 msgstr "Revision"
 
-#: ../src/planner-sql-plugin.c:1029
+#: src/planner-sql-plugin.c:1098
 msgid "Open from Database"
 msgstr "Öppna från databas"
 
-#: ../src/planner-task-cmd.c:96
+#: src/planner-task-cmd.c:96
 msgid "Link task"
 msgstr "Länka aktivitet"
 
-#: ../src/planner-task-cmd.c:172
+#: src/planner-task-cmd.c:172
 msgid "Unlink task"
 msgstr "Avlänka aktivitet"
 
-#: ../src/planner-task-cmd.c:267
+#: src/planner-task-cmd.c:267
 msgid "Insert task"
 msgstr "Infoga aktivitet"
 
-#: ../src/planner-task-dialog.c:529
+#: src/planner-task-dialog.c:274
+msgid "Finish to start (FS)"
+msgstr "Slut till start (FS)"
+
+#: src/planner-task-dialog.c:275
+msgid "Finish to finish (FF)"
+msgstr "Slut till slut (FF)"
+
+#: src/planner-task-dialog.c:276
+msgid "Start to start (SS)"
+msgstr "Start till start (SS)"
+
+#: src/planner-task-dialog.c:277
+msgid "Start to finish (SF)"
+msgstr "Start till slut (SF)"
+
+#: src/planner-task-dialog.c:473
 msgid "Edit task type"
 msgstr "Redigera aktivitetstyp"
 
-#: ../src/planner-task-dialog.c:596
+#: src/planner-task-dialog.c:540
 msgid "Toggle fixed duration"
 msgstr "Växla fast varaktighet"
 
-#: ../src/planner-task-dialog.c:663
+#: src/planner-task-dialog.c:607
 msgid "Edit task scheduling"
 msgstr "Redigera aktivitetsschemaläggning"
 
-#: ../src/planner-task-dialog.c:743
+#: src/planner-task-dialog.c:687
 msgid "Assign resource to task"
 msgstr "Tilldela resurs till aktivitet"
 
-#: ../src/planner-task-dialog.c:803
+#: src/planner-task-dialog.c:747
 msgid "Unassign resource from task"
 msgstr "Ta bort resurs från aktivitet"
 
-#: ../src/planner-task-dialog.c:862
+#: src/planner-task-dialog.c:806
 msgid "Change resource units in task"
 msgstr "Ändra resursenheter i aktivitet"
 
 # Stämmer /richard :) (lite dum originalsträng kanske)
-#: ../src/planner-task-dialog.c:950
+#: src/planner-task-dialog.c:894
 msgid "Edit task predecessor"
 msgstr "Redigera aktivitetsföregångare"
 
 # Osäker. /Christian
-#: ../src/planner-task-dialog.c:1021
+#: src/planner-task-dialog.c:965
 msgid "Edit lag predecessor"
 msgstr "Redigera fördröjningsföregångare"
 
-#: ../src/planner-task-dialog.c:1086
+#: src/planner-task-dialog.c:1030
 msgid "Edit task note"
 msgstr "Redigera aktivitetsanteckning"
 
-#: ../src/planner-task-dialog.c:1489
+#: src/planner-task-dialog.c:1433
 #, c-format
 msgid "No earlier than %s"
 msgstr "Inte tidigare än %s"
 
-#: ../src/planner-task-dialog.c:1493
+#: src/planner-task-dialog.c:1437
 #, c-format
 msgid "On fixed date %s"
 msgstr "På fast datum %s"
 
-#: ../src/planner-task-dialog.c:1909
-msgid "Finish to start (FS)"
-msgstr "Slut till start (FS)"
-
-#: ../src/planner-task-dialog.c:1910
-msgid "Finish to finish (FF)"
-msgstr "Slut till slut (FF)"
-
-#: ../src/planner-task-dialog.c:1911
-msgid "Start to start (SS)"
-msgstr "Start till start (SS)"
-
-#: ../src/planner-task-dialog.c:1912
-msgid "Start to finish (SF)"
-msgstr "Start till slut (SF)"
-
-#: ../src/planner-task-dialog.c:1972
+#: src/planner-task-dialog.c:1907
 msgid "Can't add new predecessor. No task selected!"
-msgstr "Kan inte lägga till föregångare, ingen aktivitet markerad."
+msgstr "Kan inte lägga till föregångare, ingen aktivitet markerad!"
 
-#: ../src/planner-task-dialog.c:2457
+#: src/planner-task-dialog.c:2436
 msgid "Change..."
 msgstr "Ändra…"
 
-#: ../src/planner-task-dialog.c:2631
+#: src/planner-task-dialog.c:2610
 msgid "Assigned"
 msgstr "Tilldelad"
 
-#: ../src/planner-task-dialog.c:2648
+#: src/planner-task-dialog.c:2627
 msgid "Units"
 msgstr "Enheter"
 
-#: ../src/planner-task-dialog.c:2738
+#: src/planner-task-dialog.c:2701
 msgid "Lag"
 msgstr "Fördröjning"
 
-#: ../src/planner-task-dialog.c:2881 ../src/planner-task-dialog.c:2883
+#: src/planner-task-dialog.c:2844 src/planner-task-dialog.c:2846
 msgid "Edit task properties"
 msgstr "Redigera aktivitetsegenskaper"
 
-#: ../src/planner-task-popup.c:52
-msgid "/_Insert task"
-msgstr "/_Infoga aktivitet"
+#: src/planner-task-popup.c:45
+msgid "_Insert task"
+msgstr "_Infoga aktivitet"
 
-#: ../src/planner-task-popup.c:55
-msgid "/Insert _subtask"
-msgstr "/Infoga _underaktivitet"
+#: src/planner-task-popup.c:49
+msgid "Insert _subtask"
+msgstr "Infoga _underaktivitet"
 
-#: ../src/planner-task-popup.c:58
-msgid "/_Remove task"
-msgstr "/_Ta bort aktivitet"
+#: src/planner-task-popup.c:53
+msgid "_Remove task"
+msgstr "_Ta bort aktivitet"
 
-#: ../src/planner-task-popup.c:63
-msgid "/_Unlink task"
+#: src/planner-task-popup.c:57
+msgid "_Unlink task"
 msgstr "_Avlänka aktivitet"
 
-#: ../src/planner-task-popup.c:68
-msgid "/Assign _resources..."
-msgstr "/_Tilldela resurser…"
+#: src/planner-task-popup.c:61
+msgid "Assign _resources..."
+msgstr "Tilldela _resurser…"
 
-#: ../src/planner-task-popup.c:71 ../src/planner-usage-tree.c:105
-msgid "/_Edit task..."
-msgstr "/_Redigera aktivitet…"
+#: src/planner-task-popup.c:65 src/planner-usage-tree.c:92
+msgid "_Edit task..."
+msgstr "R_edigera aktivitet…"
 
-#: ../src/planner-task-tree.c:561
+#: src/planner-task-tree.c:562
 msgid "Remove task"
 msgstr "Ta bort aktivitet"
 
-#: ../src/planner-task-tree.c:638
+#: src/planner-task-tree.c:639
 msgid "Apply constraint to task"
 msgstr "Sätt restriktion på aktivitet"
 
-#: ../src/planner-task-tree.c:700
+#: src/planner-task-tree.c:701
 msgid "Reset task constraint"
 msgstr "Återställ aktivitetsrestriktion"
 
-#: ../src/planner-task-tree.c:1483 ../src/planner-task-tree.c:1637
+#: src/planner-task-tree.c:1454 src/planner-task-tree.c:1608
 msgid "N/A"
 msgstr "-"
 
-#: ../src/planner-task-tree.c:2804
+#: src/planner-task-tree.c:2775
 msgid "Remove tasks"
 msgstr "Ta bort aktiviteter"
 
-#: ../src/planner-task-tree.c:2866
+#: src/planner-task-tree.c:2837
 #, c-format
 msgid ""
 "You are about to open an edit dialog each for %i tasks. Are you sure that "
@@ -2023,90 +1941,94 @@ msgstr ""
 "En dialog kommer att öppnas för var och en av %d aktiviteter. Är du säger på "
 "att du vill det?"
 
-#: ../src/planner-task-tree.c:2968
+#: src/planner-task-tree.c:2939
 msgid "Unlink tasks"
 msgstr "Avlänka aktiviteter"
 
-#: ../src/planner-task-tree.c:3020
+#: src/planner-task-tree.c:2991
 msgid "Link tasks"
 msgstr "Länka aktiviteter"
 
-#: ../src/planner-task-tree.c:3109
+#: src/planner-task-tree.c:3080
 msgid "Indent tasks"
 msgstr "Drag in aktiviteter"
 
-#: ../src/planner-task-tree.c:3120
+#: src/planner-task-tree.c:3091
 msgid "Indent task"
 msgstr "Drag in aktivitet"
 
-#: ../src/planner-task-tree.c:3212
+#: src/planner-task-tree.c:3183
 msgid "Unindent tasks"
 msgstr "Dra ut aktiviteter"
 
-#: ../src/planner-task-tree.c:3230
+#: src/planner-task-tree.c:3201
 msgid "Unindent task"
 msgstr "Dra ut aktiviteter"
 
-#: ../src/planner-task-tree.c:3306
+#: src/planner-task-tree.c:3277
 msgid "Move tasks up"
 msgstr "Flytta aktiviteter uppåt"
 
-#: ../src/planner-task-tree.c:3344
+#: src/planner-task-tree.c:3315
 msgid "Move task up"
 msgstr "Flytta aktivitet uppåt"
 
-#: ../src/planner-task-tree.c:3432
+#: src/planner-task-tree.c:3403
 msgid "Move tasks down"
 msgstr "Flytta aktiviteter nedåt"
 
 #. Moving task from 'position' to 'position + 1'
-#: ../src/planner-task-tree.c:3478
+#: src/planner-task-tree.c:3449
 msgid "Move task down"
 msgstr "Flytta aktiviteter nedåt"
 
-#: ../src/planner-task-tree.c:3534
+#: src/planner-task-tree.c:3505
 msgid "Reset task constraints"
 msgstr "Återställ aktivitetsrestriktioner"
 
-#: ../src/planner-task-tree.c:3566
+#: src/planner-task-tree.c:3537
 msgid "Reset all task constraints"
 msgstr "Återställ alla aktivitetsrestriktioner"
 
-#: ../src/planner-task-view.c:128
+#: src/planner-task-view.c:128
 msgid "_Edit Task"
 msgstr "_Redigera aktivitet"
 
-#: ../src/planner-task-view.c:155
+#: src/planner-task-view.c:155
 msgid "_Edit Custom Properties..."
 msgstr "_Redigera egna egenskaper…"
 
-#: ../src/planner-task-view.c:301
+#: src/planner-task-view.c:301
 msgid "Tasks"
 msgstr "Aktiviteter"
 
-#: ../src/planner-task-view.c:307
+#: src/planner-task-view.c:307
 msgid "_Tasks"
 msgstr "_Aktiviteter"
 
-#: ../src/planner-task-view.c:609
+#: src/planner-task-view.c:603
 msgid "Edit custom task properties"
 msgstr "Redigera egenskaper för egen aktivitet"
 
-#: ../src/planner-task-view.c:663
+#: src/planner-task-view.c:657
 msgid "Edit Task Columns"
 msgstr "Redigera aktivitetskolumner"
 
-#: ../src/planner-usage-tree.c:108
-msgid "/_Expand all resources"
-msgstr "/_Expandera alla resurser"
+#: src/planner-usage-tree.c:88
+msgid "Edit _resource..."
+msgstr "_Redigera resurs…"
+
+#: src/planner-usage-tree.c:96
+msgid "E_xpand all resources"
+msgstr "E_xpandera alla resurser"
 
 # Kollapsa är nog inte rätt ord...
 # "Fäll in" kan kanske användas? /Christian
-#: ../src/planner-usage-tree.c:111
-msgid "/_Collapse all resources"
-msgstr "/_Fäll in alla resurser"
+#: src/planner-usage-tree.c:100
+msgid "_Collapse all resources"
+msgstr "_Fäll in alla resurser"
 
-#: ../src/planner-usage-tree.c:379
+#: src/planner-usage-tree.c:390
 msgid ""
 "\n"
 "Name"
@@ -2114,7 +2036,7 @@ msgstr ""
 "\n"
 "Namn"
 
-#: ../src/planner-usage-tree.c:381
+#: src/planner-usage-tree.c:392
 msgid ""
 "\n"
 "Task"
@@ -2122,14 +2044,14 @@ msgstr ""
 "\n"
 "Aktivitet"
 
-#: ../src/planner-usage-view.c:114
+#: src/planner-usage-view.c:114
 msgid "Zoom to fit"
 msgstr "Zooma hela"
 
 #. i18n: Label used for the sidebar. Please try to make it short and use
 #. * a linebreak if necessary/possible.
 #.
-#: ../src/planner-usage-view.c:261
+#: src/planner-usage-view.c:273
 msgid ""
 "Resource\n"
 "Usage"
@@ -2137,222 +2059,228 @@ msgstr ""
 "Resurs-\n"
 "utnyttjande"
 
-#: ../src/planner-usage-view.c:267
+#: src/planner-usage-view.c:279
 msgid "Resource _Usage"
 msgstr "Resurs_utnyttjande"
 
-#: ../src/planner-usage-view.c:380
+#: src/planner-usage-view.c:392
 msgid "Edit Resource Usage Columns"
 msgstr "Redigera resursanvändningskolumner"
 
-#: ../src/planner-util-win32.c:45
+#: src/planner-util-win32.c:45
 #, c-format
 msgid "Unable to open '%s'"
 msgstr "Kunde inte öppna ”%s”"
 
-#: ../src/planner-util-win32.c:72
+#: src/planner-util-win32.c:72
 msgid "Unable to open help file"
 msgstr "Kunde inte öppna hjälpfilen"
 
-#: ../src/planner-window.c:216
+#: src/planner-window.c:211
 msgid "_File"
 msgstr "_Arkiv"
 
-#: ../src/planner-window.c:220
+#: src/planner-window.c:215
 msgid "_New Project"
 msgstr "_Nytt projekt"
 
-#: ../src/planner-window.c:220
+#: src/planner-window.c:215
 msgid "Create a new project"
 msgstr "Skapa ett nytt projekt"
 
-#: ../src/planner-window.c:224
+#: src/planner-window.c:219
 msgid "_Open..."
 msgstr "_Öppna…"
 
-#: ../src/planner-window.c:224
+#: src/planner-window.c:219
 msgid "Open a project"
 msgstr "Öppna ett projekt"
 
-#: ../src/planner-window.c:227
+#: src/planner-window.c:222
 msgid "Open _Recent"
 msgstr "Öppna _tidigare"
 
-#: ../src/planner-window.c:230
+#: src/planner-window.c:225
 msgid "_Import"
 msgstr "_Importera"
 
-#: ../src/planner-window.c:234 ../src/planner-window.c:1401
+#: src/planner-window.c:229 src/planner-window.c:1380
 msgid "_Save"
 msgstr "_Spara"
 
-#: ../src/planner-window.c:234
+#: src/planner-window.c:229
 msgid "Save the current project"
 msgstr "Spara det aktuella projekt"
 
-#: ../src/planner-window.c:237
+#: src/planner-window.c:232
 msgid "_Export"
 msgstr "_Exportera"
 
-#: ../src/planner-window.c:240
+#: src/planner-window.c:235
 msgid "Save _As..."
 msgstr "Spara s_om…"
 
-#: ../src/planner-window.c:240
+#: src/planner-window.c:235
 msgid "Save the current project with a different name"
 msgstr "Spara det aktuella projektet med ett annat namn"
 
-#: ../src/planner-window.c:243
+#: src/planner-window.c:238
 msgid "Page Set_up..."
 msgstr "Sidkonfi_guration…"
 
-#: ../src/planner-window.c:243
+#: src/planner-window.c:238
 msgid "Setup the page settings for your current printer"
 msgstr "Konfigurera sidinställningarna för din aktuella skrivare"
 
-#: ../src/planner-window.c:246
+#: src/planner-window.c:241
 msgid "_Print..."
 msgstr "S_kriv ut…"
 
-#: ../src/planner-window.c:246
+#: src/planner-window.c:241
 msgid "Print the current project"
 msgstr "Skriv ut aktuellt projekt"
 
-#: ../src/planner-window.c:249
+#: src/planner-window.c:244
 msgid "Print Pre_view"
 msgstr "_Förhandsgranskning"
 
-#: ../src/planner-window.c:249
+#: src/planner-window.c:244
 msgid "Print preview of the current project"
 msgstr "Förhandsgranska aktuellt projekt"
 
-#: ../src/planner-window.c:252
+#: src/planner-window.c:247
 msgid "_Close"
 msgstr "S_täng"
 
-#: ../src/planner-window.c:252
+#: src/planner-window.c:247
 msgid "Close the current file"
 msgstr "Stäng aktuell fil"
 
-#: ../src/planner-window.c:255
+#: src/planner-window.c:250
 msgid "_Quit"
 msgstr "_Avsluta"
 
-#: ../src/planner-window.c:255
+#: src/planner-window.c:250
 msgid "Exit the program"
 msgstr "Avsluta programmet"
 
-#: ../src/planner-window.c:259
+#: src/planner-window.c:254
 msgid "_Edit"
 msgstr "_Redigera"
 
-#: ../src/planner-window.c:262
+#: src/planner-window.c:257
 msgid "_Undo"
 msgstr "_Ångra"
 
-#: ../src/planner-window.c:262
+#: src/planner-window.c:257
 msgid "Undo the last action"
 msgstr "Ångra den senaste åtgärden"
 
-#: ../src/planner-window.c:265
+#: src/planner-window.c:260
 msgid "_Redo"
 msgstr "_Gör om"
 
-#: ../src/planner-window.c:265
+#: src/planner-window.c:260
 msgid "Redo the undone action"
 msgstr "Gör om den ångrade åtgärden"
 
-#: ../src/planner-window.c:269
+#: src/planner-window.c:264
 msgid "_View"
 msgstr "_Visa"
 
-#: ../src/planner-window.c:273
+#: src/planner-window.c:268
 msgid "_Actions"
 msgstr "_Åtgärder"
 
-#: ../src/planner-window.c:277
+#: src/planner-window.c:272
 msgid "_Project"
 msgstr "_Projekt"
 
-#: ../src/planner-window.c:280
+#: src/planner-window.c:275
 msgid "_Manage Calendars"
 msgstr "_Hantera kalendrar"
 
-#: ../src/planner-window.c:283
+#: src/planner-window.c:278
 msgid "Edit Day _Types"
 msgstr "Redigera dag_typer"
 
-#: ../src/planner-window.c:286
+#: src/planner-window.c:281
 msgid "Edit Project _Phases"
 msgstr "Redigera projekt_faser"
 
-#: ../src/planner-window.c:289
+#: src/planner-window.c:284
 msgid "_Edit Project Properties"
 msgstr "_Redigera projektegenskaper"
 
-#: ../src/planner-window.c:289
+#: src/planner-window.c:284
 msgid "Edit the project properties"
 msgstr "Redigera projektegenskaperna"
 
-#: ../src/planner-window.c:297
+#: src/planner-window.c:292
 msgid "_Help"
 msgstr "_Hjälp"
 
-#: ../src/planner-window.c:300
+#: src/planner-window.c:295
 msgid "_User Guide"
 msgstr "_Användarmanual"
 
-#: ../src/planner-window.c:300
+#: src/planner-window.c:295
 msgid "Show the Planner User Guide"
 msgstr "Visa Planner användarmanual"
 
-#: ../src/planner-window.c:303
+#: src/planner-window.c:298
 msgid "_About"
 msgstr "_Om"
 
-#: ../src/planner-window.c:303
+#: src/planner-window.c:298
 msgid "About this application"
 msgstr "Om detta program"
 
-#: ../src/planner-window.c:692
+#: src/planner-window.c:687
 #, c-format
 msgid "Switch to the view \"%s\""
 msgstr "Växla till vyn ”%s”"
 
-#: ../src/planner-window.c:862
+#: src/planner-window.c:859
 msgid "Open a File"
 msgstr "Öppna en fil"
 
-#: ../src/planner-window.c:872
+#: src/planner-window.c:869
 msgid "Planner Files"
 msgstr "Planner-filer"
 
-#: ../src/planner-window.c:1180
+#: src/planner-window.c:1177
 msgid "A Project Management application for the GNOME desktop"
 msgstr "Ett projekthanteringsprogram för GNOME-skrivbordet"
 
-#: ../src/planner-window.c:1183
+#: src/planner-window.c:1180
 msgid "translator-credits"
 msgstr ""
 "Daniel Nylander\n"
 "Christian Rose\n"
 "Richard Hult\n"
 "Anders Jonsson\n"
+"Luna Jernberg\n"
 "\n"
 "Skicka synpunkter på översättningen till\n"
 "<tp-sv@listor.tp-sv.se>."
 
-#: ../src/planner-window.c:1185
+#: src/planner-window.c:1182
 msgid "The Planner Homepage"
-msgstr "Planners hemsida"
+msgstr "Planners webbsida"
 
-#: ../src/planner-window.c:1334
+#: src/planner-window.c:1329
+#, c-format
+msgid "Save changes to document '%s' before closing?"
+msgstr "Spara ändringarna i dokumentet ”%s” innan det stängs?"
+
+#: src/planner-window.c:1340
 msgid "If you don't save, changes made the last minute will be discarded."
 msgstr ""
 "Om du inte sparar kommer ändringarna gjorda den senaste minuten att gå "
 "förlorade."
 
-#: ../src/planner-window.c:1340
+#: src/planner-window.c:1344
 #, c-format
 msgid "If you don't save, changes made the last %d minute will be discarded."
 msgid_plural ""
@@ -2364,13 +2292,13 @@ msgstr[1] ""
 "Om du inte sparar kommer ändringarna gjorda de senaste %d minuterna att gå "
 "förlorade."
 
-#: ../src/planner-window.c:1348
+#: src/planner-window.c:1351
 msgid "If you don't save, changes made the last hour will be discarded."
 msgstr ""
 "Om du inte sparar kommer ändringarna gjorda den senaste timmen att gå "
 "förlorade."
 
-#: ../src/planner-window.c:1353
+#: src/planner-window.c:1354
 #, c-format
 msgid "If you don't save, changes made the last %d hour will be discarded."
 msgid_plural ""
@@ -2382,24 +2310,19 @@ msgstr[1] ""
 "Om du inte sparar kommer ändringarna gjorda de senaste %d timmarna att gå "
 "förlorade."
 
-#: ../src/planner-window.c:1363
-#, c-format
-msgid "Save changes to document '%s' before closing?"
-msgstr "Spara ändringarna i dokumentet ”%s” innan det stängs?"
-
-#: ../src/planner-window.c:1388
+#: src/planner-window.c:1367
 msgid "C_lose without saving"
 msgstr "S_täng utan att spara"
 
-#: ../src/planner-window.c:1394
+#: src/planner-window.c:1373
 msgid "_Cancel"
 msgstr "_Avbryt"
 
-#: ../src/planner-window.c:1494
+#: src/planner-window.c:1473
 msgid "Save a File"
 msgstr "Spara en fil"
 
-#: ../src/planner-window.c:1762
+#: src/planner-window.c:1741
 msgid ""
 "You have opened a file that was saved with an old version of Planner.\n"
 "\n"
@@ -2428,69 +2351,69 @@ msgstr ""
 "”Återställ alla restriktioner” i ”Redigera”-menyn."
 
 #. Hack.
-#: ../src/planner-window.c:1797
+#: src/planner-window.c:1776
 msgid "Unnamed database project"
 msgstr "Namnlöst databasprojekt"
 
-#: ../src/planner-working-time-dialog.c:145
+#: src/planner-working-time-dialog.c:145
 msgid "Edit working time"
 msgstr "Redigera arbetstid"
 
-#: ../src/planner-xml-planner-plugin.c:54
+#: src/planner-xml-planner-plugin.c:54
 msgid "Planner 0.11 Format"
 msgstr "Planner 0.11-format"
 
-#: ../src/planner-xml-planner-plugin.c:55
+#: src/planner-xml-planner-plugin.c:55
 msgid "Export project to a file suitable for Planner 0.11"
 msgstr "Exportera projekt till en fil som passar Planner 0.11"
 
-#: ../src/planner-xml-planner-plugin.c:90
+#: src/planner-xml-planner-plugin.c:94
 msgid "Export"
 msgstr "Exportera"
 
-#: ../eds-backend/e-cal-backend-planner.c:288
+#: eds-backend/e-cal-backend-planner.c:288
 msgid "EDS UID"
 msgstr "EDS UID"
 
-#: ../eds-backend/e-cal-backend-planner.c:289
+#: eds-backend/e-cal-backend-planner.c:289
 msgid "Identifier used by Evolution Data Server for tasks"
 msgstr "Identifierare använd av Evolution dataserver för aktiviteter"
 
-#: ../eds-backend/e-cal-backend-planner.c:298
+#: eds-backend/e-cal-backend-planner.c:298
 msgid "EDS Categories"
 msgstr "EDS-kategorier"
 
-#: ../eds-backend/e-cal-backend-planner.c:299
+#: eds-backend/e-cal-backend-planner.c:299
 msgid "Categories for a task used by Evolution Data Server"
 msgstr "Kategorier för en aktivitet använd av Evolution dataserver"
 
-#: ../eds-backend/e-cal-backend-planner.c:308
+#: eds-backend/e-cal-backend-planner.c:308
 msgid "EDS Classification"
 msgstr "EDS-klassificering"
 
-#: ../eds-backend/e-cal-backend-planner.c:309
+#: eds-backend/e-cal-backend-planner.c:309
 msgid "Task access classification used by Evolution Data Server"
 msgstr "Aktivitetsåtkomstklassificering använd av Evolution dataserver"
 
-#: ../eds-backend/e-cal-backend-planner.c:318
+#: eds-backend/e-cal-backend-planner.c:318
 msgid "EDS URL"
 msgstr "EDS URL"
 
-#: ../eds-backend/e-cal-backend-planner.c:319
+#: eds-backend/e-cal-backend-planner.c:319
 msgid "URL for a Task used by Evolution Data Server"
 msgstr "URL för en aktivitet använd av Evolution dataserver"
 
-#: ../eds-backend/e-cal-backend-planner.c:828
+#: eds-backend/e-cal-backend-planner.c:828
 msgid "Invalid server URI"
 msgstr "Ogiltig server-URI"
 
 #. book_target = (EABConfigTargetSource *) data->target;
 #. source = book_target->source;
-#: ../eds-backend/planner-source/planner-source.c:125
+#: eds-backend/planner-source/planner-source.c:125
 msgid "Select planner file"
 msgstr "Välj Planner-fil"
 
-#: ../eds-backend/planner-source/planner-source.c:157
+#: eds-backend/planner-source/planner-source.c:157
 #, c-format
 msgid ""
 "The filename extension of this file isn't the planner usual file extension "
