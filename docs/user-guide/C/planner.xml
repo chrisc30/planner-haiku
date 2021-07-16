@@ -2116,7 +2116,7 @@ type <command>&cmd; --help</command>, then press <keycap>Return</keycap>.</para>
     <para> &app; is maintained by Imendio and GNOME community volunteers.
       To find more information about
       &app;, please visit the
-      <ulink url="http://live.gnome.org/Planner" type="http">&app; 
+      <ulink url="https://wiki.gnome.org/Apps/Planner" type="http">&app; 
       Web site</ulink>, where you can find information about subscribing
       to the mailing list, searching the list archive, status of current
       development efforts, and additional documentation.

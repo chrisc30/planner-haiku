@@ -30,7 +30,7 @@ Available Platforms
 
 Planner is available on Linux/UNIX platforms, and included in most Linux
 distributions. It's also available in a Windows version at
-http://wiki.gnome.org/Apps/Planner/Downloads.
+https://wiki.gnome.org/Apps/Planner/Downloads.
 
 Resources
 =========
@@ -44,7 +44,7 @@ Note that you must be subscribed to the list to be able to post to it.
 If you find a bug or missing feature, you can let us know by filing a report in
 our issue tracker (https://gitlab.gnome.org/World/planner/-/issues).
 
-See http://wiki.gnome.org/Apps/Planner for more information.
+See https://wiki.gnome.org/Apps/Planner for more information.
 
 You can download the latest tarball from the GNOME mirroring service:
 
@@ -71,5 +71,5 @@ Simple install procedure:
   $ ninja -C build install		# install planner
 
 More detailed installation instructions can be found at
-http://wiki.gnome.org/Apps/Planner
+https://wiki.gnome.org/Apps/Planner
 

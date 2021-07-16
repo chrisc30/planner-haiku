@@ -67,7 +67,7 @@ SetDateSave on
   !define MUI_FINISHPAGE_RUN			"$INSTDIR\bin\planner.exe"
   !define MUI_FINISHPAGE_RUN_NOTCHECKED
   !define MUI_FINISHPAGE_LINK			$(PLANNER_FINISH_VISIT_WEB_SITE)
-  !define MUI_FINISHPAGE_LINK_LOCATION          "http://live.gnome.org/Planner/"
+  !define MUI_FINISHPAGE_LINK_LOCATION          "https://wiki.gnome.org/Apps/Planner"
 
 ;--------------------------------
 ;Pages

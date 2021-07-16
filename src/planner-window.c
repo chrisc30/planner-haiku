@@ -1178,7 +1178,7 @@ window_about_cb (GtkAction *action,
 			       "authors", authors,
 			       "documenters", documenters,
 			       "translator-credits", _("translator-credits"),
-			       "website", "http://live.gnome.org/Planner",
+			       "website", "https://wiki.gnome.org/Apps/Planner",
 			       "website-label", _("The Planner Homepage"),
 			       "logo", pixbuf,
 			       NULL);
