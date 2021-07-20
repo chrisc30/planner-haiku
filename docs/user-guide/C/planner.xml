@@ -273,8 +273,8 @@
       <title>Feedback</title> 
       <para>To report a bug or make a suggestion regarding the &app; or 
 	this manual can be submitted to the 
-	<ulink url="http://bugzilla.gnome.org" type="http">GNOME Bugzilla
-	</ulink>, under the &app; product. Please search bugzilla before
+	<ulink url="https://gitlab.gnome.org/World/planner/-/issues/" type="http">GNOME issue tracker
+	</ulink>, under the &app; product. Please search the issue tracker before
 	submitting your bug to ensure that yours hasn't already been reported.
       </para>
 <!-- Translators may also add here feedback address for translations -->
@@ -2123,9 +2123,9 @@ type <command>&cmd; --help</command>, then press <keycap>Return</keycap>.</para>
     </para>
     <para>
       To report a bug or make a suggestion regarding this application or
-      this manual, you can submit them using 
-      <ulink url="http://bugzilla.gnome.org/enter_bug.cgi?product=planner" 
-	type="http">bugzilla</ulink>.
+      this manual, you can submit them using the
+      <ulink url="https://gitlab.gnome.org/World/planner/-/issues/" 
+	type="http">GNOME issue tracker</ulink>.
     </para>
 
     <para> This program is distributed under the terms of the GNU

@@ -168,11 +168,11 @@
       <para>
       Submitting patches can either be done by sending them to the
       <ulink
-      url="http://lists.codefactory.se/mailman/listinfo/planner-devel">planner-devel
-      mailing list</ulink>. Or by adding them as attachments to the
-      issue the patch solves at the bugzilla at:
-      <ulink url="http://freedom.codefactory.se/bugzilla/">
-        http://freedom.codefactory.se/bugzilla/
+      url="https://mail.gnome.org/mailman/listinfo/planner-dev-list">planner-devel
+      mailing list</ulink>. Or by adding them as merge requests to the
+      issue the patch solves at:
+      <ulink url="https://gitlab.gnome.org/World/planner/">
+        https://gitlab.gnome.org/World/planner/
       </ulink>.
       </para>
     </sect1>
@@ -770,7 +770,7 @@ libplanner
  |
  +- docs              All documentation
  |   |
- |   +- design        Design documentation
+ |   +- design        Design documentation
  |
  |
  +- planner         The exported libplanner
@@ -841,7 +841,7 @@ planner
          |                 together because they have very much in common 
          |                 and depend on each other.
          |
-         +- resources      Resource view and Group dialog (should probably 
+         +- resources      Resource view and Group dialog (should probably 
                            be moved to dialogs/group-dialog).</programlisting>
       </sect2>
     </sect1>
