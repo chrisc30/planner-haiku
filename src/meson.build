@@ -95,6 +95,7 @@ planner_app = executable('planner',
   export_dynamic: true,
   include_directories: [toplevel_inc],
   install: true,
+  install_rpath: planner_pkglibdir,
 )
 
 if gda_dep.found()
