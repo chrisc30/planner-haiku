@@ -30,6 +30,7 @@
 #include <gdk/gdkkeysyms.h>
 #include <glib/gi18n.h>
 #include <libplanner/mrp-task.h>
+#include <libplanner/mrp-relation.h>
 #include "planner-marshal.h"
 #include "planner-conf.h"
 #include "planner-gantt-chart.h"

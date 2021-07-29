@@ -20,8 +20,7 @@
  * Boston, MA 02110-1301, USA.
  */
 
-#ifndef __MRP_CALENDAR_H__
-#define __MRP_CALENDAR_H__
+#pragma once
 
 #include <glib-object.h>
 #include <time.h>
@@ -30,12 +29,11 @@
 #include <libplanner/mrp-types.h>
 #include <libplanner/mrp-time.h>
 
+G_BEGIN_DECLS
+
 #define MRP_TYPE_CALENDAR		(mrp_calendar_get_type ())
-#define MRP_CALENDAR(obj)		(G_TYPE_CHECK_INSTANCE_CAST ((obj), MRP_TYPE_CALENDAR, MrpCalendar))
-#define MRP_CALENDAR_CLASS(klass)	(G_TYPE_CHECK_CLASS_CAST ((klass), MRP_TYPE_CALENDAR, MrpCalendarClass))
-#define MRP_IS_CALENDAR(obj)		(G_TYPE_CHECK_INSTANCE_TYPE ((obj), MRP_TYPE_CALENDAR))
-#define MRP_IS_CALENDAR_CLASS(klass)	(G_TYPE_CHECK_TYPE ((obj), MRP_TYPE_CALENDAR))
-#define MRP_CALENDAR_GET_CLASS(obj)	(G_TYPE_INSTANCE_GET_CLASS ((obj), MRP_TYPE_CALENDAR, MrpCalendarClass))
+
+G_DECLARE_FINAL_TYPE (MrpCalendar, mrp_calendar, MRP, CALENDAR, MrpObject)
 
 #define MRP_TYPE_INTERVAL               (mrp_interval_get_type ())
 
@@ -44,9 +42,8 @@
  *
  * Object representing a calendar in the project.
  */
-typedef struct _MrpCalendar         MrpCalendar;
-typedef struct _MrpCalendarClass    MrpCalendarClass;
-typedef struct _MrpCalendarPriv     MrpCalendarPriv;
+
+
 /**
  * MrpInterval:
  *
@@ -86,16 +83,6 @@ typedef struct {
 	MrpDay *day;
 } MrpDateWithDay;
 
-struct _MrpCalendar {
-	MrpObject        parent;
-
-	MrpCalendarPriv *priv;
-};
-
-struct _MrpCalendarClass {
-	MrpObjectClass   parent_class;
-};
-
 enum {
 	MRP_CALENDAR_DAY_SUN,
 	MRP_CALENDAR_DAY_MON,
@@ -106,7 +93,6 @@ enum {
 	MRP_CALENDAR_DAY_SAT
 };
 
-GType        mrp_calendar_get_type                 (void) G_GNUC_CONST;
 MrpCalendar *mrp_calendar_new                      (const gchar *name,
 						    MrpProject  *project);
 void         mrp_calendar_add                      (MrpCalendar *calendar,
@@ -162,4 +148,4 @@ void         mrp_interval_set_absolute             (MrpInterval *interval,
 						    mrptime      end);
 
 
-#endif /* __MRP_CALENDAR_H__ */
+G_END_DECLS

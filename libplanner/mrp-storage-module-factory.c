@@ -26,105 +26,79 @@
 #include "mrp-storage-module-factory.h"
 #include "mrp-storage-module.h"
 
-static void     storage_module_factory_init       (MrpStorageModuleFactory      *factory);
-static void     storage_module_factory_class_init (MrpStorageModuleFactoryClass *class);
-
-static gboolean storage_module_factory_load       (GTypeModule                  *module);
-static void     storage_module_factory_unload     (GTypeModule                  *module);
-
-
 static GHashTable       *module_hash = NULL;
-static GTypeModuleClass *parent_class;
 
+typedef struct {
+	GModule       *library;
+	gchar         *name;
 
-GType
-mrp_storage_module_factory_get_type (void)
-{
-	static GType object_type = 0;
+	/* Initialization and uninitialization. */
+	void		  (* init)	(GTypeModule      *module);
+	void		  (* exit)	(MrpStorageModule *module);
+	MrpStorageModule *(* new)	(void);
+} MrpStorageModuleFactoryPrivate;
 
-	if (!object_type) {
-		static const GTypeInfo object_info = {
-			sizeof (MrpStorageModuleFactoryClass),
-			NULL,		/* base_init */
-			NULL,		/* base_finalize */
-			(GClassInitFunc) storage_module_factory_class_init,
-			NULL,		/* class_finalize */
-			NULL,		/* class_data */
-			sizeof (MrpStorageModuleFactory),
-			0,              /* n_preallocs */
-			(GInstanceInitFunc) storage_module_factory_init,
-		};
-
-		object_type =
-			g_type_register_static (G_TYPE_TYPE_MODULE,
-						"MrpStorageModuleFactory",
-						&object_info, 0);
-	}
-
-	return object_type;
-}
-
-static void
-storage_module_factory_init (MrpStorageModuleFactory *factory)
-{
-}
-
-static void
-storage_module_factory_class_init (MrpStorageModuleFactoryClass *klass)
-{
-	/*GObjectClass *object_class = G_OBJECT_CLASS (klass);*/
-	GTypeModuleClass *module_class = G_TYPE_MODULE_CLASS (klass);
-
-	parent_class = G_TYPE_MODULE_CLASS (g_type_class_peek_parent (klass));
-
-	module_class->load = storage_module_factory_load;
-	module_class->unload = storage_module_factory_unload;
-}
+G_DEFINE_TYPE_WITH_PRIVATE (MrpStorageModuleFactory, mrp_storage_module_factory, G_TYPE_TYPE_MODULE)
 
 static gboolean
-storage_module_factory_load (GTypeModule *module)
+mrp_storage_module_factory_load (GTypeModule *module)
 {
 	MrpStorageModuleFactory *factory = MRP_STORAGE_MODULE_FACTORY (module);
+	MrpStorageModuleFactoryPrivate *priv = mrp_storage_module_factory_get_instance_private (factory);
 
-	/*g_print ("Load '%s'\n", factory->name);*/
-
-	factory->library = g_module_open (factory->name, 0);
-	if (!factory->library) {
+	priv->library = g_module_open (priv->name, 0);
+	if (!priv->library) {
 		g_warning ("%s", g_module_error ());
 		return FALSE;
 	}
 
 	/* These must be implemented by all storage modules. */
-	if (!g_module_symbol (factory->library, "module_init", (gpointer)&factory->init) ||
-	    !g_module_symbol (factory->library, "module_new", (gpointer)&factory->new) ||
-	    !g_module_symbol (factory->library, "module_exit", (gpointer)&factory->exit)) {
+	if (!g_module_symbol (priv->library, "module_init", (gpointer)&priv->init) ||
+	    !g_module_symbol (priv->library, "module_new", (gpointer)&priv->new) ||
+	    !g_module_symbol (priv->library, "module_exit", (gpointer)&priv->exit)) {
 		g_warning ("%s", g_module_error ());
-		g_module_close (factory->library);
+		g_module_close (priv->library);
 
 		return FALSE;
 	}
 
-	factory->init (module);
+	priv->init (module);
 
 	return TRUE;
 }
 
 static void
-storage_module_factory_unload (GTypeModule *module)
+mrp_storage_module_factory_unload (GTypeModule *module)
 {
 	MrpStorageModuleFactory *factory = MRP_STORAGE_MODULE_FACTORY (module);
+	MrpStorageModuleFactoryPrivate *priv = mrp_storage_module_factory_get_instance_private (factory);
 
 	/*g_print ("Unload '%s'\n", factory->name);*/
 
 	/* FIXME: should pass the module here somehow. */
 	/*factory->exit (NULL); */
 
-	g_module_close (factory->library);
-	factory->library = NULL;
+	g_module_close (priv->library);
+	priv->library = NULL;
 
-	factory->init = NULL;
-	factory->exit = NULL;
+	priv->init = NULL;
+	priv->exit = NULL;
 }
+
+static void
+mrp_storage_module_factory_class_init (MrpStorageModuleFactoryClass *klass)
+{
+	GTypeModuleClass *module_class = G_TYPE_MODULE_CLASS (klass);
+
+	module_class->load = mrp_storage_module_factory_load;
+	module_class->unload = mrp_storage_module_factory_unload;
+}
+
+static void
+mrp_storage_module_factory_init (MrpStorageModuleFactory *factory)
+{
+}
+
 
 MrpStorageModuleFactory *
 mrp_storage_module_factory_get (const gchar *name)
@@ -147,10 +121,11 @@ mrp_storage_module_factory_get (const gchar *name)
 
 	if (!factory) {
 		factory = g_object_new (MRP_TYPE_STORAGE_MODULE_FACTORY, NULL);
+		MrpStorageModuleFactoryPrivate *priv = mrp_storage_module_factory_get_instance_private (factory);
 		g_type_module_set_name (G_TYPE_MODULE (factory), libname);
-		factory->name = libname;
+		priv->name = libname;
 
-		g_hash_table_insert (module_hash, factory->name, factory);
+		g_hash_table_insert (module_hash, priv->name, factory);
 	}
 
 	g_free (fullname);
@@ -166,8 +141,9 @@ MrpStorageModule *
 mrp_storage_module_factory_create_module (MrpStorageModuleFactory *factory)
 {
 	MrpStorageModule *module;
+	MrpStorageModuleFactoryPrivate *priv = mrp_storage_module_factory_get_instance_private (factory);
 
-	module = factory->new ();
+	module = priv->new ();
 
 	return module;
 }

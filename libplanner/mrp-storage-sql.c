@@ -31,8 +31,8 @@
 #include "mrp-storage-sql.h"
 #include "mrp-sql.h"
 
-static void       storage_sql_init        (MrpStorageSQL       *storage);
-static void       storage_sql_class_init  (MrpStorageSQLClass  *class);
+G_DEFINE_DYNAMIC_TYPE (MrpStorageSQL, mrp_storage_sql, MRP_TYPE_STORAGE_MODULE)
+
 static gboolean   storage_sql_load        (MrpStorageModule          *module,
 					   const gchar               *uri,
 					   GError                   **error);
@@ -46,52 +46,27 @@ void              module_init             (GTypeModule               *module);
 MrpStorageModule *module_new              (void                      *project);
 void              module_exit             (void);
 
-
-
-static MrpStorageModuleClass *parent_class;
-GType mrp_storage_sql_type = 0;
-
-
-void
-mrp_storage_sql_register_type (GTypeModule *module)
-{
-	static const GTypeInfo object_info = {
-		sizeof (MrpStorageSQLClass),
-		(GBaseInitFunc) NULL,
-		(GBaseFinalizeFunc) NULL,
-		(GClassInitFunc) storage_sql_class_init,
-		NULL,           /* class_finalize */
-		NULL,           /* class_data */
-		sizeof (MrpStorageSQL),
-		0,              /* n_preallocs */
-		(GInstanceInitFunc) storage_sql_init,
-	};
-
-	mrp_storage_sql_type = g_type_module_register_type (
-		module,
-		MRP_TYPE_STORAGE_MODULE,
-		"MrpStorageSQL",
-		&object_info, 0);
-}
-
 static void
-storage_sql_init (MrpStorageSQL *storage)
+mrp_storage_sql_init (MrpStorageSQL *storage)
 {
 	mrp_sql_init();
 }
 
 static void
-storage_sql_class_init (MrpStorageSQLClass *klass)
+mrp_storage_sql_class_init (MrpStorageSQLClass *klass)
 {
 	MrpStorageModuleClass *mrp_storage_module_class = MRP_STORAGE_MODULE_CLASS (klass);
-
-	parent_class = MRP_STORAGE_MODULE_CLASS (g_type_class_peek_parent (klass));
 
 	mrp_storage_module_class->set_project = storage_sql_set_project;
 	mrp_storage_module_class->load        = storage_sql_load;
 	mrp_storage_module_class->save        = storage_sql_save;
 	mrp_storage_module_class->to_xml      = NULL;
 	mrp_storage_module_class->from_xml    = NULL;
+}
+
+static void
+mrp_storage_sql_class_finalize (MrpStorageSQLClass *klass)
+{
 }
 
 G_MODULE_EXPORT void

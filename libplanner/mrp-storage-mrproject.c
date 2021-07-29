@@ -28,8 +28,8 @@
 #include "mrp-storage-mrproject.h"
 #include "mrp-parser.h"
 
-static void       mpsm_init        (MrpStorageMrproject       *storage);
-static void       mpsm_class_init  (MrpStorageMrprojectClass  *class);
+G_DEFINE_DYNAMIC_TYPE (MrpStorageMrproject, mrp_storage_mrproject, MRP_TYPE_STORAGE_MODULE)
+
 static gboolean   mpsm_load        (MrpStorageModule          *module,
 				    const gchar               *uri,
 				    GError                   **error);
@@ -49,51 +49,26 @@ void              module_init      (GTypeModule               *module);
 MrpStorageModule *module_new       (void                      *project);
 void              module_exit      (void);
 
-
-
-static MrpStorageModuleClass *parent_class;
-GType mrp_storage_mrproject_type = 0;
-
-
-void
-mrp_storage_mrproject_register_type (GTypeModule *module)
-{
-	static const GTypeInfo object_info = {
-		sizeof (MrpStorageMrprojectClass),
-		(GBaseInitFunc) NULL,
-		(GBaseFinalizeFunc) NULL,
-		(GClassInitFunc) mpsm_class_init,
-		NULL,           /* class_finalize */
-		NULL,           /* class_data */
-		sizeof (MrpStorageMrproject),
-		0,              /* n_preallocs */
-		(GInstanceInitFunc) mpsm_init,
-	};
-
-	mrp_storage_mrproject_type = g_type_module_register_type (
-		module,
-		MRP_TYPE_STORAGE_MODULE,
-		"MrpStorageMrproject",
-		&object_info, 0);
-}
-
 static void
-mpsm_init (MrpStorageMrproject *storage)
+mrp_storage_mrproject_init (MrpStorageMrproject *storage)
 {
 }
 
 static void
-mpsm_class_init (MrpStorageMrprojectClass *klass)
+mrp_storage_mrproject_class_init (MrpStorageMrprojectClass *klass)
 {
 	MrpStorageModuleClass *mrp_storage_module_class = MRP_STORAGE_MODULE_CLASS (klass);
-
-	parent_class = MRP_STORAGE_MODULE_CLASS (g_type_class_peek_parent (klass));
 
 	mrp_storage_module_class->load = mpsm_load;
 	mrp_storage_module_class->save = mpsm_save;
 	mrp_storage_module_class->to_xml = mpsm_to_xml;
 	mrp_storage_module_class->from_xml = mpsm_from_xml;
 	mrp_storage_module_class->set_project = mpsm_set_project;
+}
+
+static void
+mrp_storage_mrproject_class_finalize (MrpStorageMrprojectClass *klass)
+{
 }
 
 G_MODULE_EXPORT void

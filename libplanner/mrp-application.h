@@ -20,17 +20,15 @@
  * Boston, MA 02110-1301, USA.
  */
 
-#ifndef __MRP_APPLICATION_H__
-#define __MRP_APPLICATION_H__
+#pragma once
 
 #include <glib-object.h>
 
+G_BEGIN_DECLS
+
 #define MRP_TYPE_APPLICATION         (mrp_application_get_type ())
-#define MRP_APPLICATION(o)           (G_TYPE_CHECK_INSTANCE_CAST ((o), MRP_TYPE_APPLICATION, MrpApplication))
-#define MRP_APPLICATION_CLASS(k)     (G_TYPE_CHECK_CLASS_CAST((k), MRP_TYPE_APPLICATION, MrpApplicationClass))
-#define MRP_IS_APPLICATION(o)        (G_TYPE_CHECK_INSTANCE_TYPE ((o), MRP_TYPE_APPLICATION))
-#define MRP_IS_APPLICATION_CLASS(k)  (G_TYPE_CHECK_CLASS_TYPE ((k), MRP_TYPE_APPLICATION))
-#define MRP_APPLICATION_GET_CLASS(o) (G_TYPE_INSTANCE_GET_CLASS ((o), MRP_TYPE_APPLICATION, MrpApplicationClass))
+
+G_DECLARE_DERIVABLE_TYPE (MrpApplication, mrp_application, MRP, APPLICATION, GObject)
 
 /**
  * MrpApplication:
@@ -39,16 +37,6 @@
  * create an #MrpApplication object to create projects and use
  * libmrproject.
  */
-typedef struct _MrpApplication      MrpApplication;
-typedef struct _MrpApplicationClass MrpApplicationClass;
-typedef struct _MrpApplicationPriv  MrpApplicationPriv;
-
-struct _MrpApplication {
-	GObject             parent;
-
-	MrpApplicationPriv *priv;
-};
-
 struct _MrpApplicationClass {
 	GObjectClass        parent_class;
 };
@@ -57,10 +45,8 @@ struct _MrpApplicationClass {
 /* General functions.
  */
 
-GType            mrp_application_get_type      (void) G_GNUC_CONST;
-
 MrpApplication * mrp_application_new           (void);
 guint            mrp_application_get_unique_id (void);
 gpointer         mrp_application_id_get_data   (guint object_id);
 
-#endif /* __MRP_APPLICATION_H__ */
+G_END_DECLS

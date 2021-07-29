@@ -21,73 +21,54 @@
  * Boston, MA 02110-1301, USA.
  */
 
-#ifndef __MRP_TASK_MANAGER_H__
-#define __MRP_TASK_MANAGER_H__
+#pragma once
 
 #include <glib-object.h>
-
-#define MRP_TYPE_TASK_MANAGER         (mrp_task_manager_get_type ())
-#define MRP_TASK_MANAGER(o)           (G_TYPE_CHECK_INSTANCE_CAST ((o), MRP_TYPE_TASK_MANAGER, MrpTaskManager))
-#define MRP_TASK_MANAGER_CLASS(k)     (G_TYPE_CHECK_CLASS_CAST((k), MRP_TYPE_TASK_MANAGER, MrpTaskManagerClass))
-#define MRP_IS_TASK_MANAGER(o)        (G_TYPE_CHECK_INSTANCE_TYPE ((o), MRP_TYPE_TASK_MANAGER))
-#define MRP_IS_TASK_MANAGER_CLASS(k)  (G_TYPE_CHECK_CLASS_TYPE ((k), MRP_TYPE_TASK_MANAGER))
-#define MRP_TASK_MANAGER_GET_CLASS(o) (G_TYPE_INSTANCE_GET_CLASS ((o), MRP_TYPE_TASK_MANAGER, MrpTaskManagerClass))
-
-typedef struct _MrpTaskManager MrpTaskManager;
-typedef struct _MrpTaskManagerPriv MrpTaskManagerPriv;
-
 #include <libplanner/mrp-project.h>
 #include <libplanner/mrp-task.h>
 
-struct _MrpTaskManager {
-	GObject             parent;
-	MrpTaskManagerPriv *priv;
-};
+G_BEGIN_DECLS
 
-typedef struct {
-	GObjectClass parent_class;
-} MrpTaskManagerClass;
+#define MRP_TYPE_TASK_MANAGER         (mrp_task_manager_get_type ())
 
+G_DECLARE_FINAL_TYPE (MrpTaskManager, mrp_task_manager, MRP, TASK_MANAGER, GObject)
 
-GType           mrp_task_manager_get_type             (void) G_GNUC_CONST;
-MrpTaskManager *mrp_task_manager_new                  (MrpProject           *project);
-GList          *mrp_task_manager_get_all_tasks        (MrpTaskManager       *manager);
-void            mrp_task_manager_insert_task          (MrpTaskManager       *manager,
-						       MrpTask              *parent,
-						       gint                  position,
-						       MrpTask              *task);
-void            mrp_task_manager_remove_task          (MrpTaskManager       *manager,
-						       MrpTask              *task);
-gboolean        mrp_task_manager_move_task            (MrpTaskManager       *manager,
-						       MrpTask              *task,
-						       MrpTask              *sibling,
-						       MrpTask              *parent,
-						       gboolean              before,
-						       GError              **error);
-void            mrp_task_manager_set_root             (MrpTaskManager       *manager,
-						       MrpTask              *task);
-MrpTask        *mrp_task_manager_get_root             (MrpTaskManager       *manager);
-void            mrp_task_manager_traverse             (MrpTaskManager       *manager,
-						       MrpTask              *root,
-						       MrpTaskTraverseFunc   func,
-						       gpointer              user_data);
-void            mrp_task_manager_set_block_scheduling (MrpTaskManager       *manager,
-						       gboolean              block);
-gboolean        mrp_task_manager_get_block_scheduling (MrpTaskManager       *manager);
-void            mrp_task_manager_rebuild              (MrpTaskManager       *manager);
-void            mrp_task_manager_recalc               (MrpTaskManager       *manager,
-						       gboolean              force);
-gint            mrp_task_manager_calculate_task_work  (MrpTaskManager       *manager,
-						       MrpTask              *task,
-						       mrptime               start,
-						       mrptime               finish);
-gint            mrp_task_manager_calculate_summary_duration  (MrpTaskManager       *manager,
-						       MrpTask              *task,
-						       mrptime               start,
-						       mrptime               finish);
-void            mrp_task_manager_dump_task_tree       (MrpTaskManager       *manager);
-void            mrp_task_manager_dump_task_list       (MrpTaskManager       *manager);
+MrpTaskManager *mrp_task_manager_new                        (MrpProject           *project);
+GList          *mrp_task_manager_get_all_tasks              (MrpTaskManager       *manager);
+void            mrp_task_manager_insert_task                (MrpTaskManager       *manager,
+                                                             MrpTask              *parent,
+                                                             gint                  position,
+                                                             MrpTask              *task);
+void            mrp_task_manager_remove_task                (MrpTaskManager       *manager,
+                                                             MrpTask              *task);
+gboolean        mrp_task_manager_move_task                  (MrpTaskManager       *manager,
+                                                             MrpTask              *task,
+                                                             MrpTask              *sibling,
+                                                             MrpTask              *parent,
+                                                             gboolean              before,
+                                                             GError              **error);
+void            mrp_task_manager_set_root                   (MrpTaskManager       *manager,
+                                                             MrpTask              *task);
+MrpTask        *mrp_task_manager_get_root                   (MrpTaskManager       *manager);
+void            mrp_task_manager_traverse                   (MrpTaskManager       *manager,
+                                                             MrpTask              *root,
+                                                             MrpTaskTraverseFunc   func,
+                                                             gpointer              user_data);
+void            mrp_task_manager_set_block_scheduling       (MrpTaskManager       *manager,
+                                                             gboolean              block);
+gboolean        mrp_task_manager_get_block_scheduling       (MrpTaskManager       *manager);
+void            mrp_task_manager_rebuild                    (MrpTaskManager       *manager);
+void            mrp_task_manager_recalc                     (MrpTaskManager       *manager,
+                                                             gboolean              force);
+gint            mrp_task_manager_calculate_task_work        (MrpTaskManager       *manager,
+                                                             MrpTask              *task,
+                                                             mrptime               start,
+                                                             mrptime               finish);
+gint            mrp_task_manager_calculate_summary_duration (MrpTaskManager       *manager,
+                                                             MrpTask              *task,
+                                                             mrptime               start,
+                                                             mrptime               finish);
+void            mrp_task_manager_dump_task_tree             (MrpTaskManager       *manager);
+void            mrp_task_manager_dump_task_list             (MrpTaskManager       *manager);
 
-
-
-#endif /* __MRP_TASK_MANAGER_H__ */
+G_END_DECLS

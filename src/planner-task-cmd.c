@@ -21,6 +21,7 @@
 
 #include <config.h>
 #include <glib/gi18n.h>
+#include <libplanner/mrp-relation.h>
 #include "planner-task-cmd.h"
 #include "planner-task-tree.h"
 

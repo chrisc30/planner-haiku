@@ -230,7 +230,7 @@ init (MrpFileModule *module, MrpApplication *application)
 
         writer->write      = html_write;
 
-        imrp_application_register_writer (application, writer);
+        mrp_application_register_writer (application, writer);
 
 	/* The older Planner/Mrproject writer registration */
 
@@ -243,6 +243,6 @@ init (MrpFileModule *module, MrpApplication *application)
 
         writer->write      = xml_planner_pre012_write;
 
-        imrp_application_register_writer (application, writer);
+        mrp_application_register_writer (application, writer);
 }
 

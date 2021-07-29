@@ -139,15 +139,15 @@ void imrp_property_set_project     (MrpProperty *property,
 
 
 /* MrpApplication functions. */
-GList *  imrp_application_get_all_file_readers (MrpApplication *app);
-GList *  imrp_application_get_all_file_writers (MrpApplication *app);
-void     imrp_application_register_reader      (MrpApplication *app,
+GList *  mrp_application_get_all_file_readers (MrpApplication *app);
+GList *  mrp_application_get_all_file_writers (MrpApplication *app);
+void     mrp_application_register_reader      (MrpApplication *app,
 						MrpFileReader  *reader);
-void     imrp_application_register_writer      (MrpApplication *app,
+void     mrp_application_register_writer      (MrpApplication *app,
 						MrpFileWriter  *writer);
-gboolean imrp_application_id_set_data          (gpointer        data,
+gboolean mrp_application_id_set_data          (gpointer        data,
 						guint           data_id);
-gboolean imrp_application_id_remove_data       (guint           object_id);
+gboolean mrp_application_id_remove_data       (guint           object_id);
 
 
 

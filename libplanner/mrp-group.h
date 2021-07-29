@@ -20,36 +20,19 @@
  * Boston, MA 02110-1301, USA.
  */
 
-#ifndef __MRP_GROUP_H__
-#define __MRP_GROUP_H__
+#pragma once
 
 #include <libplanner/mrp-object.h>
 #include <libplanner/mrp-types.h>
 
+G_BEGIN_DECLS
+
 #define MRP_TYPE_GROUP         (mrp_group_get_type ())
-#define MRP_GROUP(o)           (G_TYPE_CHECK_INSTANCE_CAST ((o), MRP_TYPE_GROUP, MrpGroup))
-#define MRP_GROUP_CLASS(k)     (G_TYPE_CHECK_CLASS_CAST((k), MRP_TYPE_GROUP, MrpGroupClass))
-#define MRP_IS_GROUP(o)        (G_TYPE_CHECK_INSTANCE_TYPE ((o), MRP_TYPE_GROUP))
-#define MRP_IS_GROUP_CLASS(k)  (G_TYPE_CHECK_CLASS_TYPE ((k), MRP_TYPE_GROUP))
-#define MRP_GROUP_GET_CLASS(o) (G_TYPE_INSTANCE_GET_CLASS ((o), MRP_TYPE_GROUP, MrpGroupClass))
 
-typedef struct _MrpGroupClass MrpGroupClass;
-typedef struct _MrpGroupPriv  MrpGroupPriv;
-
-struct _MrpGroup {
-        MrpObject     parent;
-
-        MrpGroupPriv *priv;
-};
-
-struct _MrpGroupClass {
-        MrpObjectClass parent_class;
-};
-
-GType         mrp_group_get_type     (void) G_GNUC_CONST;
+G_DECLARE_FINAL_TYPE (MrpGroup, mrp_group, MRP, GROUP, MrpObject)
 
 MrpGroup *    mrp_group_new          (void);
 const gchar * mrp_group_get_name     (MrpGroup    *group);
 void          mrp_group_set_name     (MrpGroup    *group,
 				      const gchar *name);
-#endif /* __MRP_GROUP_H__ */
+G_END_DECLS

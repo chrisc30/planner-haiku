@@ -20,25 +20,18 @@
  * Boston, MA 02110-1301, USA.
  */
 
-#ifndef __MRP_STORAGE_MRPROJECT_H__
-#define __MRP_STORAGE_MRPROJECT_H__
+#pragma once
 
 #include <glib-object.h>
 #include "mrp-storage-module.h"
 #include "mrp-types.h"
 #include "mrp-project.h"
 
-extern GType mrp_storage_mrproject_type;
+G_BEGIN_DECLS
 
-#define MRP_TYPE_STORAGE_MRPROJECT		mrp_storage_mrproject_type
-#define MRP_STORAGE_MRPROJECT(obj)		(G_TYPE_CHECK_INSTANCE_CAST ((obj), MRP_TYPE_STORAGE_MRPROJECT, MrpStorageMrproject))
-#define MRP_STORAGE_MRPROJECT_CLASS(klass)	(G_TYPE_CHECK_CLASS_CAST ((klass), MRP_TYPE_STORAGE_MRPROJECT, MrpStorageMrprojectClass))
-#define MRP_IS_STORAGE_MRPROJECT(obj)		(G_TYPE_CHECK_INSTANCE_TYPE ((obj), MRP_TYPE_STORAGE_MRPROJECT))
-#define MRP_IS_STORAGE_MRPROJECT_CLASS(klass)	(G_TYPE_CHECK_CLASS_TYPE ((obj), MRP_TYPE_STORAGE_MRPROJECT))
-#define MRP_STORAGE_MRPROJECT_GET_CLASS(obj)	(G_TYPE_INSTANCE_GET_CLASS ((obj), MRP_TYPE_STORAGE_MRPROJECT, MrpStorageMrprojectClass))
+#define MRP_TYPE_STORAGE_MRPROJECT		(mrp_storage_mrproject_get_type ())
 
-typedef struct _MrpStorageMrproject      MrpStorageMrproject;
-typedef struct _MrpStorageMrprojectClass MrpStorageMrprojectClass;
+G_DECLARE_FINAL_TYPE (MrpStorageMrproject, mrp_storage_mrproject, MRP, STORAGE_MRPROJECT, MrpStorageModule)
 
 struct _MrpStorageMrproject
 {
@@ -61,7 +54,4 @@ struct _MrpStorageMrprojectClass
 	MrpStorageModuleClass parent_class;
 };
 
-
-void mrp_storage_mrproject_register_type (GTypeModule *module);
-
-#endif /* __MRP_STORAGE_MRPROJECT_H__ */
+G_END_DECLS

@@ -870,7 +870,7 @@ mrp_project_load (MrpProject *project, const gchar *uri, GError **error)
 
 	mrp_task_manager_set_block_scheduling (priv->task_manager, TRUE);
 
-	l = imrp_application_get_all_file_readers (priv->app);
+	l = mrp_application_get_all_file_readers (priv->app);
 	for (; l; l = l->next) {
 		MrpFileReader *reader = l->data;
 
@@ -1076,7 +1076,7 @@ mrp_project_export (MrpProject   *project,
 
 	priv = project->priv;
 
-	l = imrp_application_get_all_file_writers (priv->app);
+	l = mrp_application_get_all_file_writers (priv->app);
 	for (; l; l = l->next) {
 		MrpFileWriter *writer = l->data;
 
@@ -1086,7 +1086,7 @@ mrp_project_export (MrpProject   *project,
 		}
 	}
 
-	l = imrp_application_get_all_file_writers (priv->app);
+	l = mrp_application_get_all_file_writers (priv->app);
 	for (; l; l = l->next) {
 		MrpFileWriter *writer = l->data;
 
@@ -1134,7 +1134,7 @@ mrp_project_load_from_xml (MrpProject *project, const gchar *str, GError **error
 
 	mrp_task_manager_set_block_scheduling (priv->task_manager, TRUE);
 
-	l = imrp_application_get_all_file_readers (priv->app);
+	l = mrp_application_get_all_file_readers (priv->app);
 	for (; l; l = l->next) {
 		MrpFileReader *reader = l->data;
 
