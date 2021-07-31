@@ -22,28 +22,6 @@ libplanner_srcs = [
   'mrp-types.c',
 ]
 
-libplanner_installed_headers = [
-  'planner.h',
-  'mrp-application.h',
-  'mrp-assignment.h',
-  'mrp-calendar.h',
-  'mrp-day.h',
-  'mrp-group.h',
-  'mrp-object.h',
-  'mrp-project.h',
-  'mrp-property.h',
-  'mrp-resource.h',
-  'mrp-storage-module.h',
-  'mrp-task.h',
-  'mrp-relation.h',
-  'mrp-types.h',
-  'mrp-time.h',
-  'mrp-error.h',
-  'mrp-paths.h',
-]
-
-install_headers(libplanner_installed_headers, subdir: 'planner-1.0' / 'libplanner')
-
 libplanner_inc = include_directories('.')
 mrp_marshal_srcs = gnome.genmarshal('mrp-marshal',
   sources: 'mrp-marshal.list',
@@ -54,17 +32,9 @@ libplanner_library = shared_library('planner-1',
   dependencies: [libplanner_deps],
   include_directories: [toplevel_inc, libplanner_inc],
   install: true,
-  soversion: '0',
-  version: '0.0.0',
-)
-
-pkg.generate(libplanner_library,
-  libraries: libplanner_deps,
-  name: 'libplanner',
-  description: 'Support library for Planner',
-  filebase: 'libplanner-1',
-  subdirs: 'planner-1.0',
-  variables: 'exec_prefix=${prefix}',
+  install_dir: planner_pkglibdir,
+  soversion: '1',
+  version: '1.0.0',
 )
 
 libplanner_dep = declare_dependency(
