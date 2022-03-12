@@ -1,9 +1,9 @@
 # Swedish messages for Planner.
-# Copyright © 2001-2021 Free Software Foundation, Inc.
+# Copyright © 2001-2022 Free Software Foundation, Inc.
 # Richard Hult <richard@imendio.com>, 2001, 2002, 2004.
 # Christian Rose <menthos@menthos.com>, 2002, 2003, 2004, 2005.
 # Daniel Nylander <po@danielnylander.se>, 2006, 2007, 2008, 2009, 2010, 2011.
-# Anders Jonsson <anders.jonsson@norsjovallen.se>, 2014, 2021.
+# Anders Jonsson <anders.jonsson@norsjovallen.se>, 2014, 2021, 2022.
 # Luna Jernberg <droidbittin@gmail.com>, 2021.
 #
 # OBS: "task" ska översättas med "aktivitet".
@@ -12,8 +12,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: planner\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/planner/issues\n"
-"POT-Creation-Date: 2021-06-27 18:34+0000\n"
-"PO-Revision-Date: 2021-07-01 13:45+0200\n"
+"POT-Creation-Date: 2021-07-01 11:49+0000\n"
+"PO-Revision-Date: 2022-03-12 12:55+0100\n"
 "Last-Translator: Anders Jonsson <anders.jonsson@norsjovallen.se>\n"
 "Language-Team: Swedish <tp-sv@listor.tp-sv.se>\n"
 "Language: sv\n"
@@ -21,7 +21,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 2.4.2\n"
+"X-Generator: Poedit 3.0.1\n"
 
 #: data/mime/org.gnome.Planner.xml.in:5
 msgid "Planner project plan"
@@ -2126,7 +2126,7 @@ msgstr "Spara det aktuella projektet med ett annat namn"
 
 #: src/planner-window.c:238
 msgid "Page Set_up..."
-msgstr "Sidkonfi_guration…"
+msgstr "Si_dinställning…"
 
 #: src/planner-window.c:238
 msgid "Setup the page settings for your current printer"
@@ -2222,11 +2222,11 @@ msgstr "_Hjälp"
 
 #: src/planner-window.c:295
 msgid "_User Guide"
-msgstr "_Användarmanual"
+msgstr "_Användarguide"
 
 #: src/planner-window.c:295
 msgid "Show the Planner User Guide"
-msgstr "Visa Planner användarmanual"
+msgstr "Visa Planners användarguide"
 
 #: src/planner-window.c:298
 msgid "_About"
