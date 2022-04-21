@@ -32,7 +32,7 @@
 #include <libgda/sql-parser/gda-sql-parser.h>
 #include <libplanner/mrp-paths.h>
 
-#include "planner-conf.h"
+#include <gio/gio.h>
 #include "planner-window.h"
 #include "planner-application.h"
 #include "planner-plugin.h"
@@ -45,9 +45,10 @@
 #define PASSWORD   "sql-plugin-password"
 #define PROJECT_ID "sql-plugin-project-id"
 
-#define CONF_SERVER "/plugins/sql/server"
-#define CONF_DATABASE "/plugins/sql/database"
-#define CONF_USERNAME "/plugins/sql/username"
+static const gchar *SQL_PLUGIN_SCHEMA_ID = "org.gnome.planner.plugins.sql";
+static const gchar *CONF_SERVER = "server";
+static const gchar *CONF_DATABASE = "database";
+static const gchar *CONF_USERNAME = "username";
 
 #define CONNECTION_FORMAT_STRING "HOST=%s;DB_NAME=%s"
 #define AUTH_FORMAT_STRING "USERNAME=%s;PASSWORD=%s"
@@ -454,10 +455,13 @@ check_database_tables (GdaConnection *conn,
 	const gchar  *database_name;
 	gboolean      retval = FALSE;
 	gchar        *sql_dir = mrp_paths_get_sql_dir ();
+	GSettings    *sql_settings;
 
 	max_version_database = g_strdup ("0.0");
 	max_version_upgrade = g_strdup ("0.0");
-	database_name = planner_conf_get_string (CONF_SERVER, NULL);
+	sql_settings = g_settings_new (SQL_PLUGIN_SCHEMA_ID);
+	database_name = g_settings_get_string (sql_settings, CONF_SERVER);
+	g_clear_object (&sql_settings);
 
 	window = GTK_WINDOW (plugin->main_window);
 
@@ -974,6 +978,7 @@ sql_plugin_retrieve_db_values (PlannerPlugin  *plugin,
 	GtkWidget          *user_entry;
 	GtkWidget          *password_entry;
 	gboolean            ret;
+	GSettings          *sql_settings;
 
 	planner_window_get_application (plugin->main_window);
 
@@ -988,19 +993,21 @@ sql_plugin_retrieve_db_values (PlannerPlugin  *plugin,
 	user_entry     = GTK_WIDGET (gtk_builder_get_object (builder, "user_entry"));
 	password_entry = GTK_WIDGET (gtk_builder_get_object (builder, "password_entry"));
 
-	str = planner_conf_get_string (CONF_SERVER, NULL);
+	sql_settings = g_settings_new (SQL_PLUGIN_SCHEMA_ID);
+
+	str = g_settings_get_string (sql_settings, CONF_SERVER);
 	if (str) {
 		gtk_entry_set_text (GTK_ENTRY (server_entry), str);
 		g_free (str);
 	}
 
-	str = planner_conf_get_string (CONF_DATABASE, NULL);
+	str = g_settings_get_string (sql_settings, CONF_DATABASE);
 	if (str) {
 		gtk_entry_set_text (GTK_ENTRY (db_entry), str);
 		g_free (str);
 	}
 
-	str = planner_conf_get_string (CONF_USERNAME, NULL);
+	str = g_settings_get_string (sql_settings, CONF_USERNAME);
 	if (str) {
 		gtk_entry_set_text (GTK_ENTRY (user_entry), str);
 		g_free (str);
@@ -1018,17 +1025,11 @@ sql_plugin_retrieve_db_values (PlannerPlugin  *plugin,
 		*login = strdup_null_if_empty (gtk_entry_get_text (GTK_ENTRY (user_entry)));
 		*password = strdup_null_if_empty (gtk_entry_get_text (GTK_ENTRY (password_entry)));
 
-		planner_conf_set_string (CONF_SERVER,
-					 *server ? *server : "",
-					 NULL);
+		g_settings_set_string (sql_settings, CONF_SERVER, *server ? *server : "");
 
-		planner_conf_set_string (CONF_DATABASE,
-					 *database ? *database : "",
-					 NULL);
+		g_settings_set_string (sql_settings, CONF_DATABASE, *database ? *database : "");
 
-		planner_conf_set_string (CONF_USERNAME,
-					 *login ? *login : "",
-					 NULL);
+		g_settings_set_string (sql_settings, CONF_USERNAME, *login ? *login : "");
 		ret = TRUE;
 		break;
 
@@ -1036,6 +1037,7 @@ sql_plugin_retrieve_db_values (PlannerPlugin  *plugin,
 		ret = FALSE;
 		break;
 	}
+	g_clear_object (&sql_settings);
 
 	gtk_widget_destroy (dialog);
 
