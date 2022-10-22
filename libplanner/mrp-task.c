@@ -849,8 +849,8 @@ imrp_task_reattach (MrpTask  *task,
 		    gboolean  before)
 {
 	GNode *node;
+	MrpTaskPrivate *sibling_priv;
 	MrpTaskPrivate *task_priv= mrp_task_get_instance_private (task);
-	MrpTaskPrivate *sibling_priv = mrp_task_get_instance_private (sibling);
 	MrpTaskPrivate *parent_priv = mrp_task_get_instance_private (parent);
 
 	g_return_if_fail (MRP_IS_TASK (task));
@@ -878,6 +878,8 @@ imrp_task_reattach (MrpTask  *task,
 			sibling = node->data;
 		}
 	}
+
+	sibling_priv = mrp_task_get_instance_private (sibling);
 
 	if (before) {
 		if (sibling != NULL) {
