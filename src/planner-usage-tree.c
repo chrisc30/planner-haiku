@@ -30,7 +30,6 @@
 #include <gtk/gtk.h>
 #include "planner-format.h"
 #include "planner-marshal.h"
-#include "planner-cell-renderer-date.h"
 #include "planner-task-dialog.h"
 #include "planner-resource-dialog.h"
 #include "planner-usage-tree.h"
