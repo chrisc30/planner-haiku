@@ -33,7 +33,6 @@
 #include "planner-format.h"
 #include "planner-marshal.h"
 #include "planner-cell-renderer-calendar.h"
-#include "planner-cell-renderer-date.h"
 #include "planner-task-dialog.h"
 #include "planner-task-cmd.h"
 #include "planner-task-input-dialog.h"
@@ -1893,21 +1892,6 @@ task_tree_start_calendar_closed_cb (PlannerCellRendererCalendar *cell,
 }
 
 static void
-task_tree_property_date_show_popup (PlannerCellRendererDate *cell,
-				    const gchar        *path_string,
-				    gint                x1,
-				    gint                y1,
-				    gint                x2,
-				    gint                y2,
-				    GtkTreeView        *tree_view)
-{
-
-	if (cell->time == MRP_TIME_INVALID) {
-		cell->time = mrp_time_current_time ();
-	}
-}
-
-static void
 task_tree_duration_edited (GtkCellRendererText *cell,
 			   gchar               *path_string,
 			   gchar               *new_text,
@@ -2118,12 +2102,6 @@ task_view_custom_property_set_value (MrpProperty         *property,
 
 	case MRP_PROPERTY_TYPE_DATE:
 		/* FIXME: Currently custom properties can't be dates. Why? */
-		/*
-		 * date = PLANNER_CELL_RENDERER_DATE (cell);
-		 * mrp_object_set (MRP_OBJECT (task),
-				mrp_property_get_name (property),
-				&(date->time),
-				NULL);*/
 		break;
 	case MRP_PROPERTY_TYPE_COST:
 		fvalue = g_strtod (new_text, NULL);
@@ -2178,7 +2156,6 @@ task_tree_property_added (MrpProject      *project,
 {
 	GtkTreeView         *tree;
 	PlannerTaskTreePriv *priv;
-	MrpPropertyType      type;
 	GtkTreeViewColumn   *col;
 	GtkCellRenderer     *cell;
 	ColPropertyData     *data;
@@ -2189,7 +2166,8 @@ task_tree_property_added (MrpProject      *project,
 
 	data = g_new0 (ColPropertyData, 1);
 
-	type = mrp_property_get_property_type (property);
+	/* TODO: Add back date property support once we have it as a supported custom property again */
+	/* type = mrp_property_get_property_type (property); */
 
 	/* The costs are edited in resources view
 	   if (type == MRP_PROPERTY_TYPE_COST) {
@@ -2200,15 +2178,7 @@ task_tree_property_added (MrpProject      *project,
 		return;
 	}
 
-	if (type == MRP_PROPERTY_TYPE_DATE) {
-		cell = planner_cell_renderer_date_new (FALSE);
-		g_signal_connect (cell,
-				  "show_popup",
-				  G_CALLBACK (task_tree_property_date_show_popup),
-				  tree);
-	} else {
-		cell = gtk_cell_renderer_text_new ();
-	}
+	cell = gtk_cell_renderer_text_new ();
 
 	g_object_set (cell, "editable", TRUE, NULL);
 
