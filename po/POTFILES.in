@@ -58,7 +58,6 @@ src/planner-calendar-dialog.c
 src/planner-calendar-popover.c
 src/planner-calendar-popover.ui
 src/planner-canvas-line.c
-src/planner-cell-renderer-popup.c
 src/planner-cmd-manager.c
 src/planner-day-type-dialog.c
 src/planner-default-week-dialog.c
