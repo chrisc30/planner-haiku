@@ -383,6 +383,19 @@
                         <property name="fill">True</property>
                       </packing>
                     </child>
+                    <child>
+                      <object class="GtkMenuButton" id="button_start">
+                        <property name="visible">True</property>
+                        <property name="can_focus">True</property>
+                        <property name="label" translatable="yes">Date...</property>
+                        <property name="popover">calendar_popover</property>
+                      </object>
+                      <packing>
+                        <property name="padding">0</property>
+                        <property name="expand">False</property>
+                        <property name="fill">True</property>
+                      </packing>
+                    </child>
                   </object>
                   <packing>
                     <property name="left_attach">1</property>
@@ -534,4 +547,5 @@
       <action-widget response="-7">close_button</action-widget>
     </action-widgets>
   </object>
+  <object class="PlannerCalendarPopover" id="calendar_popover"/>
 </interface>

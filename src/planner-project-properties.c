@@ -6,6 +6,7 @@
  * Copyright (C) 2001-2002 Mikael Hallendal <micke@imendio.com>
  * Copyright (C) 2001-2002 Alvaro del Castillo <acs@barrapunto.com>
  * Copyright (C) 2004      Lincoln Phipps <lincoln.phipps@openmutual.net>
+ * Copyright (C) 2022      Mart Raudsepp <mart@leio.tech>
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License as
@@ -33,9 +34,9 @@
 #include <libplanner/mrp-project.h>
 #include <libplanner/mrp-time.h>
 #include "libplanner/mrp-paths.h"
+#include "planner-calendar-popover.h"
 #include "planner-calendar-selector.h"
 #include "planner-format.h"
-#include "planner-popup-button.h"
 #include "planner-project-properties.h"
 #include "planner-util.h"
 
@@ -47,12 +48,9 @@ typedef struct {
 	GtkWidget     *org_entry;
 	GtkWidget     *manager_entry;
 	GtkWidget     *start_entry;
-	GtkWidget     *start_button;
+	GtkWidget     *start_popover;
 	GtkWidget     *phase_combo_box_text;
 	GtkWidget     *calendar_label;
-
-	GtkWidget     *calendar;
-	GtkWidget     *calendar_window;
 
 	GtkTreeView   *properties_tree;
 	GtkWidget     *add_property_button;
@@ -626,6 +624,9 @@ mpp_start_set_from_widget (GtkWidget *dialog)
 		return;
 	}
 
+	g_object_set (data->start_popover,
+		      "mrptime", start,
+		      NULL);
 	property_cmd_edit (data, _("Edit Project Start"), PROP_DATE, "project-start", NULL, start, NULL);
 }
 
@@ -640,145 +641,18 @@ mpp_start_focus_out_event_cb (GtkWidget *widget,
 }
 
 static void
-mpp_start_cancel_clicked_cb (GtkWidget          *button,
-				PlannerPopupButton *popup_button)
-{
-	planner_popup_button_popdown (popup_button, FALSE);
-}
-
-static void
-mpp_start_save_date (GtkWidget *dialog)
+mpp_start_popover_closed_cb (GtkWidget              *dialog,
+                             PlannerCalendarPopover *popover)
 {
 	DialogData *data;
 	mrptime     start;
-	guint        year, month, day;
 
 	data = DIALOG_GET_DATA (dialog);
-
-	gtk_calendar_get_date (GTK_CALENDAR (data->calendar), &year, &month, &day);
-
-	month++;
-	start = mrp_time_compose (year, month, day, 0, 0, 0);
-
+	g_object_get (popover,
+		      "mrptime", &start,
+		      NULL);
 	property_cmd_edit (data, _("Edit Project Start"), PROP_DATE, "project-start", NULL, start, NULL);
-
 	mpp_set_start (dialog, start);
-}
-
-static void
-mpp_start_ok_clicked_cb (GtkWidget          *button,
-			 PlannerPopupButton *popup_button)
-{
-	planner_popup_button_popdown (popup_button, TRUE);
-}
-
-static void
-mpp_start_set_date (GtkCalendar *calendar, mrptime t)
-{
-	gint year, month, day;
-
-	if (!mrp_time_decompose (t, &year, &month, &day, NULL, NULL, NULL)) {
-		return;
-	}
-
-	gtk_calendar_select_month (calendar, month - 1, year);
-	gtk_calendar_select_day (calendar, day);
-}
-
-static void
-mpp_start_today_clicked_cb (GtkWidget *button,
-			    GtkWidget *dialog)
-{
-	DialogData *data;
-	mrptime     today;
-
-	data = DIALOG_GET_DATA (dialog);
-
-	today = mrp_time_current_time ();
-	mpp_start_set_date (GTK_CALENDAR (data->calendar), today);
-}
-
-static void
-mpp_start_double_click_cb (GtkWidget          *calendar,
-			   PlannerPopupButton *popup_button)
-{
-	planner_popup_button_popdown (popup_button, TRUE);
-}
-
-static GtkWidget *
-mpp_start_button_popup_cb (PlannerPopupButton *popup_button,
-			   GtkWidget          *dialog)
-{
-	DialogData *data;
-	GtkWidget  *frame;
-	GtkWidget  *vbox;
-	GtkWidget  *bbox;
-	GtkWidget  *button;
-	mrptime     start;
-
-	data = DIALOG_GET_DATA (dialog);
-
-	frame = gtk_frame_new (NULL);
-	gtk_frame_set_shadow_type (GTK_FRAME (frame), GTK_SHADOW_OUT);
-
-	vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 6);
-	gtk_container_add (GTK_CONTAINER (frame), vbox);
-	gtk_container_set_border_width (GTK_CONTAINER (vbox), 6);
-
-	data->calendar = gtk_calendar_new ();
-	gtk_box_pack_start (GTK_BOX (vbox), data->calendar, TRUE, TRUE, 0);
-
-	start = mrp_project_get_project_start (data->project);
-	mpp_start_set_date (GTK_CALENDAR (data->calendar), start);
-
-	bbox = gtk_button_box_new (GTK_ORIENTATION_HORIZONTAL);
-	gtk_box_set_spacing (GTK_BOX (bbox), 6);
-	gtk_box_pack_start (GTK_BOX (vbox), bbox, FALSE, FALSE, 0);
-
-	button = gtk_button_new_with_label (_("Today"));
-	gtk_container_add (GTK_CONTAINER (bbox), button);
-	g_signal_connect (button,
-			  "clicked",
-			  G_CALLBACK (mpp_start_today_clicked_cb),
-			  dialog);
-
-	button = gtk_button_new_with_label (_("Cancel"));
-	gtk_container_add (GTK_CONTAINER (bbox), button);
-	g_signal_connect (button,
-			  "clicked",
-			  G_CALLBACK (mpp_start_cancel_clicked_cb),
-			  popup_button);
-
-	button = gtk_button_new_with_label (_("OK"));
-	gtk_container_add (GTK_CONTAINER (bbox), button);
-	g_signal_connect (button, "clicked",
-			  G_CALLBACK (mpp_start_ok_clicked_cb),
-			  popup_button);
-
-	g_signal_connect (data->calendar,
-			  "day-selected-double-click",
-			  G_CALLBACK (mpp_start_double_click_cb),
-			  popup_button);
-
-	return frame;
-}
-
-static void
-mpp_start_button_popdown_cb (PlannerPopupButton *button,
-			     GtkWidget          *widget,
-			     gboolean            ok,
-			     GtkWidget          *dialog)
-{
-	DialogData *data;
-
-	data = DIALOG_GET_DATA (dialog);
-
-	if (ok) {
-		mpp_start_save_date (dialog);
-	}
-
-	data->calendar = NULL;
-	gtk_widget_destroy (widget);
 }
 
 static void
@@ -1496,7 +1370,6 @@ planner_project_properties_new (PlannerWindow *window)
 	mrptime      start;
 	gchar       *name, *org, *manager;
 	MrpCalendar *calendar;
-	GtkWidget   *hbox;
 
 	g_return_val_if_fail (PLANNER_IS_WINDOW (window), NULL);
 
@@ -1530,9 +1403,8 @@ planner_project_properties_new (PlannerWindow *window)
 	data->name_entry = GTK_WIDGET (gtk_builder_get_object (builder, "entry_name"));
 	data->org_entry = GTK_WIDGET (gtk_builder_get_object (builder, "entry_org"));
 	data->manager_entry = GTK_WIDGET (gtk_builder_get_object (builder, "entry_manager"));
-	hbox = GTK_WIDGET (gtk_builder_get_object (builder, "hbox_start"));
 	data->start_entry = GTK_WIDGET (gtk_builder_get_object (builder, "entry_start"));
-	data->start_button = planner_popup_button_new (_("Date..."));
+	data->start_popover = GTK_WIDGET (gtk_builder_get_object (builder, "calendar_popover"));
 	data->phase_combo_box_text = GTK_WIDGET (gtk_builder_get_object (builder, "comboboxtext_phase"));
 	data->calendar_label = GTK_WIDGET (gtk_builder_get_object (builder, "label_calendar"));
 	data->properties_tree = GTK_TREE_VIEW (gtk_builder_get_object (builder, "properties_tree"));
@@ -1542,17 +1414,11 @@ planner_project_properties_new (PlannerWindow *window)
 	data->remove_property_button = GTK_WIDGET (gtk_builder_get_object (builder,
 									   "remove_property_button"));
 
-	gtk_box_pack_start (GTK_BOX (hbox), data->start_button, FALSE, FALSE, 0);
-
-	g_signal_connect (data->start_button,
-			  "popup",
-			  G_CALLBACK (mpp_start_button_popup_cb),
-			  dialog);
-
-	g_signal_connect (data->start_button,
-			  "popdown",
-			  G_CALLBACK (mpp_start_button_popdown_cb),
-			  dialog);
+	g_signal_connect_object (data->start_popover,
+				 "closed",
+				 G_CALLBACK (mpp_start_popover_closed_cb),
+				 dialog,
+				 G_CONNECT_SWAPPED);
 
 	g_object_set_data_full (G_OBJECT (dialog), "data", data, g_free);
 	g_object_set_data (G_OBJECT (dialog), "project", data->project);
@@ -1565,6 +1431,9 @@ planner_project_properties_new (PlannerWindow *window)
 
 	start = mrp_project_get_project_start (data->project);
 	mpp_set_start (dialog, start);
+	g_object_set (data->start_popover,
+		      "mrptime", start,
+		      NULL);
 	g_signal_connect (data->start_entry,
 			  "focus_out_event",
 			  G_CALLBACK (mpp_start_focus_out_event_cb),
