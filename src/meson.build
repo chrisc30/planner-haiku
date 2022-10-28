@@ -32,7 +32,6 @@ libplanner_app_srcs = [
   'planner-plugin.c',
   'planner-plugin-loader.c',
   'planner-popup-button.c',
-  'planner-popup-entry.c',
   'planner-predecessor-model.c',
   'planner-print-dialog.c',
   'planner-print-job.c',

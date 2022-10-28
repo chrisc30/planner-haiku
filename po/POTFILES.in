@@ -78,7 +78,6 @@ src/planner-main.c
 src/planner-msp-plugin.c
 src/planner-phase-dialog.c
 src/planner-plugin-loader.c
-src/planner-popup-entry.c
 src/planner-predecessor-model.c
 src/planner-print-dialog.c
 src/planner-print-job.c
