@@ -2296,7 +2296,7 @@ task_dialog_schedule_popdown_cb (PlannerPopupButton *popup_button,
 
 		/* check for attempt to add MSO constraint when relations are present */
 		if (constraint.type == MRP_CONSTRAINT_MSO && relations) {
-
+			/* TODO: This errors here, but not when changing it as such in the treeview */
 			dialog = gtk_message_dialog_new (GTK_WINDOW (data->main_window),
 							 GTK_DIALOG_DESTROY_WITH_PARENT,
 							 GTK_MESSAGE_ERROR,
