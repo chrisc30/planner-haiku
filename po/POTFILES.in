@@ -26,7 +26,6 @@ data/ui/resource-dialog.ui
 data/ui/resource-input-dialog.ui
 data/ui/sql-open-dialog.ui
 data/ui/sql-select-dialog.ui
-data/ui/task-date-widget.ui
 data/ui/task-dialog.ui
 data/ui/task-input-dialog.ui
 data/ui/working-time-dialog.ui

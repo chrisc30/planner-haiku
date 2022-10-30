@@ -45,7 +45,6 @@ libplanner_app_srcs = [
   'planner-sidebar.c',
   'planner-table-print-sheet.c',
   'planner-task-cmd.c',
-  'planner-task-date-widget.c',
   'planner-task-dialog.c',
   'planner-task-input-dialog.c',
   'planner-util.c',
