@@ -3,8 +3,9 @@
  * Copyright (C) 2004-2005 Imendio AB
  * Copyright (C) 2002-2003 CodeFactory AB
  * Copyright (C) 2002-2003 Richard Hult <richard@imendio.com>
- * Copyright (C) 2002 Mikael Hallendal <micke@imendio.com>
+ * Copyright (C) 2002      Mikael Hallendal <micke@imendio.com>
  * Copyright (C) 2002-2004 Alvaro del Castillo <acs@barrapunto.com>
+ * Copyright (C) 2022      Mart Raudsepp <mart@leio.tech>
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License as
@@ -34,11 +35,10 @@
 #include "libplanner/mrp-paths.h"
 #include <libplanner/mrp-relation.h>
 #include "planner-assignment-model.h"
+#include "planner-calendar-popover.h"
 #include "planner-predecessor-model.h"
 #include "planner-task-cmd.h"
 #include "planner-format.h"
-#include "planner-popup-button.h"
-#include "planner-task-date-widget.h"
 #include "planner-task-dialog.h"
 #include "planner-util.h"
 
@@ -56,6 +56,7 @@ typedef struct {
 	GtkWidget     *duration_entry;
 	GtkWidget     *schedule_label;
 	GtkWidget     *schedule_button;
+	GtkWidget     *schedule_popover;
 	GtkWidget     *complete_spinbutton;
 	GtkWidget     *priority_spinbutton;
 	GtkWidget     *note_textview;
@@ -2231,112 +2232,83 @@ task_dialog_cell_type_create_model ()
 */
 
 static void
-task_dialog_schedule_date_selected_cb (GtkWidget          *button,
-				       PlannerPopupButton *popup_button)
+task_dialog_schedule_button_toggled_cb (GtkToggleButton  *button,
+                                        DialogData *data)
 {
-	planner_popup_button_popdown (popup_button, TRUE);
-}
-
-static void
-task_dialog_schedule_cancelled_cb (GtkWidget          *button,
-				   PlannerPopupButton *popup_button)
-{
-	planner_popup_button_popdown (popup_button, FALSE);
-}
-
-static GtkWidget *
-task_dialog_schedule_popup_cb (PlannerPopupButton *popup_button,
-			       DialogData         *data)
-{
-	GtkWidget     *widget;
 	MrpConstraint *constraint;
 
-	widget = planner_task_date_widget_new ();
+	if (!gtk_toggle_button_get_active (button)) {
+		return;
+	}
 
 	g_object_get (data->task, "constraint", &constraint, NULL);
 
-	planner_task_date_widget_set_constraint_type (PLANNER_TASK_DATE_WIDGET (widget),
-						      constraint->type);
-
-	if (constraint->type != MRP_CONSTRAINT_ASAP) {
-		planner_task_date_widget_set_date (PLANNER_TASK_DATE_WIDGET (widget),
-						   constraint->time);
+	if (constraint->type == MRP_CONSTRAINT_ASAP) {
+		constraint->time = mrp_time_current_time ();
 	}
 
+	g_object_set (data->schedule_popover,
+		      "mrptime", constraint->time,
+		      "constraint-type", constraint->type,
+		      NULL);
+
 	g_free (constraint);
-
-	g_signal_connect (widget,
-			  "date_selected",
-			  G_CALLBACK (task_dialog_schedule_date_selected_cb),
-			  popup_button);
-	g_signal_connect (widget,
-			  "cancelled",
-			  G_CALLBACK (task_dialog_schedule_cancelled_cb),
-			  popup_button);
-
-	return widget;
 }
 
 static void
-task_dialog_schedule_popdown_cb (PlannerPopupButton *popup_button,
-				 GtkWidget          *widget,
-				 gboolean            ok,
-				 DialogData         *data)
+task_dialog_schedule_popover_closed_cb (PlannerCalendarPopover *popover,
+                                        DialogData             *data)
 {
 	MrpConstraint	 constraint;
 	GList		*relations, *l;
 	GtkWidget	*dialog;
 	MrpRelationType  rel_type;
 
-	if (ok) {
-		constraint.time = planner_task_date_widget_get_date (PLANNER_TASK_DATE_WIDGET (widget));
-		constraint.type = planner_task_date_widget_get_constraint_type (PLANNER_TASK_DATE_WIDGET (widget));
+	g_object_get (popover,
+		      "mrptime", &constraint.time,
+		      "constraint-type", &constraint.type,
+		      NULL);
 
-		relations = mrp_task_get_predecessor_relations (data->task);
+	relations = mrp_task_get_predecessor_relations (data->task);
 
-		/* check for attempt to add MSO constraint when relations are present */
-		if (constraint.type == MRP_CONSTRAINT_MSO && relations) {
-			/* TODO: This errors here, but not when changing it as such in the treeview */
-			dialog = gtk_message_dialog_new (GTK_WINDOW (data->main_window),
-							 GTK_DIALOG_DESTROY_WITH_PARENT,
-							 GTK_MESSAGE_ERROR,
-							 GTK_BUTTONS_CLOSE,
-							 "You cannot add a Must Start On constraint with predecessor relations defined for this task.");
+	/* check for attempt to add MSO constraint when relations are present */
+	if (constraint.type == MRP_CONSTRAINT_MSO && relations) {
+		/* TODO: This errors here, but not when changing it as such in the treeview */
+		dialog = gtk_message_dialog_new (GTK_WINDOW (data->main_window),
+						 GTK_DIALOG_DESTROY_WITH_PARENT,
+						 GTK_MESSAGE_ERROR,
+						 GTK_BUTTONS_CLOSE,
+						 "You cannot add a Must Start On constraint with predecessor relations defined for this task.");
 
-			gtk_dialog_run (GTK_DIALOG (dialog));
-			gtk_widget_destroy (dialog);
-			gtk_widget_destroy (widget);
+		gtk_dialog_run (GTK_DIALOG (dialog));
+		gtk_widget_destroy (dialog);
 
-			return;
-		}
-
-		/* check for attempt to add MSO constraint when relations are present */
-		if (constraint.type == MRP_CONSTRAINT_SNET && relations) {
-			for (l = relations; l; l = l->next) {
-
-				rel_type = mrp_relation_get_relation_type (l->data);
-				if (rel_type == MRP_RELATION_SF || rel_type == MRP_RELATION_FF) {
-					dialog = gtk_message_dialog_new (GTK_WINDOW (data->main_window),
-									 GTK_DIALOG_DESTROY_WITH_PARENT,
-									 GTK_MESSAGE_ERROR,
-									 GTK_BUTTONS_CLOSE,
-									 "You cannot add a Start No Earlier Than constraint because a Start to Finish or Finish to Finish predecessor relationship exists for this task.");
-
-					gtk_dialog_run (GTK_DIALOG (dialog));
-					gtk_widget_destroy (dialog);
-					gtk_widget_destroy (widget);
-
-					return;
-				}
-			}
-		}
-
-		task_cmd_edit_constraint (data->main_window,
-					  data->task,
-					  &constraint);
+		return;
 	}
 
-	gtk_widget_destroy (widget);
+	/* check for attempt to add MSO constraint when relations are present */
+	if (constraint.type == MRP_CONSTRAINT_SNET && relations) {
+		for (l = relations; l; l = l->next) {
+
+			rel_type = mrp_relation_get_relation_type (l->data);
+			if (rel_type == MRP_RELATION_SF || rel_type == MRP_RELATION_FF) {
+				dialog = gtk_message_dialog_new (GTK_WINDOW (data->main_window),
+								 GTK_DIALOG_DESTROY_WITH_PARENT,
+								 GTK_MESSAGE_ERROR,
+								 GTK_BUTTONS_CLOSE,
+								 "You cannot add a Start No Earlier Than constraint because a Start to Finish or Finish to Finish predecessor relationship exists for this task.");
+
+				gtk_dialog_run (GTK_DIALOG (dialog));
+				gtk_widget_destroy (dialog);
+
+				return;
+			}
+		}
+	}
+
+	task_cmd_edit_constraint (data->main_window,
+				  data->task,
+				  &constraint);
 }
 
 static void
@@ -2350,7 +2322,6 @@ task_dialog_setup_widgets (DialogData *data,
 	gchar        *note;
 	gint          int_value;
 	gchar        *str;
-	GtkWidget    *hbox;
 
 	w = GTK_WIDGET (gtk_builder_get_object (builder, "close_button"));
 	g_signal_connect (w,
@@ -2433,19 +2404,15 @@ task_dialog_setup_widgets (DialogData *data,
 	data->schedule_label = GTK_WIDGET (gtk_builder_get_object (builder, "schedule_label"));
 	task_dialog_update_schedule_label (data);
 
-	hbox = GTK_WIDGET (gtk_builder_get_object (builder, "schedule_hbox"));
-	data->schedule_button = planner_popup_button_new (_("Change..."));
-	gtk_widget_show (data->schedule_button);
-	gtk_box_pack_start (GTK_BOX (hbox), data->schedule_button, FALSE, FALSE, 0);
-
+	data->schedule_button = GTK_WIDGET (gtk_builder_get_object (builder, "calendar_button"));
+	data->schedule_popover = GTK_WIDGET (gtk_builder_get_object (builder, "calendar_popover"));
 	g_signal_connect (data->schedule_button,
-			  "popup",
-			  G_CALLBACK (task_dialog_schedule_popup_cb),
+			  "toggled",
+			  G_CALLBACK (task_dialog_schedule_button_toggled_cb),
 			  data);
-
-	g_signal_connect (data->schedule_button,
-			  "popdown",
-			  G_CALLBACK (task_dialog_schedule_popdown_cb),
+	g_signal_connect (data->schedule_popover,
+			  "closed",
+			  G_CALLBACK (task_dialog_schedule_popover_closed_cb),
 			  data);
 
 	data->complete_spinbutton = GTK_WIDGET (gtk_builder_get_object (builder, "complete_spinbutton"));

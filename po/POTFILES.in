@@ -26,7 +26,6 @@ data/ui/resource-dialog.ui
 data/ui/resource-input-dialog.ui
 data/ui/sql-open-dialog.ui
 data/ui/sql-select-dialog.ui
-data/ui/task-date-widget.ui
 data/ui/task-dialog.ui
 data/ui/task-input-dialog.ui
 data/ui/working-time-dialog.ui
@@ -55,9 +54,9 @@ libplanner/mrp-xsl.c
 src/planner-application.c
 src/planner-assignment-model.c
 src/planner-calendar-dialog.c
+src/planner-calendar-popover.c
+src/planner-calendar-popover.ui
 src/planner-canvas-line.c
-src/planner-cell-renderer-date.c
-src/planner-cell-renderer-popup.c
 src/planner-cmd-manager.c
 src/planner-day-type-dialog.c
 src/planner-default-week-dialog.c
@@ -78,7 +77,6 @@ src/planner-main.c
 src/planner-msp-plugin.c
 src/planner-phase-dialog.c
 src/planner-plugin-loader.c
-src/planner-popup-entry.c
 src/planner-predecessor-model.c
 src/planner-print-dialog.c
 src/planner-print-job.c
@@ -108,4 +106,3 @@ src/planner-xml-planner-plugin.c
 
 eds-backend/e-cal-backend-planner.c
 eds-backend/planner-source/planner-source.c
-

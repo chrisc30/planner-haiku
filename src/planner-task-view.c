@@ -30,7 +30,6 @@
 #include "planner-task-view.h"
 #include "libplanner/mrp-paths.h"
 #include "planner-conf.h"
-#include "planner-cell-renderer-date.h"
 #include "planner-task-dialog.h"
 #include "planner-property-dialog.h"
 #include "planner-gantt-model.h"

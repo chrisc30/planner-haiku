@@ -57,7 +57,7 @@ Installation
 Dependencies:
 
 GLIB 2.50
-GTK 3.10
+GTK 3.22
 LIBXML 2.6.27
 LIBXSLT 1.1.23
 

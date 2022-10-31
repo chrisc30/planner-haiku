@@ -1,6 +1,14 @@
 src_inc = include_directories('.')
 subdir('libgnomecanvas')
 
+# UI files of widget implementations go into this resource, while legacy pending
+# refactoring ones are in the data/ui/ one until modernized
+ui_resources = gnome.compile_resources(
+  'ui-resources',
+  'ui.gresource.xml',
+  c_name: 'ui',
+)
+
 libplanner_app_srcs = [
   'eel-canvas-rect.c',
   'dummy-canvas-item.c',
@@ -8,10 +16,10 @@ libplanner_app_srcs = [
   'planner-assignment-model.c',
   'planner-conf-gconf.c',
   'planner-calendar-dialog.c',
+  'planner-calendar-popover.c',
   'planner-calendar-selector.c',
   'planner-canvas-line.c',
-  'planner-cell-renderer-date.c',
-  'planner-cell-renderer-popup.c',
+  'planner-cell-renderer-calendar.c',
   'planner-cmd-manager.c',
   'planner-column-dialog.c',
   'planner-day-type-dialog.c',
@@ -23,8 +31,6 @@ libplanner_app_srcs = [
   'planner-phase-dialog.c',
   'planner-plugin.c',
   'planner-plugin-loader.c',
-  'planner-popup-button.c',
-  'planner-popup-entry.c',
   'planner-predecessor-model.c',
   'planner-print-dialog.c',
   'planner-print-job.c',
@@ -38,7 +44,6 @@ libplanner_app_srcs = [
   'planner-sidebar.c',
   'planner-table-print-sheet.c',
   'planner-task-cmd.c',
-  'planner-task-date-widget.c',
   'planner-task-dialog.c',
   'planner-task-input-dialog.c',
   'planner-util.c',
@@ -72,6 +77,7 @@ usage_srcs = [
   'planner-usage-row.c',
   'planner-usage-tree.c',
 ]
+
 planner_marshal_srcs = gnome.genmarshal('planner-marshal',
   sources: 'planner-marshal.list',
   prefix: 'planner_marshal',
@@ -90,7 +96,7 @@ libplanner_app_dep = declare_dependency(
   dependencies: [planner_deps, libplanner_dep],
 )
 planner_app = executable('planner',
-  ['planner-main.c', resources],
+  ['planner-main.c', resources, ui_resources],
   dependencies: [libplanner_app_dep, planner_deps, libplanner_dep],
   export_dynamic: true,
   include_directories: [toplevel_inc],
