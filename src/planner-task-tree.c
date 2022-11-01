@@ -3376,8 +3376,12 @@ planner_task_tree_move_task_up (PlannerTaskTree *tree)
 		}
 	}
 
-	/* Reselect all the previous selected tasks. */
 	selection = gtk_tree_view_get_selection (GTK_TREE_VIEW (tree));
+
+	/* unselect every tasks since tasks have moved */
+	gtk_tree_selection_unselect_all( selection );
+
+	/* Reselect all the previous selected tasks. */
 	for (l = list; l; l = l->next) {
 		task = l->data;
 
@@ -3511,8 +3515,12 @@ planner_task_tree_move_task_down (PlannerTaskTree *tree)
 		}
 	}
 
-	/* Reselect all the previous selected tasks. */
 	selection = gtk_tree_view_get_selection (GTK_TREE_VIEW (tree));
+
+	/* unselect every tasks since tasks have moved */
+	gtk_tree_selection_unselect_all( selection );
+
+	/* Reselect all the previous selected tasks. */
 	for (l = list; l; l = l->next) {
 		task = l->data;
 
