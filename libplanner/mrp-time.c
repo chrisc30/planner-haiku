@@ -74,8 +74,6 @@ static struct tm *mrp_time_to_tm   (mrptime    t);
 typedef struct _MrpTime MrpTime;
 
 
-MrpTime *    mrp_time2_new               (void);
-void         mrp_time2_free              (MrpTime     *t);
 void         mrp_time2_set_date          (MrpTime     *t,
 					  gint         year,
 					  gint         month,
@@ -92,10 +90,6 @@ void         mrp_time2_get_time          (MrpTime     *t,
 					  gint        *hour,
 					  gint        *min,
 					  gint        *sec);
-void         mrp_time2_add_years         (MrpTime     *t,
-					  gint         years);
-void         mrp_time2_add_months        (MrpTime     *t,
-					  gint         months);
 void         mrp_time2_add_days          (MrpTime     *t,
 					  gint         days);
 void         mrp_time2_add_seconds       (MrpTime     *t,
@@ -104,12 +98,6 @@ void         mrp_time2_add_minutes       (MrpTime     *t,
 					  gint64       mins);
 void         mrp_time2_add_hours         (MrpTime     *t,
 					  gint64       hours);
-void         mrp_time2_subtract_years    (MrpTime     *t,
-					  gint         years);
-void         mrp_time2_subtract_months   (MrpTime     *t,
-					  gint         months);
-void         mrp_time2_subtract_days     (MrpTime     *t,
-					  gint         days);
 void         mrp_time2_subtract_hours    (MrpTime     *t,
 					  gint64       hours);
 void         mrp_time2_subtract_minutes  (MrpTime     *t,
@@ -117,26 +105,16 @@ void         mrp_time2_subtract_minutes  (MrpTime     *t,
 void         mrp_time2_subtract_seconds  (MrpTime     *t,
 					  gint64       secs);
 void         mrp_time2_debug_print       (MrpTime     *t);
-gboolean     mrp_time2_set_from_string   (MrpTime     *t,
-					  const gchar *str);
 gchar *      mrp_time2_to_string         (MrpTime     *t);
 void         mrp_time2_set_epoch         (MrpTime     *t,
 					  time_t       epoch);
 time_t       mrp_time2_get_epoch         (MrpTime     *t);
-const gchar *mrp_time2_get_day_name      (MrpTime     *t);
-const gchar *mrp_time2_get_month_name    (MrpTime     *t);
-const gchar *mrp_time2_get_month_initial (MrpTime     *t);
 gint         mrp_time2_get_week_number   (MrpTime     *t,
 					  gint        *year);
 void         mrp_time2_align_prev        (MrpTime     *t,
 					  MrpTimeUnit  unit);
 void         mrp_time2_align_next        (MrpTime     *t,
 					  MrpTimeUnit  unit);
-void         mrp_time2_copy              (MrpTime     *dst,
-					  MrpTime     *src);
-void         mrp_time2_clear             (MrpTime     *t);
-gint         mrp_time2_compare           (MrpTime     *t1,
-					  MrpTime     *t2);
 
 /**
  * mrp_time_compose:
@@ -1067,36 +1045,6 @@ mrp_time_format_locale (mrptime t)
 #define SECS_IN_DAY  (60*60*24)
 
 /**
- * mrp_time2_new:
- * @Returns: A newly created #MrpTime.
- *
- * #MrpTime constructor.
- */
-MrpTime *
-mrp_time2_new (void)
-{
-	MrpTime *t;
-
-	t = g_new0 (MrpTime, 1);
-
-	g_date_clear (&t->date, 1);
-
-	return t;
-}
-
-/**
- * mrp_time2_free:
- * @t: an #MrpTime.
- *
- * #MrpTime destructor.
- */
-void
-mrp_time2_free (MrpTime *t)
-{
-	g_free (t);
-}
-
-/**
  * mrp_time2_set_date:
  * @t: an #MrpTime
  * @year: year
@@ -1192,38 +1140,6 @@ mrp_time2_get_time (MrpTime *t,
 	*hour = t->hour;
 	*min = t->min;
 	*sec = t->sec;
-}
-
-/**
- * mrp_time2_add_years:
- * @t: an #MrpTime
- * @years: years
- *
- * Add @years to @t.
- */
-void
-mrp_time2_add_years (MrpTime *t, gint years)
-{
-	g_return_if_fail (t != NULL);
-	g_return_if_fail (years >= 0);
-
-	g_date_add_years (&t->date, years);
-}
-
-/**
- * mrp_time2_add_months:
- * @t: an #MrpTime
- * @months: months
- *
- * Add @months to @t.
- */
-void
-mrp_time2_add_months (MrpTime *t, gint months)
-{
-	g_return_if_fail (t != NULL);
-	g_return_if_fail (months >= 0);
-
-	g_date_add_months (&t->date, months);
 }
 
 /**
@@ -1367,54 +1283,6 @@ mrp_time2_subtract_hours (MrpTime *t, gint64 hours)
 }
 
 /**
- * mrp_time2_subtract_days:
- * @t: an #MrpTime
- * @days: days
- *
- * Subtract @days from @t.
- */
-void
-mrp_time2_subtract_days (MrpTime *t, gint days)
-{
-	g_return_if_fail (t != NULL);
-	g_return_if_fail (days >= 0);
-
-	g_date_subtract_days (&t->date, days);
-}
-
-/**
- * mrp_time2_subtract_months:
- * @t: an #MrpTime
- * @months: months
- *
- * Subtract @months from @t.
- */
-void
-mrp_time2_subtract_months (MrpTime *t, gint months)
-{
-	g_return_if_fail (t != NULL);
-	g_return_if_fail (months >= 0);
-
-	g_date_subtract_months (&t->date, months);
-}
-
-/**
- * mrp_time2_subtract_years:
- * @t: an #MrpTime
- * @years: years
- *
- * Subtract @years from @t.
- */
-void
-mrp_time2_subtract_years (MrpTime *t, gint years)
-{
-	g_return_if_fail (t != NULL);
-	g_return_if_fail (years >= 0);
-
-	g_date_subtract_years (&t->date, years);
-}
-
-/**
  * mrp_time2_debug_print:
  * @t: an #MrpTime
  *
@@ -1434,76 +1302,6 @@ mrp_time2_debug_print (MrpTime *t)
 		 t->sec);
 }
 
-/**
- * mrp_time2_set_from_string:
- * @t: an #MrpTime
- * @str: a string
- * @Returns: #TRUE on success, #FALSE on failure
- *
- * Set @t according to @str.
- *
- * Three formats are recognized `"yyyymmddTHHMMSS"`, `"yyyymmddTHHMMSSZ"`, and
- * `"yyyymmdd"`. The last is a date, the time part of @t is not modified.
- * `mrp_time2_set_from_string(t, "20041231")` is not equivalent to
- * `mrp_time2_set_from_string(t, "20041231T000000Z")`.
- */
-gboolean
-mrp_time2_set_from_string (MrpTime      *t,
-			   const gchar  *str)
-{
-	gint     len;
-	gboolean is_date;
-	gint     year;
-	gint     month;
-	gint     day;
-	gint     hour = 0;
-	gint     minute = 0;
-	gint     second = 0;
-
-	len = strlen (str);
-
-	if (len == 15) { /* floating time */
-		is_date = FALSE;
-	} else if (len == 16) { /* UTC time, ends in 'Z' */
-		is_date = FALSE;
-
-		if (str[15] != 'Z') {
-			return FALSE;
-		}
-	}
-	else if (len == 8) { /* A date. */
-		is_date = TRUE;
-	} else {
-		return FALSE;
-	}
-
-	if (is_date) {
-		if (sscanf (str, "%04d%02d%02d", &year, &month, &day) != 3) {
-			return FALSE;
-		}
-	} else {
-		gchar tsep;
-
-		if (sscanf (str,"%04d%02d%02d%c%02d%02d%02d",
-			    &year, &month, &day,
-			    &tsep,
-			    &hour, &minute, &second) != 7) {
-			return 0;
-		}
-
-		if (tsep != 'T') {
-			return FALSE;
-		}
-
-	}
-
-	mrp_time2_set_date (t, year, month, day);
-	if (!is_date) {
-		mrp_time2_set_time (t, hour, minute, second);
-	}
-
-	return TRUE;
-}
 
 /**
  * mrp_time2_to_string:
@@ -1562,60 +1360,6 @@ mrp_time2_get_epoch (MrpTime *t)
 	epoch += t->hour * SECS_IN_HOUR + t->min * SECS_IN_MIN + t->sec;
 
 	return epoch;
-}
-
-/**
- * mrp_time2_get_day_name:
- * @t: an #MrpTime
- * @Returns: static data
- *
- * Retrieves the name of the day of the specified time.
- */
-const gchar *
-mrp_time2_get_day_name (MrpTime *t)
-{
-	GDateWeekday day;
-
-	g_return_val_if_fail (t != NULL, NULL);
-
-	day = g_date_get_weekday (&t->date);
-
-	/* Weekday is mon-sun 1-7, while the array is sun-sat 0-6. */
-	if (day == 7) {
-		day = 0;
-	}
-
-	return short_day_names[day];
-}
-
-/**
- * mrp_time2_get_month_name:
- * @t: an #MrpTime
- * @Returns: static data
- *
- * Retrieves the name of the month of the specified time.
- */
-const gchar *
-mrp_time2_get_month_name (MrpTime *t)
-{
-	g_return_val_if_fail (t != NULL, NULL);
-
-	return short_month_names[g_date_get_month (&t->date)-1];
-}
-
-/**
- * mrp_time2_get_month_initial:
- * @t: an #MrpTime
- * @Returns: static data
- *
- * Retrieves the initial letter for the month of the specified time.
- */
-const gchar *
-mrp_time2_get_month_initial (MrpTime *t)
-{
-	g_return_val_if_fail (t != NULL, NULL);
-
-	return month_names_initial[g_date_get_month (&t->date)-1];
 }
 
 /* From GLlib 2.6. */
@@ -1902,65 +1646,3 @@ mrp_time2_align_next (MrpTime *t, MrpTimeUnit unit)
 		g_assert_not_reached ();
 	}
 }
-
-/**
- * mrp_time2_copy:
- * @dst: an #MrpTime
- * @src: an #MrpTime
- *
- * Copy an #MrpTime.
- */
-void
-mrp_time2_copy (MrpTime *dst, MrpTime *src)
-{
-	g_return_if_fail (dst != NULL);
-	g_return_if_fail (src != NULL);
-
-	memcpy (src, dst, sizeof (MrpTime));
-}
-
-/**
- * mrp_time2_clear:
- * @t: an #MrpTime
- *
- * Clear an #MrpTime.
- */
-void
-mrp_time2_clear (MrpTime *t)
-{
-	memset (t, 0, sizeof (MrpTime));
-}
-
-/**
- * mrp_time2_compare:
- * @t1: an #MrpTime
- * @t2: an #MrpTime
- * @Returns: -1, 0 or 1.
- *
- * Compare two #MrpTime.
- */
-gint
-mrp_time2_compare (MrpTime *t1, MrpTime *t2)
-{
-	gint ret;
-	gint s1, s2;
-
-	ret = g_date_compare (&t1->date, &t2->date);
-	if (ret != 0) {
-		return ret;
-	}
-
-	s1 = t1->hour * SECS_IN_HOUR + t1->min * SECS_IN_MIN + t1->sec;
-	s2 = t2->hour * SECS_IN_HOUR + t2->min * SECS_IN_MIN + t2->sec;
-
-	if (s1 < s2) {
-		return -1;
-	}
-	else if (s1 > s2) {
-		return 1;
-	}
-
-	return 0;
-}
-
-
