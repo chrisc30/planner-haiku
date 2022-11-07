@@ -100,9 +100,6 @@ MrpTaskType       imrp_task_get_type                 (MrpTask         *task);
 MrpTaskSched      imrp_task_get_sched                (MrpTask         *task);
 
 
-/* MrpTime functions. */
-void            imrp_time_init                     (void);
-
 /* MrpStorageModule functions. */
 void     imrp_storage_module_set_project  (MrpStorageModule *module,
 					   MrpProject       *project);

@@ -38,11 +38,6 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
-#ifndef WIN32
-#include <langinfo.h>
-#else
-#include <windows.h>
-#endif
 #include "mrp-time.h"
 #include "mrp-types.h"
 #include <glib/gi18n.h>
@@ -54,13 +49,6 @@ struct _MrpTime {
 	gint  min;
 	gint  sec;
 };
-
-static const gchar *short_month_names[12];
-static const gchar *month_names[12];
-
-
-static const gchar *short_day_names[7];
-static const gchar *day_names[7];
 
 static struct tm *mrp_time_to_tm   (mrptime    t);
 
@@ -500,106 +488,6 @@ mrp_param_spec_time (const gchar *name,
 				  blurb,
 				  MRP_TIME_MIN, MRP_TIME_MAX, MRP_TIME_MIN,
 				  flags);
-}
-
-/**
- * imrp_time_init:
- *
- * Initializes the time functions. Must be called before using any mrp_
- * functions.
- **/
-void
-imrp_time_init (void)
-{
-	gint i;
-
-	/* Get month and day names. */
-
-#ifndef WIN32
-	for (i = 0; i < 12; i++) {
-		short_month_names[i] = g_locale_to_utf8 (nl_langinfo (ABMON_1 + i),
-							 -1, NULL, NULL, NULL);
-		month_names[i] = g_locale_to_utf8 (nl_langinfo (MON_1 + i),
-						   -1, NULL, NULL, NULL);
-
-	}
-
-	for (i = 0; i < 7; i++) {
-		short_day_names[i] = g_locale_to_utf8 (nl_langinfo (ABDAY_1 + i),
-						       -1, NULL, NULL, NULL);
-
-		day_names[i] = g_locale_to_utf8 (nl_langinfo (DAY_1 + i),
-						 -1, NULL, NULL, NULL);
-	}
-#else
-	for (i = 0; i < 12; i++) {
-		int len;
-		gchar *buffer;
-
-		len = GetLocaleInfo(LOCALE_USER_DEFAULT,
-				    LOCALE_SABBREVMONTHNAME1+i,
-				    NULL,
-				    0);
-		buffer = g_malloc(len);
-
-		GetLocaleInfo(LOCALE_USER_DEFAULT,
-			      LOCALE_SABBREVMONTHNAME1+i,
-			      buffer,
-			      len);
-		short_month_names[i] = g_locale_to_utf8(buffer, -1, NULL, NULL,
-							NULL);
-
-		len = GetLocaleInfo(LOCALE_USER_DEFAULT,
-				    LOCALE_SMONTHNAME1+i,
-				    NULL,
-				    0);
-		buffer = g_realloc(buffer, len);
-
-		GetLocaleInfo(LOCALE_USER_DEFAULT,
-			      LOCALE_SMONTHNAME1+i,
-			      buffer,
-			      len);
-		month_names[i] = g_locale_to_utf8(buffer, -1, NULL, NULL,
-						  NULL);
-		g_free(buffer);
-	}
-
-	for (i = 0; i < 7; i++) {
-		int len;
-		gchar *buffer;
-
-		len = GetLocaleInfo(LOCALE_USER_DEFAULT,
-				    LOCALE_SABBREVDAYNAME1+i,
-				    NULL,
-				    0);
-		buffer = g_malloc(len);
-
-		GetLocaleInfo(LOCALE_USER_DEFAULT,
-			      LOCALE_SABBREVDAYNAME1+i,
-			      buffer,
-			      len);
-		// days in MS start with Monday like in GLIB, so we
-		// we need to offset Mon-Sat and fix Sunday
-		short_day_names[i < 6 ? i + 1 : 0] = g_locale_to_utf8(buffer, -1, NULL, NULL,
-								      NULL);
-
-		len = GetLocaleInfo(LOCALE_USER_DEFAULT,
-				    LOCALE_SDAYNAME1+i,
-				    NULL,
-				    0);
-		buffer = g_realloc(buffer, len);
-
-		GetLocaleInfo(LOCALE_USER_DEFAULT,
-			      LOCALE_SABBREVDAYNAME1+i,
-			      buffer,
-			      len);
-		// days in MS start with Monday like in GLIB, so we
-		// we need to offset Mon-Sat and fix Sunday
-		day_names[i < 6 ? i + 1 : 0] = g_locale_to_utf8(buffer, -1, NULL, NULL,
-								NULL);
-		g_free(buffer);
-	}
-#endif
 }
 
 /**

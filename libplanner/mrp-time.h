@@ -116,6 +116,4 @@ GParamSpec * mrp_param_spec_time         (const gchar  *name,
 					  GParamFlags   flags);
 mrptime      mrp_time_from_tm 		 (struct tm *tm);
 
-void         imrp_time_init (void);
-
 #endif /* __MRP_TIME_H__ */

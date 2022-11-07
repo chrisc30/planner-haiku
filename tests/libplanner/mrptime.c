@@ -377,8 +377,6 @@ main (gint   argc,
   setlocale (LC_ALL, "C");
   g_test_init(&argc, &argv, NULL);
 
-  imrp_time_init();
-
   g_test_add_func ("/libplanner/mrp-time/from_string", test_mrp_time_from_string);
   g_test_add_func ("/libplanner/mrp-time/from_string_fails", test_mrp_time_from_string_fails);
   g_test_add_func ("/libplanner/mrp-time/to_string", test_mrp_time_to_string);
