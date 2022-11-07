@@ -202,41 +202,6 @@ mrp_time_debug_print (mrptime t)
 }
 
 /**
- * mrp_time_from_tm:
- * @tm: pointer to a struct tm time value
- *
- * Converts a struct tm value to an #mrptime value.
- *
- * Return value: #mrptime value.
- **/
-mrptime
-mrp_time_from_tm (struct tm *tm)
-{
-	/* A portable implementation is available in the notes of the man page
-	 * for timegm */
-
-	gchar   *old_tz;
-	mrptime  t;
-
-	/* This is a hack. Set the timezone to UTC temporarily. */
-	old_tz = g_strdup (g_getenv ("TZ"));
-	g_setenv ("TZ", "UTC", TRUE);
-
-	t = mktime (tm);
-
-	/* And set it back. */
-	if (old_tz != NULL && old_tz[0] != '\0') {
-		g_setenv ("TZ", old_tz, TRUE);
-	} else {
-		g_unsetenv ("TZ");
-	}
-
-	g_free (old_tz);
-
-	return t;
-}
-
-/**
  * mrp_time_current_time:
  *
  * Retrieves the current time as an #mrptime value.
@@ -246,12 +211,20 @@ mrp_time_from_tm (struct tm *tm)
 mrptime
 mrp_time_current_time (void)
 {
-	time_t     t;
-	struct tm *tm;
+	GDateTime *datetime;
 
-	t = time (NULL);
-	tm = localtime (&t);
-	return mrp_time_from_tm (tm);
+	datetime = g_date_time_new_now_local ();
+	/* This is a hack. Set the timezone to UTC temporarily. */
+	/* TODO: The current code isn't timezone-aware, so when retrieving the
+	 * current time, we re-interpret it as it were UTC, to get the current
+	 * time with timezone ignored, so it shows up as the current date of
+	 * the user with everything else being UTC (but really timezone-unaware)
+	 * as well. Investigate this situation further. */
+	gint64 offset = g_date_time_get_utc_offset (datetime) / 1000 / 1000;
+	mrptime t = g_date_time_to_unix (datetime) + offset;
+
+	g_date_time_unref (datetime);
+	return t;
 }
 
 /**
