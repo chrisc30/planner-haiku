@@ -50,8 +50,6 @@ struct _MrpTime {
 	gint  sec;
 };
 
-static struct tm *mrp_time_to_tm   (mrptime    t);
-
 /**
  * MrpTime:
  *
@@ -225,25 +223,6 @@ mrp_time_current_time (void)
 
 	g_date_time_unref (datetime);
 	return t;
-}
-
-/**
- * mrp_time_to_tm:
- * @t: an #mrptime value
- *
- * Converts @t to a struct tm value.
- *
- * Return value: struct tm time, which is static data and should not be
- * modified or freed.
- **/
-static struct tm *
-mrp_time_to_tm (mrptime t)
-{
-	time_t tt;
-
-	tt = t;
-
-	return gmtime (&tt);
 }
 
 /**
@@ -522,17 +501,7 @@ mrp_time_format (const gchar *format, mrptime t)
 gchar *
 mrp_time_format_locale (mrptime t)
 {
-	struct tm   *tm;
-	gchar        buffer[256];
-	const gchar *format = "%x"; /* Keep in variable get rid of warning. */
-
-	tm = mrp_time_to_tm (t);
-
-	if (!strftime (buffer, sizeof (buffer), format, tm)) {
-		return g_strdup ("");
-	}
-
-	return g_strdup (buffer);
+	return mrp_time_format ("%x", t);
 }
 
 
