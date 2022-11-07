@@ -27,12 +27,6 @@
  * @Title: MrpTime
  * @include: libplanner/mrp-time.h
  *
- * Two APIs co-exists:
- * Calendar time with #mrptime and
- * broken-down time with #MrpTime.
- *
- * libplanner does not use #MrpTime.
- *
  * ISO 8601 representation is done in the basic format.
  * Less separators are used:
  * <literal>20150101T000000Z</literal> for <literal>2015-01-01T00:00:00Z</literal>.
@@ -71,7 +65,78 @@ static const gchar *day_names[7];
 
 static struct tm *mrp_time_to_tm   (mrptime    t);
 
+/**
+ * MrpTime:
+ *
+ * Broken-down time.
+ * A kind of standard C <type>struct tm</type>.
+ */
+typedef struct _MrpTime MrpTime;
 
+
+MrpTime *    mrp_time2_new               (void);
+void         mrp_time2_free              (MrpTime     *t);
+void         mrp_time2_set_date          (MrpTime     *t,
+					  gint         year,
+					  gint         month,
+					  gint         day);
+void         mrp_time2_set_time          (MrpTime     *t,
+					  gint         hour,
+					  gint         min,
+					  gint         sec);
+void         mrp_time2_get_date          (MrpTime     *t,
+					  gint        *year,
+					  gint        *month,
+					  gint        *day);
+void         mrp_time2_get_time          (MrpTime     *t,
+					  gint        *hour,
+					  gint        *min,
+					  gint        *sec);
+void         mrp_time2_add_years         (MrpTime     *t,
+					  gint         years);
+void         mrp_time2_add_months        (MrpTime     *t,
+					  gint         months);
+void         mrp_time2_add_days          (MrpTime     *t,
+					  gint         days);
+void         mrp_time2_add_seconds       (MrpTime     *t,
+					  gint64       secs);
+void         mrp_time2_add_minutes       (MrpTime     *t,
+					  gint64       mins);
+void         mrp_time2_add_hours         (MrpTime     *t,
+					  gint64       hours);
+void         mrp_time2_subtract_years    (MrpTime     *t,
+					  gint         years);
+void         mrp_time2_subtract_months   (MrpTime     *t,
+					  gint         months);
+void         mrp_time2_subtract_days     (MrpTime     *t,
+					  gint         days);
+void         mrp_time2_subtract_hours    (MrpTime     *t,
+					  gint64       hours);
+void         mrp_time2_subtract_minutes  (MrpTime     *t,
+					  gint64       mins);
+void         mrp_time2_subtract_seconds  (MrpTime     *t,
+					  gint64       secs);
+void         mrp_time2_debug_print       (MrpTime     *t);
+gboolean     mrp_time2_set_from_string   (MrpTime     *t,
+					  const gchar *str);
+gchar *      mrp_time2_to_string         (MrpTime     *t);
+void         mrp_time2_set_epoch         (MrpTime     *t,
+					  time_t       epoch);
+time_t       mrp_time2_get_epoch         (MrpTime     *t);
+const gchar *mrp_time2_get_day_name      (MrpTime     *t);
+const gchar *mrp_time2_get_month_name    (MrpTime     *t);
+const gchar *mrp_time2_get_month_initial (MrpTime     *t);
+gint         mrp_time2_get_week_number   (MrpTime     *t,
+					  gint        *year);
+void         mrp_time2_align_prev        (MrpTime     *t,
+					  MrpTimeUnit  unit);
+void         mrp_time2_align_next        (MrpTime     *t,
+					  MrpTimeUnit  unit);
+void         mrp_time2_copy              (MrpTime     *dst,
+					  MrpTime     *src);
+void         mrp_time2_clear             (MrpTime     *t);
+gint         mrp_time2_compare           (MrpTime     *t1,
+					  MrpTime     *t2);
 
 /**
  * mrp_time_compose:
@@ -994,7 +1059,7 @@ mrp_time_format_locale (mrptime t)
 
 
 /*
- * New API, the long-term plan is to move completely to this.
+ * Legacy GDate based helpers, to be removed
  */
 
 #define SECS_IN_MIN  60
