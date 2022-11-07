@@ -1362,25 +1362,6 @@ mrp_time2_get_epoch (MrpTime *t)
 	return epoch;
 }
 
-/* From GLlib 2.6. */
-static guint
-stolen_g_date_get_iso8601_week_of_year (const GDate *d)
-{
-  guint j, d4, L, d1, w;
-
-  /* Formula taken from the Calendar FAQ; the formula was for the
-   * Julian Period which starts on 1 January 4713 BC, so we add
-   * 1,721,425 to the number of days before doing the formula.
-   */
-  j  = g_date_get_julian (d) + 1721425;
-  d4 = (j + 31741 - (j % 7)) % 146097 % 36524 % 1461;
-  L  = d4 / 1460;
-  d1 = ((d4 - L) % 365) + L;
-  w  = d1 / 7 + 1;
-
-  return w;
-}
-
 /**
  * mrp_time2_get_week_number:
  * @t: an #MrpTime
@@ -1397,7 +1378,7 @@ mrp_time2_get_week_number (MrpTime *t, gint *year)
 
 	g_return_val_if_fail (t != NULL, 0);
 
-	week = stolen_g_date_get_iso8601_week_of_year (&t->date);
+	week = g_date_get_iso8601_week_of_year (&t->date);
 
 	/* Calculate the year this week belongs to as it can be different than
 	 * the year of the date (e.g. December 31 2002 is in week 1 of 2003).
