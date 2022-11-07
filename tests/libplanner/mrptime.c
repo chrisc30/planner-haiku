@@ -317,23 +317,6 @@ test_mrp_time_align_next() {
 }
 
 static void
-test_mrp_time_get_week_number (void)
-{
-  mrptime t;
-  int week_number;
-
-  t = mrp_time_compose (2002, 12, 31, 0, 0, 0);
-  week_number = mrp_time_week_number (t);
-
-  g_assert_cmpint (week_number, ==, 1);
-
-  t = mrp_time_compose (2003, 1, 7, 0, 0, 0);
-  week_number = mrp_time_week_number (t);
-
-  g_assert_cmpint (week_number, ==, 2);
-}
-
-static void
 test_mrp_time_compose_decompose (void)
 {
   mrptime t;
@@ -377,7 +360,6 @@ main (gint   argc,
   g_test_add_func ("/libplanner/mrp-time/to_string", test_mrp_time_to_string);
   g_test_add_func ("/libplanner/mrp-time/align_previous", test_mrp_time_align_previous);
   g_test_add_func ("/libplanner/mrp-time/align_next", test_mrp_time_align_next);
-  g_test_add_func ("/libplanner/mrp-time/get_week_number", test_mrp_time_get_week_number);
 
   g_test_add_func ("/libplanner/mrp-time/compose_decompose", test_mrp_time_compose_decompose);
   g_test_add_func ("/libplanner/mrp-time/format", test_mrp_time_format);

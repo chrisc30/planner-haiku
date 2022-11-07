@@ -106,10 +106,6 @@ mrptime      mrp_time_align_prev         (mrptime       t,
 mrptime      mrp_time_align_next         (mrptime       t,
 					  MrpTimeUnit   unit);
 gint         mrp_time_day_of_week        (mrptime       t);
-gint         mrp_time_week_number        (mrptime       t);
-const gchar *mrp_time_day_name           (mrptime       t);
-const gchar *mrp_time_month_name         (mrptime       t);
-const gchar *mrp_time_month_name_initial (mrptime       t);
 gchar *      mrp_time_format             (const gchar  *format,
 					  mrptime       t);
 gchar *      mrp_time_format_locale      (mrptime       t);

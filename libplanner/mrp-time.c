@@ -59,7 +59,6 @@ static const gchar *short_month_names[12];
 static const gchar *month_names[12];
 
 
-static const gchar *month_names_initial[12];
 static const gchar *short_day_names[7];
 static const gchar *day_names[7];
 
@@ -480,24 +479,6 @@ mrp_time_day_of_week (mrptime t)
 }
 
 /**
- * mrp_time_week_number:
- * @t: an #mrptime value
- *
- * Retrieves the week number of the specified time.
- *
- * Return value: ISO 8601 week number.
- **/
-gint
-mrp_time_week_number (mrptime t)
-{
-	MrpTime t2;
-
-	mrp_time2_set_epoch (&t2, t);
-
-	return mrp_time2_get_week_number (&t2, NULL);
-}
-
-/**
  * mrp_param_spec_time:
  * @name: name of the property
  * @nick: nick for the propery
@@ -522,68 +503,6 @@ mrp_param_spec_time (const gchar *name,
 }
 
 /**
- * mrp_time_day_name:
- * @t: an #mrptime value
- *
- * Retrieves the name of the day of the specified time.
- *
- * Return value: The day name, which is static data.
- **/
-const gchar *
-mrp_time_day_name (mrptime t)
-{
-	gint dow;
-
-	g_return_val_if_fail (t > 0, NULL);
-
-	g_warning ("day name");
-
-	dow = mrp_time_day_of_week (t);
-
-	return short_day_names[dow];
-}
-
-/**
- * mrp_time_month_name:
- * @t: an #mrptime value
- *
- * Retrieves the name of the month of the specified time.
- *
- * Return value: The month name, which is static data.
- **/
-const gchar *
-mrp_time_month_name (mrptime t)
-{
-	MrpTime t2;
-
-	g_return_val_if_fail (t > 0, NULL);
-
-	mrp_time2_set_epoch (&t2, t);
-
-	return short_month_names[g_date_get_month (&t2.date)-1];
-}
-
-/**
- * mrp_time_month_name_initial:
- * @t: an #mrptime value
- *
- * Retrieves the initial letter for the month of the specified time.
- *
- * Return value: The initial, which is static data.
- **/
-const gchar *
-mrp_time_month_name_initial (mrptime t)
-{
-	MrpTime t2;
-
-	g_return_val_if_fail (t > 0, NULL);
-
-	mrp_time2_set_epoch (&t2, t);
-
-	return month_names_initial[g_date_get_month (&t2.date)-1];
-}
-
-/**
  * imrp_time_init:
  *
  * Initializes the time functions. Must be called before using any mrp_
@@ -598,16 +517,10 @@ imrp_time_init (void)
 
 #ifndef WIN32
 	for (i = 0; i < 12; i++) {
-		gunichar c;
-
 		short_month_names[i] = g_locale_to_utf8 (nl_langinfo (ABMON_1 + i),
 							 -1, NULL, NULL, NULL);
 		month_names[i] = g_locale_to_utf8 (nl_langinfo (MON_1 + i),
 						   -1, NULL, NULL, NULL);
-
-		c = g_utf8_get_char (month_names[i]);
-		month_names_initial[i] = g_malloc0 (7);
-		g_unichar_to_utf8 (c, (char *)month_names_initial[i]);
 
 	}
 
@@ -620,7 +533,6 @@ imrp_time_init (void)
 	}
 #else
 	for (i = 0; i < 12; i++) {
-		gunichar c;
 		int len;
 		gchar *buffer;
 
@@ -650,11 +562,6 @@ imrp_time_init (void)
 		month_names[i] = g_locale_to_utf8(buffer, -1, NULL, NULL,
 						  NULL);
 		g_free(buffer);
-
-		c = g_utf8_get_char (month_names[i]);
-		month_names_initial[i] = g_malloc0 (7);
-		g_unichar_to_utf8 (c, (char *)month_names_initial[i]);
-
 	}
 
 	for (i = 0; i < 7; i++) {
