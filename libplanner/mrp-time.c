@@ -226,85 +226,30 @@ mrptime
 mrp_time_from_string (const gchar  *str,
 		      GError      **err)
 {
-	gint     len;
-	gboolean is_utc;
-	gboolean is_date;
-	gint     year;
-	gint     month;
-	gint     day;
-	gint     hour = 0;
-	gint     minute = 0;
-	gint     second = 0;
+	GDateTime *datetime;
+	GTimeZone *tz_utc;
+	gchar     *full_str;
+	mrptime    t;
 
-	len = strlen (str);
+	tz_utc = g_time_zone_new_utc ();
 
-	if (len == 15) { /* floating time */
-		is_utc = FALSE;
-		is_date = FALSE;
-	} else if (len == 16) { /* UTC time, ends in 'Z' */
-		is_utc = TRUE;
-		is_date = FALSE;
-
-		if (str[15] != 'Z') {
-			/*g_set_error (err,
-				     GQuark domain,
-				     gint code,
-				     const gchar *format,
-				     ...);*/
-
-			return 0;
-		}
-	}
-	else if (len == 8) { /* A date. */
-		is_utc = TRUE;
-		is_date = TRUE;
+	if (strlen (str) <= 10) {
+		full_str = g_strdup_printf ("%sT000000Z", str);
 	} else {
-		/*g_set_error (err,
-		  GQuark domain,
-		  gint code,
-		  const gchar *format,
-		  ...);*/
+		full_str = g_strdup (str);
+	}
 
+	datetime = g_date_time_new_from_iso8601 (full_str, tz_utc);
+	if (datetime == NULL)
 		return 0;
-	}
 
-	if (is_date) {
-		if (sscanf (str, "%04d%02d%02d", &year, &month, &day) != 3) {
-			return 0;
-		}
-	} else {
-		gchar tsep;
+	t = g_date_time_to_unix (datetime);
 
-		if (sscanf (str,"%04d%02d%02d%c%02d%02d%02d",
-			    &year, &month, &day,
-			    &tsep,
-			    &hour, &minute, &second) != 7) {
-			return 0;
-		}
+	g_free (full_str);
+	g_date_time_unref (datetime);
+	g_time_zone_unref (tz_utc);
 
-		if (tsep != 'T') {
-			/*g_set_error (err,
-			  GQuark domain,
-			  gint code,
-			  const gchar *format,
-			  ...);*/
-			return 0;
-		}
-
-	}
-
-	/* FIXME: If we want to support reading times other than in UTC,
-	 * implement that here.
-	 */
-	if (!is_utc) {
-	}
-
-	return mrp_time_compose (year,
-				 month,
-				 day,
-				 hour,
-				 minute,
-				 second);
+	return t;
 }
 
 /**

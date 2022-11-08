@@ -65,10 +65,6 @@ test_mrp_time_from_string_fails() {
   t = mrp_time_from_string ("20100304T202122Y", NULL);
   g_assert_cmpint (t, ==, 0);
 
-  /* string with length != 15, 16, 8 */
-  t = mrp_time_from_string ("2020101", NULL);
-  g_assert_cmpint (t, ==, 0);
-
   /* unknown characters */
   t = mrp_time_from_string ("202010i0", NULL);
   g_assert_cmpint (t, ==, 0);
