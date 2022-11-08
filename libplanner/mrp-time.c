@@ -89,7 +89,6 @@ void         mrp_time2_subtract_minutes  (MrpTime     *t,
 					  gint64       mins);
 void         mrp_time2_subtract_seconds  (MrpTime     *t,
 					  gint64       secs);
-void         mrp_time2_debug_print       (MrpTime     *t);
 gchar *      mrp_time2_to_string         (MrpTime     *t);
 void         mrp_time2_set_epoch         (MrpTime     *t,
 					  time_t       epoch);
@@ -192,11 +191,18 @@ mrp_time_decompose (mrptime  t,
 void
 mrp_time_debug_print (mrptime t)
 {
-	MrpTime t2;
+	GDateTime *datetime = g_date_time_new_from_unix_utc (t);
+	if (datetime == NULL) {
+		g_print ("(invalid time)\n");
+		return;
+	}
 
-	mrp_time2_set_epoch (&t2, t);
+	gchar *str = g_date_time_format (datetime, "%F %T");
 
-	mrp_time2_debug_print (&t2);
+	g_print ("%s\n", str);
+
+	g_free (str);
+	g_date_time_unref (datetime);
 }
 
 /**
@@ -750,27 +756,6 @@ mrp_time2_subtract_hours (MrpTime *t, gint64 hours)
 
 	mrp_time2_subtract_seconds (t, hours * SECS_IN_HOUR);
 }
-
-/**
- * mrp_time2_debug_print:
- * @t: an #MrpTime
- *
- * Prints the time on stdout, for debugging purposes.
- */
-void
-mrp_time2_debug_print (MrpTime *t)
-{
-	gchar str[128];
-
-	g_date_strftime (str, 128, "%04Y-%02m-%02d",
-			 &t->date);
-
-	g_print ("%s %02d:%02d:%02d\n", str,
-		 t->hour,
-		 t->min,
-		 t->sec);
-}
-
 
 /**
  * mrp_time2_to_string:
