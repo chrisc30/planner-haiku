@@ -393,17 +393,16 @@ mrp_time_align_next (mrptime t, MrpTimeUnit unit)
 gint
 mrp_time_day_of_week (mrptime t)
 {
-	MrpTime t2;
-	gint    weekday;
+	GDateTime *datetime;
+	gint day_of_week;
 
-	mrp_time2_set_epoch (&t2, t);
+	datetime = g_date_time_new_from_unix_utc (t);
+	g_return_val_if_fail (datetime, 0);
 
-	weekday = g_date_get_weekday (&t2.date);
-	if (weekday == 7) {
-		weekday = 0;
-	}
+	day_of_week = g_date_time_get_day_of_week (datetime) % 7;
+	g_date_time_unref (datetime);
 
-	return weekday;
+	return day_of_week;
 }
 
 /**
