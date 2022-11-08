@@ -63,18 +63,6 @@ void         mrp_time2_set_date          (MrpTime     *t,
 					  gint         year,
 					  gint         month,
 					  gint         day);
-void         mrp_time2_set_time          (MrpTime     *t,
-					  gint         hour,
-					  gint         min,
-					  gint         sec);
-void         mrp_time2_get_date          (MrpTime     *t,
-					  gint        *year,
-					  gint        *month,
-					  gint        *day);
-void         mrp_time2_get_time          (MrpTime     *t,
-					  gint        *hour,
-					  gint        *min,
-					  gint        *sec);
 void         mrp_time2_add_days          (MrpTime     *t,
 					  gint         days);
 void         mrp_time2_add_seconds       (MrpTime     *t,
@@ -121,12 +109,16 @@ mrp_time_compose (gint year,
 		  gint minute,
 		  gint second)
 {
-	MrpTime t;
+	GDateTime *datetime;
+	mrptime    t;
 
-	mrp_time2_set_date (&t, year, month, day);
-	mrp_time2_set_time (&t, hour, minute, second);
+	datetime = g_date_time_new_utc (year, month, day, hour, minute, second);
+	g_return_val_if_fail (datetime, 0);
 
-	return mrp_time2_get_epoch (&t);
+	t = g_date_time_to_unix (datetime);
+	g_date_time_unref (datetime);
+
+	return t;
 }
 
 /**
@@ -152,32 +144,22 @@ mrp_time_decompose (mrptime  t,
 		    gint    *minute,
 		    gint    *second)
 {
-	MrpTime t2;
-	gint    tmp;
+	GDateTime *datetime;
 
-	mrp_time2_set_epoch (&t2, t);
+	datetime = g_date_time_new_from_unix_utc (t);
+	g_return_val_if_fail (datetime, FALSE);
 
-	if (!year) {
-		year = &tmp;
-	}
-	if (!month) {
-		month = &tmp;
-	}
-	if (!day) {
-		day = &tmp;
-	}
-	if (!hour) {
-		hour = &tmp;
-	}
-	if (!minute) {
-		minute = &tmp;
-	}
-	if (!second) {
-		second = &tmp;
-	}
+	g_date_time_get_ymd (datetime, year, month, day);
 
-	mrp_time2_get_date (&t2, year, month, day);
-	mrp_time2_get_time (&t2, hour, minute, second);
+	if (hour) {
+		*hour = g_date_time_get_hour (datetime);
+	}
+	if (minute) {
+		*minute = g_date_time_get_minute (datetime);
+	}
+	if (second) {
+		*second = g_date_time_get_second (datetime);
+	}
 
 	return TRUE;
 }
@@ -519,81 +501,6 @@ mrp_time2_set_date (MrpTime *t,
 	g_return_if_fail (day >= 1 && day <= 31);
 
 	g_date_set_dmy (&t->date, day, month, year);
-}
-
-/**
- * mrp_time2_set_time:
- * @t: an #MrpTime
- * @hour: hour
- * @min: min
- * @sec: sec
- *
- * Set @t time.
- */
-void
-mrp_time2_set_time (MrpTime *t,
-		    gint     hour,
-		    gint     min,
-		    gint     sec)
-{
-	g_return_if_fail (t != NULL);
-	g_return_if_fail (hour >= 0 && hour < 24);
-	g_return_if_fail (min >= 0 && min < 60);
-	g_return_if_fail (sec >= 0 && sec < 60);
-
-	t->hour = hour;
-	t->min = min;
-	t->sec = sec;
-}
-
-/**
- * mrp_time2_get_date:
- * @t: an #MrpTime
- * @year: year
- * @month: month
- * @day: day
- *
- * Get @t time.
- */
-void
-mrp_time2_get_date (MrpTime *t,
-		    gint    *year,
-		    gint    *month,
-		    gint    *day)
-{
-	g_return_if_fail (t != NULL);
-	g_return_if_fail (year != NULL);
-	g_return_if_fail (month != NULL);
-	g_return_if_fail (day != NULL);
-
-	*year = g_date_get_year (&t->date);
-	*month = g_date_get_month (&t->date);
-	*day = g_date_get_day (&t->date);
-}
-
-/**
- * mrp_time2_get_time:
- * @t: an #MrpTime
- * @hour: hour
- * @min: min
- * @sec: sec
- *
- * Get @t time.
- */
-void
-mrp_time2_get_time (MrpTime *t,
-		    gint    *hour,
-		    gint    *min,
-		    gint    *sec)
-{
-	g_return_if_fail (t != NULL);
-	g_return_if_fail (hour != NULL);
-	g_return_if_fail (min != NULL);
-	g_return_if_fail (sec != NULL);
-
-	*hour = t->hour;
-	*min = t->min;
-	*sec = t->sec;
 }
 
 /**
