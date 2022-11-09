@@ -81,8 +81,6 @@ gchar *      mrp_time2_to_string         (MrpTime     *t);
 void         mrp_time2_set_epoch         (MrpTime     *t,
 					  time_t       epoch);
 time_t       mrp_time2_get_epoch         (MrpTime     *t);
-gint         mrp_time2_get_week_number   (MrpTime     *t,
-					  gint        *year);
 void         mrp_time2_align_prev        (MrpTime     *t,
 					  MrpTimeUnit  unit);
 void         mrp_time2_align_next        (MrpTime     *t,
@@ -644,50 +642,6 @@ mrp_time2_get_epoch (MrpTime *t)
 	epoch += t->hour * SECS_IN_HOUR + t->min * SECS_IN_MIN + t->sec;
 
 	return epoch;
-}
-
-/**
- * mrp_time2_get_week_number:
- * @t: an #MrpTime
- * @year: the year
- * @Returns:  ISO 8601 week number
- *
- * Retrieves the week number of the specified time.
- */
-gint
-mrp_time2_get_week_number (MrpTime *t, gint *year)
-{
-	gint week;
-	gint y;
-
-	g_return_val_if_fail (t != NULL, 0);
-
-	week = g_date_get_iso8601_week_of_year (&t->date);
-
-	/* Calculate the year this week belongs to as it can be different than
-	 * the year of the date (e.g. December 31 2002 is in week 1 of 2003).
-	 */
-	if(year != NULL) {
-		y = g_date_get_year (&t->date);
-
-		switch(g_date_get_month (&t->date)) {
-		case G_DATE_JANUARY:
-			if(week > 50) {
-				y--;
-			}
-			break;
-		case G_DATE_DECEMBER:
-			if(week == 1) {
-				y++;
-			}
-			break;
-		default:
-			break;
-		}
-
-		*year = y;
-	}
-	return week;
 }
 
 /**
