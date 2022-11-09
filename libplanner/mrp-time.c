@@ -81,10 +81,6 @@ gchar *      mrp_time2_to_string         (MrpTime     *t);
 void         mrp_time2_set_epoch         (MrpTime     *t,
 					  time_t       epoch);
 time_t       mrp_time2_get_epoch         (MrpTime     *t);
-void         mrp_time2_align_prev        (MrpTime     *t,
-					  MrpTimeUnit  unit);
-void         mrp_time2_align_next        (MrpTime     *t,
-					  MrpTimeUnit  unit);
 
 /**
  * mrp_time_compose:
@@ -279,12 +275,7 @@ mrp_time_to_string (mrptime t)
 mrptime
 mrp_time_align_day (mrptime t)
 {
-	MrpTime t2;
-
-	mrp_time2_set_epoch (&t2, t);
-	mrp_time2_align_prev (&t2, MRP_TIME_UNIT_DAY);
-
-	return mrp_time2_get_epoch (&t2);
+	return mrp_time_align_prev (t, MRP_TIME_UNIT_DAY);
 }
 
 /**
@@ -296,14 +287,108 @@ mrp_time_align_day (mrptime t)
  * Align @t to the previous @unit.
  */
 mrptime
-mrp_time_align_prev (mrptime t, MrpTimeUnit unit)
+mrp_time_align_prev (mrptime t2, MrpTimeUnit unit)
 {
-	MrpTime t2;
+	MrpTime t;
+	GDateWeekday weekday;
+	GDateMonth   month;
 
-	mrp_time2_set_epoch (&t2, t);
-	mrp_time2_align_prev (&t2, unit);
+	mrp_time2_set_epoch (&t, t2);
 
-	return mrp_time2_get_epoch (&t2);
+	switch (unit) {
+	case MRP_TIME_UNIT_HOUR:
+		t.min = 0;
+		t.sec = 0;
+		break;
+
+	case MRP_TIME_UNIT_TWO_HOURS:
+		t.min = 0;
+		t.sec = 0;
+		if (t.hour >= 2) {
+			mrp_time2_subtract_hours (&t, 2 - t.hour % 2);
+		} else {
+			t.hour = 0;
+		}
+		break;
+
+	case MRP_TIME_UNIT_HALFDAY:
+		if (t.hour < 12) {
+			t.hour = 0;
+		} else {
+			t.hour = 12;
+		}
+		t.min = 0;
+		t.sec = 0;
+		break;
+
+	case MRP_TIME_UNIT_DAY:
+		t.hour = 0;
+		t.min = 0;
+		t.sec = 0;
+		break;
+
+	case MRP_TIME_UNIT_WEEK:
+		/* FIXME: We currently hardcode monday as week start .*/
+		weekday = g_date_get_weekday (&t.date);
+		g_date_subtract_days (&t.date, weekday - 1);
+		t.hour = 0;
+		t.min = 0;
+		t.sec = 0;
+		break;
+
+	case MRP_TIME_UNIT_MONTH:
+		g_date_set_day (&t.date, 1);
+		t.hour = 0;
+		t.min = 0;
+		t.sec = 0;
+		break;
+
+	case MRP_TIME_UNIT_QUARTER:
+		g_date_set_day (&t.date, 1);
+		t.hour = 0;
+		t.min = 0;
+		t.sec = 0;
+		month = g_date_get_month (&t.date);
+		if (month > 1 && month <= 3) {
+			g_date_set_month (&t.date, 1);
+		}
+		else if (month > 4 && month <= 6) {
+			g_date_set_month (&t.date, 4);
+		}
+		else if (month > 7 && month <= 9) {
+			g_date_set_month (&t.date, 7);
+		}
+		else if (month > 10 && month <= 12) {
+			g_date_set_month (&t.date, 10);
+		}
+		break;
+
+	case MRP_TIME_UNIT_HALFYEAR:
+		g_date_set_day (&t.date, 1);
+		t.hour = 0;
+		t.min = 0;
+		t.sec = 0;
+		month = g_date_get_month (&t.date);
+		if (month > 1 && month <= 6) {
+			g_date_set_month (&t.date, 1);
+		} else if (month > 7 && month <= 12) {
+			g_date_set_month (&t.date, 7);
+		}
+		break;
+
+	case MRP_TIME_UNIT_YEAR:
+		g_date_set_month (&t.date, 1);
+		g_date_set_day (&t.date, 1);
+		t.hour = 0;
+		t.min = 0;
+		t.sec = 0;
+		break;
+
+	case MRP_TIME_UNIT_NONE:
+		g_assert_not_reached ();
+	}
+
+	return mrp_time2_get_epoch (&t);
 }
 
 /**
@@ -315,14 +400,112 @@ mrp_time_align_prev (mrptime t, MrpTimeUnit unit)
  * Align @t to the next @unit.
  */
 mrptime
-mrp_time_align_next (mrptime t, MrpTimeUnit unit)
+mrp_time_align_next (mrptime t2, MrpTimeUnit unit)
 {
-	MrpTime t2;
+	MrpTime t;
+	GDateWeekday weekday;
+	GDateMonth   month;
 
-	mrp_time2_set_epoch (&t2, t);
-	mrp_time2_align_next (&t2, unit);
+	mrp_time2_set_epoch (&t, t2);
 
-	return mrp_time2_get_epoch (&t2);
+	switch (unit) {
+	case MRP_TIME_UNIT_HOUR:
+		t.min = 0;
+		t.sec = 0;
+		mrp_time2_add_hours (&t, 1);
+		break;
+
+	case MRP_TIME_UNIT_TWO_HOURS:
+		t.min = 0;
+		t.sec = 0;
+		mrp_time2_add_hours (&t, 2 - t.hour % 2);
+		break;
+
+	case MRP_TIME_UNIT_HALFDAY:
+		t.min = 0;
+		t.sec = 0;
+		if (t.hour < 12) {
+			t.hour = 12;
+		} else {
+			t.hour = 0;
+			mrp_time2_add_days (&t, 1);
+		}
+		break;
+
+	case MRP_TIME_UNIT_DAY:
+		t.hour = 0;
+		t.min = 0;
+		t.sec = 0;
+		mrp_time2_add_days (&t, 1);
+		break;
+
+	case MRP_TIME_UNIT_WEEK:
+		/* FIXME: We currently hardcode monday as week start .*/
+		weekday = g_date_get_weekday (&t.date);
+		t.hour = 0;
+		t.min = 0;
+		t.sec = 0;
+		mrp_time2_add_days (&t, 8 - weekday);
+		break;
+
+	case MRP_TIME_UNIT_MONTH:
+		t.hour = 0;
+		t.min = 0;
+		t.sec = 0;
+		g_date_set_day (&t.date, 1);
+		g_date_add_months (&t.date, 1);
+		break;
+
+	case MRP_TIME_UNIT_QUARTER:
+		t.hour = 0;
+		t.min = 0;
+		t.sec = 0;
+		g_date_set_day (&t.date, 1);
+		month = g_date_get_month (&t.date);
+		if (month >= 1 && month <= 3) {
+			g_date_set_month (&t.date, 4);
+		}
+		else if (month >= 4 && month <= 6) {
+			g_date_set_month (&t.date, 7);
+		}
+		else if (month >= 7 && month <= 9) {
+			g_date_set_month (&t.date, 10);
+		}
+		else if (month >= 10 && month <= 12) {
+			g_date_set_month (&t.date, 1);
+			g_date_add_years (&t.date, 1);
+		}
+		break;
+
+	case MRP_TIME_UNIT_HALFYEAR:
+		g_date_set_day (&t.date, 1);
+		t.hour = 0;
+		t.min = 0;
+		t.sec = 0;
+		month = g_date_get_month (&t.date);
+		if (month >= 1 && month <= 6) {
+			g_date_set_month (&t.date, 7);
+		} else if (month >= 7 && month <= 12) {
+			g_date_set_month (&t.date, 1);
+			g_date_add_years (&t.date, 1);
+		}
+		break;
+
+	case MRP_TIME_UNIT_YEAR:
+		t.hour = 0;
+		t.min = 0;
+		t.sec = 0;
+		g_date_set_day (&t.date, 1);
+		g_date_set_month (&t.date, 1);
+		g_date_add_years (&t.date, 1);
+		break;
+
+	case MRP_TIME_UNIT_NONE:
+	default:
+		g_assert_not_reached ();
+	}
+
+	return mrp_time2_get_epoch (&t);
 }
 
 /**
@@ -642,226 +825,4 @@ mrp_time2_get_epoch (MrpTime *t)
 	epoch += t->hour * SECS_IN_HOUR + t->min * SECS_IN_MIN + t->sec;
 
 	return epoch;
-}
-
-/**
- * mrp_time2_align_prev:
- * @t: an #MrpTime
- * @unit: an #MrpTimeUnit
- *
- * Align @t to the previous @unit.
- */
-void
-mrp_time2_align_prev (MrpTime *t, MrpTimeUnit unit)
-{
-	GDateWeekday weekday;
-	GDateMonth   month;
-
-	g_return_if_fail (t != NULL);
-
-	switch (unit) {
-	case MRP_TIME_UNIT_HOUR:
-		t->min = 0;
-		t->sec = 0;
-		break;
-
-	case MRP_TIME_UNIT_TWO_HOURS:
-		t->min = 0;
-		t->sec = 0;
-		if (t->hour >= 2) {
-			mrp_time2_subtract_hours (t, 2 - t->hour % 2);
-		} else {
-			t->hour = 0;
-		}
-		break;
-
-	case MRP_TIME_UNIT_HALFDAY:
-		if (t->hour < 12) {
-			t->hour = 0;
-		} else {
-			t->hour = 12;
-		}
-		t->min = 0;
-		t->sec = 0;
-		break;
-
-	case MRP_TIME_UNIT_DAY:
-		t->hour = 0;
-		t->min = 0;
-		t->sec = 0;
-		break;
-
-	case MRP_TIME_UNIT_WEEK:
-		/* FIXME: We currently hardcode monday as week start .*/
-		weekday = g_date_get_weekday (&t->date);
-		g_date_subtract_days (&t->date, weekday - 1);
-		t->hour = 0;
-		t->min = 0;
-		t->sec = 0;
-		break;
-
-	case MRP_TIME_UNIT_MONTH:
-		g_date_set_day (&t->date, 1);
-		t->hour = 0;
-		t->min = 0;
-		t->sec = 0;
-		break;
-
-	case MRP_TIME_UNIT_QUARTER:
-		g_date_set_day (&t->date, 1);
-		t->hour = 0;
-		t->min = 0;
-		t->sec = 0;
-		month = g_date_get_month (&t->date);
-		if (month > 1 && month <= 3) {
-			g_date_set_month (&t->date, 1);
-		}
-		else if (month > 4 && month <= 6) {
-			g_date_set_month (&t->date, 4);
-		}
-		else if (month > 7 && month <= 9) {
-			g_date_set_month (&t->date, 7);
-		}
-		else if (month > 10 && month <= 12) {
-			g_date_set_month (&t->date, 10);
-		}
-		break;
-
-	case MRP_TIME_UNIT_HALFYEAR:
-		g_date_set_day (&t->date, 1);
-		t->hour = 0;
-		t->min = 0;
-		t->sec = 0;
-		month = g_date_get_month (&t->date);
-		if (month > 1 && month <= 6) {
-			g_date_set_month (&t->date, 1);
-		} else if (month > 7 && month <= 12) {
-			g_date_set_month (&t->date, 7);
-		}
-		break;
-
-	case MRP_TIME_UNIT_YEAR:
-		g_date_set_month (&t->date, 1);
-		g_date_set_day (&t->date, 1);
-		t->hour = 0;
-		t->min = 0;
-		t->sec = 0;
-		break;
-
-	case MRP_TIME_UNIT_NONE:
-		g_assert_not_reached ();
-	}
-}
-
-/**
- * mrp_time2_align_next:
- * @t: an #MrpTime
- * @unit: an #MrpTimeUnit
- *
- * Align @t to the next @unit.
- */
-void
-mrp_time2_align_next (MrpTime *t, MrpTimeUnit unit)
-{
-	GDateWeekday weekday;
-	GDateMonth   month;
-
-	g_return_if_fail (t != NULL);
-
-	switch (unit) {
-	case MRP_TIME_UNIT_HOUR:
-		t->min = 0;
-		t->sec = 0;
-		mrp_time2_add_hours (t, 1);
-		break;
-
-	case MRP_TIME_UNIT_TWO_HOURS:
-		t->min = 0;
-		t->sec = 0;
-		mrp_time2_add_hours (t, 2 - t->hour % 2);
-		break;
-
-	case MRP_TIME_UNIT_HALFDAY:
-		t->min = 0;
-		t->sec = 0;
-		if (t->hour < 12) {
-			t->hour = 12;
-		} else {
-			t->hour = 0;
-			mrp_time2_add_days (t, 1);
-		}
-		break;
-
-	case MRP_TIME_UNIT_DAY:
-		t->hour = 0;
-		t->min = 0;
-		t->sec = 0;
-		mrp_time2_add_days (t, 1);
-		break;
-
-	case MRP_TIME_UNIT_WEEK:
-		/* FIXME: We currently hardcode monday as week start .*/
-		weekday = g_date_get_weekday (&t->date);
-		t->hour = 0;
-		t->min = 0;
-		t->sec = 0;
-		mrp_time2_add_days (t, 8 - weekday);
-		break;
-
-	case MRP_TIME_UNIT_MONTH:
-		t->hour = 0;
-		t->min = 0;
-		t->sec = 0;
-		g_date_set_day (&t->date, 1);
-		g_date_add_months (&t->date, 1);
-		break;
-
-	case MRP_TIME_UNIT_QUARTER:
-		t->hour = 0;
-		t->min = 0;
-		t->sec = 0;
-		g_date_set_day (&t->date, 1);
-		month = g_date_get_month (&t->date);
-		if (month >= 1 && month <= 3) {
-			g_date_set_month (&t->date, 4);
-		}
-		else if (month >= 4 && month <= 6) {
-			g_date_set_month (&t->date, 7);
-		}
-		else if (month >= 7 && month <= 9) {
-			g_date_set_month (&t->date, 10);
-		}
-		else if (month >= 10 && month <= 12) {
-			g_date_set_month (&t->date, 1);
-			g_date_add_years (&t->date, 1);
-		}
-		break;
-
-	case MRP_TIME_UNIT_HALFYEAR:
-		g_date_set_day (&t->date, 1);
-		t->hour = 0;
-		t->min = 0;
-		t->sec = 0;
-		month = g_date_get_month (&t->date);
-		if (month >= 1 && month <= 6) {
-			g_date_set_month (&t->date, 7);
-		} else if (month >= 7 && month <= 12) {
-			g_date_set_month (&t->date, 1);
-			g_date_add_years (&t->date, 1);
-		}
-		break;
-
-	case MRP_TIME_UNIT_YEAR:
-		t->hour = 0;
-		t->min = 0;
-		t->sec = 0;
-		g_date_set_day (&t->date, 1);
-		g_date_set_month (&t->date, 1);
-		g_date_add_years (&t->date, 1);
-		break;
-
-	case MRP_TIME_UNIT_NONE:
-	default:
-		g_assert_not_reached ();
-	}
 }
