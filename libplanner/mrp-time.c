@@ -35,14 +35,9 @@
  */
 
 #include <config.h>
-#include <glib-object.h>
-#include <stdio.h>
+#include <glib.h>
 #include <string.h>
-#include <stdlib.h>
 #include "mrp-time.h"
-#include "mrp-types.h"
-#include <glib/gi18n.h>
-#include "mrp-private.h"
 
 
 /**
