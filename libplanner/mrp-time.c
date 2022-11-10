@@ -44,31 +44,6 @@
 #include <glib/gi18n.h>
 #include "mrp-private.h"
 
-struct _MrpTime {
-	GDate date;
-	gint  hour;
-	gint  min;
-	gint  sec;
-};
-
-/**
- * MrpTime:
- *
- * Broken-down time.
- * A kind of standard C <type>struct tm</type>.
- */
-typedef struct _MrpTime MrpTime;
-
-
-void         mrp_time2_set_date          (MrpTime     *t,
-					  gint         year,
-					  gint         month,
-					  gint         day);
-void         mrp_time2_add_seconds       (MrpTime     *t,
-					  gint64       secs);
-gchar *      mrp_time2_to_string         (MrpTime     *t);
-void         mrp_time2_set_epoch         (MrpTime     *t,
-					  time_t       epoch);
 
 /**
  * mrp_time_compose:
@@ -245,11 +220,16 @@ mrp_time_from_string (const gchar  *str,
 gchar *
 mrp_time_to_string (mrptime t)
 {
-	MrpTime t2;
+	GDateTime *datetime;
+	gchar *res;
 
-	mrp_time2_set_epoch (&t2, t);
+	datetime = g_date_time_new_from_unix_utc (t);
+	g_return_val_if_fail (datetime, NULL);
 
-	return mrp_time2_to_string (&t2);
+	res = g_date_time_format (datetime, "%Y%m%dT%H%M%SZ");
+	g_date_time_unref (datetime);
+
+	return res;
 }
 
 /**
@@ -512,104 +492,4 @@ gchar *
 mrp_time_format_locale (mrptime t)
 {
 	return mrp_time_format ("%x", t);
-}
-
-
-/*
- * Legacy GDate based helpers, to be removed
- */
-
-#define SECS_IN_MIN  60
-#define SECS_IN_HOUR (60*60)
-#define SECS_IN_DAY  (60*60*24)
-
-/**
- * mrp_time2_set_date:
- * @t: an #MrpTime
- * @year: year
- * @month: month
- * @day: day
- *
- * Set @t date.
- */
-void
-mrp_time2_set_date (MrpTime *t,
-		    gint     year,
-		    gint     month,
-		    gint     day)
-{
-	g_return_if_fail (t != NULL);
-	g_return_if_fail (year >= 1 && year <= 9999);
-	g_return_if_fail (month >= 1 && month <= 12);
-	g_return_if_fail (day >= 1 && day <= 31);
-
-	g_date_set_dmy (&t->date, day, month, year);
-}
-
-/**
- * mrp_time2_add_seconds:
- * @t: an #MrpTime
- * @secs: seconds
- *
- * Add @secs to @t.
- */
-void
-mrp_time2_add_seconds (MrpTime *t, gint64 secs)
-{
-	gint days;
-
-	g_return_if_fail (t != NULL);
-	g_return_if_fail (secs >= 0);
-
-	secs += t->sec + SECS_IN_MIN * t->min + SECS_IN_HOUR * t->hour;
-
-	/* Add whole days first. */
-	days = secs / SECS_IN_DAY;
-	secs = secs % SECS_IN_DAY;
-
-	g_date_add_days (&t->date, days);
-
-	/* Handle hours/minutes/seconds. */
-	t->hour = secs / SECS_IN_HOUR;
-	secs = secs % SECS_IN_HOUR;
-
-	t->min = secs / SECS_IN_MIN;
-	t->sec = secs % SECS_IN_MIN;
-}
-
-/**
- * mrp_time2_to_string:
- * @t: an #MrpTime
- * @Returns: a string
- *
- * Build an ISO 8601 representation for @t.
- */
-gchar *
-mrp_time2_to_string (MrpTime *t)
-{
-	gint year, month, day;
-
-	day = g_date_get_day (&t->date);
-	month = g_date_get_month (&t->date);
-	year = g_date_get_year (&t->date);
-
-	return g_strdup_printf ("%04d%02d%02dT%02d%02d%02dZ",
-				year, month, day,
-				t->hour, t->min, t->sec);
-}
-
-/**
- * mrp_time2_set_epoch:
- * @t: an #MrpTime
- * @epoch: epoch
- *
- * Set @t according to the calendar time @epoch.
- */
-void
-mrp_time2_set_epoch (MrpTime *t, time_t epoch)
-{
-	memset (t, 0, sizeof (MrpTime));
-
-	mrp_time2_set_date (t, 1970, 1, 1);
-	mrp_time2_add_seconds (t, epoch);
 }
