@@ -182,7 +182,7 @@ planner_calendar_popover_get_property (GObject    *object,
                       "day", &day,
                       NULL);
         t = mrp_time_compose (year, month + 1, day, 0, 0, 0);
-        g_value_set_long (value, t);
+        g_value_set_int64 (value, t);
       }
       break;
     default:
@@ -212,7 +212,7 @@ planner_calendar_popover_set_property (GObject      *object,
         mrptime time;
         gint year, month, day;
 
-        time = g_value_get_long (value);
+        time = g_value_get_int64 (value);
         mrp_time_decompose (time, &year, &month, &day, NULL, NULL, NULL);
 
         g_object_set (self->calendar,

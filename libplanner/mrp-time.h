@@ -32,28 +32,28 @@
 /**
  * mrptime:
  *
- * Corresponds to the standard C <type>time_t</type> type.
+ * Number of seconds that have elapsed since 1970-01-01 00:00:00 UTC.
  */
-typedef long mrptime;
+typedef gint64 mrptime;
 
 /**
  * MRP_TIME_INVALID:
  *
  * Represents an invalid #mrptime value.
  */
-#define MRP_TIME_INVALID 0
+#define MRP_TIME_INVALID G_GINT64_CONSTANT(0)
 /**
  * MRP_TIME_MIN:
  *
  * Represents the minimum value for #mrptime.
  */
-#define MRP_TIME_MIN 0
+#define MRP_TIME_MIN G_GINT64_CONSTANT(0)
 /**
  * MRP_TIME_MAX:
  *
  * Represents the maximum value for #mrptime.
  */
-#define MRP_TIME_MAX 2147483647
+#define MRP_TIME_MAX G_GINT64_CONSTANT(253402300799)
 
 /**
  * MrpTimeUnit:

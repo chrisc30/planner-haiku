@@ -303,7 +303,7 @@ gantt_background_set_property (GObject      *object,
 		break;
 
 	case PROP_PROJECT_START:
-		priv->project_start = g_value_get_long (value);
+		priv->project_start = g_value_get_int64 (value);
 		break;
 
 	case PROP_SCALE:

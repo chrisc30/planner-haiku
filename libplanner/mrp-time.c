@@ -441,11 +441,11 @@ mrp_param_spec_time (const gchar *name,
 		     const gchar *blurb,
 		     GParamFlags flags)
 {
-	return g_param_spec_long (name,
-				  nick,
-				  blurb,
-				  MRP_TIME_MIN, MRP_TIME_MAX, MRP_TIME_MIN,
-				  flags);
+	return g_param_spec_int64 (name,
+				   nick,
+				   blurb,
+				   MRP_TIME_MIN, MRP_TIME_MAX, MRP_TIME_MIN,
+				   flags);
 }
 
 /**

@@ -260,11 +260,11 @@ mrp_task_set_property (GObject      *object,
 		break;
 
 	case PROP_START:
-		priv->start = g_value_get_long (value);
+		priv->start = g_value_get_int64 (value);
 		break;
 
 	case PROP_FINISH:
-		priv->finish = g_value_get_long (value);
+		priv->finish = g_value_get_int64 (value);
 		break;
 
 	case PROP_DURATION:
@@ -391,16 +391,16 @@ mrp_task_get_property (GObject    *object,
 		g_value_set_string (value, priv->note);
 		break;
 	case PROP_START:
-		g_value_set_long (value, priv->start);
+		g_value_set_int64 (value, priv->start);
 		break;
 	case PROP_FINISH:
-		g_value_set_long (value, priv->finish);
+		g_value_set_int64 (value, priv->finish);
 		break;
 	case PROP_LATEST_START:
-		g_value_set_long (value, priv->latest_start);
+		g_value_set_int64 (value, priv->latest_start);
 		break;
 	case PROP_LATEST_FINISH:
-		g_value_set_long (value, priv->latest_finish);
+		g_value_set_int64 (value, priv->latest_finish);
 		break;
 	case PROP_DURATION:
 		g_value_set_int (value, priv->duration);

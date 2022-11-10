@@ -649,7 +649,7 @@ project_set_property (GObject      *object,
 
 	switch (prop_id) {
 	case PROP_PROJECT_START:
-		priv->project_start = g_value_get_long (value);
+		priv->project_start = g_value_get_int64 (value);
 		imrp_project_set_needs_saving (project, TRUE);
 		break;
 
@@ -734,7 +734,7 @@ project_get_property (GObject    *object,
 
 	switch (prop_id) {
 	case PROP_PROJECT_START:
-		g_value_set_long (value, priv->project_start);
+		g_value_set_int64 (value, priv->project_start);
 		break;
 
 	case PROP_ORGANIZATION:
