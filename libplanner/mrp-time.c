@@ -65,7 +65,7 @@ mrp_time_compose (gint year,
 	mrptime    t;
 
 	datetime = g_date_time_new_utc (year, month, day, hour, minute, second);
-	g_return_val_if_fail (datetime, 0);
+	g_return_val_if_fail (datetime, MRP_TIME_INVALID);
 
 	t = g_date_time_to_unix (datetime);
 	g_date_time_unref (datetime);
@@ -193,7 +193,7 @@ mrp_time_from_string (const gchar  *str,
 
 	datetime = g_date_time_new_from_iso8601 (full_str, tz_utc);
 	if (datetime == NULL)
-		return 0;
+		return MRP_TIME_INVALID;
 
 	t = g_date_time_to_unix (datetime);
 
@@ -257,7 +257,7 @@ mrp_time_align_prev (mrptime t, MrpTimeUnit unit)
 	mrptime res;
 
 	orig = g_date_time_new_from_unix_utc (t);
-	g_return_val_if_fail (orig, 0);
+	g_return_val_if_fail (orig, MRP_TIME_INVALID);
 
 	g_date_time_get_ymd (orig, &year, &month, &day);
 	hour = g_date_time_get_hour (orig);
@@ -323,7 +323,7 @@ mrp_time_align_prev (mrptime t, MrpTimeUnit unit)
 		g_assert_not_reached ();
 	}
 
-	g_return_val_if_fail (datetime, 0);
+	g_return_val_if_fail (datetime, MRP_TIME_INVALID);
 
 	res = g_date_time_to_unix (datetime);
 
@@ -391,7 +391,7 @@ mrp_time_align_next (mrptime t, MrpTimeUnit unit)
 		g_assert_not_reached ();
 	}
 
-	g_return_val_if_fail (datetime, 0);
+	g_return_val_if_fail (datetime, MRP_TIME_INVALID);
 
 	res = g_date_time_to_unix (datetime);
 
@@ -416,7 +416,7 @@ mrp_time_day_of_week (mrptime t)
 	gint day_of_week;
 
 	datetime = g_date_time_new_from_unix_utc (t);
-	g_return_val_if_fail (datetime, 0);
+	g_return_val_if_fail (datetime, MRP_TIME_INVALID);
 
 	day_of_week = g_date_time_get_day_of_week (datetime) % 7;
 	g_date_time_unref (datetime);
