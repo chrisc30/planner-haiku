@@ -112,6 +112,14 @@ test_mrp_time_align_previous() {
   t = mrp_time_align_prev (t, MRP_TIME_UNIT_TWO_HOURS);
   mrp_time_decompose (t, &year, &month, &day, &hour, &min, &sec);
 
+  g_assert_cmpint (hour, ==, 22);
+  g_assert_cmpint (min, ==, 0);
+  g_assert_cmpint (sec, ==, 0);
+
+  t = mrp_time_compose (2000, 10, 5, 21, 59, 59);
+  t = mrp_time_align_prev (t, MRP_TIME_UNIT_TWO_HOURS);
+  mrp_time_decompose (t, &year, &month, &day, &hour, &min, &sec);
+
   g_assert_cmpint (hour, ==, 20);
   g_assert_cmpint (min, ==, 0);
   g_assert_cmpint (sec, ==, 0);
