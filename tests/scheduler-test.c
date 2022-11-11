@@ -97,7 +97,7 @@ old_xml_get_date (xmlNodePtr node, const char *name)
 	val = old_xml_get_value (node, name);
 
 	if (val) {
-		t = mrp_time_from_string (val, NULL);
+		t = mrp_time_from_string (val);
 		xmlFree (val);
 	} else {
 		t = 0;

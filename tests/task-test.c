@@ -24,7 +24,7 @@ main (gint argc, gchar **argv)
 
 	app = mrp_application_new ();
 
-	project_start = mrp_time_from_string ("20020218", NULL);
+	project_start = mrp_time_from_string ("20020218");
 
 	project = mrp_project_new (app);
 

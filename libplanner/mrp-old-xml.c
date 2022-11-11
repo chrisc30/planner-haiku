@@ -1179,7 +1179,7 @@ old_xml_get_date (xmlNodePtr node, const char *name)
 
 	val = old_xml_get_value (node, name);
 
-	t = mrp_time_from_string (val, NULL);
+	t = mrp_time_from_string (val);
 
 	xmlFree (val);
 
@@ -1436,7 +1436,7 @@ old_xml_set_property_from_node (MrpProject *project,
 		mrp_object_set (object, name, i, NULL);
 		break;
 	case MRP_PROPERTY_TYPE_DATE:
-		date = mrp_time_from_string (str, NULL);
+		date = mrp_time_from_string (str);
 		mrp_object_set (object, name, &date, NULL);
 		break;
 	case MRP_PROPERTY_TYPE_COST:

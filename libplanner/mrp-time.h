@@ -97,8 +97,7 @@ gboolean     mrp_time_decompose          (mrptime       t,
 					  gint         *hour,
 					  gint         *minute,
 					  gint         *second);
-mrptime      mrp_time_from_string        (const gchar  *str,
-					  GError      **err);
+mrptime      mrp_time_from_string        (const gchar  *str);
 gchar *      mrp_time_to_string          (mrptime       t);
 mrptime      mrp_time_align_day          (mrptime       t);
 mrptime      mrp_time_align_prev         (mrptime       t,

@@ -12,9 +12,9 @@ test_mrp_time_old_test() {
   g_assert_cmpstr (mrp_time_to_string (t), ==, "20020331T000000Z");
 
   /* Test mrp_time_from_string */
-  g_assert_cmpstr (mrp_time_to_string (mrp_time_from_string ("20020329", NULL)), ==, "20020329T000000Z");
-  g_assert_cmpstr (mrp_time_to_string (mrp_time_from_string ("19991231", NULL)), ==, "19991231T000000Z");
-  g_assert_cmpstr (mrp_time_to_string (mrp_time_from_string ("invalid", NULL)), ==, "19700101T000000Z");
+  g_assert_cmpstr (mrp_time_to_string (mrp_time_from_string ("20020329")), ==, "20020329T000000Z");
+  g_assert_cmpstr (mrp_time_to_string (mrp_time_from_string ("19991231")), ==, "19991231T000000Z");
+  g_assert_cmpstr (mrp_time_to_string (mrp_time_from_string ("invalid")), ==, "19700101T000000Z");
 }
 
 static void
@@ -23,7 +23,7 @@ test_mrp_time_from_string() {
   mrptime t;
 
   /* Test YYYYMMDD */
-  t = mrp_time_from_string ("19700102", NULL);
+  t = mrp_time_from_string ("19700102");
 
   mrp_time_decompose (t, &year, &month, &day, NULL, NULL, NULL);
 
@@ -33,7 +33,7 @@ test_mrp_time_from_string() {
 
   /* Test YYYMMDDTHHMMSS */
   int hour, minute, sec;
-  t = mrp_time_from_string ("20200203T101112", NULL);
+  t = mrp_time_from_string ("20200203T101112");
 
   mrp_time_decompose (t, &year, &month, &day, &hour, &minute, &sec);
 
@@ -45,7 +45,7 @@ test_mrp_time_from_string() {
   g_assert_cmpint (12, ==, sec);
 
   /* Test YYYMMDDTHHMMSSZ */
-  t = mrp_time_from_string ("20100304T202122Z", NULL);
+  t = mrp_time_from_string ("20100304T202122Z");
 
   mrp_time_decompose (t, &year, &month, &day, &hour, &minute, &sec);
 
@@ -62,18 +62,18 @@ test_mrp_time_from_string_fails() {
   mrptime t;
 
   /* End symbol is != Z */
-  t = mrp_time_from_string ("20100304T202122Y", NULL);
+  t = mrp_time_from_string ("20100304T202122Y");
   g_assert_cmpint (t, ==, 0);
 
   /* unknown characters */
-  t = mrp_time_from_string ("202010i0", NULL);
+  t = mrp_time_from_string ("202010i0");
   g_assert_cmpint (t, ==, 0);
 
-  t = mrp_time_from_string ("20100304T202i22Z", NULL);
+  t = mrp_time_from_string ("20100304T202i22Z");
   g_assert_cmpint (t, ==, 0);
 
   /* wrong date and time separator */
-  t = mrp_time_from_string ("20100304H202122Z", NULL);
+  t = mrp_time_from_string ("20100304H202122Z");
   g_assert_cmpint (t, ==, 0);
 }
 

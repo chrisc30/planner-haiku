@@ -48,11 +48,11 @@ main (gint argc, gchar **argv)
         copy   = mrp_calendar_copy ("Copy", base);
 
         /* Get some test dates */
-        time_tue   = mrp_time_from_string ("20021112", NULL);
-        time_sat   = mrp_time_from_string ("20021116", NULL);
-        time_sun   = mrp_time_from_string ("20021117", NULL);
-        time_27nov = mrp_time_from_string ("20021127", NULL);
-        time_28nov = mrp_time_from_string ("20021128", NULL);
+        time_tue   = mrp_time_from_string ("20021112");
+        time_sat   = mrp_time_from_string ("20021116");
+        time_sun   = mrp_time_from_string ("20021117");
+        time_27nov = mrp_time_from_string ("20021127");
+        time_28nov = mrp_time_from_string ("20021128");
 
         /****************************************************/
         /** Check one: Base calendars default week         **/

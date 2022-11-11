@@ -175,8 +175,7 @@ mrp_time_current_time (void)
  * Return value: Converted time value.
  **/
 mrptime
-mrp_time_from_string (const gchar  *str,
-		      GError      **err)
+mrp_time_from_string (const gchar  *str)
 {
 	GDateTime *datetime;
 	GTimeZone *tz_utc;
