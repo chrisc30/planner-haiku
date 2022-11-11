@@ -117,8 +117,6 @@ mrp_application_init_gettext (void)
 	g_free(locale_dir);
 
 	bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
-
-	imrp_time_init ();
 }
 
 static void

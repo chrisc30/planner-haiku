@@ -40,7 +40,7 @@ configure_file(
 toplevel_inc = include_directories('.')
 libplanner_inc = include_directories('libplanner')
 
-glib_req_version = '2.50'
+glib_req_version = '2.56'
 glib_req = '>= @0@'.format(glib_req_version)
 gtk_req_version = '3.22'
 gtk_req = '>= @0@'.format(gtk_req_version)

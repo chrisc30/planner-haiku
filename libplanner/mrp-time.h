@@ -27,33 +27,33 @@
 
 #include <time.h>
 #include <glib.h>
-#include <glib-object.h>
+#include <glib-object.h> /* GParam{Flags,Spec} */
 
 /**
  * mrptime:
  *
- * Corresponds to the standard C <type>time_t</type> type.
+ * Number of seconds that have elapsed since 1970-01-01 00:00:00 UTC.
  */
-typedef long mrptime;
+typedef gint64 mrptime;
 
 /**
  * MRP_TIME_INVALID:
  *
  * Represents an invalid #mrptime value.
  */
-#define MRP_TIME_INVALID 0
+#define MRP_TIME_INVALID G_GINT64_CONSTANT(0)
 /**
  * MRP_TIME_MIN:
  *
  * Represents the minimum value for #mrptime.
  */
-#define MRP_TIME_MIN 0
+#define MRP_TIME_MIN G_GINT64_CONSTANT(0)
 /**
  * MRP_TIME_MAX:
  *
  * Represents the maximum value for #mrptime.
  */
-#define MRP_TIME_MAX 2147483647
+#define MRP_TIME_MAX G_GINT64_CONSTANT(253402300799)
 
 /**
  * MrpTimeUnit:
@@ -97,28 +97,14 @@ gboolean     mrp_time_decompose          (mrptime       t,
 					  gint         *hour,
 					  gint         *minute,
 					  gint         *second);
-mrptime      mrp_time_from_string        (const gchar  *str,
-					  GError      **err);
+mrptime      mrp_time_from_string        (const gchar  *str);
 gchar *      mrp_time_to_string          (mrptime       t);
-/**
- * mrp_time_from_msdate_string:
- * @Returns: an mrptime
- * @str: A string.
- *
- * <warning>Unimplemented.</warning>
- *
- */
-mrptime      mrp_time_from_msdate_string (const gchar  *str);
 mrptime      mrp_time_align_day          (mrptime       t);
 mrptime      mrp_time_align_prev         (mrptime       t,
 					  MrpTimeUnit   unit);
 mrptime      mrp_time_align_next         (mrptime       t,
 					  MrpTimeUnit   unit);
 gint         mrp_time_day_of_week        (mrptime       t);
-gint         mrp_time_week_number        (mrptime       t);
-const gchar *mrp_time_day_name           (mrptime       t);
-const gchar *mrp_time_month_name         (mrptime       t);
-const gchar *mrp_time_month_name_initial (mrptime       t);
 gchar *      mrp_time_format             (const gchar  *format,
 					  mrptime       t);
 gchar *      mrp_time_format_locale      (mrptime       t);
@@ -127,85 +113,5 @@ GParamSpec * mrp_param_spec_time         (const gchar  *name,
 					  const gchar  *nick,
 					  const gchar  *blurb,
 					  GParamFlags   flags);
-mrptime      mrp_time_from_tm 		 (struct tm *tm);
-
-
-/*
- * New API here.
- */
-
-/**
- * MrpTime:
- *
- * Broken-down time.
- * A kind of standard C <type>struct tm</type>.
- */
-typedef struct _MrpTime MrpTime;
-
-
-MrpTime *    mrp_time2_new               (void);
-void         mrp_time2_free              (MrpTime     *t);
-void         mrp_time2_set_date          (MrpTime     *t,
-					  gint         year,
-					  gint         month,
-					  gint         day);
-void         mrp_time2_set_time          (MrpTime     *t,
-					  gint         hour,
-					  gint         min,
-					  gint         sec);
-void         mrp_time2_get_date          (MrpTime     *t,
-					  gint        *year,
-					  gint        *month,
-					  gint        *day);
-void         mrp_time2_get_time          (MrpTime     *t,
-					  gint        *hour,
-					  gint        *min,
-					  gint        *sec);
-void         mrp_time2_add_years         (MrpTime     *t,
-					  gint         years);
-void         mrp_time2_add_months        (MrpTime     *t,
-					  gint         months);
-void         mrp_time2_add_days          (MrpTime     *t,
-					  gint         days);
-void         mrp_time2_add_seconds       (MrpTime     *t,
-					  gint64       secs);
-void         mrp_time2_add_minutes       (MrpTime     *t,
-					  gint64       mins);
-void         mrp_time2_add_hours         (MrpTime     *t,
-					  gint64       hours);
-void         mrp_time2_subtract_years    (MrpTime     *t,
-					  gint         years);
-void         mrp_time2_subtract_months   (MrpTime     *t,
-					  gint         months);
-void         mrp_time2_subtract_days     (MrpTime     *t,
-					  gint         days);
-void         mrp_time2_subtract_hours    (MrpTime     *t,
-					  gint64       hours);
-void         mrp_time2_subtract_minutes  (MrpTime     *t,
-					  gint64       mins);
-void         mrp_time2_subtract_seconds  (MrpTime     *t,
-					  gint64       secs);
-void         mrp_time2_debug_print       (MrpTime     *t);
-gboolean     mrp_time2_set_from_string   (MrpTime     *t,
-					  const gchar *str);
-gchar *      mrp_time2_to_string         (MrpTime     *t);
-void         mrp_time2_set_epoch         (MrpTime     *t,
-					  time_t       epoch);
-time_t       mrp_time2_get_epoch         (MrpTime     *t);
-const gchar *mrp_time2_get_day_name      (MrpTime     *t);
-const gchar *mrp_time2_get_month_name    (MrpTime     *t);
-const gchar *mrp_time2_get_month_initial (MrpTime     *t);
-gint         mrp_time2_get_week_number   (MrpTime     *t,
-					  gint        *year);
-void         mrp_time2_align_prev        (MrpTime     *t,
-					  MrpTimeUnit  unit);
-void         mrp_time2_align_next        (MrpTime     *t,
-					  MrpTimeUnit  unit);
-void         mrp_time2_copy              (MrpTime     *dst,
-					  MrpTime     *src);
-void         mrp_time2_clear             (MrpTime     *t);
-gint         mrp_time2_compare           (MrpTime     *t1,
-					  MrpTime     *t2);
-void         imrp_time_init (void);
 
 #endif /* __MRP_TIME_H__ */

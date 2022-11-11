@@ -107,7 +107,7 @@ planner_cell_renderer_calendar_get_property (GObject    *object,
         mrptime t;
 
         g_object_get (self->popover, "mrptime", &t, NULL);
-        g_value_set_long (value, t);
+        g_value_set_int64 (value, t);
       }
       break;
     default:
@@ -139,7 +139,7 @@ planner_cell_renderer_calendar_set_property (GObject      *object,
       g_object_set (self->popover, "constraint-type", g_value_get_int (value), NULL);
       break;
     case PROP_MRPTIME:
-      g_object_set (self->popover, "mrptime", g_value_get_long (value), NULL);
+      g_object_set (self->popover, "mrptime", g_value_get_int64 (value), NULL);
       break;
     default:
       G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -270,10 +270,9 @@ planner_cell_renderer_calendar_class_init (PlannerCellRendererCalendarClass *kla
                       MRP_CONSTRAINT_MSO,
                       G_PARAM_READWRITE);
   properties [PROP_MRPTIME] =
-    g_param_spec_long ("mrptime",
-                       NULL, NULL,
-                       G_MINLONG, G_MAXLONG, 0,
-                       G_PARAM_READWRITE | G_PARAM_EXPLICIT_NOTIFY);
+    mrp_param_spec_time ("mrptime",
+                         NULL, NULL,
+                         G_PARAM_READWRITE | G_PARAM_EXPLICIT_NOTIFY);
 
   g_object_class_install_properties (object_class, N_PROPS, properties);
 
@@ -291,10 +290,10 @@ planner_cell_renderer_calendar_class_init (PlannerCellRendererCalendarClass *kla
                   G_TYPE_FROM_CLASS (klass),
                   G_SIGNAL_RUN_LAST,
                   0, NULL, NULL,
-                  planner_marshal_VOID__STRING_LONG,
+                  planner_marshal_VOID__STRING_INT64,
                   G_TYPE_NONE, 2,
                   G_TYPE_STRING,
-                  G_TYPE_LONG);
+                  G_TYPE_INT64);
 
   signals[CALENDAR_CONSTRAINT_TYPE_CHANGED] =
     g_signal_new ("calendar-constraint-type-changed",

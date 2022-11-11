@@ -23,9 +23,9 @@ main (gint argc, gchar **argv)
 	CHECK_STRING_RESULT (STRING (t), "20020331T000000Z");
 
 	/* Test mrp_time_from_string */
-	CHECK_STRING_RESULT (STRING (mrp_time_from_string ("20020329", NULL)), "20020329T000000Z");
-	CHECK_STRING_RESULT (STRING (mrp_time_from_string ("19991231", NULL)), "19991231T000000Z");
-	CHECK_STRING_RESULT (STRING (mrp_time_from_string ("invalid", NULL)), "19700101T000000Z");
+	CHECK_STRING_RESULT (STRING (mrp_time_from_string ("20020329")), "20020329T000000Z");
+	CHECK_STRING_RESULT (STRING (mrp_time_from_string ("19991231")), "19991231T000000Z");
+	CHECK_STRING_RESULT (STRING (mrp_time_from_string ("invalid")), "19700101T000000Z");
 
 	return EXIT_SUCCESS;
 }

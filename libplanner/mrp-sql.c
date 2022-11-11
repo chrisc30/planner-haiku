@@ -863,7 +863,7 @@ sql_set_property_value (SQLData     *data,
 		mrp_object_set (object, name, i, NULL);
 		break;
 	case MRP_PROPERTY_TYPE_DATE:
-		date = mrp_time_from_string (value, NULL);
+		date = mrp_time_from_string (value);
 		mrp_object_set (object, name, &date, NULL);
 		break;
 	case MRP_PROPERTY_TYPE_COST:

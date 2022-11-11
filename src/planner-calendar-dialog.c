@@ -876,8 +876,8 @@ cal_dialog_update_calendar_widgets (DialogData *data)
 	GtkCalendar *calendar_widget;
 	guint        y, m, d;
 	MrpDay      *day;
-	MrpTime      *t;
 	mrptime      time;
+	GDateTime   *dt;
 
 	calendar = cal_dialog_get_selected_calendar (GTK_TREE_VIEW (data->tree_view));
 	if (!calendar) {
@@ -895,27 +895,21 @@ cal_dialog_update_calendar_widgets (DialogData *data)
 
 	gtk_calendar_get_date (calendar_widget, &y, &m, &d);
 
-	t = mrp_time2_new ();
-	mrp_time2_set_date (t, y, m+1, 1);
-	mrp_time2_set_time (t, 0, 0, 0);
-
-	for (d = 1; d <= 31; d++) {
-		time = mrp_time2_get_epoch (t);
+	d = 0;
+	while ((dt = g_date_time_new_utc (y, m+1, ++d, 0, 0, 0.0)) != NULL) {
+		time = g_date_time_to_unix (dt);
 
 		day = mrp_calendar_get_day (calendar, time, TRUE);
 
 		if (day == mrp_day_get_nonwork ()) {
-			gtk_calendar_mark_day (calendar_widget,
-					       d);
+			gtk_calendar_mark_day (calendar_widget, d);
 		}
 		else if (day == mrp_day_get_work ()) {
-			gtk_calendar_unmark_day (calendar_widget,
-						 d);
+			gtk_calendar_unmark_day (calendar_widget, d);
 		}
 
-		mrp_time2_add_days (t, 1);
-	}
-	mrp_time2_free (t);
+		g_date_time_unref (dt);
+	};
 }
 
 static void

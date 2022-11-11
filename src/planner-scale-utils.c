@@ -66,58 +66,33 @@ planner_scale_format_time (mrptime            t,
 			   MrpTimeUnit        unit,
 			   PlannerScaleFormat format)
 {
-	MrpTime *t2;
-	gchar   *str = NULL;
-	gint     num;
-	gint     year, month, week, day;
-	gint     hour, min, sec;
+	gchar     *str = NULL;
+	GDateTime *datetime;
+	gint       num;
+	gint       year, month;
 
-	t2 = mrp_time2_new ();
-	mrp_time2_set_epoch (t2, t);
+	datetime = g_date_time_new_from_unix_utc (t);
+	g_return_val_if_fail (datetime, NULL);
 
-	mrp_time2_get_date (t2, &year, &month, &day);
-	mrp_time2_get_time (t2, &hour, &min, &sec);
+	g_date_time_get_ymd (datetime, &year, &month, NULL);
 
 	switch (unit) {
 	case MRP_TIME_UNIT_HOUR:
-		switch (format) {
-		default:
-			str = g_strdup_printf ("%d", hour);
-			break;
-		}
-		break;
-
 	case MRP_TIME_UNIT_TWO_HOURS:
-		switch (format) {
-		default:
-			str = g_strdup_printf ("%d", hour);
-			break;
-		}
-		break;
-
 	case MRP_TIME_UNIT_HALFDAY:
-		switch (format) {
-		default:
-			str = g_strdup_printf ("%d", hour);
-			break;
-		}
+		str = g_strdup_printf ("%d", g_date_time_get_hour (datetime));
 		break;
 
 	case MRP_TIME_UNIT_DAY:
 		switch (format) {
 		case PLANNER_SCALE_FORMAT_SHORT:
-			str = g_strdup_printf ("%d", day);
+			str = g_date_time_format (datetime, "%e");
 			break;
 		case PLANNER_SCALE_FORMAT_MEDIUM:
-			str = g_strdup_printf ("%s %d",
-					       mrp_time2_get_day_name (t2),
-					       day);
+			str = g_date_time_format (datetime, _("%a %e"));
 			break;
 		case PLANNER_SCALE_FORMAT_LONG:
-			str = g_strdup_printf ("%s, %s %d",
-					       mrp_time2_get_day_name (t2),
-					       mrp_time2_get_month_name (t2),
-					       day);
+			str = g_date_time_format (datetime, _("%a, %b %e"));
 			break;
 		}
 		break;
@@ -127,42 +102,37 @@ planner_scale_format_time (mrptime            t,
 		case PLANNER_SCALE_FORMAT_SHORT:
 			/* i18n: Short "Week", preferably 2 letters. */
 			str = g_strdup_printf (_("Wk %d"),
-					       mrp_time2_get_week_number (t2, NULL));
+					       g_date_time_get_week_of_year (datetime));
 			break;
 		case PLANNER_SCALE_FORMAT_MEDIUM:
 			str = g_strdup_printf (_("Week %d"),
-					       mrp_time2_get_week_number (t2, NULL));
+					       g_date_time_get_week_of_year (datetime));
 			break;
 		case PLANNER_SCALE_FORMAT_LONG:
-			week = mrp_time2_get_week_number (t2, &year),
 			/* i18n: Week, year. */
 			str = g_strdup_printf (_("Week %d, %d"),
-					       week,
-					       year);
+					       g_date_time_get_week_of_year (datetime),
+					       g_date_time_get_week_numbering_year (datetime));
 			break;
 		}
 		break;
 
 	case MRP_TIME_UNIT_MONTH:
 		switch (format) {
+		/* Short is never used with UNIT_MONTH, so we don't bother anything
+		 * shorter than month abbrevation as used for MEDIUM */
 		case PLANNER_SCALE_FORMAT_SHORT:
-			str = g_strdup_printf ("%s",
-					       mrp_time2_get_month_initial (t2));
-			break;
 		case PLANNER_SCALE_FORMAT_MEDIUM:
-			str = g_strdup_printf ("%s",
-					       mrp_time2_get_month_name (t2));
+			str = g_date_time_format (datetime, "%b");
 			break;
 		case PLANNER_SCALE_FORMAT_LONG:
-			str = g_strdup_printf ("%s %d",
-					       mrp_time2_get_month_name (t2),
-					       year);
+			str = g_date_time_format (datetime, "%b %Y");
 			break;
 		}
 		break;
 
 	case MRP_TIME_UNIT_QUARTER:
-		num = 1 + floor (month / 3);
+		num = (month - 1) / 3 + 1;
 
 		switch (format) {
 		case PLANNER_SCALE_FORMAT_SHORT:
@@ -183,7 +153,7 @@ planner_scale_format_time (mrptime            t,
 		break;
 
 	case MRP_TIME_UNIT_HALFYEAR:
-		num = 1 + floor (month / 6);
+		num = (month - 1) / 6 + 1;
 
 		switch (format) {
 		case PLANNER_SCALE_FORMAT_SHORT:
@@ -203,7 +173,7 @@ planner_scale_format_time (mrptime            t,
 	case MRP_TIME_UNIT_YEAR:
 		switch (format) {
 		default:
-			str = g_strdup_printf ("%d", year);
+			str = g_date_time_format (datetime, "%Y");
 			break;
 		}
 		break;
@@ -217,7 +187,7 @@ planner_scale_format_time (mrptime            t,
 		break;
 	}
 
-	mrp_time2_free (t2);
+	g_date_time_unref (datetime);
 
 	return str;
 }

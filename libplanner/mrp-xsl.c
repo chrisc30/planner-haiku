@@ -65,8 +65,6 @@ static void xslt_module_shutdown	(xsltTransformContextPtr ctxt,
 static void * xslt_module_init		(xsltTransformContextPtr ctxt,
 					const xmlChar *uri);
 
-extern mrptime    			mrp_time_from_tm (struct tm *tm);
-
 
 void
 xslt_module_gettext (xmlXPathParserContextPtr ctxt, int argc)
@@ -82,19 +80,21 @@ void
 xslt_module_getdate (xmlXPathParserContextPtr ctxt, int argc)
 {
 	gchar *svalue;
-	struct tm ts;
-	mrptime time;
+	GDateTime *datetime;
 
 	xmlXPathObjectPtr name = valuePop (ctxt);
-	time_t t = name->floatval;
-
-	ts = *localtime(&t);
-	time = mrp_time_from_tm (&ts);
+	/* TODO: Timezone confusion - most times are probably meant to be UTC,
+	 * because planner isn't timezone-aware, but some times are meant to
+	 * be printed as localtime (e.g. printout date). Currently using local
+	 * timezone, because that's how it was before GDateTime. */
+	datetime = g_date_time_new_from_unix_local (name->floatval);
 
 	/* Translators: Example output: October 9, 2006 */
-	svalue = mrp_time_format (gettext("%B %e, %Y"), time);
+	svalue = g_date_time_format (datetime, _("%B %e, %Y"));
+
 	valuePush (ctxt, xmlXPathNewString ((const xmlChar *)svalue));
 	g_free (svalue);
+	g_date_time_unref (datetime);
 }
 
 void
