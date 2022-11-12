@@ -829,6 +829,7 @@ mrp_project_load (MrpProject *project, const gchar *uri, GError **error)
 	gchar          *file_str;
 	gchar          *scheme;
 	gboolean	is_file_scheme;
+	gchar          *filename;
 
 	g_return_val_if_fail (MRP_IS_PROJECT (project), FALSE);
 	g_return_val_if_fail (uri != NULL, FALSE);
@@ -851,8 +852,7 @@ mrp_project_load (MrpProject *project, const gchar *uri, GError **error)
 		g_free (scheme);
 
 		if (is_file_scheme) {
-			/* Naively strip method. */
-			uri = uri + 7;
+			filename = g_filename_from_uri(uri, NULL, NULL);
 		} else {
 			g_set_error (error,
 				     MRP_ERROR,
@@ -864,7 +864,8 @@ mrp_project_load (MrpProject *project, const gchar *uri, GError **error)
 		}
 	}
 
-	if (!g_file_get_contents (uri, &file_str, NULL, error)) {
+	if (!g_file_get_contents (filename, &file_str, NULL, error)) {
+		g_free (filename);
 		return FALSE;
 	}
 
@@ -879,7 +880,7 @@ mrp_project_load (MrpProject *project, const gchar *uri, GError **error)
 			imrp_project_set_needs_saving (project, FALSE);
 
 			g_free (priv->uri);
-			priv->uri = g_strdup (uri);
+			priv->uri = filename;
 
 			/* Remove old calendar. */
 			mrp_calendar_remove (old_default_calendar);
@@ -892,7 +893,7 @@ mrp_project_load (MrpProject *project, const gchar *uri, GError **error)
 			return TRUE;
 		}
 	}
-
+	g_free (filename);
 	g_free (file_str);
 
 	mrp_task_manager_set_block_scheduling (priv->task_manager, FALSE);
