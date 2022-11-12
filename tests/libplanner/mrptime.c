@@ -343,10 +343,10 @@ test_mrp_time_compose_decompose (void)
 static void
 test_mrp_time_format (void)
 {
-  mrptime t = mrp_time_compose (2010, 12, 1, 12, 0, 0);
+  mrptime t = mrp_time_compose (2010, 12, 15, 12, 0, 0);
 
   gchar *formatstr = mrp_time_format ("%Y-%m-%d %H:%M:%S", t);
-  g_assert_cmpstr (formatstr, ==, "2010-12-01 12:00:00");
+  g_assert_cmpstr (formatstr, ==, "2010-12-15 12:00:00");
   g_free (formatstr);
 
   formatstr = mrp_time_format ("%b", t);
@@ -358,7 +358,7 @@ test_mrp_time_format (void)
   g_free (formatstr);
 
   formatstr = mrp_time_format ("%e", t);
-  g_assert_cmpstr (formatstr, ==, " 1");
+  g_assert_cmpstr (formatstr, ==, "15");
   g_free (formatstr);
 
   formatstr = mrp_time_format ("%R", t);
