@@ -1,23 +1,23 @@
 # Hungarian translation of planner.
-# Copyright (C) 2002, 2003, 2004, 2005, 2006, 2007, 2009, 2021 Free Software Foundation, Inc.
+# Copyright (C) 2002, 2003, 2004, 2005, 2006, 2007, 2009, 2021, 2022 Free Software Foundation, Inc.
 # This file is distributed under the same license as the planner package.
 #
 # Andras Timar <timar at gnome dot hu>, 2002, 2003.
 # Gabor Kelemen <kelemeng at gnome dot hu>, 2004, 2005, 2006, 2007, 2009.
-# Balázs Úr <ur.balazs at fsf dot hu>, 2013, 2014, 2021.
+# Balázs Úr <ur.balazs at fsf dot hu>, 2013, 2014, 2021, 2022.
 msgid ""
 msgstr ""
 "Project-Id-Version: planner.HEAD\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/planner/issues\n"
-"POT-Creation-Date: 2021-06-27 10:20+0000\n"
-"PO-Revision-Date: 2021-09-14 01:36+0200\n"
+"POT-Creation-Date: 2022-11-11 15:15+0000\n"
+"PO-Revision-Date: 2022-11-13 13:18+0100\n"
 "Last-Translator: Balázs Úr <ur.balazs at fsf dot hu>\n"
 "Language-Team: Hungarian <gnome-hu-list at gnome dot org>\n"
 "Language: hu\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Lokalize 19.12.3\n"
+"X-Generator: Lokalize 22.08.2\n"
 "Plural-Forms:  nplurals=2; plural=(n != 1);\n"
 
 #: data/mime/org.gnome.Planner.xml.in:5
@@ -78,12 +78,10 @@ msgstr ""
 "Kiemelje-e a kritikus útvonal mentén lévő feladatokat a feladatnézetben."
 
 #: data/org.gnome.Planner.gschema.xml:164
-#| msgid "Display nonstandard days in Gantt view"
 msgid "Display nonstandard days in Task view"
 msgstr "Nem szabványos napok megjelenítése a feladatnézetben"
 
 #: data/org.gnome.Planner.gschema.xml:165
-#| msgid "Whether to display nonstandard days in the Gantt view."
 msgid "Whether to display nonstandard days in the Task view."
 msgstr "Megjelenjenek-e nem szabványos napok a feladatnézetben."
 
@@ -380,12 +378,16 @@ msgstr "Kijelölés…"
 msgid "_Phase:"
 msgstr "Fá_zis:"
 
-#: data/ui/project-properties.ui:405 data/ui/resource-dialog.ui:323
-#: data/ui/task-dialog.ui:678
+#: data/ui/project-properties.ui:390
+msgid "Date..."
+msgstr "Dátum…"
+
+#: data/ui/project-properties.ui:418 data/ui/resource-dialog.ui:323
+#: data/ui/task-dialog.ui:688
 msgid "General"
 msgstr "Általános"
 
-#: data/ui/project-properties.ui:508
+#: data/ui/project-properties.ui:521
 msgid "Custom"
 msgstr "Egyéni"
 
@@ -433,7 +435,7 @@ msgstr "Naptár"
 msgid "_Insert time stamp"
 msgstr "_Időbélyeg beszúrása"
 
-#: data/ui/resource-dialog.ui:552 data/ui/task-dialog.ui:963
+#: data/ui/resource-dialog.ui:552 data/ui/task-dialog.ui:973
 msgid "Notes"
 msgstr "Megjegyzések"
 
@@ -475,41 +477,6 @@ msgstr ""
 "Az adatbázis a következő projekteket tartalmazza. Válassza ki a megnyitandó "
 "projektet:"
 
-#: data/ui/task-date-widget.ui:10 src/planner-cell-renderer-date.c:140
-#: src/planner-task-dialog.c:1429
-msgid "As soon as possible"
-msgstr "Amilyen hamar csak lehet"
-
-#: data/ui/task-date-widget.ui:13 src/planner-cell-renderer-date.c:142
-msgid "No earlier than"
-msgstr "Nem előbb, mint"
-
-#: data/ui/task-date-widget.ui:16 src/planner-cell-renderer-date.c:144
-msgid "On fixed date"
-msgstr "Adott napon"
-
-#. The verb "schedule".
-#. This is the verb "schedule"
-#. I18n: the verb "schedule" here.
-#: data/ui/task-date-widget.ui:45 data/ui/task-dialog.ui:569
-#: src/planner-cell-renderer-date.c:135
-msgid "Schedule:"
-msgstr "Ütemezés:"
-
-#: data/ui/task-date-widget.ui:102 src/planner-cell-renderer-date.c:160
-#: src/planner-project-properties.c:738
-msgid "Today"
-msgstr "Ma"
-
-#: data/ui/task-date-widget.ui:113 src/planner-cell-renderer-date.c:166
-#: src/planner-project-properties.c:745
-msgid "Cancel"
-msgstr "Mégse"
-
-#: data/ui/task-date-widget.ui:124 src/planner-cell-renderer-date.c:173
-msgid "Select"
-msgstr "Kijelölés"
-
 #: data/ui/task-dialog.ui:117 data/ui/task-input-dialog.ui:136
 msgid "_Work:"
 msgstr "_Munka:"
@@ -532,7 +499,7 @@ msgstr "%"
 
 #: data/ui/task-dialog.ui:296 data/ui/task-dialog.ui:401
 #: data/ui/task-dialog.ui:448 data/ui/task-dialog.ui:475
-#: data/ui/task-dialog.ui:502 data/ui/task-dialog.ui:638
+#: data/ui/task-dialog.ui:502 data/ui/task-dialog.ui:648
 msgid "  "
 msgstr "    "
 
@@ -544,15 +511,24 @@ msgstr "_Mérföldkő"
 msgid "_Fixed duration"
 msgstr "_Rögzített időtartam"
 
-#: data/ui/task-dialog.ui:725 src/planner-resource-view.c:405
+#. This is the verb "schedule"
+#: data/ui/task-dialog.ui:569 src/planner-calendar-popover.ui:36
+msgid "Schedule:"
+msgstr "Ütemezés:"
+
+#: data/ui/task-dialog.ui:626
+msgid "Change..."
+msgstr "Módosítás…"
+
+#: data/ui/task-dialog.ui:735 src/planner-resource-view.c:405
 msgid "Resources"
 msgstr "Erőforrások"
 
-#: data/ui/task-dialog.ui:818
+#: data/ui/task-dialog.ui:828
 msgid "Predecessors"
 msgstr "Előzmények"
 
-#: data/ui/task-dialog.ui:920
+#: data/ui/task-dialog.ui:930
 msgid "_Insert Time Stamp"
 msgstr "_Időbélyeg beszúrása"
 
@@ -601,12 +577,12 @@ msgstr "Nap használata az alapnaptárból"
 msgid "This format does not support reading"
 msgstr "Ez a formátum nem támogatja az olvasást"
 
-#: libplanner/mrp-parser.c:1060 libplanner/mrp-parser.c:1155
+#: libplanner/mrp-parser.c:1076 libplanner/mrp-parser.c:1171
 #, c-format
 msgid "Could not create XML tree"
 msgstr "Nem lehet XML-fát létrehozni"
 
-#: libplanner/mrp-parser.c:1121
+#: libplanner/mrp-parser.c:1137
 #, c-format
 msgid "Could not write XML file"
 msgstr "Nem lehet írni az XML-fájlt"
@@ -665,39 +641,39 @@ msgstr "Lebegőpontos szám"
 msgid "Date"
 msgstr "Dátum"
 
-#: libplanner/mrp-property.c:386 src/planner-gantt-view.c:602
-#: src/planner-task-view.c:366
+#: libplanner/mrp-property.c:386 src/planner-gantt-view.c:601
+#: src/planner-task-view.c:365
 msgid "Duration"
 msgstr "Időtartam"
 
-#: libplanner/mrp-property.c:388 src/planner-gantt-view.c:604
-#: src/planner-resource-view.c:1286 src/planner-task-view.c:368
+#: libplanner/mrp-property.c:388 src/planner-gantt-view.c:603
+#: src/planner-resource-view.c:1286 src/planner-task-view.c:367
 msgid "Cost"
 msgstr "Költség"
 
-#: libplanner/mrp-property.c:391 src/planner-project-properties.c:863
+#: libplanner/mrp-property.c:391 src/planner-project-properties.c:737
 msgid "None"
 msgstr "Nincs"
 
-#: libplanner/mrp-sql.c:288 src/planner-sql-plugin.c:199
+#: libplanner/mrp-sql.c:289 src/planner-sql-plugin.c:199
 msgid "Can't connect to database server"
 msgstr "Nem lehetséges a kapcsolódás az adatbázis kiszolgálóhoz."
 
-#: libplanner/mrp-sql.c:293 src/planner-sql-plugin.c:204
+#: libplanner/mrp-sql.c:294 src/planner-sql-plugin.c:204
 msgid "No errors reported."
 msgstr "Nem történt hiba."
 
 #. Give up.
-#: libplanner/mrp-sql.c:388 src/planner-sql-plugin.c:273
+#: libplanner/mrp-sql.c:389 src/planner-sql-plugin.c:273
 msgid "Invalid Unicode"
 msgstr "Érvénytelen Unicode"
 
-#: libplanner/mrp-sql.c:2282
+#: libplanner/mrp-sql.c:2283
 #, c-format
 msgid "Connection to database '%s' failed.\n"
 msgstr "A(z) „%s” adatbázishoz való kapcsolódás sikertelen.\n"
 
-#: libplanner/mrp-sql.c:2287
+#: libplanner/mrp-sql.c:2288
 #, c-format
 msgid ""
 "Connection to database '%s' failed.\n"
@@ -706,12 +682,12 @@ msgstr ""
 "A(z) „%s” adatbázishoz való kapcsolódás sikertelen.\n"
 "%s"
 
-#: libplanner/mrp-sql.c:2302
+#: libplanner/mrp-sql.c:2303
 #, c-format
 msgid "BEGIN command failed %s."
 msgstr "A BEGIN parancs elhibázta %s-t."
 
-#: libplanner/mrp-sql.c:2468
+#: libplanner/mrp-sql.c:2469
 #, c-format
 msgid ""
 "The project '%s' has been changed by the user '%s' since you opened it. Do "
@@ -720,29 +696,29 @@ msgstr ""
 "A(z) „%s” projektet „%s” felhasználó megváltoztatta, mióta Ön megnyitotta. "
 "Mindenképpen menti?"
 
-#: libplanner/mrp-sql.c:3723
+#: libplanner/mrp-sql.c:3724
 #, c-format
 msgid "Connection to database '%s' failed."
 msgstr "A(z) „%s” adatbázishoz való kapcsolódás sikertelen."
 
-#: libplanner/mrp-storage-sql.c:206
+#: libplanner/mrp-storage-sql.c:181
 #, c-format
 msgid "Invalid SQL URI (must start with 'sql://' and contain '#')."
 msgstr ""
 "Érvénytelen SQL URI („sql://”-rel kell kezdődnie és tartalmaznia kell egy "
 "„#” jelet)."
 
-#: libplanner/mrp-storage-sql.c:277
+#: libplanner/mrp-storage-sql.c:252
 #, c-format
 msgid "Invalid SQL URI (invalid project id)."
 msgstr "Érvénytelen SQL URI (érvénytelen projektazonosító)."
 
-#: libplanner/mrp-storage-sql.c:285
+#: libplanner/mrp-storage-sql.c:260
 #, c-format
 msgid "Invalid SQL URI (no database name specified)."
 msgstr "Érvénytelen SQL URI (nincs megadva adatbázisnév)."
 
-#: libplanner/mrp-task.c:1153
+#: libplanner/mrp-task.c:1118
 #, c-format
 msgid ""
 "Could not add a predecessor relation, because the tasks are already related."
@@ -750,15 +726,15 @@ msgstr ""
 "Nem lehet hozzáadni egy előzményrelációt, mert a feladatok már relációban "
 "vannak."
 
-#: libplanner/mrp-task.c:1164
+#: libplanner/mrp-task.c:1129
 msgid "Start to Finish relation type cannot be combined with other relations."
 msgstr "A vég - kezdet kapcsolattípus nem kombinálható más kapcsolatokkal."
 
-#: libplanner/mrp-task.c:1166
+#: libplanner/mrp-task.c:1131
 msgid "Finish to Finish relation type cannot be combined with other relations."
 msgstr "A vég - vég kapcsolattípus nem kombinálható más kapcsolatokkal."
 
-#: libplanner/mrp-task.c:1183
+#: libplanner/mrp-task.c:1148
 msgid ""
 "Start to Finish relation type cannot be combined with Start No Earlier Than "
 "constraint."
@@ -766,7 +742,7 @@ msgstr ""
 "A kezdet - vég kapcsolattípus nem kombinálható a „ne kezdődjön korábban "
 "mint” megszorítással."
 
-#: libplanner/mrp-task.c:1185
+#: libplanner/mrp-task.c:1150
 msgid ""
 "Finish to Finish relation type cannot be combined with Start No Earlier Than "
 "constraint."
@@ -774,7 +750,7 @@ msgstr ""
 "A vég - vég kapcsolattípus nem kombinálható a „ne kezdődjön korábban mint” "
 "megszorítással."
 
-#: libplanner/mrp-task.c:1209
+#: libplanner/mrp-task.c:1174
 #, c-format
 msgid ""
 "Start to Finish relation cannot be set. Predecessor starts on project start "
@@ -783,12 +759,12 @@ msgstr ""
 "A kezdet - vég kapcsolat nem állítható be. Az előzmény a projekt kezdőnapján "
 "indul."
 
-#: libplanner/mrp-task-manager.c:2603
+#: libplanner/mrp-task-manager.c:2557
 #, c-format
 msgid "Cannot add a predecessor, because it would result in a loop."
 msgstr "Nem lehet előzményt hozzáadni, mert hurok alakulna ki."
 
-#: libplanner/mrp-task-manager.c:2647
+#: libplanner/mrp-task-manager.c:2602
 #, c-format
 msgid "Cannot move the task, because it would result in a loop."
 msgstr "Nem lehet áthelyezni a feladatot, mert hurok alakulna ki."
@@ -798,7 +774,7 @@ msgstr "Nem lehet áthelyezni a feladatot, mert hurok alakulna ki."
 msgid "%B %e, %Y"
 msgstr "%Y. %b. %e."
 
-#: libplanner/mrp-xsl.c:157 libplanner/mrp-xsl.c:205
+#: libplanner/mrp-xsl.c:159 libplanner/mrp-xsl.c:207
 #, c-format
 msgid "Export to HTML failed"
 msgstr "A HTML-be exportálás meghiúsult"
@@ -850,6 +826,23 @@ msgstr "Naptár eltávolítása"
 #: src/planner-calendar-dialog.c:397
 msgid "Add new calendar"
 msgstr "Új naptár hozzáadása"
+
+#: src/planner-calendar-popover.ui:23
+msgid "Today"
+msgstr "Ma"
+
+#. The order of items has to match the CONSTRAINT_COMBO_* constants in C file
+#: src/planner-calendar-popover.ui:45 src/planner-task-dialog.c:1431
+msgid "As soon as possible"
+msgstr "Amilyen hamar csak lehet"
+
+#: src/planner-calendar-popover.ui:46
+msgid "No earlier than"
+msgstr "Nem előbb, mint"
+
+#: src/planner-calendar-popover.ui:47
+msgid "On fixed date"
+msgstr "Adott napon"
 
 #: src/planner-cmd-manager.c:227
 #, c-format
@@ -927,11 +920,11 @@ msgstr "EDS"
 msgid "Import resources from Evolution Data Server"
 msgstr "Erőforrások importálása az Evolution adatkiszolgálótól"
 
-#: src/planner-eds-plugin.c:379 src/planner-gantt-print.c:191
-#: src/planner-gantt-view.c:598 src/planner-group-dialog.c:816
+#: src/planner-eds-plugin.c:379 src/planner-gantt-print.c:192
+#: src/planner-gantt-view.c:597 src/planner-group-dialog.c:816
 #: src/planner-property-dialog.c:458 src/planner-resource-view.c:1133
-#: src/planner-task-dialog.c:2589 src/planner-task-dialog.c:2659
-#: src/planner-task-view.c:362
+#: src/planner-task-dialog.c:2557 src/planner-task-dialog.c:2627
+#: src/planner-task-view.c:361
 msgid "Name"
 msgstr "Név"
 
@@ -1089,15 +1082,15 @@ msgstr "Projekt kezdete"
 msgid "%a, %e %b %Y"
 msgstr "%Y. %b %e., %a"
 
-#: src/planner-gantt-print.c:199 src/planner-gantt-view.c:601
+#: src/planner-gantt-print.c:200 src/planner-gantt-view.c:600
 #: src/planner-resource-dialog.c:255 src/planner-resource-view.c:744
 #: src/planner-resource-view.c:760 src/planner-resource-view.c:1684
-#: src/planner-task-view.c:365
+#: src/planner-task-view.c:364
 msgid "Work"
 msgstr "Munka"
 
-#: src/planner-gantt-print.c:546 src/planner-gantt-row.c:738
-#: src/planner-html-plugin.c:120 src/planner-task-tree.c:1555
+#: src/planner-gantt-print.c:547 src/planner-gantt-row.c:738
+#: src/planner-html-plugin.c:120 src/planner-task-tree.c:1570
 #: src/planner-window.c:1784
 msgid "Unnamed"
 msgstr "Névtelen"
@@ -1121,153 +1114,153 @@ msgstr "Névtelen"
 msgid "Make task '%s' a predecessor of '%s'"
 msgstr "Legyen „%s” feladat a(z) „%s” előzménye"
 
-#: src/planner-gantt-row.c:3206 src/planner-task-dialog.c:399
-#: src/planner-task-tree.c:260 src/planner-task-tree.c:942
+#: src/planner-gantt-row.c:3206 src/planner-task-dialog.c:401
+#: src/planner-task-tree.c:264 src/planner-task-tree.c:957
 msgid "Edit task property"
 msgstr "Feladat tulajdonságainak szerkesztése"
 
-#: src/planner-gantt-view.c:138 src/planner-task-view.c:119
+#: src/planner-gantt-view.c:137 src/planner-task-view.c:118
 msgid "_Insert Task"
 msgstr "_Feladat beszúrása"
 
-#: src/planner-gantt-view.c:139 src/planner-task-view.c:120
+#: src/planner-gantt-view.c:138 src/planner-task-view.c:119
 msgid "Insert a new task"
 msgstr "Új feladat beszúrása"
 
-#: src/planner-gantt-view.c:141 src/planner-task-view.c:122
+#: src/planner-gantt-view.c:140 src/planner-task-view.c:121
 msgid "In_sert Tasks..."
 msgstr "F_eladatok beszúrása…"
 
-#: src/planner-gantt-view.c:144 src/planner-task-view.c:125
+#: src/planner-gantt-view.c:143 src/planner-task-view.c:124
 msgid "_Remove Task"
 msgstr "Feladat _eltávolítása"
 
-#: src/planner-gantt-view.c:145 src/planner-task-view.c:126
+#: src/planner-gantt-view.c:144 src/planner-task-view.c:125
 msgid "Remove the selected tasks"
 msgstr "Kiválasztott feladat eltávolítása"
 
-#: src/planner-gantt-view.c:147
+#: src/planner-gantt-view.c:146
 msgid "_Edit Task Properties..."
 msgstr "_Feladat tulajdonságainak szerkesztése…"
 
-#: src/planner-gantt-view.c:150 src/planner-resource-view.c:241
-#: src/planner-task-view.c:131
+#: src/planner-gantt-view.c:149 src/planner-resource-view.c:241
+#: src/planner-task-view.c:130
 msgid "Select _All"
 msgstr "_Mindent kijelöl"
 
-#: src/planner-gantt-view.c:151 src/planner-resource-view.c:242
-#: src/planner-task-view.c:132
+#: src/planner-gantt-view.c:150 src/planner-resource-view.c:242
+#: src/planner-task-view.c:131
 msgid "Select all tasks"
 msgstr "Összes feladat kijelölése"
 
-#: src/planner-gantt-view.c:153 src/planner-task-view.c:134
+#: src/planner-gantt-view.c:152 src/planner-task-view.c:133
 msgid "_Unlink Task"
 msgstr "Feladat _szétválasztása"
 
-#: src/planner-gantt-view.c:154 src/planner-task-view.c:135
+#: src/planner-gantt-view.c:153 src/planner-task-view.c:134
 msgid "Unlink the selected tasks"
 msgstr "A kiválasztott feladatok szétválasztása"
 
-#: src/planner-gantt-view.c:156 src/planner-task-view.c:137
+#: src/planner-gantt-view.c:155 src/planner-task-view.c:136
 msgid "_Link Tasks"
 msgstr "Feladatok ö_sszekapcsolása"
 
-#: src/planner-gantt-view.c:157 src/planner-task-view.c:138
+#: src/planner-gantt-view.c:156 src/planner-task-view.c:137
 msgid "Link the selected tasks"
 msgstr "A kiválasztott feladatok összekapcsolása"
 
-#: src/planner-gantt-view.c:159 src/planner-task-view.c:140
+#: src/planner-gantt-view.c:158 src/planner-task-view.c:139
 msgid "I_ndent Task"
 msgstr "Feladat _behúzása"
 
-#: src/planner-gantt-view.c:160 src/planner-task-view.c:141
+#: src/planner-gantt-view.c:159 src/planner-task-view.c:140
 msgid "Indent the selected tasks"
 msgstr "Kiválasztott feladatok behúzása"
 
-#: src/planner-gantt-view.c:162 src/planner-task-view.c:143
+#: src/planner-gantt-view.c:161 src/planner-task-view.c:142
 msgid "Unin_dent Task"
 msgstr "Feladat behúzásának _csökkentése"
 
-#: src/planner-gantt-view.c:163 src/planner-task-view.c:144
+#: src/planner-gantt-view.c:162 src/planner-task-view.c:143
 msgid "Unindent the selected tasks"
 msgstr "Kiválasztott feladatok behúzásának csökkentése"
 
-#: src/planner-gantt-view.c:165 src/planner-task-view.c:146
+#: src/planner-gantt-view.c:164 src/planner-task-view.c:145
 msgid "Move Task _Up"
 msgstr "Feladat mozgatása _fel"
 
-#: src/planner-gantt-view.c:166 src/planner-task-view.c:147
+#: src/planner-gantt-view.c:165 src/planner-task-view.c:146
 msgid "Move the selected tasks upwards"
 msgstr "Kiválasztott feladat mozgatása fel"
 
-#: src/planner-gantt-view.c:168 src/planner-task-view.c:149
+#: src/planner-gantt-view.c:167 src/planner-task-view.c:148
 msgid "Move Task Do_wn"
 msgstr "Feladat mozgatása _le"
 
-#: src/planner-gantt-view.c:169 src/planner-task-view.c:150
+#: src/planner-gantt-view.c:168 src/planner-task-view.c:149
 msgid "Move the selected tasks downwards"
 msgstr "Kiválasztott feladat mozgatása le"
 
-#: src/planner-gantt-view.c:171 src/planner-task-view.c:152
+#: src/planner-gantt-view.c:170 src/planner-task-view.c:151
 msgid "Reset _Constraint"
 msgstr "_Megszorítás visszaállítása"
 
-#: src/planner-gantt-view.c:174
+#: src/planner-gantt-view.c:173
 msgid "Zoom To _Fit"
 msgstr "Ablakmérethez _igazítás"
 
-#: src/planner-gantt-view.c:175 src/planner-usage-view.c:115
+#: src/planner-gantt-view.c:174 src/planner-usage-view.c:115
 msgid "Zoom to fit the entire project"
 msgstr "Az egész projekt látszódjon"
 
-#: src/planner-gantt-view.c:177
+#: src/planner-gantt-view.c:176
 msgid "_Zoom In"
 msgstr "_Nagyítás"
 
-#: src/planner-gantt-view.c:178 src/planner-usage-view.c:111
+#: src/planner-gantt-view.c:177 src/planner-usage-view.c:111
 #: src/planner-usage-view.c:112
 msgid "Zoom in"
 msgstr "Nagyítás"
 
-#: src/planner-gantt-view.c:180
+#: src/planner-gantt-view.c:179
 msgid "Zoom _Out"
 msgstr "_Kicsinyítés"
 
-#: src/planner-gantt-view.c:181 src/planner-usage-view.c:108
+#: src/planner-gantt-view.c:180 src/planner-usage-view.c:108
 #: src/planner-usage-view.c:109
 msgid "Zoom out"
 msgstr "Kicsinyítés"
 
-#: src/planner-gantt-view.c:183 src/planner-resource-view.c:247
-#: src/planner-task-view.c:158 src/planner-usage-view.c:117
+#: src/planner-gantt-view.c:182 src/planner-resource-view.c:247
+#: src/planner-task-view.c:157 src/planner-usage-view.c:117
 msgid "Edit _Visible Columns"
 msgstr "Látható _oszlopok szerkesztése"
 
-#: src/planner-gantt-view.c:184 src/planner-resource-view.c:248
-#: src/planner-task-view.c:159 src/planner-usage-view.c:118
+#: src/planner-gantt-view.c:183 src/planner-resource-view.c:248
+#: src/planner-task-view.c:158 src/planner-usage-view.c:118
 msgid "Edit visible columns"
 msgstr "Látható oszlopok szerkesztése"
 
-#: src/planner-gantt-view.c:189 src/planner-task-view.c:164
+#: src/planner-gantt-view.c:188 src/planner-task-view.c:163
 msgid "_Highlight Critical Tasks"
 msgstr "_Kritikus feladatok kiemelése"
 
-#: src/planner-gantt-view.c:192
+#: src/planner-gantt-view.c:191
 msgid "_Show Guide Lines"
 msgstr "_Irányvonalak megjelenítése"
 
-#: src/planner-gantt-view.c:195 src/planner-task-view.c:166
+#: src/planner-gantt-view.c:194 src/planner-task-view.c:165
 msgid "_Nonstandard Days"
 msgstr "_Nem szabványos napok"
 
 #. i18n: Label used for the sidebar. Please try to make it short and use
 #. * a linebreak if necessary/possible.
 #.
-#: src/planner-gantt-view.c:391
+#: src/planner-gantt-view.c:390
 msgid "Gantt"
 msgstr "Gantt"
 
-#: src/planner-gantt-view.c:397
+#: src/planner-gantt-view.c:396
 msgid "_Gantt Chart"
 msgstr "_Gantt-diagram"
 
@@ -1279,23 +1272,23 @@ msgstr "_Gantt-diagram"
 #. * project management term. You might want to leave it
 #. * untranslated unless there is a localized term for it.
 #.
-#: src/planner-gantt-view.c:597 src/planner-task-view.c:361
+#: src/planner-gantt-view.c:596 src/planner-task-view.c:360
 msgid "WBS"
 msgstr "WBS"
 
-#: src/planner-gantt-view.c:599 src/planner-task-view.c:363
+#: src/planner-gantt-view.c:598 src/planner-task-view.c:362
 msgid "Start"
 msgstr "Kezdet"
 
-#: src/planner-gantt-view.c:600 src/planner-task-view.c:364
+#: src/planner-gantt-view.c:599 src/planner-task-view.c:363
 msgid "Finish"
 msgstr "Vége"
 
-#: src/planner-gantt-view.c:603 src/planner-task-view.c:367
+#: src/planner-gantt-view.c:602 src/planner-task-view.c:366
 msgid "Slack"
 msgstr "Marad"
 
-#: src/planner-gantt-view.c:605 src/planner-task-view.c:369
+#: src/planner-gantt-view.c:604 src/planner-task-view.c:368
 msgid "Assigned to"
 msgstr "Hozzárendelve"
 
@@ -1303,12 +1296,12 @@ msgstr "Hozzárendelve"
 #. * of a column containing values from 0 upto 100, indicating
 #. * what part of a task has been completed.
 #.
-#: src/planner-gantt-view.c:611 src/planner-task-view.c:375
+#: src/planner-gantt-view.c:610 src/planner-task-view.c:374
 #, no-c-format
 msgid "% Complete"
 msgstr "% kész"
 
-#: src/planner-gantt-view.c:948
+#: src/planner-gantt-view.c:947
 msgid "Edit Gantt Columns"
 msgstr "Gantt oszlopok szerkesztése"
 
@@ -1435,19 +1428,19 @@ msgid "Could not open plugin file '%s'\n"
 msgstr "Nem lehet megnyitni a(z) „%s” bővítményfájlt\n"
 
 #. i18n: finish-to-start, not sure if it should be translated...
-#: src/planner-predecessor-model.c:191 src/planner-task-dialog.c:2159
+#: src/planner-predecessor-model.c:192 src/planner-task-dialog.c:2161
 msgid "FS"
 msgstr "FS"
 
-#: src/planner-predecessor-model.c:194 src/planner-task-dialog.c:2165
+#: src/planner-predecessor-model.c:195 src/planner-task-dialog.c:2167
 msgid "FF"
 msgstr "FF"
 
-#: src/planner-predecessor-model.c:197 src/planner-task-dialog.c:2171
+#: src/planner-predecessor-model.c:198 src/planner-task-dialog.c:2173
 msgid "SS"
 msgstr "SS"
 
-#: src/planner-predecessor-model.c:200 src/planner-task-dialog.c:2177
+#: src/planner-predecessor-model.c:201 src/planner-task-dialog.c:2179
 msgid "SF"
 msgstr "SF"
 
@@ -1459,64 +1452,56 @@ msgstr "Válassza ki a nyomtatandó nézeteket:"
 msgid "Select views"
 msgstr "Nézetek kiválasztása"
 
-#: src/planner-project-properties.c:385
+#: src/planner-project-properties.c:383
 msgid "Select a calendar to use for this project:"
 msgstr "Válassza ki az ezen projekthez használandó naptárt:"
 
-#: src/planner-project-properties.c:485
+#: src/planner-project-properties.c:483
 msgid "Edit Project Name"
 msgstr "Projektnév szerkesztése"
 
-#: src/planner-project-properties.c:521
+#: src/planner-project-properties.c:519
 msgid "Edit Organization"
 msgstr "Szervezet szerkesztése"
 
-#: src/planner-project-properties.c:557
+#: src/planner-project-properties.c:555
 msgid "Edit Manager"
 msgstr "Menedzser szerkesztése"
 
-#: src/planner-project-properties.c:629 src/planner-project-properties.c:663
+#: src/planner-project-properties.c:630 src/planner-project-properties.c:654
 msgid "Edit Project Start"
 msgstr "Projekt kezdetének szerkesztése"
 
-#: src/planner-project-properties.c:752
-msgid "OK"
-msgstr "OK"
-
-#: src/planner-project-properties.c:805
+#: src/planner-project-properties.c:679
 msgid "Edit Project Phase"
 msgstr "Projekt fázisának szerkesztése"
 
-#: src/planner-project-properties.c:938
+#: src/planner-project-properties.c:812
 msgid "Property"
 msgstr "Tulajdonság"
 
-#: src/planner-project-properties.c:949
+#: src/planner-project-properties.c:823
 msgid "Value"
 msgstr "Érték"
 
-#: src/planner-project-properties.c:1344 src/planner-property-dialog.c:306
+#: src/planner-project-properties.c:1218 src/planner-property-dialog.c:306
 msgid "The name of the custom property needs to start with a letter."
 msgstr "Az egyéni tulajdonság nevének betűvel kell kezdődnie."
 
-#: src/planner-project-properties.c:1416 src/planner-property-dialog.c:376
+#: src/planner-project-properties.c:1290 src/planner-property-dialog.c:376
 #, c-format
 msgid "Do you really want to remove the property '%s' from the project?"
 msgstr "Valóban el akarja távolítani a(z) „%s” tulajdonságot a projektből?"
 
-#: src/planner-project-properties.c:1535
-msgid "Date..."
-msgstr "Dátum…"
-
-#: src/planner-project-properties.c:1879
+#: src/planner-project-properties.c:1748
 msgid "Add project property"
 msgstr "Projekttulajdonság hozzáadása"
 
-#: src/planner-project-properties.c:1989
+#: src/planner-project-properties.c:1858
 msgid "Remove project property"
 msgstr "Projekttulajdonság eltávolítása"
 
-#: src/planner-project-properties.c:2082
+#: src/planner-project-properties.c:1951
 msgid "Edit project property value"
 msgstr "Projekttulajdonság értékének szerkesztése"
 
@@ -1525,7 +1510,7 @@ msgid "Label"
 msgstr "Címke"
 
 #: src/planner-property-dialog.c:487 src/planner-resource-view.c:1195
-#: src/planner-task-dialog.c:2683
+#: src/planner-task-dialog.c:2651
 msgid "Type"
 msgstr "Típus"
 
@@ -1556,7 +1541,7 @@ msgid "(None)"
 msgstr "(Nincs)"
 
 #: src/planner-resource-dialog.c:275 src/planner-resource-input-dialog.c:84
-#: src/planner-task-dialog.c:328
+#: src/planner-task-dialog.c:330
 msgid "(No name)"
 msgstr "(Névtelen)"
 
@@ -1579,7 +1564,7 @@ msgstr "Erőforrás tulajdonságainak szerkesztése"
 
 #. i18n: time stamp format for notes in task dialog, see strftime(3) for
 #. * a detailed description.
-#: src/planner-resource-dialog.c:1373 src/planner-task-dialog.c:1744
+#: src/planner-resource-dialog.c:1373 src/planner-task-dialog.c:1746
 msgid "%a %d %b %Y, %H:%M\n"
 msgstr "%Y. %b. %e., %a., %k.%M\n"
 
@@ -1651,49 +1636,59 @@ msgstr "Rövid név"
 msgid "Group"
 msgstr "Csoport"
 
+#: src/planner-scale-utils.c:92
+#, c-format
+msgid "%a %e"
+msgstr "%-e. %a."
+
+#: src/planner-scale-utils.c:95
+#| msgid "%a, %e %b %Y"
+msgid "%a, %b %e"
+msgstr "%b. %-e. %a."
+
 #. i18n: Short "Week", preferably 2 letters.
-#: src/planner-scale-utils.c:129
+#: src/planner-scale-utils.c:104
 #, c-format
 msgid "Wk %d"
 msgstr "%d. hét"
 
-#: src/planner-scale-utils.c:133
+#: src/planner-scale-utils.c:108
 #, c-format
 msgid "Week %d"
 msgstr "%d. hét"
 
 #. i18n: Week, year.
-#: src/planner-scale-utils.c:139
+#: src/planner-scale-utils.c:113
 #, c-format
 msgid "Week %d, %d"
 msgstr "%d. hét, %d."
 
 #. i18n: Short "Quarter", preferably 1 letter.
-#: src/planner-scale-utils.c:170
+#: src/planner-scale-utils.c:140
 #, c-format
 msgid "Q%d"
 msgstr "N%d"
 
 #. i18n: Short "Quarter", preferably 2-3 letters.
-#: src/planner-scale-utils.c:174
+#: src/planner-scale-utils.c:144
 #, c-format
 msgid "Qtr %d"
 msgstr "%d. negy."
 
 #. i18n: Year, short "Quarter", preferably 2-3 letters.
-#: src/planner-scale-utils.c:178
+#: src/planner-scale-utils.c:148
 #, c-format
 msgid "%d, Qtr %d"
 msgstr "%d., %d. negy."
 
 #. i18n: Short "Half year", preferably 1 letter.
-#: src/planner-scale-utils.c:191
+#: src/planner-scale-utils.c:161
 #, c-format
 msgid "H%d"
 msgstr "F%d"
 
 #. i18n: Year, short "Half year", preferably 1 letter.
-#: src/planner-scale-utils.c:196
+#: src/planner-scale-utils.c:166
 #, c-format
 msgid "%04d, H%d"
 msgstr "%04d., N%d"
@@ -1783,155 +1778,145 @@ msgstr "Revízió"
 msgid "Open from Database"
 msgstr "Megnyitás adatbázisból"
 
-#: src/planner-task-cmd.c:96
+#: src/planner-task-cmd.c:97
 msgid "Link task"
 msgstr "Feladat összekapcsolása"
 
-#: src/planner-task-cmd.c:172
+#: src/planner-task-cmd.c:173
 msgid "Unlink task"
 msgstr "Feladat szétválasztása"
 
-#: src/planner-task-cmd.c:267
+#: src/planner-task-cmd.c:268
 msgid "Insert task"
 msgstr "Feladat beszúrása"
 
-#: src/planner-task-dialog.c:274
+#: src/planner-task-dialog.c:276
 msgid "Finish to start (FS)"
 msgstr "Vég - kezdet (FS)"
 
-#: src/planner-task-dialog.c:275
+#: src/planner-task-dialog.c:277
 msgid "Finish to finish (FF)"
 msgstr "Vég - vég (FF)"
 
-#: src/planner-task-dialog.c:276
+#: src/planner-task-dialog.c:278
 msgid "Start to start (SS)"
 msgstr "Kezdet - kezdet (SS)"
 
-#: src/planner-task-dialog.c:277
+#: src/planner-task-dialog.c:279
 msgid "Start to finish (SF)"
 msgstr "Kezdet - vég (SF)"
 
-#: src/planner-task-dialog.c:473
+#: src/planner-task-dialog.c:475
 msgid "Edit task type"
 msgstr "Feladat típusának szerkesztése"
 
-#: src/planner-task-dialog.c:540
+#: src/planner-task-dialog.c:542
 msgid "Toggle fixed duration"
 msgstr "Rögzített időtartam átváltása"
 
-#: src/planner-task-dialog.c:607
+#: src/planner-task-dialog.c:609
 msgid "Edit task scheduling"
 msgstr "Feladat ütemezésének szerkesztése"
 
-#: src/planner-task-dialog.c:687
+#: src/planner-task-dialog.c:689
 msgid "Assign resource to task"
 msgstr "Erőforrás feladathoz rendelése"
 
-#: src/planner-task-dialog.c:747
+#: src/planner-task-dialog.c:749
 msgid "Unassign resource from task"
 msgstr "Erőforrás elvétele a feladattól"
 
-#: src/planner-task-dialog.c:806
+#: src/planner-task-dialog.c:808
 msgid "Change resource units in task"
 msgstr "Erőforrásegységek megváltoztatása a feladatban"
 
-#: src/planner-task-dialog.c:894
+#: src/planner-task-dialog.c:896
 msgid "Edit task predecessor"
 msgstr "Feladat előzményének szerkesztése"
 
-#: src/planner-task-dialog.c:965
+#: src/planner-task-dialog.c:967
 msgid "Edit lag predecessor"
 msgstr "Késés előzményének szerkesztése"
 
-#: src/planner-task-dialog.c:1030
+#: src/planner-task-dialog.c:1032
 msgid "Edit task note"
 msgstr "Feladat megjegyzésének szerkesztése"
 
-#: src/planner-task-dialog.c:1433
+#: src/planner-task-dialog.c:1435
 #, c-format
 msgid "No earlier than %s"
 msgstr "Nem előbb, mint %s"
 
-#: src/planner-task-dialog.c:1437
+#: src/planner-task-dialog.c:1439
 #, c-format
 msgid "On fixed date %s"
 msgstr "Adott napon: %s"
 
-#: src/planner-task-dialog.c:1907
+#: src/planner-task-dialog.c:1909
 msgid "Can't add new predecessor. No task selected!"
 msgstr "Nem lehet előzményt hozzáadni. Nincs kiválasztva feladat!"
 
-#: src/planner-task-dialog.c:2436
-msgid "Change..."
-msgstr "Módosítás…"
-
-#: src/planner-task-dialog.c:2610
+#: src/planner-task-dialog.c:2578
 msgid "Assigned"
 msgstr "Hozzárendelve"
 
-#: src/planner-task-dialog.c:2627
+#: src/planner-task-dialog.c:2595
 msgid "Units"
 msgstr "Egységek"
 
-#: src/planner-task-dialog.c:2701
+#: src/planner-task-dialog.c:2669
 msgid "Lag"
 msgstr "Késés"
 
-#: src/planner-task-dialog.c:2844 src/planner-task-dialog.c:2846
+#: src/planner-task-dialog.c:2812 src/planner-task-dialog.c:2814
 msgid "Edit task properties"
 msgstr "Feladat tulajdonságainak szerkesztése"
 
 #: src/planner-task-popup.c:45
-#| msgid "/_Insert task"
 msgid "_Insert task"
 msgstr "_Feladat beszúrása"
 
 #: src/planner-task-popup.c:49
-#| msgid "/Insert _subtask"
 msgid "Insert _subtask"
 msgstr "_Alfeladat beszúrása"
 
 #: src/planner-task-popup.c:53
-#| msgid "/_Remove task"
 msgid "_Remove task"
 msgstr "Feladat _eltávolítása"
 
 #: src/planner-task-popup.c:57
-#| msgid "/_Unlink task"
 msgid "_Unlink task"
 msgstr "_Feladat szétválasztása"
 
 #: src/planner-task-popup.c:61
-#| msgid "/Assign _resources..."
 msgid "Assign _resources..."
 msgstr "Erő_források hozzárendelése…"
 
-#: src/planner-task-popup.c:65 src/planner-usage-tree.c:92
-#| msgid "/_Edit task..."
+#: src/planner-task-popup.c:65 src/planner-usage-tree.c:91
 msgid "_Edit task..."
 msgstr "_Feladat szerkesztése…"
 
-#: src/planner-task-tree.c:562
+#: src/planner-task-tree.c:566
 msgid "Remove task"
 msgstr "Feladat eltávolítása"
 
-#: src/planner-task-tree.c:639
+#: src/planner-task-tree.c:656
 msgid "Apply constraint to task"
 msgstr "Megszorítás hozzáadása a feladathoz"
 
-#: src/planner-task-tree.c:701
+#: src/planner-task-tree.c:716
 msgid "Reset task constraint"
 msgstr "Feladat megszorításának visszaállítása"
 
-#: src/planner-task-tree.c:1454 src/planner-task-tree.c:1608
+#: src/planner-task-tree.c:1469 src/planner-task-tree.c:1623
 msgid "N/A"
 msgstr "---"
 
-#: src/planner-task-tree.c:2775
+#: src/planner-task-tree.c:2833
 msgid "Remove tasks"
 msgstr "Feladatok eltávolítása"
 
-#: src/planner-task-tree.c:2837
+#: src/planner-task-tree.c:2895
 #, c-format
 msgid ""
 "You are about to open an edit dialog each for %i tasks. Are you sure that "
@@ -1940,95 +1925,92 @@ msgstr ""
 "Szerkesztési párbeszédablakot próbált nyitni mind a(z) %i feladathoz. "
 "Valóban ezt akarja tenni?"
 
-#: src/planner-task-tree.c:2939
+#: src/planner-task-tree.c:2997
 msgid "Unlink tasks"
 msgstr "Feladatok szétválasztása"
 
-#: src/planner-task-tree.c:2991
+#: src/planner-task-tree.c:3049
 msgid "Link tasks"
 msgstr "Feladatok összekapcsolása"
 
-#: src/planner-task-tree.c:3080
+#: src/planner-task-tree.c:3138
 msgid "Indent tasks"
 msgstr "Feladatok behúzása"
 
-#: src/planner-task-tree.c:3091
+#: src/planner-task-tree.c:3149
 msgid "Indent task"
 msgstr "Feladat behúzása"
 
-#: src/planner-task-tree.c:3183
+#: src/planner-task-tree.c:3241
 msgid "Unindent tasks"
 msgstr "Feladatok behúzásának csökkentése"
 
-#: src/planner-task-tree.c:3201
+#: src/planner-task-tree.c:3259
 msgid "Unindent task"
 msgstr "Feladat behúzásának csökkentése"
 
-#: src/planner-task-tree.c:3277
+#: src/planner-task-tree.c:3335
 msgid "Move tasks up"
 msgstr "Feladatok mozgatása fel"
 
-#: src/planner-task-tree.c:3315
+#: src/planner-task-tree.c:3373
 msgid "Move task up"
 msgstr "Feladat mozgatása fel"
 
-#: src/planner-task-tree.c:3403
+#: src/planner-task-tree.c:3465
 msgid "Move tasks down"
 msgstr "Feladatok mozgatása le"
 
 #. Moving task from 'position' to 'position + 1'
-#: src/planner-task-tree.c:3449
+#: src/planner-task-tree.c:3511
 msgid "Move task down"
 msgstr "Feladat megszorításának visszaállítása"
 
-#: src/planner-task-tree.c:3505
+#: src/planner-task-tree.c:3571
 msgid "Reset task constraints"
 msgstr "Feladat megszorításának visszaállítása"
 
-#: src/planner-task-tree.c:3537
+#: src/planner-task-tree.c:3603
 msgid "Reset all task constraints"
 msgstr "Összes feladat megszorításának visszaállítása"
 
-#: src/planner-task-view.c:128
+#: src/planner-task-view.c:127
 msgid "_Edit Task"
 msgstr "_Feladat szerkesztése"
 
-#: src/planner-task-view.c:155
+#: src/planner-task-view.c:154
 msgid "_Edit Custom Properties..."
 msgstr "_Egyéni tulajdonságok szerkesztése…"
 
-#: src/planner-task-view.c:301
+#: src/planner-task-view.c:300
 msgid "Tasks"
 msgstr "Feladatok"
 
-#: src/planner-task-view.c:307
+#: src/planner-task-view.c:306
 msgid "_Tasks"
 msgstr "_Feladatok"
 
-#: src/planner-task-view.c:603
+#: src/planner-task-view.c:602
 msgid "Edit custom task properties"
 msgstr "Egyéni feladat tulajdonságainak szerkesztése"
 
-#: src/planner-task-view.c:657
+#: src/planner-task-view.c:656
 msgid "Edit Task Columns"
 msgstr "Feladatoszlopok szerkesztése"
 
-#: src/planner-usage-tree.c:88
-#| msgid "/_Edit resource..."
+#: src/planner-usage-tree.c:87
 msgid "Edit _resource..."
 msgstr "Erő_forrás szerkesztése…"
 
-#: src/planner-usage-tree.c:96
-#| msgid "/_Expand all resources"
+#: src/planner-usage-tree.c:95
 msgid "E_xpand all resources"
 msgstr "Összes erő_forrás kibontása"
 
-#: src/planner-usage-tree.c:100
-#| msgid "/_Collapse all resources"
+#: src/planner-usage-tree.c:99
 msgid "_Collapse all resources"
 msgstr "Összes _erőforrás összecsukása"
 
-#: src/planner-usage-tree.c:390
+#: src/planner-usage-tree.c:389
 msgid ""
 "\n"
 "Name"
@@ -2036,7 +2018,7 @@ msgstr ""
 "\n"
 "Név"
 
-#: src/planner-usage-tree.c:392
+#: src/planner-usage-tree.c:391
 msgid ""
 "\n"
 "Task"
