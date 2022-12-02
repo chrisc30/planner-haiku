@@ -12,7 +12,7 @@ build-ubuntu:
 build-fedora:
   image: fedora:latest
   before_script:
-    - dnf install -y meson gcc gettext gtk3-devel libxml2-devel libxslt-devel libgda-devel evolution-data-server-devel desktop-file-utils
+    - dnf install -y meson gcc gettext gtk3-devel libxml2-devel libxslt-devel libgda5-devel evolution-data-server-devel desktop-file-utils
   script:
     - meson build -Ddatabase-gda=enabled -Deds=enabled
     - ninja -C build test
