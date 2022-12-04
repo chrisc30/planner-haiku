@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <schemalist gettext-domain="planner">
-  <schema id="org.gnome.planner.plugins.sql" path="/org/gnome/planner/plugins/sql/">
+  <schema id="app.drey.Planner.plugins.sql" path="/app/drey/Planner/plugins/sql/">
     <key name="server" type="s">
       <default>'localhost'</default>
       <summary>Host</summary>

@@ -4,7 +4,7 @@
 data/mime/org.gnome.Planner.xml.in
 
 data/planner.desktop.in
-data/org.gnome.Planner.gschema.xml
+data/app.drey.Planner.gschema.xml
 data/stylesheets/localizable.xml
 
 data/ui/add-predecessor.ui

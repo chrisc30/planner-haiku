@@ -45,7 +45,7 @@
 #define PASSWORD   "sql-plugin-password"
 #define PROJECT_ID "sql-plugin-project-id"
 
-static const gchar *SQL_PLUGIN_SCHEMA_ID = "org.gnome.planner.plugins.sql";
+static const gchar *SQL_PLUGIN_SCHEMA_ID = "app.drey.Planner.plugins.sql";
 static const gchar *CONF_SERVER = "server";
 static const gchar *CONF_DATABASE = "database";
 static const gchar *CONF_USERNAME = "username";

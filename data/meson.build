@@ -33,7 +33,7 @@ i18n.merge_file(
   install_dir: planner_datadir / 'applications',
 )
 
-schema_file = 'org.gnome.Planner.gschema.xml'
+schema_file = 'app.drey.Planner.gschema.xml'
 install_data(
   schema_file,
   install_dir: planner_datadir / 'glib-2.0' / 'schemas',
