@@ -33,7 +33,7 @@
 #include "planner-application.h"
 #include "planner-plugin.h"
 
-#define SCHEMA "org.gnome.Planner.plugins.msp-plugin"
+#define SCHEMA "app.drey.Planner.plugins.msp-plugin"
 
 static GSettings *settings;
 

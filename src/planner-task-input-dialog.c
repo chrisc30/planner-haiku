@@ -115,7 +115,7 @@ planner_task_input_dialog_new (PlannerWindow *main_window)
 	data->project = g_object_ref (project);
 	data->main_window = g_object_ref (main_window);
 
-	builder = gtk_builder_new_from_resource ("/org/gnome/Planner/ui/task-input-dialog.ui");
+	builder = gtk_builder_new_from_resource ("/app/drey/Planner/ui/task-input-dialog.ui");
 
 	dialog = GTK_WIDGET (gtk_builder_get_object (builder, "task_input_dialog"));
 	g_signal_connect (dialog,

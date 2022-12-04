@@ -1,4 +1,4 @@
-mime_xml_file = 'org.gnome.Planner.xml'
+mime_xml_file = 'app.drey.Planner.xml'
 
 planner_mimedir = planner_datadir / 'mime' / 'packages'
 

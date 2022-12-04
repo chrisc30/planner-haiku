@@ -10,6 +10,6 @@ install_data(sql_data,
 )
 
 install_data(
-  'org.gnome.planner.plugins.sql.gschema.xml',
+  'app.drey.planner.plugins.sql.gschema.xml',
   install_dir: get_option('datadir') / 'glib-2.0' / 'schemas',
 )

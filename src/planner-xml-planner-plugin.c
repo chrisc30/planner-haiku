@@ -29,7 +29,7 @@
 #include "planner-window.h"
 #include "planner-plugin.h"
 
-#define SCHEMA "org.gnome.Planner.plugins.xml-export"
+#define SCHEMA "app.drey.Planner.plugins.xml-export"
 
 static GSettings *settings;
 

@@ -35,42 +35,42 @@ planner_conf_get_gsettings (const gchar *set)
 
 	if (!strcmp (set, "gen")) {
 		if (!gen_settings)
-			gen_settings = g_settings_new ("org.gnome.Planner");
+			gen_settings = g_settings_new ("app.drey.Planner");
 
 		return gen_settings;
 	}
 
 	if (!strcmp (set, "ui")) {
 		if (!ui_settings)
-			ui_settings = g_settings_new ("org.gnome.Planner.ui");
+			ui_settings = g_settings_new ("app.drey.Planner.ui");
 
 		return ui_settings;
 	}
 
 	if (!strcmp (set, "gantt")) {
 		if (!gantt_settings)
-			gantt_settings = g_settings_new ("org.gnome.Planner.views.gantt-view");
+			gantt_settings = g_settings_new ("app.drey.Planner.views.gantt-view");
 
 		return gantt_settings;
 	}
 
 	if (!strcmp (set, "task")) {
 		if (!task_settings)
-			task_settings = g_settings_new ("org.gnome.Planner.views.task-view");
+			task_settings = g_settings_new ("app.drey.Planner.views.task-view");
 
 		return task_settings;
 	}
 
 	if (!strcmp (set, "res")) {
 		if (!res_settings)
-			res_settings = g_settings_new ("org.gnome.Planner.views.resource-view");
+			res_settings = g_settings_new ("app.drey.Planner.views.resource-view");
 
 		return res_settings;
 	}
 
 	if (!strcmp (set, "usage")) {
 		if (!usage_settings)
-			usage_settings = g_settings_new ("org.gnome.Planner.views.resource-usage-view");
+			usage_settings = g_settings_new ("app.drey.Planner.views.resource-usage-view");
 
 		return usage_settings;
 	}

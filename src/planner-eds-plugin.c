@@ -35,7 +35,7 @@
 #include "planner-window.h"
 #include "planner-plugin.h"
 #include "planner-resource-cmd.h"
-#include "org.gnome.Planner.plugin.eds.h"
+#include "app.drey.Planner.plugin.eds.h"
 
 /* Evolution Data Server sources */
 #include <libedataserver/libedataserver.h>
@@ -236,7 +236,7 @@ eds_plugin_import (GtkAction   *action,
 	plugin = PLANNER_PLUGIN (user_data);
 	priv = plugin->priv;
 
-	priv->builder = gtk_builder_new_from_resource ("/org/gnome/Planner/plugin/eds/ui/eds.ui");
+	priv->builder = gtk_builder_new_from_resource ("/app/drey/Planner/plugin/eds/ui/eds.ui");
 
 	priv->dialog_get_resources = GTK_WIDGET (gtk_builder_get_object (priv->builder, "resources_get"));
 

@@ -191,7 +191,7 @@ group_dialog_create (PlannerView *view)
 
 	data->project = g_object_ref (project);
 
-	builder = gtk_builder_new_from_resource ("/org/gnome/Planner/ui/group-dialog.ui");
+	builder = gtk_builder_new_from_resource ("/app/drey/Planner/ui/group-dialog.ui");
 
 	dialog = GTK_WIDGET (gtk_builder_get_object (builder, "dialog_group_editor"));
 
