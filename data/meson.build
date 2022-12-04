@@ -25,8 +25,8 @@ subdir('stylesheets')
 subdir('mime')
 install_man('planner.1')
 i18n.merge_file(
-  input: 'planner.desktop.in',
-  output: 'planner.desktop',
+  input: 'app.drey.Planner.desktop.in',
+  output: 'app.drey.Planner.desktop',
   type: 'desktop',
   po_dir: po_dir,
   install: true,
