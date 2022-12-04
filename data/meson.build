@@ -15,6 +15,7 @@ if gda_dep.found()
     'org.gnome.Planner.plugin.sql',
     'org.gnome.Planner.plugin.sql.gresource.xml',
     c_name: 'sql_plugin_resources')
+  subdir('sql')
 endif
 
 subdir('images')
@@ -22,7 +23,6 @@ subdir('ui')
 subdir('dtd')
 subdir('stylesheets')
 subdir('mime')
-subdir('sql')
 install_man('planner.1')
 i18n.merge_file(
   input: 'planner.desktop.in',
