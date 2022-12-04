@@ -152,7 +152,7 @@ planner_day_type_dialog_new (PlannerWindow *window)
 
 	g_return_val_if_fail (PLANNER_IS_WINDOW (window), NULL);
 
-	builder = gtk_builder_new_from_resource ("/org/gnome/Planner/ui/day-type-dialog.ui");
+	builder = gtk_builder_new_from_resource ("/app/drey/Planner/ui/day-type-dialog.ui");
 
 	dialog = GTK_WIDGET (gtk_builder_get_object (builder, "day_type_dialog"));
 
@@ -417,7 +417,7 @@ day_type_dialog_new_dialog_run (DialogData *data)
 	GtkWidget   *button;
 	const gchar *name;
 
-	builder = gtk_builder_new_from_resource ("/org/gnome/Planner/ui/new-day-dialog.ui");
+	builder = gtk_builder_new_from_resource ("/app/drey/Planner/ui/new-day-dialog.ui");
 
 	dialog = GTK_WIDGET (gtk_builder_get_object (builder, "new_day_dialog"));
 

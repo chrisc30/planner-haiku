@@ -235,7 +235,7 @@ planner_resource_input_dialog_new (PlannerWindow *main_window)
 	data->project = g_object_ref (project);
 	data->main_window = g_object_ref (main_window);
 
-	builder = gtk_builder_new_from_resource ("/org/gnome/Planner/ui/resource-input-dialog.ui");
+	builder = gtk_builder_new_from_resource ("/app/drey/Planner/ui/resource-input-dialog.ui");
 
 	dialog = GTK_WIDGET (gtk_builder_get_object (builder, "resource_input_dialog"));
 	g_signal_connect (dialog,

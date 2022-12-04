@@ -209,7 +209,7 @@ planner_working_time_dialog_new (PlannerWindow *window,
 
 	g_return_val_if_fail (PLANNER_IS_WINDOW (window), NULL);
 
-	builder = gtk_builder_new_from_resource ("/org/gnome/Planner/ui/working-time-dialog.ui");
+	builder = gtk_builder_new_from_resource ("/app/drey/Planner/ui/working-time-dialog.ui");
 
 	dialog = GTK_WIDGET (gtk_builder_get_object (builder, "working_time_dialog"));
 

@@ -1669,7 +1669,7 @@ planner_resource_dialog_new (PlannerWindow *window,
 
 	g_object_get (resource, "project", &project, NULL);
 
-	builder = gtk_builder_new_from_resource ("/org/gnome/Planner/ui/resource-dialog.ui");
+	builder = gtk_builder_new_from_resource ("/app/drey/Planner/ui/resource-dialog.ui");
 
 	dialog = GTK_WIDGET (gtk_builder_get_object (builder, "resource_dialog"));
 

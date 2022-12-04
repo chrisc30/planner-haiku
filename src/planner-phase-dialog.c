@@ -180,7 +180,7 @@ planner_phase_dialog_new (PlannerWindow *window)
 
 	g_return_val_if_fail (PLANNER_IS_WINDOW (window), NULL);
 
-	builder = gtk_builder_new_from_resource ("/org/gnome/Planner/ui/phase-dialog.ui");
+	builder = gtk_builder_new_from_resource ("/app/drey/Planner/ui/phase-dialog.ui");
 
 	dialog = GTK_WIDGET (gtk_builder_get_object (builder, "phase_dialog"));
 
@@ -420,7 +420,7 @@ phase_dialog_new_dialog_run (DialogData *data)
 	GtkWidget   *entry;
 	const gchar *name;
 
-	builder = gtk_builder_new_from_resource ("/org/gnome/Planner/ui/new-phase-dialog.ui");
+	builder = gtk_builder_new_from_resource ("/app/drey/Planner/ui/new-phase-dialog.ui");
 
 	dialog = GTK_WIDGET (gtk_builder_get_object (builder, "new_phase_dialog"));
 

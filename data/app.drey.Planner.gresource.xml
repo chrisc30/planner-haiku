@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gresources>
-  <gresource prefix="/org/gnome/Planner">
+  <gresource prefix="/app/drey/Planner">
     <file preprocess="xml-stripblanks">ui/add-predecessor.ui</file>
     <file preprocess="xml-stripblanks">ui/calendar-dialog.ui</file>
     <file preprocess="xml-stripblanks">ui/calendar-selector.ui</file>

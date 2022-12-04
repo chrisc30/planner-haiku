@@ -36,7 +36,7 @@
 #include "planner-window.h"
 #include "planner-application.h"
 #include "planner-plugin.h"
-#include "org.gnome.Planner.plugin.sql.h"
+#include "app.drey.Planner.plugin.sql.h"
 
 #define SERVER     "sql-plugin-server"
 #define DATABASE   "sql-plugin-database"
@@ -835,7 +835,7 @@ sql_plugin_retrieve_project_id (PlannerPlugin *plugin,
 		return -1;
 	}
 
-	builder = gtk_builder_new_from_resource ("/org/gnome/Planner/plugin/sql/ui/sql-select-dialog.ui");
+	builder = gtk_builder_new_from_resource ("/app/drey/Planner/plugin/sql/ui/sql-select-dialog.ui");
 
 	dialog = GTK_WIDGET (gtk_builder_get_object (builder, "select_dialog"));
 	treeview = GTK_WIDGET (gtk_builder_get_object (builder, "project_treeview"));
@@ -982,7 +982,7 @@ sql_plugin_retrieve_db_values (PlannerPlugin  *plugin,
 
 	planner_window_get_application (plugin->main_window);
 
-	builder = gtk_builder_new_from_resource ("/org/gnome/Planner/plugin/sql/ui/sql-open-dialog.ui");
+	builder = gtk_builder_new_from_resource ("/app/drey/Planner/plugin/sql/ui/sql-open-dialog.ui");
 
 	dialog = GTK_WIDGET (gtk_builder_get_object (builder, "open_dialog"));
 

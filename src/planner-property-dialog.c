@@ -249,7 +249,7 @@ property_dialog_add_cb (GtkWidget *button,
 
 	priv = GET_PRIV (dialog);
 
-	builder = gtk_builder_new_from_resource ("/org/gnome/Planner/ui/new-property.ui");
+	builder = gtk_builder_new_from_resource ("/app/drey/Planner/ui/new-property.ui");
 
 	add_dialog = GTK_WIDGET (gtk_builder_get_object (builder, "add_dialog"));
 	label_entry = GTK_WIDGET (gtk_builder_get_object (builder, "label_entry"));
@@ -548,7 +548,7 @@ planner_property_dialog_new (PlannerWindow *main_window,
 
 	priv = g_new0 (PlannerPropertyDialogPriv, 1);
 
-	builder = gtk_builder_new_from_resource ("/org/gnome/Planner/ui/property-dialog.ui");
+	builder = gtk_builder_new_from_resource ("/app/drey/Planner/ui/property-dialog.ui");
 
 	dialog = GTK_WIDGET (gtk_builder_get_object (builder, "dialog"));
 
