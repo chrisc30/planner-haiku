@@ -1,7 +1,7 @@
 # List of source files containing translatable strings.
 # Please keep this file sorted alphabetically.
 
-data/mime/org.gnome.Planner.xml.in
+data/mime/app.drey.Planner.xml.in
 
 data/planner.desktop.in
 data/app.drey.Planner.gschema.xml
