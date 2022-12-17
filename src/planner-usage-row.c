@@ -1222,11 +1222,7 @@ usage_row_draw_assignment (PlannerUsageRow *row,
         rx2 = MIN (cx2 + TEXT_PADDING + priv->text_width, width);
 
 	if (priv->layout != NULL && rx1 < rx2) {
-		GdkRGBA text_color = { 0.0, 0.0, 0.0, 1.0 }; /* Fallback to black */
-
-		gtk_style_context_lookup_color (gtk_widget_get_style_context (GTK_WIDGET (item->canvas)),
-						"theme_text_color", &text_color);
-		gdk_cairo_set_source_rgba (cr, &text_color);
+		cairo_set_source_rgb (cr, 0.0, 0.0, 0.0);
 
 		/* FIXME: Center the text vertically? */
 		cairo_move_to (cr, cx2 + TEXT_PADDING, cy1);
