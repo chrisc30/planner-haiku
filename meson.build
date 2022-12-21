@@ -2,7 +2,7 @@ project('planner',
   'c',
   version: '0.14.90',
   license: 'GPL-2+',
-  meson_version: '>= 0.49',
+  meson_version: '>= 0.56',
 )
 
 planner_prefix = get_option('prefix')
@@ -15,8 +15,8 @@ planner_datadir = planner_prefix / get_option('datadir')
 planner_pkgdatadir = planner_datadir / 'planner'
 planner_localedir = planner_prefix / get_option('localedir')
 planner_sysconfdir = get_option('sysconfdir')
-its_dir = meson.source_root() / 'gettext'
-po_dir = meson.source_root() / 'po'
+its_dir = meson.project_source_root() / 'gettext'
+po_dir = meson.project_source_root() / 'po'
 
 cc = meson.get_compiler('c')
 

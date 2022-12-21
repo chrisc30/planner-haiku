@@ -15,15 +15,15 @@ libselfcheck_dep = declare_dependency(
 )
 
 test_env = [
-  'PLANNER_STORAGEMODULEDIR=@0@/libplanner'.format(meson.build_root()),
-  'PLANNER_FILEMODULESDIR=@0@/libplanner'.format(meson.build_root()),
-  'PLANNER_PLUGINDIR=@0@/src'.format(meson.build_root()),
-  'PLANNER_DATADIR=@0@/data'.format(meson.source_root()),
+  'PLANNER_STORAGEMODULEDIR=@0@/libplanner'.format(meson.project_build_root()),
+  'PLANNER_FILEMODULESDIR=@0@/libplanner'.format(meson.project_build_root()),
+  'PLANNER_PLUGINDIR=@0@/src'.format(meson.project_build_root()),
+  'PLANNER_DATADIR=@0@/data'.format(meson.project_source_root()),
 ]
 scheduler_test = executable('scheduler-test', 'scheduler-test.c',
   c_args: [
     '-DG_LOG_DOMAIN="Planner"',
-    '-DEXAMPLESDIR="@0@/tests/files"'.format(meson.source_root()),
+    '-DEXAMPLESDIR="@0@/tests/files"'.format(meson.project_source_root()),
   ],
   dependencies: [libselfcheck_dep],
   include_directories: [toplevel_inc],
