@@ -8,7 +8,7 @@
 # Martin Willemoes Hansen <mwh@sysrq.dk>, 2004, 05.
 # Marie Lund <marielund@post.cybercity.dk>, 2005.
 # Joe Hansen <joedalton2@yahoo.dk>, 2010, 2012.
-# Alan Mortensen <alanmortensen.am@gmail.com>, 2022.
+# Alan Mortensen <alanmortensen.am@gmail.com>, 2022-23.
 #
 # Konventioner:
 #  complete -> afsluttet
@@ -23,8 +23,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: planner\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/planner/issues\n"
-"POT-Creation-Date: 2021-06-27 10:20+0000\n"
-"PO-Revision-Date: 2022-03-27 16:20+0200\n"
+"POT-Creation-Date: 2022-11-11 15:15+0000\n"
+"PO-Revision-Date: 2023-01-01 16:14+0100\n"
 "Last-Translator: Alan Mortensen <alanmortensen.am@gmail.com>\n"
 "Language-Team: Danish <dansk@dansk-gruppen.dk>\n"
 "Language: da\n"
@@ -32,7 +32,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 2.3\n"
+"X-Generator: Poedit 3.0.1\n"
 
 #: data/mime/org.gnome.Planner.xml.in:5
 msgid "Planner project plan"
@@ -393,12 +393,16 @@ msgstr "Vælg …"
 msgid "_Phase:"
 msgstr "_Fase:"
 
-#: data/ui/project-properties.ui:405 data/ui/resource-dialog.ui:323
-#: data/ui/task-dialog.ui:678
+#: data/ui/project-properties.ui:390
+msgid "Date..."
+msgstr "Dato …"
+
+#: data/ui/project-properties.ui:418 data/ui/resource-dialog.ui:323
+#: data/ui/task-dialog.ui:688
 msgid "General"
 msgstr "Generelt"
 
-#: data/ui/project-properties.ui:508
+#: data/ui/project-properties.ui:521
 msgid "Custom"
 msgstr "Tilpasset"
 
@@ -432,7 +436,7 @@ msgid ""
 "calendar of the project, select 'None'. "
 msgstr ""
 "Vælg en kalender som bruges til ressourcen. Hvis du vil bruge projektets "
-"standardkalender, vælg “Ingen”."
+"standardkalender, så vælg “Ingen”. "
 
 #: data/ui/resource-dialog.ui:395
 msgid "Edit Calendars..."
@@ -446,7 +450,7 @@ msgstr "Kalender"
 msgid "_Insert time stamp"
 msgstr "_Indsæt tidsstempel"
 
-#: data/ui/resource-dialog.ui:552 data/ui/task-dialog.ui:963
+#: data/ui/resource-dialog.ui:552 data/ui/task-dialog.ui:973
 msgid "Notes"
 msgstr "Bemærkninger"
 
@@ -487,41 +491,6 @@ msgid "The database contains the following projects. Select a project to open:"
 msgstr ""
 "Databasen indeholder følgende projekter. Vælg det projekt, som skal åbnes:"
 
-#: data/ui/task-date-widget.ui:10 src/planner-cell-renderer-date.c:140
-#: src/planner-task-dialog.c:1429
-msgid "As soon as possible"
-msgstr "Tidligst muligt"
-
-#: data/ui/task-date-widget.ui:13 src/planner-cell-renderer-date.c:142
-msgid "No earlier than"
-msgstr "Ikke tidligere end"
-
-#: data/ui/task-date-widget.ui:16 src/planner-cell-renderer-date.c:144
-msgid "On fixed date"
-msgstr "På den bestemte dato"
-
-#. The verb "schedule".
-#. This is the verb "schedule"
-#. I18n: the verb "schedule" here.
-#: data/ui/task-date-widget.ui:45 data/ui/task-dialog.ui:569
-#: src/planner-cell-renderer-date.c:135
-msgid "Schedule:"
-msgstr "Planlæg:"
-
-#: data/ui/task-date-widget.ui:102 src/planner-cell-renderer-date.c:160
-#: src/planner-project-properties.c:738
-msgid "Today"
-msgstr "I dag"
-
-#: data/ui/task-date-widget.ui:113 src/planner-cell-renderer-date.c:166
-#: src/planner-project-properties.c:745
-msgid "Cancel"
-msgstr "Afbryd"
-
-#: data/ui/task-date-widget.ui:124 src/planner-cell-renderer-date.c:173
-msgid "Select"
-msgstr "Vælg"
-
 #: data/ui/task-dialog.ui:117 data/ui/task-input-dialog.ui:136
 msgid "_Work:"
 msgstr "_Arbejde:"
@@ -544,7 +513,7 @@ msgstr "%"
 
 #: data/ui/task-dialog.ui:296 data/ui/task-dialog.ui:401
 #: data/ui/task-dialog.ui:448 data/ui/task-dialog.ui:475
-#: data/ui/task-dialog.ui:502 data/ui/task-dialog.ui:638
+#: data/ui/task-dialog.ui:502 data/ui/task-dialog.ui:648
 msgid "  "
 msgstr "  "
 
@@ -556,15 +525,24 @@ msgstr "_Milepæl"
 msgid "_Fixed duration"
 msgstr "_Fastsat varighed"
 
-#: data/ui/task-dialog.ui:725 src/planner-resource-view.c:405
+#. This is the verb "schedule"
+#: data/ui/task-dialog.ui:569 src/planner-calendar-popover.ui:36
+msgid "Schedule:"
+msgstr "Planlæg:"
+
+#: data/ui/task-dialog.ui:626
+msgid "Change..."
+msgstr "Ændr …"
+
+#: data/ui/task-dialog.ui:735 src/planner-resource-view.c:405
 msgid "Resources"
 msgstr "Ressourcer"
 
-#: data/ui/task-dialog.ui:818
+#: data/ui/task-dialog.ui:828
 msgid "Predecessors"
 msgstr "Forgængere"
 
-#: data/ui/task-dialog.ui:920
+#: data/ui/task-dialog.ui:930
 msgid "_Insert Time Stamp"
 msgstr "_Indsæt tidsstempel"
 
@@ -614,12 +592,12 @@ msgstr "Brug dag fra basiskalender"
 msgid "This format does not support reading"
 msgstr "Dette format understøtter ikke læsning"
 
-#: libplanner/mrp-parser.c:1060 libplanner/mrp-parser.c:1155
+#: libplanner/mrp-parser.c:1076 libplanner/mrp-parser.c:1171
 #, c-format
 msgid "Could not create XML tree"
 msgstr "Kunne ikke oprette XML-træ"
 
-#: libplanner/mrp-parser.c:1121
+#: libplanner/mrp-parser.c:1137
 #, c-format
 msgid "Could not write XML file"
 msgstr "Kunne ikke skrive XML-fil"
@@ -679,39 +657,39 @@ msgstr "Kommatal"
 msgid "Date"
 msgstr "Dato"
 
-#: libplanner/mrp-property.c:386 src/planner-gantt-view.c:602
-#: src/planner-task-view.c:366
+#: libplanner/mrp-property.c:386 src/planner-gantt-view.c:601
+#: src/planner-task-view.c:365
 msgid "Duration"
 msgstr "Varighed"
 
-#: libplanner/mrp-property.c:388 src/planner-gantt-view.c:604
-#: src/planner-resource-view.c:1286 src/planner-task-view.c:368
+#: libplanner/mrp-property.c:388 src/planner-gantt-view.c:603
+#: src/planner-resource-view.c:1286 src/planner-task-view.c:367
 msgid "Cost"
 msgstr "Omkostning"
 
-#: libplanner/mrp-property.c:391 src/planner-project-properties.c:863
+#: libplanner/mrp-property.c:391 src/planner-project-properties.c:737
 msgid "None"
 msgstr "Ingen"
 
-#: libplanner/mrp-sql.c:288 src/planner-sql-plugin.c:199
+#: libplanner/mrp-sql.c:289 src/planner-sql-plugin.c:199
 msgid "Can't connect to database server"
 msgstr "Kan ikke forbinde til databaseserver"
 
-#: libplanner/mrp-sql.c:293 src/planner-sql-plugin.c:204
+#: libplanner/mrp-sql.c:294 src/planner-sql-plugin.c:204
 msgid "No errors reported."
 msgstr "Ingen fejl rapporteret."
 
 #. Give up.
-#: libplanner/mrp-sql.c:388 src/planner-sql-plugin.c:273
+#: libplanner/mrp-sql.c:389 src/planner-sql-plugin.c:273
 msgid "Invalid Unicode"
 msgstr "Ugyldig Unicode"
 
-#: libplanner/mrp-sql.c:2282
+#: libplanner/mrp-sql.c:2283
 #, c-format
 msgid "Connection to database '%s' failed.\n"
 msgstr "Forbindelse til databasen “%s” mislykkedes.\n"
 
-#: libplanner/mrp-sql.c:2287
+#: libplanner/mrp-sql.c:2288
 #, c-format
 msgid ""
 "Connection to database '%s' failed.\n"
@@ -720,12 +698,12 @@ msgstr ""
 "Forbindelse til databasen “%s” mislykkedes.\n"
 "%s"
 
-#: libplanner/mrp-sql.c:2302
+#: libplanner/mrp-sql.c:2303
 #, c-format
 msgid "BEGIN command failed %s."
 msgstr "BEGIN-kommandoen mislykkedes %s."
 
-#: libplanner/mrp-sql.c:2468
+#: libplanner/mrp-sql.c:2469
 #, c-format
 msgid ""
 "The project '%s' has been changed by the user '%s' since you opened it. Do "
@@ -734,27 +712,27 @@ msgstr ""
 "Projektet “%s” er blevet ændret af brugeren “%s”, siden du åbnede det. Vil "
 "du gemme alligevel?"
 
-#: libplanner/mrp-sql.c:3723
+#: libplanner/mrp-sql.c:3724
 #, c-format
 msgid "Connection to database '%s' failed."
 msgstr "Forbindelse til databasen “%s” mislykkedes."
 
-#: libplanner/mrp-storage-sql.c:206
+#: libplanner/mrp-storage-sql.c:181
 #, c-format
 msgid "Invalid SQL URI (must start with 'sql://' and contain '#')."
 msgstr "Ugyldig SGL URI (skal starte med 'sql://' og indeholde '#')."
 
-#: libplanner/mrp-storage-sql.c:277
+#: libplanner/mrp-storage-sql.c:252
 #, c-format
 msgid "Invalid SQL URI (invalid project id)."
 msgstr "Ugyldig SGL URI (ugyldigt projektID)."
 
-#: libplanner/mrp-storage-sql.c:285
+#: libplanner/mrp-storage-sql.c:260
 #, c-format
 msgid "Invalid SQL URI (no database name specified)."
 msgstr "Ugyldig SGL URI (ingen database med det angivne navn)."
 
-#: libplanner/mrp-task.c:1153
+#: libplanner/mrp-task.c:1118
 #, c-format
 msgid ""
 "Could not add a predecessor relation, because the tasks are already related."
@@ -762,17 +740,17 @@ msgstr ""
 "Kan ikke tilføje en forgængerrelation, da aktiviteterne allerede er "
 "relaterede."
 
-#: libplanner/mrp-task.c:1164
+#: libplanner/mrp-task.c:1129
 msgid "Start to Finish relation type cannot be combined with other relations."
 msgstr ""
 "Relationstypen start til færdig kan ikke kombineres med andre relationer."
 
-#: libplanner/mrp-task.c:1166
+#: libplanner/mrp-task.c:1131
 msgid "Finish to Finish relation type cannot be combined with other relations."
 msgstr ""
 "Relationstypen færdig til færdig kan ikke kombiners med andre relationer."
 
-#: libplanner/mrp-task.c:1183
+#: libplanner/mrp-task.c:1148
 msgid ""
 "Start to Finish relation type cannot be combined with Start No Earlier Than "
 "constraint."
@@ -780,7 +758,7 @@ msgstr ""
 "Relationstype start til færdig kan ikke kombineres med begrænsningen start "
 "ikke tidligere end."
 
-#: libplanner/mrp-task.c:1185
+#: libplanner/mrp-task.c:1150
 msgid ""
 "Finish to Finish relation type cannot be combined with Start No Earlier Than "
 "constraint."
@@ -788,7 +766,7 @@ msgstr ""
 "Relationstypen færdig til færdig kan ikke kombineres med begrænsningen start "
 "ikke tidligere end."
 
-#: libplanner/mrp-task.c:1209
+#: libplanner/mrp-task.c:1174
 #, c-format
 msgid ""
 "Start to Finish relation cannot be set. Predecessor starts on project start "
@@ -797,12 +775,12 @@ msgstr ""
 "Relationen start til færdig kan ikke angives. Forgænger starter på "
 "projektstartdato."
 
-#: libplanner/mrp-task-manager.c:2603
+#: libplanner/mrp-task-manager.c:2557
 #, c-format
 msgid "Cannot add a predecessor, because it would result in a loop."
 msgstr "Kan ikke tilføje en forgænger, da det ville give en løkke."
 
-#: libplanner/mrp-task-manager.c:2647
+#: libplanner/mrp-task-manager.c:2602
 #, c-format
 msgid "Cannot move the task, because it would result in a loop."
 msgstr "Kan ikke flytte aktiviteten, da det ville give en løkke."
@@ -812,7 +790,7 @@ msgstr "Kan ikke flytte aktiviteten, da det ville give en løkke."
 msgid "%B %e, %Y"
 msgstr "%e. %B %Y"
 
-#: libplanner/mrp-xsl.c:157 libplanner/mrp-xsl.c:205
+#: libplanner/mrp-xsl.c:159 libplanner/mrp-xsl.c:207
 #, c-format
 msgid "Export to HTML failed"
 msgstr "Eksport til HTML mislykkedes"
@@ -864,6 +842,23 @@ msgstr "Fjern kalender"
 #: src/planner-calendar-dialog.c:397
 msgid "Add new calendar"
 msgstr "Tilføj ny kalender"
+
+#: src/planner-calendar-popover.ui:23
+msgid "Today"
+msgstr "I dag"
+
+#. The order of items has to match the CONSTRAINT_COMBO_* constants in C file
+#: src/planner-calendar-popover.ui:45 src/planner-task-dialog.c:1431
+msgid "As soon as possible"
+msgstr "Tidligst muligt"
+
+#: src/planner-calendar-popover.ui:46
+msgid "No earlier than"
+msgstr "Ikke tidligere end"
+
+#: src/planner-calendar-popover.ui:47
+msgid "On fixed date"
+msgstr "På den bestemte dato"
 
 #: src/planner-cmd-manager.c:227
 #, c-format
@@ -941,11 +936,11 @@ msgstr "EDS"
 msgid "Import resources from Evolution Data Server"
 msgstr "Importer ressourcer fra Evolution Data Server"
 
-#: src/planner-eds-plugin.c:379 src/planner-gantt-print.c:191
-#: src/planner-gantt-view.c:598 src/planner-group-dialog.c:816
+#: src/planner-eds-plugin.c:379 src/planner-gantt-print.c:192
+#: src/planner-gantt-view.c:597 src/planner-group-dialog.c:816
 #: src/planner-property-dialog.c:458 src/planner-resource-view.c:1133
-#: src/planner-task-dialog.c:2589 src/planner-task-dialog.c:2659
-#: src/planner-task-view.c:362
+#: src/planner-task-dialog.c:2557 src/planner-task-dialog.c:2627
+#: src/planner-task-view.c:361
 msgid "Name"
 msgstr "Navn"
 
@@ -1104,15 +1099,15 @@ msgstr "Projektstart"
 msgid "%a, %e %b %Y"
 msgstr "%a, %e. %b %Y"
 
-#: src/planner-gantt-print.c:199 src/planner-gantt-view.c:601
+#: src/planner-gantt-print.c:200 src/planner-gantt-view.c:600
 #: src/planner-resource-dialog.c:255 src/planner-resource-view.c:744
 #: src/planner-resource-view.c:760 src/planner-resource-view.c:1684
-#: src/planner-task-view.c:365
+#: src/planner-task-view.c:364
 msgid "Work"
 msgstr "Arbejde"
 
-#: src/planner-gantt-print.c:546 src/planner-gantt-row.c:738
-#: src/planner-html-plugin.c:120 src/planner-task-tree.c:1555
+#: src/planner-gantt-print.c:547 src/planner-gantt-row.c:738
+#: src/planner-html-plugin.c:120 src/planner-task-tree.c:1570
 #: src/planner-window.c:1784
 msgid "Unnamed"
 msgstr "Unavngiven"
@@ -1137,153 +1132,153 @@ msgstr "Intet navn"
 msgid "Make task '%s' a predecessor of '%s'"
 msgstr "Sæt aktivitet “%s” som forgænger til “%s”"
 
-#: src/planner-gantt-row.c:3206 src/planner-task-dialog.c:399
-#: src/planner-task-tree.c:260 src/planner-task-tree.c:942
+#: src/planner-gantt-row.c:3206 src/planner-task-dialog.c:401
+#: src/planner-task-tree.c:264 src/planner-task-tree.c:957
 msgid "Edit task property"
 msgstr "Rediger aktivitetsegenskab"
 
-#: src/planner-gantt-view.c:138 src/planner-task-view.c:119
+#: src/planner-gantt-view.c:137 src/planner-task-view.c:118
 msgid "_Insert Task"
 msgstr "_Indsæt aktivitet"
 
-#: src/planner-gantt-view.c:139 src/planner-task-view.c:120
+#: src/planner-gantt-view.c:138 src/planner-task-view.c:119
 msgid "Insert a new task"
 msgstr "Indsæt en ny aktivitet"
 
-#: src/planner-gantt-view.c:141 src/planner-task-view.c:122
+#: src/planner-gantt-view.c:140 src/planner-task-view.c:121
 msgid "In_sert Tasks..."
 msgstr "Ind_sæt aktiviteter …"
 
-#: src/planner-gantt-view.c:144 src/planner-task-view.c:125
+#: src/planner-gantt-view.c:143 src/planner-task-view.c:124
 msgid "_Remove Task"
 msgstr "_Fjern aktivitet"
 
-#: src/planner-gantt-view.c:145 src/planner-task-view.c:126
+#: src/planner-gantt-view.c:144 src/planner-task-view.c:125
 msgid "Remove the selected tasks"
 msgstr "Slet de markerede aktiviteter"
 
-#: src/planner-gantt-view.c:147
+#: src/planner-gantt-view.c:146
 msgid "_Edit Task Properties..."
 msgstr "_Rediger aktivitetsegenskaber …"
 
-#: src/planner-gantt-view.c:150 src/planner-resource-view.c:241
-#: src/planner-task-view.c:131
+#: src/planner-gantt-view.c:149 src/planner-resource-view.c:241
+#: src/planner-task-view.c:130
 msgid "Select _All"
 msgstr "Marker _alle"
 
-#: src/planner-gantt-view.c:151 src/planner-resource-view.c:242
-#: src/planner-task-view.c:132
+#: src/planner-gantt-view.c:150 src/planner-resource-view.c:242
+#: src/planner-task-view.c:131
 msgid "Select all tasks"
 msgstr "Marker alle aktiviteter"
 
-#: src/planner-gantt-view.c:153 src/planner-task-view.c:134
+#: src/planner-gantt-view.c:152 src/planner-task-view.c:133
 msgid "_Unlink Task"
 msgstr "_Ophæv aktivitetens forbindelser"
 
-#: src/planner-gantt-view.c:154 src/planner-task-view.c:135
+#: src/planner-gantt-view.c:153 src/planner-task-view.c:134
 msgid "Unlink the selected tasks"
 msgstr "Ophæv de markerede aktiviteters forbindelser"
 
-#: src/planner-gantt-view.c:156 src/planner-task-view.c:137
+#: src/planner-gantt-view.c:155 src/planner-task-view.c:136
 msgid "_Link Tasks"
 msgstr "For_bind aktiviteter"
 
-#: src/planner-gantt-view.c:157 src/planner-task-view.c:138
+#: src/planner-gantt-view.c:156 src/planner-task-view.c:137
 msgid "Link the selected tasks"
 msgstr "Forbind de markerede aktiviteter"
 
-#: src/planner-gantt-view.c:159 src/planner-task-view.c:140
+#: src/planner-gantt-view.c:158 src/planner-task-view.c:139
 msgid "I_ndent Task"
 msgstr "I_ndryk aktivitet"
 
-#: src/planner-gantt-view.c:160 src/planner-task-view.c:141
+#: src/planner-gantt-view.c:159 src/planner-task-view.c:140
 msgid "Indent the selected tasks"
 msgstr "Indryk de markerede aktiviteter"
 
-#: src/planner-gantt-view.c:162 src/planner-task-view.c:143
+#: src/planner-gantt-view.c:161 src/planner-task-view.c:142
 msgid "Unin_dent Task"
 msgstr "Ry_k aktiviteten ud"
 
-#: src/planner-gantt-view.c:163 src/planner-task-view.c:144
+#: src/planner-gantt-view.c:162 src/planner-task-view.c:143
 msgid "Unindent the selected tasks"
 msgstr "Ryk de markerede aktiviteter ud"
 
-#: src/planner-gantt-view.c:165 src/planner-task-view.c:146
+#: src/planner-gantt-view.c:164 src/planner-task-view.c:145
 msgid "Move Task _Up"
 msgstr "Flyt o_p"
 
-#: src/planner-gantt-view.c:166 src/planner-task-view.c:147
+#: src/planner-gantt-view.c:165 src/planner-task-view.c:146
 msgid "Move the selected tasks upwards"
 msgstr "Flyt de markerede aktiviteter opad"
 
-#: src/planner-gantt-view.c:168 src/planner-task-view.c:149
+#: src/planner-gantt-view.c:167 src/planner-task-view.c:148
 msgid "Move Task Do_wn"
 msgstr "Fl_yt ned"
 
-#: src/planner-gantt-view.c:169 src/planner-task-view.c:150
+#: src/planner-gantt-view.c:168 src/planner-task-view.c:149
 msgid "Move the selected tasks downwards"
 msgstr "Flyt de markerede aktiviteter nedad"
 
-#: src/planner-gantt-view.c:171 src/planner-task-view.c:152
+#: src/planner-gantt-view.c:170 src/planner-task-view.c:151
 msgid "Reset _Constraint"
 msgstr "Nulstil _restriktion"
 
-#: src/planner-gantt-view.c:174
+#: src/planner-gantt-view.c:173
 msgid "Zoom To _Fit"
 msgstr "Zoom _tilpasset"
 
-#: src/planner-gantt-view.c:175 src/planner-usage-view.c:115
+#: src/planner-gantt-view.c:174 src/planner-usage-view.c:115
 msgid "Zoom to fit the entire project"
 msgstr "Tilpas hele projektet til siden"
 
-#: src/planner-gantt-view.c:177
+#: src/planner-gantt-view.c:176
 msgid "_Zoom In"
 msgstr "_Zoom ind"
 
-#: src/planner-gantt-view.c:178 src/planner-usage-view.c:111
+#: src/planner-gantt-view.c:177 src/planner-usage-view.c:111
 #: src/planner-usage-view.c:112
 msgid "Zoom in"
 msgstr "Zoom ind"
 
-#: src/planner-gantt-view.c:180
+#: src/planner-gantt-view.c:179
 msgid "Zoom _Out"
 msgstr "Zoom _ud"
 
-#: src/planner-gantt-view.c:181 src/planner-usage-view.c:108
+#: src/planner-gantt-view.c:180 src/planner-usage-view.c:108
 #: src/planner-usage-view.c:109
 msgid "Zoom out"
 msgstr "Zoom ud"
 
-#: src/planner-gantt-view.c:183 src/planner-resource-view.c:247
-#: src/planner-task-view.c:158 src/planner-usage-view.c:117
+#: src/planner-gantt-view.c:182 src/planner-resource-view.c:247
+#: src/planner-task-view.c:157 src/planner-usage-view.c:117
 msgid "Edit _Visible Columns"
 msgstr "Rediger _synlige kolonner"
 
-#: src/planner-gantt-view.c:184 src/planner-resource-view.c:248
-#: src/planner-task-view.c:159 src/planner-usage-view.c:118
+#: src/planner-gantt-view.c:183 src/planner-resource-view.c:248
+#: src/planner-task-view.c:158 src/planner-usage-view.c:118
 msgid "Edit visible columns"
 msgstr "Rediger synlige kolonner"
 
-#: src/planner-gantt-view.c:189 src/planner-task-view.c:164
+#: src/planner-gantt-view.c:188 src/planner-task-view.c:163
 msgid "_Highlight Critical Tasks"
 msgstr "_Vis kritiske aktiviteter"
 
-#: src/planner-gantt-view.c:192
+#: src/planner-gantt-view.c:191
 msgid "_Show Guide Lines"
 msgstr "_Vis støttelinjer"
 
-#: src/planner-gantt-view.c:195 src/planner-task-view.c:166
+#: src/planner-gantt-view.c:194 src/planner-task-view.c:165
 msgid "_Nonstandard Days"
 msgstr "_Særlige dage"
 
 #. i18n: Label used for the sidebar. Please try to make it short and use
 #. * a linebreak if necessary/possible.
 #.
-#: src/planner-gantt-view.c:391
+#: src/planner-gantt-view.c:390
 msgid "Gantt"
 msgstr "Gantt"
 
-#: src/planner-gantt-view.c:397
+#: src/planner-gantt-view.c:396
 msgid "_Gantt Chart"
 msgstr "_Gantt-diagram"
 
@@ -1295,23 +1290,23 @@ msgstr "_Gantt-diagram"
 #. * project management term. You might want to leave it
 #. * untranslated unless there is a localized term for it.
 #.
-#: src/planner-gantt-view.c:597 src/planner-task-view.c:361
+#: src/planner-gantt-view.c:596 src/planner-task-view.c:360
 msgid "WBS"
 msgstr "WBS"
 
-#: src/planner-gantt-view.c:599 src/planner-task-view.c:363
+#: src/planner-gantt-view.c:598 src/planner-task-view.c:362
 msgid "Start"
 msgstr "Start"
 
-#: src/planner-gantt-view.c:600 src/planner-task-view.c:364
+#: src/planner-gantt-view.c:599 src/planner-task-view.c:363
 msgid "Finish"
 msgstr "Færdig"
 
-#: src/planner-gantt-view.c:603 src/planner-task-view.c:367
+#: src/planner-gantt-view.c:602 src/planner-task-view.c:366
 msgid "Slack"
 msgstr "Gab"
 
-#: src/planner-gantt-view.c:605 src/planner-task-view.c:369
+#: src/planner-gantt-view.c:604 src/planner-task-view.c:368
 msgid "Assigned to"
 msgstr "Tildelt"
 
@@ -1319,12 +1314,12 @@ msgstr "Tildelt"
 #. * of a column containing values from 0 upto 100, indicating
 #. * what part of a task has been completed.
 #.
-#: src/planner-gantt-view.c:611 src/planner-task-view.c:375
+#: src/planner-gantt-view.c:610 src/planner-task-view.c:374
 #, no-c-format
 msgid "% Complete"
 msgstr "% afsluttet"
 
-#: src/planner-gantt-view.c:948
+#: src/planner-gantt-view.c:947
 msgid "Edit Gantt Columns"
 msgstr "Rediger Gantt-kolonner"
 
@@ -1451,19 +1446,19 @@ msgid "Could not open plugin file '%s'\n"
 msgstr "Kunne ikke åbne udvidelsesmodulfilen “%s”\n"
 
 #. i18n: finish-to-start, not sure if it should be translated...
-#: src/planner-predecessor-model.c:191 src/planner-task-dialog.c:2159
+#: src/planner-predecessor-model.c:192 src/planner-task-dialog.c:2161
 msgid "FS"
 msgstr "FS"
 
-#: src/planner-predecessor-model.c:194 src/planner-task-dialog.c:2165
+#: src/planner-predecessor-model.c:195 src/planner-task-dialog.c:2167
 msgid "FF"
 msgstr "FF"
 
-#: src/planner-predecessor-model.c:197 src/planner-task-dialog.c:2171
+#: src/planner-predecessor-model.c:198 src/planner-task-dialog.c:2173
 msgid "SS"
 msgstr "SS"
 
-#: src/planner-predecessor-model.c:200 src/planner-task-dialog.c:2177
+#: src/planner-predecessor-model.c:201 src/planner-task-dialog.c:2179
 msgid "SF"
 msgstr "SF"
 
@@ -1475,64 +1470,56 @@ msgstr "Vælg forhåndsvisninger for udskrift:"
 msgid "Select views"
 msgstr "Vælg visning"
 
-#: src/planner-project-properties.c:385
+#: src/planner-project-properties.c:383
 msgid "Select a calendar to use for this project:"
 msgstr "Vælg en kalender som bruges til projektet:"
 
-#: src/planner-project-properties.c:485
+#: src/planner-project-properties.c:483
 msgid "Edit Project Name"
 msgstr "Rediger projektnavn"
 
-#: src/planner-project-properties.c:521
+#: src/planner-project-properties.c:519
 msgid "Edit Organization"
 msgstr "Rediger organisation"
 
-#: src/planner-project-properties.c:557
+#: src/planner-project-properties.c:555
 msgid "Edit Manager"
 msgstr "Rediger leder"
 
-#: src/planner-project-properties.c:629 src/planner-project-properties.c:663
+#: src/planner-project-properties.c:630 src/planner-project-properties.c:654
 msgid "Edit Project Start"
 msgstr "Rediger projektstart"
 
-#: src/planner-project-properties.c:752
-msgid "OK"
-msgstr "OK"
-
-#: src/planner-project-properties.c:805
+#: src/planner-project-properties.c:679
 msgid "Edit Project Phase"
 msgstr "Rediger projektfase"
 
-#: src/planner-project-properties.c:938
+#: src/planner-project-properties.c:812
 msgid "Property"
 msgstr "Egenskab"
 
-#: src/planner-project-properties.c:949
+#: src/planner-project-properties.c:823
 msgid "Value"
 msgstr "Værdi"
 
-#: src/planner-project-properties.c:1344 src/planner-property-dialog.c:306
+#: src/planner-project-properties.c:1218 src/planner-property-dialog.c:306
 msgid "The name of the custom property needs to start with a letter."
 msgstr "Egenskabsnavnet skal begynde med et bogstav."
 
-#: src/planner-project-properties.c:1416 src/planner-property-dialog.c:376
+#: src/planner-project-properties.c:1290 src/planner-property-dialog.c:376
 #, c-format
 msgid "Do you really want to remove the property '%s' from the project?"
 msgstr "Vil du virkelig fjerne egenskaben “%s” fra projektet?"
 
-#: src/planner-project-properties.c:1535
-msgid "Date..."
-msgstr "Dato …"
-
-#: src/planner-project-properties.c:1879
+#: src/planner-project-properties.c:1748
 msgid "Add project property"
 msgstr "Tilføj projektegenskab"
 
-#: src/planner-project-properties.c:1989
+#: src/planner-project-properties.c:1858
 msgid "Remove project property"
 msgstr "Fjern projektegenskab"
 
-#: src/planner-project-properties.c:2082
+#: src/planner-project-properties.c:1951
 msgid "Edit project property value"
 msgstr "Rediger projektegenskabsværdi"
 
@@ -1541,7 +1528,7 @@ msgid "Label"
 msgstr "Etikette"
 
 #: src/planner-property-dialog.c:487 src/planner-resource-view.c:1195
-#: src/planner-task-dialog.c:2683
+#: src/planner-task-dialog.c:2651
 msgid "Type"
 msgstr "Type"
 
@@ -1572,7 +1559,7 @@ msgid "(None)"
 msgstr "(Ingen)"
 
 #: src/planner-resource-dialog.c:275 src/planner-resource-input-dialog.c:84
-#: src/planner-task-dialog.c:328
+#: src/planner-task-dialog.c:330
 msgid "(No name)"
 msgstr "(Intet navn)"
 
@@ -1595,7 +1582,7 @@ msgstr "Rediger ressourceegenskaber"
 
 #. i18n: time stamp format for notes in task dialog, see strftime(3) for
 #. * a detailed description.
-#: src/planner-resource-dialog.c:1373 src/planner-task-dialog.c:1744
+#: src/planner-resource-dialog.c:1373 src/planner-task-dialog.c:1746
 msgid "%a %d %b %Y, %H:%M\n"
 msgstr "%a %d. %b %Y, %H:%M\n"
 
@@ -1667,49 +1654,59 @@ msgstr "Kort navn"
 msgid "Group"
 msgstr "Gruppe"
 
+#: src/planner-scale-utils.c:92
+#, c-format
+msgid "%a %e"
+msgstr "%a %e."
+
+# a er dagens navn (f.eks. Sat)
+#: src/planner-scale-utils.c:95
+msgid "%a, %b %e"
+msgstr "%a d. %e. %b"
+
 #. i18n: Short "Week", preferably 2 letters.
-#: src/planner-scale-utils.c:129
+#: src/planner-scale-utils.c:104
 #, c-format
 msgid "Wk %d"
 msgstr "U %d"
 
-#: src/planner-scale-utils.c:133
+#: src/planner-scale-utils.c:108
 #, c-format
 msgid "Week %d"
 msgstr "uge %d"
 
 #. i18n: Week, year.
-#: src/planner-scale-utils.c:139
+#: src/planner-scale-utils.c:113
 #, c-format
 msgid "Week %d, %d"
 msgstr "uge %d, %d"
 
 #. i18n: Short "Quarter", preferably 1 letter.
-#: src/planner-scale-utils.c:170
+#: src/planner-scale-utils.c:140
 #, c-format
 msgid "Q%d"
 msgstr "K%d"
 
 #. i18n: Short "Quarter", preferably 2-3 letters.
-#: src/planner-scale-utils.c:174
+#: src/planner-scale-utils.c:144
 #, c-format
 msgid "Qtr %d"
 msgstr "kv. %d"
 
 #. i18n: Year, short "Quarter", preferably 2-3 letters.
-#: src/planner-scale-utils.c:178
+#: src/planner-scale-utils.c:148
 #, c-format
 msgid "%d, Qtr %d"
 msgstr "%d, kv. %d"
 
 #. i18n: Short "Half year", preferably 1 letter.
-#: src/planner-scale-utils.c:191
+#: src/planner-scale-utils.c:161
 #, c-format
 msgid "H%d"
 msgstr "H%d"
 
 #. i18n: Year, short "Half year", preferably 1 letter.
-#: src/planner-scale-utils.c:196
+#: src/planner-scale-utils.c:166
 #, c-format
 msgid "%04d, H%d"
 msgstr "%04d, H%d"
@@ -1799,101 +1796,97 @@ msgstr "Revision"
 msgid "Open from Database"
 msgstr "Åbn fra database"
 
-#: src/planner-task-cmd.c:96
+#: src/planner-task-cmd.c:97
 msgid "Link task"
 msgstr "Forbind aktivitet"
 
-#: src/planner-task-cmd.c:172
+#: src/planner-task-cmd.c:173
 msgid "Unlink task"
 msgstr "Ophæv aktivitetens forbindelser"
 
-#: src/planner-task-cmd.c:267
+#: src/planner-task-cmd.c:268
 msgid "Insert task"
 msgstr "Indsæt aktivitet"
 
-#: src/planner-task-dialog.c:274
+#: src/planner-task-dialog.c:276
 msgid "Finish to start (FS)"
 msgstr "Færdig til start (FS)"
 
-#: src/planner-task-dialog.c:275
+#: src/planner-task-dialog.c:277
 msgid "Finish to finish (FF)"
 msgstr "Færdig til færdig (FF)"
 
-#: src/planner-task-dialog.c:276
+#: src/planner-task-dialog.c:278
 msgid "Start to start (SS)"
 msgstr "Start til start (SS)"
 
-#: src/planner-task-dialog.c:277
+#: src/planner-task-dialog.c:279
 msgid "Start to finish (SF)"
 msgstr "Start til færdig (SF)"
 
-#: src/planner-task-dialog.c:473
+#: src/planner-task-dialog.c:475
 msgid "Edit task type"
 msgstr "Rediger aktivitetstype"
 
-#: src/planner-task-dialog.c:540
+#: src/planner-task-dialog.c:542
 msgid "Toggle fixed duration"
 msgstr "Slå fastsat varighed til/fra"
 
-#: src/planner-task-dialog.c:607
+#: src/planner-task-dialog.c:609
 msgid "Edit task scheduling"
 msgstr "Rediger aktivitetsplanlægning"
 
-#: src/planner-task-dialog.c:687
+#: src/planner-task-dialog.c:689
 msgid "Assign resource to task"
 msgstr "Tildel ressourcer til aktivitet"
 
-#: src/planner-task-dialog.c:747
+#: src/planner-task-dialog.c:749
 msgid "Unassign resource from task"
 msgstr "Fjern tildeling af ressourcer til aktivitet"
 
-#: src/planner-task-dialog.c:806
+#: src/planner-task-dialog.c:808
 msgid "Change resource units in task"
 msgstr "Ændr ressourceenheder for aktivitet"
 
-#: src/planner-task-dialog.c:894
+#: src/planner-task-dialog.c:896
 msgid "Edit task predecessor"
 msgstr "Rediger forgænger til aktivitet"
 
-#: src/planner-task-dialog.c:965
+#: src/planner-task-dialog.c:967
 msgid "Edit lag predecessor"
 msgstr "Rediger forsinkelsesforgænger"
 
-#: src/planner-task-dialog.c:1030
+#: src/planner-task-dialog.c:1032
 msgid "Edit task note"
 msgstr "Rediger aktivitetsbemærkning"
 
-#: src/planner-task-dialog.c:1433
+#: src/planner-task-dialog.c:1435
 #, c-format
 msgid "No earlier than %s"
 msgstr "Ikke tidligere end %s"
 
-#: src/planner-task-dialog.c:1437
+#: src/planner-task-dialog.c:1439
 #, c-format
 msgid "On fixed date %s"
 msgstr "På den bestemte dato %s"
 
-#: src/planner-task-dialog.c:1907
+#: src/planner-task-dialog.c:1909
 msgid "Can't add new predecessor. No task selected!"
 msgstr "Kan ikke tilføje forgænger, da ingen aktivitet er markeret."
 
-#: src/planner-task-dialog.c:2436
-msgid "Change..."
-msgstr "Ændr …"
-
-#: src/planner-task-dialog.c:2610
+#: src/planner-task-dialog.c:2578
 msgid "Assigned"
 msgstr "Tildelt"
 
-#: src/planner-task-dialog.c:2627
+#: src/planner-task-dialog.c:2595
 msgid "Units"
 msgstr "Enheder"
 
-#: src/planner-task-dialog.c:2701
+#: src/planner-task-dialog.c:2669
 msgid "Lag"
 msgstr "Forsinkelse"
 
-#: src/planner-task-dialog.c:2844 src/planner-task-dialog.c:2846
+#: src/planner-task-dialog.c:2812 src/planner-task-dialog.c:2814
 msgid "Edit task properties"
 msgstr "Rediger aktivitetsegenskaber"
 
@@ -1917,31 +1910,31 @@ msgstr "_Ophæv aktivitetens forbindelser"
 msgid "Assign _resources..."
 msgstr "_Tildel ressourcer …"
 
-#: src/planner-task-popup.c:65 src/planner-usage-tree.c:92
+#: src/planner-task-popup.c:65 src/planner-usage-tree.c:91
 msgid "_Edit task..."
 msgstr "_Rediger aktivitet …"
 
-#: src/planner-task-tree.c:562
+#: src/planner-task-tree.c:566
 msgid "Remove task"
 msgstr "Fjern aktivitet"
 
-#: src/planner-task-tree.c:639
+#: src/planner-task-tree.c:656
 msgid "Apply constraint to task"
 msgstr "Føj restriktion til aktivitet"
 
-#: src/planner-task-tree.c:701
+#: src/planner-task-tree.c:716
 msgid "Reset task constraint"
 msgstr "Nulstil aktivitetsrestriktion"
 
-#: src/planner-task-tree.c:1454 src/planner-task-tree.c:1608
+#: src/planner-task-tree.c:1469 src/planner-task-tree.c:1623
 msgid "N/A"
 msgstr " - "
 
-#: src/planner-task-tree.c:2775
+#: src/planner-task-tree.c:2833
 msgid "Remove tasks"
 msgstr "Fjern aktiviteter"
 
-#: src/planner-task-tree.c:2837
+#: src/planner-task-tree.c:2895
 #, c-format
 msgid ""
 "You are about to open an edit dialog each for %i tasks. Are you sure that "
@@ -1950,92 +1943,92 @@ msgstr ""
 "Du er ved at åbne et dialogvindue for hver af %i aktiviteter. Er du sikker "
 "på, at det er det, du vil?"
 
-#: src/planner-task-tree.c:2939
+#: src/planner-task-tree.c:2997
 msgid "Unlink tasks"
 msgstr "Ophæv aktivitetsforbindelser"
 
-#: src/planner-task-tree.c:2991
+#: src/planner-task-tree.c:3049
 msgid "Link tasks"
 msgstr "Forbind aktiviteter"
 
-#: src/planner-task-tree.c:3080
+#: src/planner-task-tree.c:3138
 msgid "Indent tasks"
 msgstr "Indryk aktiviteter"
 
-#: src/planner-task-tree.c:3091
+#: src/planner-task-tree.c:3149
 msgid "Indent task"
 msgstr "Indryk aktivitet"
 
-#: src/planner-task-tree.c:3183
+#: src/planner-task-tree.c:3241
 msgid "Unindent tasks"
 msgstr "Ryk aktiviteter ud"
 
-#: src/planner-task-tree.c:3201
+#: src/planner-task-tree.c:3259
 msgid "Unindent task"
 msgstr "Ryk aktivitet ud"
 
-#: src/planner-task-tree.c:3277
+#: src/planner-task-tree.c:3335
 msgid "Move tasks up"
 msgstr "Flyt aktiviteter op"
 
-#: src/planner-task-tree.c:3315
+#: src/planner-task-tree.c:3373
 msgid "Move task up"
 msgstr "Flyt aktivitet op"
 
-#: src/planner-task-tree.c:3403
+#: src/planner-task-tree.c:3465
 msgid "Move tasks down"
 msgstr "Flyt aktiviteter ned"
 
 #. Moving task from 'position' to 'position + 1'
-#: src/planner-task-tree.c:3449
+#: src/planner-task-tree.c:3511
 msgid "Move task down"
 msgstr "Flyt aktivitet ned"
 
-#: src/planner-task-tree.c:3505
+#: src/planner-task-tree.c:3571
 msgid "Reset task constraints"
 msgstr "Nulstil aktivitetsbegrænsning"
 
-#: src/planner-task-tree.c:3537
+#: src/planner-task-tree.c:3603
 msgid "Reset all task constraints"
 msgstr "Nulstil alle aktivitetsbegrænsninger"
 
-#: src/planner-task-view.c:128
+#: src/planner-task-view.c:127
 msgid "_Edit Task"
 msgstr "_Rediger aktivitet"
 
-#: src/planner-task-view.c:155
+#: src/planner-task-view.c:154
 msgid "_Edit Custom Properties..."
 msgstr "_Rediger tilpassede egenskaber …"
 
-#: src/planner-task-view.c:301
+#: src/planner-task-view.c:300
 msgid "Tasks"
 msgstr "Aktiviteter"
 
-#: src/planner-task-view.c:307
+#: src/planner-task-view.c:306
 msgid "_Tasks"
 msgstr "_Aktiviteter"
 
-#: src/planner-task-view.c:603
+#: src/planner-task-view.c:602
 msgid "Edit custom task properties"
 msgstr "Rediger tilpassede aktivitetsegenskaber"
 
-#: src/planner-task-view.c:657
+#: src/planner-task-view.c:656
 msgid "Edit Task Columns"
 msgstr "Rediger aktivitetskolonner"
 
-#: src/planner-usage-tree.c:88
+#: src/planner-usage-tree.c:87
 msgid "Edit _resource..."
 msgstr "_Rediger ressource …"
 
-#: src/planner-usage-tree.c:96
+#: src/planner-usage-tree.c:95
 msgid "E_xpand all resources"
 msgstr "_Fold alle ressourcer ud"
 
-#: src/planner-usage-tree.c:100
+#: src/planner-usage-tree.c:99
 msgid "_Collapse all resources"
 msgstr "Fold alle ressource _sammen"
 
-#: src/planner-usage-tree.c:390
+#: src/planner-usage-tree.c:389
 msgid ""
 "\n"
 "Name"
@@ -2043,7 +2036,7 @@ msgstr ""
 "\n"
 "Navn"
 
-#: src/planner-usage-tree.c:392
+#: src/planner-usage-tree.c:391
 msgid ""
 "\n"
 "Task"
@@ -2418,6 +2411,15 @@ msgid ""
 msgstr ""
 "Filnavnendelsen på denne fil er ikke Planners normale filendelse (%s). "
 "Ønsker du at fortsætte?"
+
+#~ msgid "Cancel"
+#~ msgstr "Afbryd"
+
+#~ msgid "Select"
+#~ msgstr "Vælg"
+
+#~ msgid "OK"
+#~ msgstr "OK"
 
 #~ msgid "window"
 #~ msgstr "vindue"
