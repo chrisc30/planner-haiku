@@ -5,17 +5,17 @@ msgid ""
 msgstr ""
 "Project-Id-Version: planner 0\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/planner/issues\n"
-"POT-Creation-Date: 2021-06-27 10:20+0000\n"
-"PO-Revision-Date: 2021-10-01 18:46+0200\n"
+"POT-Creation-Date: 2022-11-11 15:15+0000\n"
+"PO-Revision-Date: 2023-01-13 13:05+0100\n"
 "Last-Translator: gogo <trebelnik2@gmail.com>\n"
 "Language-Team: Croatian <lokalizacija@linux.hr>\n"
 "Language: hr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 2.3\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n"
-"%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+"X-Generator: Poedit 3.2.2\n"
 
 #: data/mime/org.gnome.Planner.xml.in:5
 msgid "Planner project plan"
@@ -373,12 +373,16 @@ msgstr "Odaberi..."
 msgid "_Phase:"
 msgstr "_Faza:"
 
-#: data/ui/project-properties.ui:405 data/ui/resource-dialog.ui:323
-#: data/ui/task-dialog.ui:678
+#: data/ui/project-properties.ui:390
+msgid "Date..."
+msgstr "Datum..."
+
+#: data/ui/project-properties.ui:418 data/ui/resource-dialog.ui:323
+#: data/ui/task-dialog.ui:688
 msgid "General"
 msgstr "Općenito"
 
-#: data/ui/project-properties.ui:508
+#: data/ui/project-properties.ui:521
 msgid "Custom"
 msgstr "Prilagođeno"
 
@@ -426,7 +430,7 @@ msgstr "Kalendar"
 msgid "_Insert time stamp"
 msgstr "_Umetni vrijeme"
 
-#: data/ui/resource-dialog.ui:552 data/ui/task-dialog.ui:963
+#: data/ui/resource-dialog.ui:552 data/ui/task-dialog.ui:973
 msgid "Notes"
 msgstr "Bilješke"
 
@@ -468,41 +472,6 @@ msgstr ""
 "Baza podataka sadrži sljedeće projekte. Odaberite projekt koji treba "
 "otvoriti:"
 
-#: data/ui/task-date-widget.ui:10 src/planner-cell-renderer-date.c:140
-#: src/planner-task-dialog.c:1429
-msgid "As soon as possible"
-msgstr "Što je prije moguće"
-
-#: data/ui/task-date-widget.ui:13 src/planner-cell-renderer-date.c:142
-msgid "No earlier than"
-msgstr "Ne ranije od"
-
-#: data/ui/task-date-widget.ui:16 src/planner-cell-renderer-date.c:144
-msgid "On fixed date"
-msgstr "Na utvrđeni datum"
-
-#. The verb "schedule".
-#. This is the verb "schedule"
-#. I18n: the verb "schedule" here.
-#: data/ui/task-date-widget.ui:45 data/ui/task-dialog.ui:569
-#: src/planner-cell-renderer-date.c:135
-msgid "Schedule:"
-msgstr "Raspored:"
-
-#: data/ui/task-date-widget.ui:102 src/planner-cell-renderer-date.c:160
-#: src/planner-project-properties.c:738
-msgid "Today"
-msgstr "Danas"
-
-#: data/ui/task-date-widget.ui:113 src/planner-cell-renderer-date.c:166
-#: src/planner-project-properties.c:745
-msgid "Cancel"
-msgstr "Odustani"
-
-#: data/ui/task-date-widget.ui:124 src/planner-cell-renderer-date.c:173
-msgid "Select"
-msgstr "Odaberi"
-
 #: data/ui/task-dialog.ui:117 data/ui/task-input-dialog.ui:136
 msgid "_Work:"
 msgstr "_Rad:"
@@ -525,7 +494,7 @@ msgstr "%"
 
 #: data/ui/task-dialog.ui:296 data/ui/task-dialog.ui:401
 #: data/ui/task-dialog.ui:448 data/ui/task-dialog.ui:475
-#: data/ui/task-dialog.ui:502 data/ui/task-dialog.ui:638
+#: data/ui/task-dialog.ui:502 data/ui/task-dialog.ui:648
 msgid "  "
 msgstr "  "
 
@@ -537,15 +506,24 @@ msgstr "_Točka osvrta"
 msgid "_Fixed duration"
 msgstr "_Dogovoerno trajanje"
 
-#: data/ui/task-dialog.ui:725 src/planner-resource-view.c:405
+#. This is the verb "schedule"
+#: data/ui/task-dialog.ui:569 src/planner-calendar-popover.ui:36
+msgid "Schedule:"
+msgstr "Raspored:"
+
+#: data/ui/task-dialog.ui:626
+msgid "Change..."
+msgstr "Promijeni..."
+
+#: data/ui/task-dialog.ui:735 src/planner-resource-view.c:405
 msgid "Resources"
 msgstr "Resursi"
 
-#: data/ui/task-dialog.ui:818
+#: data/ui/task-dialog.ui:828
 msgid "Predecessors"
 msgstr "Prethodnici"
 
-#: data/ui/task-dialog.ui:920
+#: data/ui/task-dialog.ui:930
 msgid "_Insert Time Stamp"
 msgstr "_Umetni oznaku vremena"
 
@@ -594,12 +572,12 @@ msgstr "Upotijebi dan iz osnovnog kalendara"
 msgid "This format does not support reading"
 msgstr "Ovaj format ne podržava čitanje"
 
-#: libplanner/mrp-parser.c:1060 libplanner/mrp-parser.c:1155
+#: libplanner/mrp-parser.c:1076 libplanner/mrp-parser.c:1171
 #, c-format
 msgid "Could not create XML tree"
 msgstr "Ne mogu stvoriti XML stablo"
 
-#: libplanner/mrp-parser.c:1121
+#: libplanner/mrp-parser.c:1137
 #, c-format
 msgid "Could not write XML file"
 msgstr "Nisam mogao zapisati XML datoteku"
@@ -660,39 +638,39 @@ msgstr "Broj s pomičnom zarezom"
 msgid "Date"
 msgstr "Datum"
 
-#: libplanner/mrp-property.c:386 src/planner-gantt-view.c:602
-#: src/planner-task-view.c:366
+#: libplanner/mrp-property.c:386 src/planner-gantt-view.c:601
+#: src/planner-task-view.c:365
 msgid "Duration"
 msgstr "Trajanje"
 
-#: libplanner/mrp-property.c:388 src/planner-gantt-view.c:604
-#: src/planner-resource-view.c:1286 src/planner-task-view.c:368
+#: libplanner/mrp-property.c:388 src/planner-gantt-view.c:603
+#: src/planner-resource-view.c:1286 src/planner-task-view.c:367
 msgid "Cost"
 msgstr "Cijena"
 
-#: libplanner/mrp-property.c:391 src/planner-project-properties.c:863
+#: libplanner/mrp-property.c:391 src/planner-project-properties.c:737
 msgid "None"
 msgstr "Nijedan"
 
-#: libplanner/mrp-sql.c:288 src/planner-sql-plugin.c:199
+#: libplanner/mrp-sql.c:289 src/planner-sql-plugin.c:199
 msgid "Can't connect to database server"
 msgstr "Nemoguće povezivanje s poslužiteljem baze podataka"
 
-#: libplanner/mrp-sql.c:293 src/planner-sql-plugin.c:204
+#: libplanner/mrp-sql.c:294 src/planner-sql-plugin.c:204
 msgid "No errors reported."
 msgstr "Nema prijavljenih grešaka."
 
 #. Give up.
-#: libplanner/mrp-sql.c:388 src/planner-sql-plugin.c:273
+#: libplanner/mrp-sql.c:389 src/planner-sql-plugin.c:273
 msgid "Invalid Unicode"
 msgstr "Neispravan unikôd"
 
-#: libplanner/mrp-sql.c:2282
+#: libplanner/mrp-sql.c:2283
 #, c-format
 msgid "Connection to database '%s' failed.\n"
 msgstr "Povezivanje s bazom podataka '%s' neuspjelo.\n"
 
-#: libplanner/mrp-sql.c:2287
+#: libplanner/mrp-sql.c:2288
 #, c-format
 msgid ""
 "Connection to database '%s' failed.\n"
@@ -701,12 +679,12 @@ msgstr ""
 "Povezivanje s bazom podataka '%s' neuspjelo.\n"
 "%s"
 
-#: libplanner/mrp-sql.c:2302
+#: libplanner/mrp-sql.c:2303
 #, c-format
 msgid "BEGIN command failed %s."
 msgstr "BEGIN naredba neuspjela %s."
 
-#: libplanner/mrp-sql.c:2468
+#: libplanner/mrp-sql.c:2469
 #, c-format
 msgid ""
 "The project '%s' has been changed by the user '%s' since you opened it. Do "
@@ -715,46 +693,46 @@ msgstr ""
 "Projekt '%s' je promijenjenio korisnik '%s' od zadnjeg puta kad ste ga "
 "otvorili. Želite li svejedno snimiti?"
 
-#: libplanner/mrp-sql.c:3723
+#: libplanner/mrp-sql.c:3724
 #, c-format
 msgid "Connection to database '%s' failed."
 msgstr "Povezivanje na bazu podataka '%s' nije uspjelo."
 
-#: libplanner/mrp-storage-sql.c:206
+#: libplanner/mrp-storage-sql.c:181
 #, c-format
 msgid "Invalid SQL URI (must start with 'sql://' and contain '#')."
 msgstr "Neispravan SQL URI (mora počinjati sa 'sql://' i sadržavati '#')."
 
-#: libplanner/mrp-storage-sql.c:277
+#: libplanner/mrp-storage-sql.c:252
 #, c-format
 msgid "Invalid SQL URI (invalid project id)."
 msgstr "Neispravan SQL URI (neispravna identifikacijska oznaka projekta)"
 
-#: libplanner/mrp-storage-sql.c:285
+#: libplanner/mrp-storage-sql.c:260
 #, c-format
 msgid "Invalid SQL URI (no database name specified)."
 msgstr "Neispravan SQL URI (nije navedeno ime baze podataka)"
 
-#: libplanner/mrp-task.c:1153
+#: libplanner/mrp-task.c:1118
 #, c-format
 msgid ""
 "Could not add a predecessor relation, because the tasks are already related."
 msgstr ""
 "Nemoguće dodavanje relacije prethodnika, zato jer su zadaci već završeni."
 
-#: libplanner/mrp-task.c:1164
+#: libplanner/mrp-task.c:1129
 msgid "Start to Finish relation type cannot be combined with other relations."
 msgstr ""
 "Od početka do kraja - vrsta relacije ne može se kombinirati s drugim "
 "relacijama."
 
-#: libplanner/mrp-task.c:1166
+#: libplanner/mrp-task.c:1131
 msgid "Finish to Finish relation type cannot be combined with other relations."
 msgstr ""
 "Od kraja do kraja - vrsta relacije ne može se kombinirati s drugim "
 "relacijama."
 
-#: libplanner/mrp-task.c:1183
+#: libplanner/mrp-task.c:1148
 msgid ""
 "Start to Finish relation type cannot be combined with Start No Earlier Than "
 "constraint."
@@ -762,7 +740,7 @@ msgstr ""
 "Od početka do kraja - vrsta relacije ne može se kombinirati s ograničenjem - "
 "Ne počni ranije od."
 
-#: libplanner/mrp-task.c:1185
+#: libplanner/mrp-task.c:1150
 msgid ""
 "Finish to Finish relation type cannot be combined with Start No Earlier Than "
 "constraint."
@@ -770,7 +748,7 @@ msgstr ""
 "Od kraja do kraja - vrsta relacije ne može se kombinirati s ograničenjem - "
 "Ne počni ranije od."
 
-#: libplanner/mrp-task.c:1209
+#: libplanner/mrp-task.c:1174
 #, c-format
 msgid ""
 "Start to Finish relation cannot be set. Predecessor starts on project start "
@@ -779,12 +757,12 @@ msgstr ""
 "Od početka do kraja - relacija se ne može postaviti. Prethodnik počinje na "
 "datum početka projekta."
 
-#: libplanner/mrp-task-manager.c:2603
+#: libplanner/mrp-task-manager.c:2557
 #, c-format
 msgid "Cannot add a predecessor, because it would result in a loop."
 msgstr "Nemoguće dodavanje prethodnika, zato što će to rezultirati petljom."
 
-#: libplanner/mrp-task-manager.c:2647
+#: libplanner/mrp-task-manager.c:2602
 #, c-format
 msgid "Cannot move the task, because it would result in a loop."
 msgstr "Nemoguće je pomaknuti zadatak, jer bi završio u petlji."
@@ -794,7 +772,7 @@ msgstr "Nemoguće je pomaknuti zadatak, jer bi završio u petlji."
 msgid "%B %e, %Y"
 msgstr "%e %B, %Y"
 
-#: libplanner/mrp-xsl.c:157 libplanner/mrp-xsl.c:205
+#: libplanner/mrp-xsl.c:159 libplanner/mrp-xsl.c:207
 #, c-format
 msgid "Export to HTML failed"
 msgstr "Izvoz u HTML neuspio"
@@ -846,6 +824,23 @@ msgstr "Ukloni kalendar"
 #: src/planner-calendar-dialog.c:397
 msgid "Add new calendar"
 msgstr "Dodaj novi kalendar"
+
+#: src/planner-calendar-popover.ui:23
+msgid "Today"
+msgstr "Danas"
+
+#. The order of items has to match the CONSTRAINT_COMBO_* constants in C file
+#: src/planner-calendar-popover.ui:45 src/planner-task-dialog.c:1431
+msgid "As soon as possible"
+msgstr "Što je prije moguće"
+
+#: src/planner-calendar-popover.ui:46
+msgid "No earlier than"
+msgstr "Ne ranije od"
+
+#: src/planner-calendar-popover.ui:47
+msgid "On fixed date"
+msgstr "Na utvrđeni datum"
 
 #: src/planner-cmd-manager.c:227
 #, c-format
@@ -923,11 +918,11 @@ msgstr "EPP"
 msgid "Import resources from Evolution Data Server"
 msgstr "Uvezi resurse iz Evolution poslužitelja podataka"
 
-#: src/planner-eds-plugin.c:379 src/planner-gantt-print.c:191
-#: src/planner-gantt-view.c:598 src/planner-group-dialog.c:816
+#: src/planner-eds-plugin.c:379 src/planner-gantt-print.c:192
+#: src/planner-gantt-view.c:597 src/planner-group-dialog.c:816
 #: src/planner-property-dialog.c:458 src/planner-resource-view.c:1133
-#: src/planner-task-dialog.c:2589 src/planner-task-dialog.c:2659
-#: src/planner-task-view.c:362
+#: src/planner-task-dialog.c:2557 src/planner-task-dialog.c:2627
+#: src/planner-task-view.c:361
 msgid "Name"
 msgstr "Ime"
 
@@ -1085,15 +1080,15 @@ msgstr "Početak projekta"
 msgid "%a, %e %b %Y"
 msgstr "%a, %e %b %Y, %H:%M"
 
-#: src/planner-gantt-print.c:199 src/planner-gantt-view.c:601
+#: src/planner-gantt-print.c:200 src/planner-gantt-view.c:600
 #: src/planner-resource-dialog.c:255 src/planner-resource-view.c:744
 #: src/planner-resource-view.c:760 src/planner-resource-view.c:1684
-#: src/planner-task-view.c:365
+#: src/planner-task-view.c:364
 msgid "Work"
 msgstr "Posao"
 
-#: src/planner-gantt-print.c:546 src/planner-gantt-row.c:738
-#: src/planner-html-plugin.c:120 src/planner-task-tree.c:1555
+#: src/planner-gantt-print.c:547 src/planner-gantt-row.c:738
+#: src/planner-html-plugin.c:120 src/planner-task-tree.c:1570
 #: src/planner-window.c:1784
 msgid "Unnamed"
 msgstr "Neimenovano"
@@ -1117,153 +1112,153 @@ msgstr "Bez imena"
 msgid "Make task '%s' a predecessor of '%s'"
 msgstr "Učini zadatak '%s' prethodnikom zadatka '%s'"
 
-#: src/planner-gantt-row.c:3206 src/planner-task-dialog.c:399
-#: src/planner-task-tree.c:260 src/planner-task-tree.c:942
+#: src/planner-gantt-row.c:3206 src/planner-task-dialog.c:401
+#: src/planner-task-tree.c:264 src/planner-task-tree.c:957
 msgid "Edit task property"
 msgstr "Uređivanje svojstva zadatka"
 
-#: src/planner-gantt-view.c:138 src/planner-task-view.c:119
+#: src/planner-gantt-view.c:137 src/planner-task-view.c:118
 msgid "_Insert Task"
 msgstr "_Umetni zadatak"
 
-#: src/planner-gantt-view.c:139 src/planner-task-view.c:120
+#: src/planner-gantt-view.c:138 src/planner-task-view.c:119
 msgid "Insert a new task"
 msgstr "Umetni novi zadatak"
 
-#: src/planner-gantt-view.c:141 src/planner-task-view.c:122
+#: src/planner-gantt-view.c:140 src/planner-task-view.c:121
 msgid "In_sert Tasks..."
 msgstr "Um_etni zadatke..."
 
-#: src/planner-gantt-view.c:144 src/planner-task-view.c:125
+#: src/planner-gantt-view.c:143 src/planner-task-view.c:124
 msgid "_Remove Task"
 msgstr "_Ukloni zadatak"
 
-#: src/planner-gantt-view.c:145 src/planner-task-view.c:126
+#: src/planner-gantt-view.c:144 src/planner-task-view.c:125
 msgid "Remove the selected tasks"
 msgstr "Ukloni odabrani zadatak"
 
-#: src/planner-gantt-view.c:147
+#: src/planner-gantt-view.c:146
 msgid "_Edit Task Properties..."
 msgstr "_Uredi postavke zadatka..."
 
-#: src/planner-gantt-view.c:150 src/planner-resource-view.c:241
-#: src/planner-task-view.c:131
+#: src/planner-gantt-view.c:149 src/planner-resource-view.c:241
+#: src/planner-task-view.c:130
 msgid "Select _All"
 msgstr "Odaberi _sve"
 
-#: src/planner-gantt-view.c:151 src/planner-resource-view.c:242
-#: src/planner-task-view.c:132
+#: src/planner-gantt-view.c:150 src/planner-resource-view.c:242
+#: src/planner-task-view.c:131
 msgid "Select all tasks"
 msgstr "Odaberi sve zadatke"
 
-#: src/planner-gantt-view.c:153 src/planner-task-view.c:134
+#: src/planner-gantt-view.c:152 src/planner-task-view.c:133
 msgid "_Unlink Task"
 msgstr "_Ukloni poveznicu zadatka"
 
-#: src/planner-gantt-view.c:154 src/planner-task-view.c:135
+#: src/planner-gantt-view.c:153 src/planner-task-view.c:134
 msgid "Unlink the selected tasks"
 msgstr "Ukloni poveznicu odabranog zadatka"
 
-#: src/planner-gantt-view.c:156 src/planner-task-view.c:137
+#: src/planner-gantt-view.c:155 src/planner-task-view.c:136
 msgid "_Link Tasks"
 msgstr "_Poveži zadatak"
 
-#: src/planner-gantt-view.c:157 src/planner-task-view.c:138
+#: src/planner-gantt-view.c:156 src/planner-task-view.c:137
 msgid "Link the selected tasks"
 msgstr "Poveži odabrani zadatak"
 
-#: src/planner-gantt-view.c:159 src/planner-task-view.c:140
+#: src/planner-gantt-view.c:158 src/planner-task-view.c:139
 msgid "I_ndent Task"
 msgstr "_Uvuci zadatak"
 
-#: src/planner-gantt-view.c:160 src/planner-task-view.c:141
+#: src/planner-gantt-view.c:159 src/planner-task-view.c:140
 msgid "Indent the selected tasks"
 msgstr "Uvuci odabrani zadatak"
 
-#: src/planner-gantt-view.c:162 src/planner-task-view.c:143
+#: src/planner-gantt-view.c:161 src/planner-task-view.c:142
 msgid "Unin_dent Task"
 msgstr "Izvu_ci zadatak"
 
-#: src/planner-gantt-view.c:163 src/planner-task-view.c:144
+#: src/planner-gantt-view.c:162 src/planner-task-view.c:143
 msgid "Unindent the selected tasks"
 msgstr "Izvuci odabrani zadatak"
 
-#: src/planner-gantt-view.c:165 src/planner-task-view.c:146
+#: src/planner-gantt-view.c:164 src/planner-task-view.c:145
 msgid "Move Task _Up"
 msgstr "Pomakni zadatke _gore"
 
-#: src/planner-gantt-view.c:166 src/planner-task-view.c:147
+#: src/planner-gantt-view.c:165 src/planner-task-view.c:146
 msgid "Move the selected tasks upwards"
 msgstr "Pomakni odabrani zadatak prema gore"
 
-#: src/planner-gantt-view.c:168 src/planner-task-view.c:149
+#: src/planner-gantt-view.c:167 src/planner-task-view.c:148
 msgid "Move Task Do_wn"
 msgstr "Pomakni zadatke _dolje"
 
-#: src/planner-gantt-view.c:169 src/planner-task-view.c:150
+#: src/planner-gantt-view.c:168 src/planner-task-view.c:149
 msgid "Move the selected tasks downwards"
 msgstr "Pomakni odabrani zadatak prema dolje"
 
-#: src/planner-gantt-view.c:171 src/planner-task-view.c:152
+#: src/planner-gantt-view.c:170 src/planner-task-view.c:151
 msgid "Reset _Constraint"
 msgstr "Vrati na početno ograničenje"
 
-#: src/planner-gantt-view.c:174
+#: src/planner-gantt-view.c:173
 msgid "Zoom To _Fit"
 msgstr "Prilagodi na prikaz cijelog _projekta"
 
-#: src/planner-gantt-view.c:175 src/planner-usage-view.c:115
+#: src/planner-gantt-view.c:174 src/planner-usage-view.c:115
 msgid "Zoom to fit the entire project"
 msgstr "Prilagodi uvećanje za prikaz cijelog projekta"
 
-#: src/planner-gantt-view.c:177
+#: src/planner-gantt-view.c:176
 msgid "_Zoom In"
 msgstr "_Uvećaj"
 
-#: src/planner-gantt-view.c:178 src/planner-usage-view.c:111
+#: src/planner-gantt-view.c:177 src/planner-usage-view.c:111
 #: src/planner-usage-view.c:112
 msgid "Zoom in"
 msgstr "Uvećaj"
 
-#: src/planner-gantt-view.c:180
+#: src/planner-gantt-view.c:179
 msgid "Zoom _Out"
 msgstr "U_manji"
 
-#: src/planner-gantt-view.c:181 src/planner-usage-view.c:108
+#: src/planner-gantt-view.c:180 src/planner-usage-view.c:108
 #: src/planner-usage-view.c:109
 msgid "Zoom out"
 msgstr "Umanji"
 
-#: src/planner-gantt-view.c:183 src/planner-resource-view.c:247
-#: src/planner-task-view.c:158 src/planner-usage-view.c:117
+#: src/planner-gantt-view.c:182 src/planner-resource-view.c:247
+#: src/planner-task-view.c:157 src/planner-usage-view.c:117
 msgid "Edit _Visible Columns"
 msgstr "Uredi _vidljive stupce"
 
-#: src/planner-gantt-view.c:184 src/planner-resource-view.c:248
-#: src/planner-task-view.c:159 src/planner-usage-view.c:118
+#: src/planner-gantt-view.c:183 src/planner-resource-view.c:248
+#: src/planner-task-view.c:158 src/planner-usage-view.c:118
 msgid "Edit visible columns"
 msgstr "Uredi vidljive stupce"
 
-#: src/planner-gantt-view.c:189 src/planner-task-view.c:164
+#: src/planner-gantt-view.c:188 src/planner-task-view.c:163
 msgid "_Highlight Critical Tasks"
 msgstr "_Istakni kritične zadatke"
 
-#: src/planner-gantt-view.c:192
+#: src/planner-gantt-view.c:191
 msgid "_Show Guide Lines"
 msgstr "_Prikaži crte vodiča"
 
-#: src/planner-gantt-view.c:195 src/planner-task-view.c:166
+#: src/planner-gantt-view.c:194 src/planner-task-view.c:165
 msgid "_Nonstandard Days"
 msgstr "_Nestandardni dani"
 
 #. i18n: Label used for the sidebar. Please try to make it short and use
 #. * a linebreak if necessary/possible.
 #.
-#: src/planner-gantt-view.c:391
+#: src/planner-gantt-view.c:390
 msgid "Gantt"
 msgstr "Gantt"
 
-#: src/planner-gantt-view.c:397
+#: src/planner-gantt-view.c:396
 msgid "_Gantt Chart"
 msgstr "_Ganttov dijagram"
 
@@ -1275,23 +1270,23 @@ msgstr "_Ganttov dijagram"
 #. * project management term. You might want to leave it
 #. * untranslated unless there is a localized term for it.
 #.
-#: src/planner-gantt-view.c:597 src/planner-task-view.c:361
+#: src/planner-gantt-view.c:596 src/planner-task-view.c:360
 msgid "WBS"
 msgstr "Pauza"
 
-#: src/planner-gantt-view.c:599 src/planner-task-view.c:363
+#: src/planner-gantt-view.c:598 src/planner-task-view.c:362
 msgid "Start"
 msgstr "Početak"
 
-#: src/planner-gantt-view.c:600 src/planner-task-view.c:364
+#: src/planner-gantt-view.c:599 src/planner-task-view.c:363
 msgid "Finish"
 msgstr "Završetak"
 
-#: src/planner-gantt-view.c:603 src/planner-task-view.c:367
+#: src/planner-gantt-view.c:602 src/planner-task-view.c:366
 msgid "Slack"
 msgstr "Ugib"
 
-#: src/planner-gantt-view.c:605 src/planner-task-view.c:369
+#: src/planner-gantt-view.c:604 src/planner-task-view.c:368
 msgid "Assigned to"
 msgstr "Dodijeljeno"
 
@@ -1299,12 +1294,12 @@ msgstr "Dodijeljeno"
 #. * of a column containing values from 0 upto 100, indicating
 #. * what part of a task has been completed.
 #.
-#: src/planner-gantt-view.c:611 src/planner-task-view.c:375
+#: src/planner-gantt-view.c:610 src/planner-task-view.c:374
 #, no-c-format
 msgid "% Complete"
 msgstr "% dovršeno"
 
-#: src/planner-gantt-view.c:948
+#: src/planner-gantt-view.c:947
 msgid "Edit Gantt Columns"
 msgstr "Uredi Gantt stupce"
 
@@ -1430,19 +1425,19 @@ msgid "Could not open plugin file '%s'\n"
 msgstr "Nemoguće otvaranje datoteke priključka '%s'\n"
 
 #. i18n: finish-to-start, not sure if it should be translated...
-#: src/planner-predecessor-model.c:191 src/planner-task-dialog.c:2159
+#: src/planner-predecessor-model.c:192 src/planner-task-dialog.c:2161
 msgid "FS"
 msgstr "FS"
 
-#: src/planner-predecessor-model.c:194 src/planner-task-dialog.c:2165
+#: src/planner-predecessor-model.c:195 src/planner-task-dialog.c:2167
 msgid "FF"
 msgstr "FF"
 
-#: src/planner-predecessor-model.c:197 src/planner-task-dialog.c:2171
+#: src/planner-predecessor-model.c:198 src/planner-task-dialog.c:2173
 msgid "SS"
 msgstr "SS"
 
-#: src/planner-predecessor-model.c:200 src/planner-task-dialog.c:2177
+#: src/planner-predecessor-model.c:201 src/planner-task-dialog.c:2179
 msgid "SF"
 msgstr "SF"
 
@@ -1454,64 +1449,56 @@ msgstr "Odaberite poglede za ispis:"
 msgid "Select views"
 msgstr "Odaberite poglede"
 
-#: src/planner-project-properties.c:385
+#: src/planner-project-properties.c:383
 msgid "Select a calendar to use for this project:"
 msgstr "Odaberite kalendar koji se koristi za ovaj projekt:"
 
-#: src/planner-project-properties.c:485
+#: src/planner-project-properties.c:483
 msgid "Edit Project Name"
 msgstr "Uređivanje naziva projekta"
 
-#: src/planner-project-properties.c:521
+#: src/planner-project-properties.c:519
 msgid "Edit Organization"
 msgstr "Uređivanje organizacije"
 
-#: src/planner-project-properties.c:557
+#: src/planner-project-properties.c:555
 msgid "Edit Manager"
 msgstr "Upravitelj uređivanjem"
 
-#: src/planner-project-properties.c:629 src/planner-project-properties.c:663
+#: src/planner-project-properties.c:630 src/planner-project-properties.c:654
 msgid "Edit Project Start"
 msgstr "Uređivanje početak projekta"
 
-#: src/planner-project-properties.c:752
-msgid "OK"
-msgstr "U redu"
-
-#: src/planner-project-properties.c:805
+#: src/planner-project-properties.c:679
 msgid "Edit Project Phase"
 msgstr "Uređivanje faze projekta"
 
-#: src/planner-project-properties.c:938
+#: src/planner-project-properties.c:812
 msgid "Property"
 msgstr "Svojstvo"
 
-#: src/planner-project-properties.c:949
+#: src/planner-project-properties.c:823
 msgid "Value"
 msgstr "Vrijednost"
 
-#: src/planner-project-properties.c:1344 src/planner-property-dialog.c:306
+#: src/planner-project-properties.c:1218 src/planner-property-dialog.c:306
 msgid "The name of the custom property needs to start with a letter."
 msgstr "Naziv prilagođenog svojstva treba početi sa slovom."
 
-#: src/planner-project-properties.c:1416 src/planner-property-dialog.c:376
+#: src/planner-project-properties.c:1290 src/planner-property-dialog.c:376
 #, c-format
 msgid "Do you really want to remove the property '%s' from the project?"
 msgstr "Želite li doista ukloniti stavku '%s' iz projekta?"
 
-#: src/planner-project-properties.c:1535
-msgid "Date..."
-msgstr "Datum..."
-
-#: src/planner-project-properties.c:1879
+#: src/planner-project-properties.c:1748
 msgid "Add project property"
 msgstr "Dodaj svojstvo projekta"
 
-#: src/planner-project-properties.c:1989
+#: src/planner-project-properties.c:1858
 msgid "Remove project property"
 msgstr "Uređivanje svojstava projekta"
 
-#: src/planner-project-properties.c:2082
+#: src/planner-project-properties.c:1951
 msgid "Edit project property value"
 msgstr "Uređivanje vrijednosti svojstava projekta"
 
@@ -1520,7 +1507,7 @@ msgid "Label"
 msgstr "Oznaka"
 
 #: src/planner-property-dialog.c:487 src/planner-resource-view.c:1195
-#: src/planner-task-dialog.c:2683
+#: src/planner-task-dialog.c:2651
 msgid "Type"
 msgstr "Vrsta"
 
@@ -1551,7 +1538,7 @@ msgid "(None)"
 msgstr "(Nijedno)"
 
 #: src/planner-resource-dialog.c:275 src/planner-resource-input-dialog.c:84
-#: src/planner-task-dialog.c:328
+#: src/planner-task-dialog.c:330
 msgid "(No name)"
 msgstr "(Bezimeno)"
 
@@ -1574,7 +1561,7 @@ msgstr "Uređivanje svojstva resursa"
 
 #. i18n: time stamp format for notes in task dialog, see strftime(3) for
 #. * a detailed description.
-#: src/planner-resource-dialog.c:1373 src/planner-task-dialog.c:1744
+#: src/planner-resource-dialog.c:1373 src/planner-task-dialog.c:1746
 msgid "%a %d %b %Y, %H:%M\n"
 msgstr "%a, %e %b %Y, %H:%M\n"
 
@@ -1646,49 +1633,58 @@ msgstr "Kratak naziv"
 msgid "Group"
 msgstr "Grupa"
 
+#: src/planner-scale-utils.c:92
+#, c-format
+msgid "%a %e"
+msgstr "%a %e"
+
+#: src/planner-scale-utils.c:95
+msgid "%a, %b %e"
+msgstr "%a, %e %b"
+
 #. i18n: Short "Week", preferably 2 letters.
-#: src/planner-scale-utils.c:129
+#: src/planner-scale-utils.c:104
 #, c-format
 msgid "Wk %d"
 msgstr "Tj %d"
 
-#: src/planner-scale-utils.c:133
+#: src/planner-scale-utils.c:108
 #, c-format
 msgid "Week %d"
 msgstr "Tjedan %d"
 
 #. i18n: Week, year.
-#: src/planner-scale-utils.c:139
+#: src/planner-scale-utils.c:113
 #, c-format
 msgid "Week %d, %d"
 msgstr "Tjedan %d, %d"
 
 #. i18n: Short "Quarter", preferably 1 letter.
-#: src/planner-scale-utils.c:170
+#: src/planner-scale-utils.c:140
 #, c-format
 msgid "Q%d"
 msgstr "K%d"
 
 #. i18n: Short "Quarter", preferably 2-3 letters.
-#: src/planner-scale-utils.c:174
+#: src/planner-scale-utils.c:144
 #, c-format
 msgid "Qtr %d"
 msgstr "Kv.%d"
 
 #. i18n: Year, short "Quarter", preferably 2-3 letters.
-#: src/planner-scale-utils.c:178
+#: src/planner-scale-utils.c:148
 #, c-format
 msgid "%d, Qtr %d"
 msgstr "%d, kv. %d"
 
 #. i18n: Short "Half year", preferably 1 letter.
-#: src/planner-scale-utils.c:191
+#: src/planner-scale-utils.c:161
 #, c-format
 msgid "H%d"
 msgstr "P%d"
 
 #. i18n: Year, short "Half year", preferably 1 letter.
-#: src/planner-scale-utils.c:196
+#: src/planner-scale-utils.c:166
 #, c-format
 msgid "%04d, H%d"
 msgstr "%04d, P%d"
@@ -1777,101 +1773,97 @@ msgstr "Revizija"
 msgid "Open from Database"
 msgstr "Otvori iz baze podataka"
 
-#: src/planner-task-cmd.c:96
+#: src/planner-task-cmd.c:97
 msgid "Link task"
 msgstr "_Poveži zadatak"
 
-#: src/planner-task-cmd.c:172
+#: src/planner-task-cmd.c:173
 msgid "Unlink task"
 msgstr "_Ukloni poveznicu zadatka"
 
-#: src/planner-task-cmd.c:267
+#: src/planner-task-cmd.c:268
 msgid "Insert task"
 msgstr "Umetni zadatak"
 
-#: src/planner-task-dialog.c:274
+#: src/planner-task-dialog.c:276
 msgid "Finish to start (FS)"
 msgstr "Od kraja do početka (KP)"
 
-#: src/planner-task-dialog.c:275
+#: src/planner-task-dialog.c:277
 msgid "Finish to finish (FF)"
 msgstr "Od kraja do kraja (KK)"
 
-#: src/planner-task-dialog.c:276
+#: src/planner-task-dialog.c:278
 msgid "Start to start (SS)"
 msgstr "Od početka do početka (PP)"
 
-#: src/planner-task-dialog.c:277
+#: src/planner-task-dialog.c:279
 msgid "Start to finish (SF)"
 msgstr "Od početka do kraja (PK)"
 
-#: src/planner-task-dialog.c:473
+#: src/planner-task-dialog.c:475
 msgid "Edit task type"
 msgstr "Uređivanje vrste zadatka"
 
-#: src/planner-task-dialog.c:540
+#: src/planner-task-dialog.c:542
 msgid "Toggle fixed duration"
 msgstr "Ukl/Isklj ugovoreno trajanje"
 
-#: src/planner-task-dialog.c:607
+#: src/planner-task-dialog.c:609
 msgid "Edit task scheduling"
 msgstr "Uredi raspored zadataka"
 
-#: src/planner-task-dialog.c:687
+#: src/planner-task-dialog.c:689
 msgid "Assign resource to task"
 msgstr "Dodijeli resurs zadatku"
 
-#: src/planner-task-dialog.c:747
+#: src/planner-task-dialog.c:749
 msgid "Unassign resource from task"
 msgstr "Ukloni resurs iz zadatka"
 
-#: src/planner-task-dialog.c:806
+#: src/planner-task-dialog.c:808
 msgid "Change resource units in task"
 msgstr "Promijeni jedinice resursa u zadatku"
 
-#: src/planner-task-dialog.c:894
+#: src/planner-task-dialog.c:896
 msgid "Edit task predecessor"
 msgstr "Uređivanje prijašnjeg zadatka"
 
-#: src/planner-task-dialog.c:965
+#: src/planner-task-dialog.c:967
 msgid "Edit lag predecessor"
 msgstr "Uredi prethodnika kašnjenja"
 
-#: src/planner-task-dialog.c:1030
+#: src/planner-task-dialog.c:1032
 msgid "Edit task note"
 msgstr "Uredi napomenu zadataka"
 
-#: src/planner-task-dialog.c:1433
+#: src/planner-task-dialog.c:1435
 #, c-format
 msgid "No earlier than %s"
 msgstr "Nemoj početi prije %s"
 
-#: src/planner-task-dialog.c:1437
+#: src/planner-task-dialog.c:1439
 #, c-format
 msgid "On fixed date %s"
 msgstr "Na ugovoreni dan %s"
 
-#: src/planner-task-dialog.c:1907
+#: src/planner-task-dialog.c:1909
 msgid "Can't add new predecessor. No task selected!"
 msgstr "Nemoguće dodavanje prethodnika. Nema odabranog zadatka!"
 
-#: src/planner-task-dialog.c:2436
-msgid "Change..."
-msgstr "Promijeni..."
-
-#: src/planner-task-dialog.c:2610
+#: src/planner-task-dialog.c:2578
 msgid "Assigned"
 msgstr "Dodijeljeno"
 
-#: src/planner-task-dialog.c:2627
+#: src/planner-task-dialog.c:2595
 msgid "Units"
 msgstr "Jedinice"
 
-#: src/planner-task-dialog.c:2701
+#: src/planner-task-dialog.c:2669
 msgid "Lag"
 msgstr "Kašnjenje"
 
-#: src/planner-task-dialog.c:2844 src/planner-task-dialog.c:2846
+#: src/planner-task-dialog.c:2812 src/planner-task-dialog.c:2814
 msgid "Edit task properties"
 msgstr "Uredi svojstava zadataka"
 
@@ -1895,31 +1887,31 @@ msgstr "_Ukloni poveznicu zadatka"
 msgid "Assign _resources..."
 msgstr "Dodijeli _resurs..."
 
-#: src/planner-task-popup.c:65 src/planner-usage-tree.c:92
+#: src/planner-task-popup.c:65 src/planner-usage-tree.c:91
 msgid "_Edit task..."
 msgstr "_Uredi zadatak..."
 
-#: src/planner-task-tree.c:562
+#: src/planner-task-tree.c:566
 msgid "Remove task"
 msgstr "Ukloni zadatak"
 
-#: src/planner-task-tree.c:639
+#: src/planner-task-tree.c:656
 msgid "Apply constraint to task"
 msgstr "Primijeni ograničenje na zadatak"
 
-#: src/planner-task-tree.c:701
+#: src/planner-task-tree.c:716
 msgid "Reset task constraint"
 msgstr "Vrati na početno ograničenje zadatka"
 
-#: src/planner-task-tree.c:1454 src/planner-task-tree.c:1608
+#: src/planner-task-tree.c:1469 src/planner-task-tree.c:1623
 msgid "N/A"
 msgstr "N/D"
 
-#: src/planner-task-tree.c:2775
+#: src/planner-task-tree.c:2833
 msgid "Remove tasks"
 msgstr "Ukloni zadatke"
 
-#: src/planner-task-tree.c:2837
+#: src/planner-task-tree.c:2895
 #, c-format
 msgid ""
 "You are about to open an edit dialog each for %i tasks. Are you sure that "
@@ -1927,92 +1919,92 @@ msgid ""
 msgstr ""
 "Otvoriti ćete dijalog uređivanja za svaki %i zadatak. Želite li to učiniti?"
 
-#: src/planner-task-tree.c:2939
+#: src/planner-task-tree.c:2997
 msgid "Unlink tasks"
 msgstr "Ukloni poveznice zadataka"
 
-#: src/planner-task-tree.c:2991
+#: src/planner-task-tree.c:3049
 msgid "Link tasks"
 msgstr "Poveži zadatak"
 
-#: src/planner-task-tree.c:3080
+#: src/planner-task-tree.c:3138
 msgid "Indent tasks"
 msgstr "Uvuci zadatke"
 
-#: src/planner-task-tree.c:3091
+#: src/planner-task-tree.c:3149
 msgid "Indent task"
 msgstr "Uvuci zadatak"
 
-#: src/planner-task-tree.c:3183
+#: src/planner-task-tree.c:3241
 msgid "Unindent tasks"
 msgstr "Izvuci zadatka"
 
-#: src/planner-task-tree.c:3201
+#: src/planner-task-tree.c:3259
 msgid "Unindent task"
 msgstr "Izvuci zadatka"
 
-#: src/planner-task-tree.c:3277
+#: src/planner-task-tree.c:3335
 msgid "Move tasks up"
 msgstr "Pomakni zadatke gore"
 
-#: src/planner-task-tree.c:3315
+#: src/planner-task-tree.c:3373
 msgid "Move task up"
 msgstr "Pomakni zadatak gore"
 
-#: src/planner-task-tree.c:3403
+#: src/planner-task-tree.c:3465
 msgid "Move tasks down"
 msgstr "Pomakni zadatke dolje"
 
 #. Moving task from 'position' to 'position + 1'
-#: src/planner-task-tree.c:3449
+#: src/planner-task-tree.c:3511
 msgid "Move task down"
 msgstr "Pomakni zadatak dolje"
 
-#: src/planner-task-tree.c:3505
+#: src/planner-task-tree.c:3571
 msgid "Reset task constraints"
 msgstr "Vrati na početno ograničenja zadatka"
 
-#: src/planner-task-tree.c:3537
+#: src/planner-task-tree.c:3603
 msgid "Reset all task constraints"
 msgstr "Vrati na početno ograničenja svih zadataka"
 
-#: src/planner-task-view.c:128
+#: src/planner-task-view.c:127
 msgid "_Edit Task"
 msgstr "_Uredi zadatak"
 
-#: src/planner-task-view.c:155
+#: src/planner-task-view.c:154
 msgid "_Edit Custom Properties..."
 msgstr "_Uredi prilagođene postavke..."
 
-#: src/planner-task-view.c:301
+#: src/planner-task-view.c:300
 msgid "Tasks"
 msgstr "Zadaci"
 
-#: src/planner-task-view.c:307
+#: src/planner-task-view.c:306
 msgid "_Tasks"
 msgstr "_Zadaci"
 
-#: src/planner-task-view.c:603
+#: src/planner-task-view.c:602
 msgid "Edit custom task properties"
 msgstr "Uređivanje prilagođenih svojstava zadataka"
 
-#: src/planner-task-view.c:657
+#: src/planner-task-view.c:656
 msgid "Edit Task Columns"
 msgstr "Uređivanje stupaca zadatka"
 
-#: src/planner-usage-tree.c:88
+#: src/planner-usage-tree.c:87
 msgid "Edit _resource..."
 msgstr "_Uredi resurs..."
 
-#: src/planner-usage-tree.c:96
+#: src/planner-usage-tree.c:95
 msgid "E_xpand all resources"
 msgstr "_Raširi sve resurse"
 
-#: src/planner-usage-tree.c:100
+#: src/planner-usage-tree.c:99
 msgid "_Collapse all resources"
 msgstr "_Sakupi sve resurse"
 
-#: src/planner-usage-tree.c:390
+#: src/planner-usage-tree.c:389
 msgid ""
 "\n"
 "Name"
@@ -2020,7 +2012,7 @@ msgstr ""
 "\n"
 "Naziv"
 
-#: src/planner-usage-tree.c:392
+#: src/planner-usage-tree.c:391
 msgid ""
 "\n"
 "Task"
@@ -2393,6 +2385,15 @@ msgid ""
 msgstr ""
 "Datotečni nastavak ove datoteke nije uobičajeni datotečni nastavak rokovnika "
 "(%s). Želite li nastavit?"
+
+#~ msgid "Cancel"
+#~ msgstr "Odustani"
+
+#~ msgid "Select"
+#~ msgstr "Odaberi"
+
+#~ msgid "OK"
+#~ msgstr "U redu"
 
 #~ msgid "window"
 #~ msgstr "prozor"
