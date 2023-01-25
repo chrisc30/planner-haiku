@@ -24,7 +24,7 @@ msgstr ""
 "Project-Id-Version: planner\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/planner/issues\n"
 "POT-Creation-Date: 2022-11-11 15:15+0000\n"
-"PO-Revision-Date: 2023-01-01 16:14+0100\n"
+"PO-Revision-Date: 2023-01-25 19:53+0100\n"
 "Last-Translator: Alan Mortensen <alanmortensen.am@gmail.com>\n"
 "Language-Team: Danish <dansk@dansk-gruppen.dk>\n"
 "Language: da\n"
@@ -966,7 +966,7 @@ msgstr "Opdateret fra Evolution Data Server"
 
 #: src/planner-eds-plugin.c:852
 msgid "Query cancelled."
-msgstr "Forespørgsel annuleret."
+msgstr "Forespørgsel annulleret."
 
 #: src/planner-eds-plugin.c:913
 msgid "Evolution Data Server UID"
@@ -2307,7 +2307,7 @@ msgstr "_Luk uden at gemme"
 
 #: src/planner-window.c:1373
 msgid "_Cancel"
-msgstr "_Annuller"
+msgstr "_Annullér"
 
 #: src/planner-window.c:1473
 msgid "Save a File"
