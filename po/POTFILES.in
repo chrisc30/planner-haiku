@@ -3,8 +3,9 @@
 
 data/mime/app.drey.Planner.xml.in
 
-data/planner.desktop.in
+data/app.drey.Planner.desktop.in
 data/app.drey.Planner.gschema.xml
+data/sql/app.drey.planner.plugins.sql.gschema.xml
 data/stylesheets/localizable.xml
 
 data/ui/add-predecessor.ui
