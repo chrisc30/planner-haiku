@@ -1,109 +1,134 @@
 # Georgian translation for planner.
-# Copyright (C) 2022 planner's COPYRIGHT HOLDER
+# Copyright (C) 2023 planner's authors.
 # This file is distributed under the same license as the planner package.
 # NorwayFun <temuri.doghonadze@gmail.com>, 2022.
+# Ekaterine Papava <papava.e@gtu.ge>, 2023.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: planner master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/planner/issues\n"
-"POT-Creation-Date: 2022-11-16 04:03+0000\n"
-"PO-Revision-Date: 2022-11-22 16:32+0100\n"
-"Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
+"POT-Creation-Date: 2023-02-07 08:03+0000\n"
+"PO-Revision-Date: 2023-02-07 09:26+0100\n"
+"Last-Translator: Ekaterine Papava <papava.e@gtu.ge>\n"
 "Language-Team: Georgian <ka@li.org>\n"
 "Language: ka\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Poedit 3.2\n"
+"X-Generator: Poedit 3.2.2\n"
 
-#: data/mime/org.gnome.Planner.xml.in:5
+#: data/mime/app.drey.Planner.xml.in:5
 msgid "Planner project plan"
 msgstr ""
 
-#: data/planner.desktop.in:3
+#: data/app.drey.Planner.desktop.in:3
 msgid "Planner"
-msgstr ""
+msgstr "Planner"
 
-#: data/planner.desktop.in:4
+#: data/app.drey.Planner.desktop.in:4
 msgid "Project Management"
 msgstr "პროექტის მართვა"
 
-#: data/planner.desktop.in:6
+#: data/app.drey.Planner.desktop.in:6
 msgid "Handle the tasks, resources, and cost of your projects"
 msgstr ""
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/planner.desktop.in:8
+#: data/app.drey.Planner.desktop.in:8
 msgid "Gantt;Chart;Critical path;Relationship;Dependency;WBS;"
 msgstr ""
 
-#: data/org.gnome.Planner.gschema.xml:19
+#: data/app.drey.Planner.gschema.xml:19
 msgid "Highlight critical path in Gantt view"
 msgstr ""
 
-#: data/org.gnome.Planner.gschema.xml:20
+#: data/app.drey.Planner.gschema.xml:20
 msgid ""
 "Whether to highlight the tasks along the critical path in the Gantt view."
 msgstr ""
 
-#: data/org.gnome.Planner.gschema.xml:24
+#: data/app.drey.Planner.gschema.xml:24
 msgid "Display nonstandard days in Gantt view"
 msgstr ""
 
-#: data/org.gnome.Planner.gschema.xml:25
+#: data/app.drey.Planner.gschema.xml:25
 msgid "Whether to display nonstandard days in the Gantt view."
 msgstr ""
 
-#: data/org.gnome.Planner.gschema.xml:29
+#: data/app.drey.Planner.gschema.xml:29
 msgid "Print the Gantt view"
-msgstr ""
+msgstr "განტის ხედის დაბეჭდვა"
 
-#: data/org.gnome.Planner.gschema.xml:30
+#: data/app.drey.Planner.gschema.xml:30
 msgid "Whether printing of the Gantt view is enabled."
 msgstr ""
 
-#: data/org.gnome.Planner.gschema.xml:159
+#: data/app.drey.Planner.gschema.xml:159
 msgid "Highlight critical path in Task view"
 msgstr ""
 
-#: data/org.gnome.Planner.gschema.xml:160
+#: data/app.drey.Planner.gschema.xml:160
 msgid ""
 "Whether to highlight the tasks along the critical path in the Task view."
 msgstr ""
 
-#: data/org.gnome.Planner.gschema.xml:164
+#: data/app.drey.Planner.gschema.xml:164
 msgid "Display nonstandard days in Task view"
 msgstr ""
 
-#: data/org.gnome.Planner.gschema.xml:165
+#: data/app.drey.Planner.gschema.xml:165
 msgid "Whether to display nonstandard days in the Task view."
 msgstr ""
 
-#: data/org.gnome.Planner.gschema.xml:169
+#: data/app.drey.Planner.gschema.xml:169
 msgid "Print the Task view"
-msgstr ""
+msgstr "ამოცანის ხედის დაბეჭდვა"
 
-#: data/org.gnome.Planner.gschema.xml:170
+#: data/app.drey.Planner.gschema.xml:170
 msgid "Whether printing of the Task view is enabled."
 msgstr ""
 
-#: data/org.gnome.Planner.gschema.xml:296
+#: data/app.drey.Planner.gschema.xml:296
 msgid "Print the Resource view"
-msgstr ""
+msgstr "რესურსის ხედის დაბეჭდვა"
 
-#: data/org.gnome.Planner.gschema.xml:297
+#: data/app.drey.Planner.gschema.xml:297
 msgid "Whether printing of the Resource view is enabled."
 msgstr ""
 
-#: data/org.gnome.Planner.gschema.xml:401
+#: data/app.drey.Planner.gschema.xml:401
 msgid "The active view"
-msgstr ""
+msgstr "აქტიური ხედი"
 
-#: data/org.gnome.Planner.gschema.xml:402
+#: data/app.drey.Planner.gschema.xml:402
 msgid "Which view to display in the user interface."
 msgstr ""
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:6
+msgid "Host"
+msgstr "ჰოსტი"
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:7
+msgid "The host running the SQL server."
+msgstr "ჰოსტი, რომელზეც SQL სერვერია გაშვებული."
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:11
+msgid "Database"
+msgstr "მონაცემთა ბაზა"
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:12
+msgid "The SQL server database."
+msgstr "SQL სერვერის ბაზა."
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:16
+msgid "User"
+msgstr "მომხმარებელი"
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:17
+msgid "The SQL server user name."
+msgstr "SQL სერვერის მომხმარებლის სახელი."
 
 #: data/ui/add-predecessor.ui:7
 msgid "Add Predecessor"
@@ -280,7 +305,7 @@ msgstr "მონიშვნის ყველაფერზე მოხს�
 
 #: data/ui/eds.ui:353
 msgid "Loading resource data"
-msgstr ""
+msgstr "რესურსის მონაცემების ჩატვირთვა"
 
 #: data/ui/group-dialog.ui:7
 msgid "Group Editor"
@@ -296,15 +321,15 @@ msgstr "_შექმნა"
 
 #: data/ui/new-calendar-dialog.ui:65
 msgid "_Existing calendars:"
-msgstr ""
+msgstr "_არსებული კალენდარები:"
 
 #: data/ui/new-calendar-dialog.ui:124
 msgid "_Name of the new calendar:"
-msgstr ""
+msgstr "_ახალი კალენდარის სახელი:"
 
 #: data/ui/new-calendar-dialog.ui:184
 msgid "_Derive from a calendar"
-msgstr ""
+msgstr "_გამომდინარეობს კალენდარიდან"
 
 #: data/ui/new-calendar-dialog.ui:201
 msgid "C_opy an existing calendar"
@@ -328,7 +353,7 @@ msgstr "თვისების დამატება"
 
 #: data/ui/new-property.ui:85
 msgid "_Description:"
-msgstr ""
+msgstr "_აღწერა:"
 
 #: data/ui/new-property.ui:109 data/ui/resource-dialog.ui:86
 msgid "_Type:"
@@ -340,11 +365,11 @@ msgstr "_ჭდე:"
 
 #: data/ui/phase-dialog.ui:6
 msgid "Edit Project Phases"
-msgstr ""
+msgstr "პროექტის ფაზების ჩასწორება"
 
 #: data/ui/project-properties.ui:6
 msgid "Project Properties"
-msgstr ""
+msgstr "პროექტის თვისებები"
 
 #: data/ui/project-properties.ui:95
 msgid "_Start:"
@@ -597,7 +622,7 @@ msgstr ""
 #: libplanner/mrp-project.c:962
 #, c-format
 msgid "Invalid URI."
-msgstr ""
+msgstr "არასწორი URI."
 
 #: libplanner/mrp-project.c:1103
 #, c-format
@@ -643,16 +668,16 @@ msgstr "ფასი"
 msgid "None"
 msgstr "არაფერი"
 
-#: libplanner/mrp-sql.c:289 src/planner-sql-plugin.c:199
+#: libplanner/mrp-sql.c:289 src/planner-sql-plugin.c:200
 msgid "Can't connect to database server"
 msgstr "მონაცემთა ბაზის სერვერთან დაკავშირება შეუძლებელია"
 
-#: libplanner/mrp-sql.c:294 src/planner-sql-plugin.c:204
+#: libplanner/mrp-sql.c:294 src/planner-sql-plugin.c:205
 msgid "No errors reported."
 msgstr "შეცდომების გარეშე."
 
 #. Give up.
-#: libplanner/mrp-sql.c:389 src/planner-sql-plugin.c:273
+#: libplanner/mrp-sql.c:389 src/planner-sql-plugin.c:274
 msgid "Invalid Unicode"
 msgstr "არასწორი უნიკოდი"
 
@@ -1043,14 +1068,13 @@ msgstr "წუთი"
 msgid "minutes"
 msgstr "წუთი"
 
-#. Fallback to black
 #. i18n: project start, the date format is described in
 #. * libmrproject/docs/DateFormat.
-#: src/planner-gantt-background.c:578
+#: src/planner-gantt-background.c:577
 msgid "%Y %b %d"
 msgstr "%Y %b %d"
 
-#: src/planner-gantt-background.c:580
+#: src/planner-gantt-background.c:579
 msgid "Project start"
 msgstr "პროექტის დასაწყისი"
 
@@ -1071,26 +1095,26 @@ msgstr "სამუშაო"
 msgid "Unnamed"
 msgstr "უსახელო"
 
-#: src/planner-gantt-row.c:2124
+#: src/planner-gantt-row.c:2120
 #, c-format
 msgid "Change work to %s"
 msgstr ""
 
-#: src/planner-gantt-row.c:2140
+#: src/planner-gantt-row.c:2136
 #, c-format
 msgid "Change progress to %u%% complete"
 msgstr ""
 
-#: src/planner-gantt-row.c:2179 src/planner-gantt-row.c:2182
+#: src/planner-gantt-row.c:2175 src/planner-gantt-row.c:2178
 msgid "No name"
 msgstr "უსახელო"
 
-#: src/planner-gantt-row.c:2185
+#: src/planner-gantt-row.c:2181
 #, c-format
 msgid "Make task '%s' a predecessor of '%s'"
 msgstr ""
 
-#: src/planner-gantt-row.c:3206 src/planner-task-dialog.c:401
+#: src/planner-gantt-row.c:3202 src/planner-task-dialog.c:401
 #: src/planner-task-tree.c:264 src/planner-task-tree.c:957
 msgid "Edit task property"
 msgstr ""
@@ -1234,7 +1258,7 @@ msgstr ""
 #.
 #: src/planner-gantt-view.c:390
 msgid "Gantt"
-msgstr ""
+msgstr "განტი"
 
 #: src/planner-gantt-view.c:396
 msgid "_Gantt Chart"
@@ -1283,7 +1307,7 @@ msgstr ""
 
 #: src/planner-group-dialog.c:302
 msgid "Insert group"
-msgstr ""
+msgstr "ჯგუფის ჩამატება"
 
 #: src/planner-group-dialog.c:429
 msgid "Remove group"
@@ -1291,23 +1315,23 @@ msgstr "ჯგუფის წაშლა"
 
 #: src/planner-group-dialog.c:523
 msgid "Default group"
-msgstr ""
+msgstr "ნაგულისხმებ ჯგუფი"
 
 #: src/planner-group-dialog.c:641
 msgid "Edit group property"
-msgstr ""
+msgstr "ჯგუფის თვისების ჩასწორება"
 
 #: src/planner-group-dialog.c:822
 msgid "Manager name"
-msgstr ""
+msgstr "მმართველის სახელი"
 
 #: src/planner-group-dialog.c:828
 msgid "Manager phone"
-msgstr ""
+msgstr "მმართველის ტელეფონი"
 
 #: src/planner-group-dialog.c:834
 msgid "Manager email"
-msgstr ""
+msgstr "მმართველის ელფოსტა"
 
 #: src/planner-html-plugin.c:46
 msgid "HTML"
@@ -1315,19 +1339,19 @@ msgstr "HTML"
 
 #: src/planner-html-plugin.c:47
 msgid "Export project to HTML"
-msgstr ""
+msgstr "პროექტის HTML-ში გატანა"
 
 #: src/planner-html-plugin.c:79
 msgid "Could not export to HTML"
-msgstr ""
+msgstr "HTML-ში გატანის შეცდომა"
 
 #: src/planner-html-plugin.c:105
 msgid "Export to HTML"
-msgstr ""
+msgstr "HTML-ში გატანა"
 
 #: src/planner-html-plugin.c:149
 msgid "Show result in browser"
-msgstr ""
+msgstr "შედეგების ბრაუზერში ჩვენება"
 
 #: src/planner-html-plugin.c:168 src/planner-window.c:1511
 #: src/planner-xml-planner-plugin.c:128
@@ -1389,11 +1413,11 @@ msgstr "ყველა ფაილი"
 
 #: src/planner-phase-dialog.c:527
 msgid "Insert phase"
-msgstr ""
+msgstr "ფაზის ჩასმა"
 
 #: src/planner-phase-dialog.c:626
 msgid "Remove phase"
-msgstr ""
+msgstr "ფაზის წაშლა"
 
 #: src/planner-plugin-loader.c:40
 #, c-format
@@ -1423,7 +1447,7 @@ msgstr ""
 
 #: src/planner-print-job.c:168
 msgid "Select views"
-msgstr ""
+msgstr "აირჩიეთ ხედები"
 
 #: src/planner-project-properties.c:383
 msgid "Select a calendar to use for this project:"
@@ -1431,23 +1455,23 @@ msgstr ""
 
 #: src/planner-project-properties.c:483
 msgid "Edit Project Name"
-msgstr ""
+msgstr "პროეტქის ჩასწორება"
 
 #: src/planner-project-properties.c:519
 msgid "Edit Organization"
-msgstr ""
+msgstr "ორგანიზაციის ჩასწორება"
 
 #: src/planner-project-properties.c:555
 msgid "Edit Manager"
-msgstr ""
+msgstr "მმართველის ჩასწორება"
 
 #: src/planner-project-properties.c:630 src/planner-project-properties.c:654
 msgid "Edit Project Start"
-msgstr ""
+msgstr "პროექტის დასაწყისის ჩასწორება"
 
 #: src/planner-project-properties.c:679
 msgid "Edit Project Phase"
-msgstr ""
+msgstr "პროეტქის ფაზის ჩასწორება"
 
 #: src/planner-project-properties.c:812
 msgid "Property"
@@ -1468,15 +1492,15 @@ msgstr ""
 
 #: src/planner-project-properties.c:1748
 msgid "Add project property"
-msgstr ""
+msgstr "პროექტის თვისების დამატება"
 
 #: src/planner-project-properties.c:1858
 msgid "Remove project property"
-msgstr ""
+msgstr "პროექტის თვისების წაშლა"
 
 #: src/planner-project-properties.c:1951
 msgid "Edit project property value"
-msgstr ""
+msgstr "პროექტის თვისების მნიშვნელობის ჩასწორება"
 
 #: src/planner-property-dialog.c:475
 msgid "Label"
@@ -1493,15 +1517,15 @@ msgstr "თვისების დამატება"
 
 #: src/planner-property-dialog.c:785
 msgid "Remove property"
-msgstr ""
+msgstr "თვისების წაშლა"
 
 #: src/planner-property-dialog.c:878
 msgid "Edit property label"
-msgstr ""
+msgstr "თვისების ჭდის ჩასწორება"
 
 #: src/planner-resource-cmd.c:75
 msgid "Insert resource"
-msgstr ""
+msgstr "რესურსის ჩასმა"
 
 #: src/planner-resource-dialog.c:256 src/planner-resource-view.c:747
 #: src/planner-resource-view.c:761 src/planner-resource-view.c:1689
@@ -1524,16 +1548,16 @@ msgstr "რესურსების კალენდრის რედა�
 
 #: src/planner-resource-dialog.c:553
 msgid "Edit resource note"
-msgstr ""
+msgstr "რესურსის შენიშვნის ჩასწორება"
 
 #: src/planner-resource-dialog.c:620
 msgid "Edit resource cost"
-msgstr ""
+msgstr "რესურსის ღირებულების ჩასწორება"
 
 #: src/planner-resource-dialog.c:688 src/planner-resource-dialog.c:729
 #: src/planner-resource-view.c:1385 src/planner-resource-view.c:1466
 msgid "Edit resource property"
-msgstr ""
+msgstr "რესურსის თვისების ჩასწორება"
 
 #. i18n: time stamp format for notes in task dialog, see strftime(3) for
 #. * a detailed description.
@@ -1547,23 +1571,23 @@ msgstr ""
 
 #: src/planner-resource-dialog.c:1611 src/planner-resource-dialog.c:1613
 msgid "Edit resource properties"
-msgstr ""
+msgstr "რესურსის თვისებების ჩასწრება"
 
 #: src/planner-resource-view.c:226
 msgid "_Insert Resource"
-msgstr ""
+msgstr "_რესურსის ჩასმა"
 
 #: src/planner-resource-view.c:227
 msgid "Insert a new resource"
-msgstr ""
+msgstr "ახალი რესურსის ჩასმა"
 
 #: src/planner-resource-view.c:229
 msgid "In_sert Resources..."
-msgstr ""
+msgstr "რესურსების ჩასმა..."
 
 #: src/planner-resource-view.c:232
 msgid "_Remove Resource"
-msgstr ""
+msgstr "_რესურსის წაშლა"
 
 #: src/planner-resource-view.c:233
 msgid "Remove the selected resource"
@@ -1571,23 +1595,23 @@ msgstr ""
 
 #: src/planner-resource-view.c:235
 msgid "_Edit Resource Properties..."
-msgstr ""
+msgstr "რესურსის თვისებების _ჩასწორება.."
 
 #: src/planner-resource-view.c:238
 msgid "Edit _Groups"
-msgstr ""
+msgstr "ჯგუფების ჩასწორება"
 
 #: src/planner-resource-view.c:239
 msgid "Edit resource groups"
-msgstr ""
+msgstr "რესურსის ჯგუფების ჩასწორება"
 
 #: src/planner-resource-view.c:244
 msgid "Edit _Custom Properties..."
-msgstr ""
+msgstr "_ხელით მითითებული თვისებების ჩასწორება..."
 
 #: src/planner-resource-view.c:411
 msgid "_Resources"
-msgstr ""
+msgstr "­_რესურსები"
 
 #: src/planner-resource-view.c:910
 msgid "Remove resource"
@@ -1595,11 +1619,11 @@ msgstr "რესურსის წაშლა"
 
 #: src/planner-resource-view.c:979
 msgid "Edit Resource Columns"
-msgstr ""
+msgstr "რესურსის სვეტების ჩასწორება"
 
 #: src/planner-resource-view.c:1014
 msgid "Edit custom resource properties"
-msgstr ""
+msgstr "მორგებულ რესურსის თვისებების ჩასწორება"
 
 #: src/planner-resource-view.c:1159
 msgid "Short name"
@@ -1665,34 +1689,34 @@ msgstr "ნახ.წელ.%d"
 msgid "%04d, H%d"
 msgstr "%04d, ნახევარი წელი%d"
 
-#: src/planner-sql-plugin.c:93
-msgid "Open from Database..."
-msgstr ""
-
 #: src/planner-sql-plugin.c:94
-msgid "Open a project from a database"
-msgstr ""
+msgid "Open from Database..."
+msgstr "ბაზიდან გახსნა..."
 
-#: src/planner-sql-plugin.c:96 src/planner-sql-plugin.c:1208
+#: src/planner-sql-plugin.c:95
+msgid "Open a project from a database"
+msgstr "პროექტის ბაზიდან გახსნა"
+
+#: src/planner-sql-plugin.c:97 src/planner-sql-plugin.c:1210
 msgid "Save to Database"
 msgstr "მონაცემთა ბაზაში შენახვა"
 
-#: src/planner-sql-plugin.c:97
+#: src/planner-sql-plugin.c:98
 msgid "Save the current project to a database"
-msgstr ""
+msgstr "მიმდინარე პროექტის ბააში შენახვა"
 
-#: src/planner-sql-plugin.c:570
+#: src/planner-sql-plugin.c:574
 #, c-format
 msgid ""
 "Database %s needs to be upgraded from version %s to version %s.\n"
 "Please backup database before the upgrade."
 msgstr ""
 
-#: src/planner-sql-plugin.c:577
+#: src/planner-sql-plugin.c:581
 msgid "Upgrade"
 msgstr "განახლება"
 
-#: src/planner-sql-plugin.c:591
+#: src/planner-sql-plugin.c:595
 #, c-format
 msgid ""
 "Could not upgrade database %s.\n"
@@ -1702,45 +1726,45 @@ msgid ""
 "%s"
 msgstr ""
 
-#: src/planner-sql-plugin.c:631
+#: src/planner-sql-plugin.c:635
 #, c-format
 msgid "Can't create tables in database %s"
 msgstr ""
 
-#: src/planner-sql-plugin.c:694
+#: src/planner-sql-plugin.c:698
 #, c-format
 msgid "Database %s is not setup for Planner. Do you want to do that?"
 msgstr ""
 
-#: src/planner-sql-plugin.c:736
+#: src/planner-sql-plugin.c:740
 #, c-format
 msgid "Connection to database '%s@%s' failed."
 msgstr ""
 
-#: src/planner-sql-plugin.c:759
+#: src/planner-sql-plugin.c:763
 #, c-format
 msgid "Test to tables in database '%s' failed."
 msgstr ""
 
-#: src/planner-sql-plugin.c:847
+#: src/planner-sql-plugin.c:851
 msgid "ID"
 msgstr "აიდი"
 
-#: src/planner-sql-plugin.c:855
+#: src/planner-sql-plugin.c:859
 msgid "Project"
 msgstr "პროექტი"
 
-#: src/planner-sql-plugin.c:863
+#: src/planner-sql-plugin.c:867
 msgid "Phase"
 msgstr "ფაზა"
 
-#: src/planner-sql-plugin.c:871
+#: src/planner-sql-plugin.c:875
 msgid "Revision"
 msgstr "რევიზია"
 
-#: src/planner-sql-plugin.c:1098
+#: src/planner-sql-plugin.c:1100
 msgid "Open from Database"
-msgstr ""
+msgstr "ბაზიდან გახსნა"
 
 #: src/planner-task-cmd.c:97
 msgid "Link task"
@@ -1830,7 +1854,7 @@ msgstr "საზომი ერთეულები"
 
 #: src/planner-task-dialog.c:2669
 msgid "Lag"
-msgstr ""
+msgstr "ლაგი"
 
 #: src/planner-task-dialog.c:2812 src/planner-task-dialog.c:2814
 msgid "Edit task properties"
@@ -1901,7 +1925,7 @@ msgstr ""
 
 #: src/planner-task-tree.c:3149
 msgid "Indent task"
-msgstr ""
+msgstr "ამოცანის შეწევა"
 
 #: src/planner-task-tree.c:3241
 msgid "Unindent tasks"
@@ -1909,7 +1933,7 @@ msgstr ""
 
 #: src/planner-task-tree.c:3259
 msgid "Unindent task"
-msgstr ""
+msgstr "ამოცანის შეწევის გაუქმება"
 
 #: src/planner-task-tree.c:3335
 msgid "Move tasks up"
@@ -1917,7 +1941,7 @@ msgstr ""
 
 #: src/planner-task-tree.c:3373
 msgid "Move task up"
-msgstr ""
+msgstr "ამოცანის მაღლა აწევა"
 
 #: src/planner-task-tree.c:3465
 msgid "Move tasks down"
@@ -1926,7 +1950,7 @@ msgstr ""
 #. Moving task from 'position' to 'position + 1'
 #: src/planner-task-tree.c:3511
 msgid "Move task down"
-msgstr ""
+msgstr "ამოცანის დაბლა ჩამოწევა"
 
 #: src/planner-task-tree.c:3571
 msgid "Reset task constraints"
