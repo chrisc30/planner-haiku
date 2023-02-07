@@ -4,13 +4,13 @@
 #
 # Volodymyr Lisivka <lvm@mystery.lviv.net>, 2003.
 # Maxim V. Dziumanenko <mvd@mylinux.com.ua>, 2005.
-# Yuri Chornoivan <yurchor@ukr.net>, 2020, 2021, 2022.
+# Yuri Chornoivan <yurchor@ukr.net>, 2020, 2021, 2022, 2023.
 msgid ""
 msgstr ""
 "Project-Id-Version: planner\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/planner/issues\n"
-"POT-Creation-Date: 2022-11-11 15:15+0000\n"
-"PO-Revision-Date: 2022-11-12 09:55+0200\n"
+"POT-Creation-Date: 2023-02-07 08:03+0000\n"
+"PO-Revision-Date: 2023-02-07 16:53+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -21,94 +21,119 @@ msgstr ""
 "%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Lokalize 20.12.0\n"
 
-#: data/mime/org.gnome.Planner.xml.in:5
+#: data/mime/app.drey.Planner.xml.in:5
 msgid "Planner project plan"
 msgstr "План проєкту Planner"
 
-#: data/planner.desktop.in:3
+#: data/app.drey.Planner.desktop.in:3
 msgid "Planner"
 msgstr "Planner"
 
-#: data/planner.desktop.in:4
+#: data/app.drey.Planner.desktop.in:4
 msgid "Project Management"
 msgstr "Керування проєктами"
 
-#: data/planner.desktop.in:6
+#: data/app.drey.Planner.desktop.in:6
 msgid "Handle the tasks, resources, and cost of your projects"
 msgstr "Обробка завдань, ресурсів і вартостей ваших проєктів"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/planner.desktop.in:8
+#: data/app.drey.Planner.desktop.in:8
 msgid "Gantt;Chart;Critical path;Relationship;Dependency;WBS;"
 msgstr ""
 "Gantt;Chart;Critical path;Relationship;Dependency;WBS;гантт;ґантт;діаграма;"
 "критичний шлях;зв'язок;залежність;СРР;"
 
-#: data/org.gnome.Planner.gschema.xml:19
+#: data/app.drey.Planner.gschema.xml:19
 msgid "Highlight critical path in Gantt view"
 msgstr "Підсвічувати критичний шлях у графіку Гантта"
 
-#: data/org.gnome.Planner.gschema.xml:20
+#: data/app.drey.Planner.gschema.xml:20
 msgid ""
 "Whether to highlight the tasks along the critical path in the Gantt view."
 msgstr "Чи підсвічувати завдання вздовж критичного шляху у графіку Гантта."
 
-#: data/org.gnome.Planner.gschema.xml:24
+#: data/app.drey.Planner.gschema.xml:24
 msgid "Display nonstandard days in Gantt view"
 msgstr "Показувати нестандартні дні у перегляді діаграми Гантта"
 
-#: data/org.gnome.Planner.gschema.xml:25
+#: data/app.drey.Planner.gschema.xml:25
 msgid "Whether to display nonstandard days in the Gantt view."
 msgstr "Чи показувати нестандартні дні у графіку Гантта."
 
-#: data/org.gnome.Planner.gschema.xml:29
+#: data/app.drey.Planner.gschema.xml:29
 msgid "Print the Gantt view"
 msgstr "Друкувати графіку Гантта"
 
-#: data/org.gnome.Planner.gschema.xml:30
+#: data/app.drey.Planner.gschema.xml:30
 msgid "Whether printing of the Gantt view is enabled."
 msgstr "Чи друкувати графік Гантта."
 
-#: data/org.gnome.Planner.gschema.xml:159
+#: data/app.drey.Planner.gschema.xml:159
 msgid "Highlight critical path in Task view"
 msgstr "Підсвічувати критичний шлях при перегляді завдань"
 
-#: data/org.gnome.Planner.gschema.xml:160
+#: data/app.drey.Planner.gschema.xml:160
 msgid ""
 "Whether to highlight the tasks along the critical path in the Task view."
 msgstr "Чи підсвічувати завдання вздовж критичного шляху у графіку завдань."
 
-#: data/org.gnome.Planner.gschema.xml:164
+#: data/app.drey.Planner.gschema.xml:164
 msgid "Display nonstandard days in Task view"
 msgstr "Показувати нестандартні дні у перегляді завдань"
 
-#: data/org.gnome.Planner.gschema.xml:165
+#: data/app.drey.Planner.gschema.xml:165
 msgid "Whether to display nonstandard days in the Task view."
 msgstr "Чи показувати нестандартні дні у графіку завдань."
 
-#: data/org.gnome.Planner.gschema.xml:169
+#: data/app.drey.Planner.gschema.xml:169
 msgid "Print the Task view"
 msgstr "Друкувати графік завдань"
 
-#: data/org.gnome.Planner.gschema.xml:170
+#: data/app.drey.Planner.gschema.xml:170
 msgid "Whether printing of the Task view is enabled."
 msgstr "Чи друкувати графік завдань."
 
-#: data/org.gnome.Planner.gschema.xml:296
+#: data/app.drey.Planner.gschema.xml:296
 msgid "Print the Resource view"
 msgstr "Друкувати графік ресурсів"
 
-#: data/org.gnome.Planner.gschema.xml:297
+#: data/app.drey.Planner.gschema.xml:297
 msgid "Whether printing of the Resource view is enabled."
 msgstr "Чи друкувати графік ресурсів."
 
-#: data/org.gnome.Planner.gschema.xml:401
+#: data/app.drey.Planner.gschema.xml:401
 msgid "The active view"
 msgstr "Активний графік"
 
-#: data/org.gnome.Planner.gschema.xml:402
+#: data/app.drey.Planner.gschema.xml:402
 msgid "Which view to display in the user interface."
 msgstr "Який графік відображати у інтерфейсі користувача."
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:6
+msgid "Host"
+msgstr "Вузол"
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:7
+msgid "The host running the SQL server."
+msgstr "Вузол, на якому запущено сервер SQL."
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:11
+#| msgid "_Database:"
+msgid "Database"
+msgstr "База даних"
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:12
+msgid "The SQL server database."
+msgstr "База даних сервера SQL."
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:16
+msgid "User"
+msgstr "Користувач"
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:17
+msgid "The SQL server user name."
+msgstr "Ім'я користувача сервера SQL."
 
 #: data/ui/add-predecessor.ui:7
 msgid "Add Predecessor"
@@ -601,27 +626,27 @@ msgstr "Типовий"
 msgid "Invalid URI: '%s'"
 msgstr "Неправильна адреса (URI): '%s'"
 
-#: libplanner/mrp-project.c:903
+#: libplanner/mrp-project.c:904
 #, c-format
 msgid "Couldn't find a suitable file module for loading '%s'"
 msgstr "Не вдається знайти відповідний файл модуля для завантаження '%s'"
 
-#: libplanner/mrp-project.c:924 libplanner/mrp-project.c:1208
+#: libplanner/mrp-project.c:925 libplanner/mrp-project.c:1209
 #, c-format
 msgid "No support for SQL storage built into this version of Planner."
 msgstr "У цій версії Planner відсутня вбудована підтримка сховища типу SQL."
 
-#: libplanner/mrp-project.c:961
+#: libplanner/mrp-project.c:962
 #, c-format
 msgid "Invalid URI."
 msgstr "Неправильна адреса (URI)."
 
-#: libplanner/mrp-project.c:1102
+#: libplanner/mrp-project.c:1103
 #, c-format
 msgid "Unable to find file writer identified by '%s'"
 msgstr "Не вдається знайти модуль запису файлу, що визначається '%s'"
 
-#: libplanner/mrp-project.c:1165
+#: libplanner/mrp-project.c:1166
 #, c-format
 msgid "Couldn't find a suitable file module for loading project"
 msgstr "Не вдається знайти відповідний файл модуля для завантаження проєкту"
@@ -661,16 +686,16 @@ msgstr "Вартість"
 msgid "None"
 msgstr "Нічого"
 
-#: libplanner/mrp-sql.c:289 src/planner-sql-plugin.c:199
+#: libplanner/mrp-sql.c:289 src/planner-sql-plugin.c:200
 msgid "Can't connect to database server"
 msgstr "Не вдається з'єднатись з сервером бази даних"
 
-#: libplanner/mrp-sql.c:294 src/planner-sql-plugin.c:204
+#: libplanner/mrp-sql.c:294 src/planner-sql-plugin.c:205
 msgid "No errors reported."
 msgstr "Без помилок."
 
 #. Give up.
-#: libplanner/mrp-sql.c:389 src/planner-sql-plugin.c:273
+#: libplanner/mrp-sql.c:389 src/planner-sql-plugin.c:274
 msgid "Invalid Unicode"
 msgstr "Неправильний Юнікод"
 
@@ -1077,15 +1102,14 @@ msgstr "хвилина"
 msgid "minutes"
 msgstr "хвилин"
 
-#. Fallback to black
 #. i18n: project start, the date format is described in
 #. * libmrproject/docs/DateFormat.
-#: src/planner-gantt-background.c:578
+#: src/planner-gantt-background.c:577
 msgid "%Y %b %d"
 msgstr "%d %b %Y"
 
 # @ mrproject
-#: src/planner-gantt-background.c:580
+#: src/planner-gantt-background.c:579
 msgid "Project start"
 msgstr "Початок проєкту"
 
@@ -1106,28 +1130,28 @@ msgstr "Робота"
 msgid "Unnamed"
 msgstr "Неназваний"
 
-#: src/planner-gantt-row.c:2124
+#: src/planner-gantt-row.c:2120
 #, c-format
 msgid "Change work to %s"
 msgstr "Змінити роботу на %s"
 
-#: src/planner-gantt-row.c:2140
+#: src/planner-gantt-row.c:2136
 #, c-format
 msgid "Change progress to %u%% complete"
 msgstr "Змінити поступ до %u%% завершення"
 
 # @  gnome-core koshell
 # * Yuriy Syrota <rasta@renome.rovno.ua>
-#: src/planner-gantt-row.c:2179 src/planner-gantt-row.c:2182
+#: src/planner-gantt-row.c:2175 src/planner-gantt-row.c:2178
 msgid "No name"
 msgstr "Без назви"
 
-#: src/planner-gantt-row.c:2185
+#: src/planner-gantt-row.c:2181
 #, c-format
 msgid "Make task '%s' a predecessor of '%s'"
 msgstr "Зробити завдання '%s' попередником до '%s'"
 
-#: src/planner-gantt-row.c:3206 src/planner-task-dialog.c:401
+#: src/planner-gantt-row.c:3202 src/planner-task-dialog.c:401
 #: src/planner-task-tree.c:264 src/planner-task-tree.c:957
 msgid "Edit task property"
 msgstr "Змінити властивість завдання"
@@ -1658,7 +1682,6 @@ msgid "%a %e"
 msgstr "%a %e"
 
 #: src/planner-scale-utils.c:95
-#| msgid "%a, %e %b %Y"
 msgid "%a, %b %e"
 msgstr "%a, %b %e"
 
@@ -1709,23 +1732,23 @@ msgstr "%dпів"
 msgid "%04d, H%d"
 msgstr "%04d, %dпів"
 
-#: src/planner-sql-plugin.c:93
+#: src/planner-sql-plugin.c:94
 msgid "Open from Database..."
 msgstr "Відкрити з бази даних..."
 
-#: src/planner-sql-plugin.c:94
+#: src/planner-sql-plugin.c:95
 msgid "Open a project from a database"
 msgstr "Відкрити проєкт з бази даних"
 
-#: src/planner-sql-plugin.c:96 src/planner-sql-plugin.c:1208
+#: src/planner-sql-plugin.c:97 src/planner-sql-plugin.c:1210
 msgid "Save to Database"
 msgstr "Зберегти в базі даних"
 
-#: src/planner-sql-plugin.c:97
+#: src/planner-sql-plugin.c:98
 msgid "Save the current project to a database"
 msgstr "Зберегти поточний проєкт з іншою назвою"
 
-#: src/planner-sql-plugin.c:570
+#: src/planner-sql-plugin.c:574
 #, c-format
 msgid ""
 "Database %s needs to be upgraded from version %s to version %s.\n"
@@ -1734,11 +1757,11 @@ msgstr ""
 "Базу даних %s треба оновити з версії %s до версії %s.\n"
 "Перед оновленням зробіть резервну копію бази даних."
 
-#: src/planner-sql-plugin.c:577
+#: src/planner-sql-plugin.c:581
 msgid "Upgrade"
 msgstr "Оновити"
 
-#: src/planner-sql-plugin.c:591
+#: src/planner-sql-plugin.c:595
 #, c-format
 msgid ""
 "Could not upgrade database %s.\n"
@@ -1753,44 +1776,44 @@ msgstr ""
 "Помилка бази даних: \n"
 "%s"
 
-#: src/planner-sql-plugin.c:631
+#: src/planner-sql-plugin.c:635
 #, c-format
 msgid "Can't create tables in database %s"
 msgstr "Не вдається оновити таблиці у базі даних %s"
 
-#: src/planner-sql-plugin.c:694
+#: src/planner-sql-plugin.c:698
 #, c-format
 msgid "Database %s is not setup for Planner. Do you want to do that?"
 msgstr ""
 "База даних %s не підготовлена для використання з Planner. Підготувати її?"
 
-#: src/planner-sql-plugin.c:736
+#: src/planner-sql-plugin.c:740
 #, c-format
 msgid "Connection to database '%s@%s' failed."
 msgstr "Помилка з'єднання з базою даних '%s@%s'."
 
-#: src/planner-sql-plugin.c:759
+#: src/planner-sql-plugin.c:763
 #, c-format
 msgid "Test to tables in database '%s' failed."
 msgstr "Помилка перевірки таблиць у базі даних '%s'."
 
-#: src/planner-sql-plugin.c:847
+#: src/planner-sql-plugin.c:851
 msgid "ID"
 msgstr "ІД"
 
-#: src/planner-sql-plugin.c:855
+#: src/planner-sql-plugin.c:859
 msgid "Project"
 msgstr "Проєкт"
 
-#: src/planner-sql-plugin.c:863
+#: src/planner-sql-plugin.c:867
 msgid "Phase"
 msgstr "Фаза"
 
-#: src/planner-sql-plugin.c:871
+#: src/planner-sql-plugin.c:875
 msgid "Revision"
 msgstr "Версія"
 
-#: src/planner-sql-plugin.c:1098
+#: src/planner-sql-plugin.c:1100
 msgid "Open from Database"
 msgstr "Відкрити з бази даних"
 
