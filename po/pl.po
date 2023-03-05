@@ -1,17 +1,17 @@
 # Polish translation for planner.
-# Copyright © 2002-2022 the planner authors.
+# Copyright © 2002-2023 the planner authors.
 # This file is distributed under the same license as the planner package.
 # Zbigniew Chyla <chyla@alice.ci.pwr.wroc.pl>, 2002-2003.
 # Artur Flinta <aflinta@at.kernel.pl>, 2003.
 # Tomasz Kłoczko <kloczek@rudy.mif.pg.gda.pl>, 2004.
-# Piotr Drąg <piotrdrag@gmail.com>, 2010-2022.
-# Aviary.pl <community-poland@mozilla.org>, 2010-2022.
+# Piotr Drąg <piotrdrag@gmail.com>, 2010-2023.
+# Aviary.pl <community-poland@mozilla.org>, 2010-2023.
 msgid ""
 msgstr ""
 "Project-Id-Version: planner\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/planner/issues\n"
-"POT-Creation-Date: 2022-11-11 15:15+0000\n"
-"PO-Revision-Date: 2022-11-13 13:12+0100\n"
+"POT-Creation-Date: 2023-02-07 08:03+0000\n"
+"PO-Revision-Date: 2023-03-05 15:51+0100\n"
 "Last-Translator: Piotr Drąg <piotrdrag@gmail.com>\n"
 "Language-Team: Polish <community-poland@mozilla.org>\n"
 "Language: pl\n"
@@ -21,92 +21,116 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
 "|| n%100>=20) ? 1 : 2);\n"
 
-#: data/mime/org.gnome.Planner.xml.in:5
+#: data/mime/app.drey.Planner.xml.in:5
 msgid "Planner project plan"
 msgstr "Plan projektu programu Planner"
 
-#: data/planner.desktop.in:3
+#: data/app.drey.Planner.desktop.in:3
 msgid "Planner"
 msgstr "Planner"
 
-#: data/planner.desktop.in:4
+#: data/app.drey.Planner.desktop.in:4
 msgid "Project Management"
 msgstr "Zarządzanie projektami"
 
-#: data/planner.desktop.in:6
+#: data/app.drey.Planner.desktop.in:6
 msgid "Handle the tasks, resources, and cost of your projects"
 msgstr "Zarządzanie zadaniami, zasobami i kosztami projektów"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/planner.desktop.in:8
+#: data/app.drey.Planner.desktop.in:8
 msgid "Gantt;Chart;Critical path;Relationship;Dependency;WBS;"
 msgstr "Gantt;Diagram;Wykres;Ścieżka krytyczna;Zależność;Zależności;WBS;"
 
-#: data/org.gnome.Planner.gschema.xml:19
+#: data/app.drey.Planner.gschema.xml:19
 msgid "Highlight critical path in Gantt view"
 msgstr "Wyróżnianie krytycznych ścieżek w widoku Gantta"
 
-#: data/org.gnome.Planner.gschema.xml:20
+#: data/app.drey.Planner.gschema.xml:20
 msgid ""
 "Whether to highlight the tasks along the critical path in the Gantt view."
 msgstr "Czy wyróżniać zadania należące do krytycznej ścieżki w widoku Gantta."
 
-#: data/org.gnome.Planner.gschema.xml:24
+#: data/app.drey.Planner.gschema.xml:24
 msgid "Display nonstandard days in Gantt view"
 msgstr "Wyświetlanie niestandardowych dni w widoku Gantta"
 
-#: data/org.gnome.Planner.gschema.xml:25
+#: data/app.drey.Planner.gschema.xml:25
 msgid "Whether to display nonstandard days in the Gantt view."
 msgstr "Czy wyświetlać niestandardowe dni w widoku Gantta."
 
-#: data/org.gnome.Planner.gschema.xml:29
+#: data/app.drey.Planner.gschema.xml:29
 msgid "Print the Gantt view"
 msgstr "Drukowanie widoku Gantta"
 
-#: data/org.gnome.Planner.gschema.xml:30
+#: data/app.drey.Planner.gschema.xml:30
 msgid "Whether printing of the Gantt view is enabled."
 msgstr "Czy drukowanie widoku Gantta jest włączone."
 
-#: data/org.gnome.Planner.gschema.xml:159
+#: data/app.drey.Planner.gschema.xml:159
 msgid "Highlight critical path in Task view"
 msgstr "Wyróżnianie krytycznych ścieżek w widoku zadań"
 
-#: data/org.gnome.Planner.gschema.xml:160
+#: data/app.drey.Planner.gschema.xml:160
 msgid ""
 "Whether to highlight the tasks along the critical path in the Task view."
 msgstr "Czy wyróżniać zadania należące do ścieżki krytycznej w widoku zadań."
 
-#: data/org.gnome.Planner.gschema.xml:164
+#: data/app.drey.Planner.gschema.xml:164
 msgid "Display nonstandard days in Task view"
 msgstr "Wyświetlanie niestandardowych dni w widoku zadań"
 
-#: data/org.gnome.Planner.gschema.xml:165
+#: data/app.drey.Planner.gschema.xml:165
 msgid "Whether to display nonstandard days in the Task view."
 msgstr "Czy wyświetlać niestandardowe dni w widoku zadań."
 
-#: data/org.gnome.Planner.gschema.xml:169
+#: data/app.drey.Planner.gschema.xml:169
 msgid "Print the Task view"
 msgstr "Drukowanie widoku zadań"
 
-#: data/org.gnome.Planner.gschema.xml:170
+#: data/app.drey.Planner.gschema.xml:170
 msgid "Whether printing of the Task view is enabled."
 msgstr "Czy drukowanie widoku zadań jest włączone."
 
-#: data/org.gnome.Planner.gschema.xml:296
+#: data/app.drey.Planner.gschema.xml:296
 msgid "Print the Resource view"
 msgstr "Drukowanie widoku zasobów"
 
-#: data/org.gnome.Planner.gschema.xml:297
+#: data/app.drey.Planner.gschema.xml:297
 msgid "Whether printing of the Resource view is enabled."
 msgstr "Czy drukowanie widoku zasobów jest włączone."
 
-#: data/org.gnome.Planner.gschema.xml:401
+#: data/app.drey.Planner.gschema.xml:401
 msgid "The active view"
 msgstr "Aktywny widok"
 
-#: data/org.gnome.Planner.gschema.xml:402
+#: data/app.drey.Planner.gschema.xml:402
 msgid "Which view to display in the user interface."
 msgstr "Który widok wyświetlać w interfejsie użytkownika."
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:6
+msgid "Host"
+msgstr "Komputer"
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:7
+msgid "The host running the SQL server."
+msgstr "Komputer, na którym działa serwer SQL."
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:11
+msgid "Database"
+msgstr "Baza danych"
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:12
+msgid "The SQL server database."
+msgstr "Baza danych serwera SQL."
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:16
+msgid "User"
+msgstr "Użytkownik"
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:17
+msgid "The SQL server user name."
+msgstr "Nazwa użytkownika serwera SQL."
 
 #: data/ui/add-predecessor.ui:7
 msgid "Add Predecessor"
@@ -594,29 +618,29 @@ msgstr "Domyślny"
 msgid "Invalid URI: '%s'"
 msgstr "Nieprawidłowy adres URI: „%s”"
 
-#: libplanner/mrp-project.c:903
+#: libplanner/mrp-project.c:904
 #, c-format
 msgid "Couldn't find a suitable file module for loading '%s'"
 msgstr "Nie można odnaleźć odpowiedniego pliku modułu do wczytania „%s”"
 
-#: libplanner/mrp-project.c:924 libplanner/mrp-project.c:1208
+#: libplanner/mrp-project.c:925 libplanner/mrp-project.c:1209
 #, c-format
 msgid "No support for SQL storage built into this version of Planner."
 msgstr ""
 "Ta wersja programu Planner nie posiada obsługi przechowywania zapytań SQL."
 
-#: libplanner/mrp-project.c:961
+#: libplanner/mrp-project.c:962
 #, c-format
 msgid "Invalid URI."
 msgstr "Nieprawidłowy adres URI."
 
-#: libplanner/mrp-project.c:1102
+#: libplanner/mrp-project.c:1103
 #, c-format
 msgid "Unable to find file writer identified by '%s'"
 msgstr ""
 "Nie można odnaleźć programu zapisującego pliki identyfikowane jako „%s”"
 
-#: libplanner/mrp-project.c:1165
+#: libplanner/mrp-project.c:1166
 #, c-format
 msgid "Couldn't find a suitable file module for loading project"
 msgstr "Nie można odnaleźć odpowiedniego pliku modułu do wczytania projektu"
@@ -655,16 +679,16 @@ msgstr "Koszt"
 msgid "None"
 msgstr "Brak"
 
-#: libplanner/mrp-sql.c:289 src/planner-sql-plugin.c:199
+#: libplanner/mrp-sql.c:289 src/planner-sql-plugin.c:200
 msgid "Can't connect to database server"
 msgstr "Nie można połączyć się z serwerem bazy danych"
 
-#: libplanner/mrp-sql.c:294 src/planner-sql-plugin.c:204
+#: libplanner/mrp-sql.c:294 src/planner-sql-plugin.c:205
 msgid "No errors reported."
 msgstr "Nie zgłoszono błędów."
 
 #. Give up.
-#: libplanner/mrp-sql.c:389 src/planner-sql-plugin.c:273
+#: libplanner/mrp-sql.c:389 src/planner-sql-plugin.c:274
 msgid "Invalid Unicode"
 msgstr "Nieprawidłowy unikod"
 
@@ -1071,14 +1095,13 @@ msgstr "minuta"
 msgid "minutes"
 msgstr "minut"
 
-#. Fallback to black
 #. i18n: project start, the date format is described in
 #. * libmrproject/docs/DateFormat.
-#: src/planner-gantt-background.c:578
+#: src/planner-gantt-background.c:577
 msgid "%Y %b %d"
 msgstr "%-d %b %Y"
 
-#: src/planner-gantt-background.c:580
+#: src/planner-gantt-background.c:579
 msgid "Project start"
 msgstr "Początek projektu"
 
@@ -1099,26 +1122,26 @@ msgstr "Praca"
 msgid "Unnamed"
 msgstr "Bez nazwy"
 
-#: src/planner-gantt-row.c:2124
+#: src/planner-gantt-row.c:2120
 #, c-format
 msgid "Change work to %s"
 msgstr "Zmień pracę na %s"
 
-#: src/planner-gantt-row.c:2140
+#: src/planner-gantt-row.c:2136
 #, c-format
 msgid "Change progress to %u%% complete"
 msgstr "Zmień postęp na %u%% ukończone"
 
-#: src/planner-gantt-row.c:2179 src/planner-gantt-row.c:2182
+#: src/planner-gantt-row.c:2175 src/planner-gantt-row.c:2178
 msgid "No name"
 msgstr "Bez nazwy"
 
-#: src/planner-gantt-row.c:2185
+#: src/planner-gantt-row.c:2181
 #, c-format
 msgid "Make task '%s' a predecessor of '%s'"
 msgstr "Uczyń zadanie „%s” poprzednikiem „%s”"
 
-#: src/planner-gantt-row.c:3206 src/planner-task-dialog.c:401
+#: src/planner-gantt-row.c:3202 src/planner-task-dialog.c:401
 #: src/planner-task-tree.c:264 src/planner-task-tree.c:957
 msgid "Edit task property"
 msgstr "Modyfikuj właściwość zadania"
@@ -1696,23 +1719,23 @@ msgstr "P%d"
 msgid "%04d, H%d"
 msgstr "%04d, P%d"
 
-#: src/planner-sql-plugin.c:93
+#: src/planner-sql-plugin.c:94
 msgid "Open from Database..."
 msgstr "Otwórz z bazy danych…"
 
-#: src/planner-sql-plugin.c:94
+#: src/planner-sql-plugin.c:95
 msgid "Open a project from a database"
 msgstr "Otwiera projekt z bazy danych"
 
-#: src/planner-sql-plugin.c:96 src/planner-sql-plugin.c:1208
+#: src/planner-sql-plugin.c:97 src/planner-sql-plugin.c:1210
 msgid "Save to Database"
 msgstr "Zapisz do bazy danych"
 
-#: src/planner-sql-plugin.c:97
+#: src/planner-sql-plugin.c:98
 msgid "Save the current project to a database"
 msgstr "Zapisuje bieżący projekt w bazie danych"
 
-#: src/planner-sql-plugin.c:570
+#: src/planner-sql-plugin.c:574
 #, c-format
 msgid ""
 "Database %s needs to be upgraded from version %s to version %s.\n"
@@ -1721,11 +1744,11 @@ msgstr ""
 "Baza danych %s musi zostać zaktualizowana z wersji %s do wersji %s.\n"
 "Proszę wykonać kopię zapasową bazy danych przed aktualizacją."
 
-#: src/planner-sql-plugin.c:577
+#: src/planner-sql-plugin.c:581
 msgid "Upgrade"
 msgstr "Zaktualizuj"
 
-#: src/planner-sql-plugin.c:591
+#: src/planner-sql-plugin.c:595
 #, c-format
 msgid ""
 "Could not upgrade database %s.\n"
@@ -1740,43 +1763,43 @@ msgstr ""
 "Błąd bazy danych: \n"
 "%s"
 
-#: src/planner-sql-plugin.c:631
+#: src/planner-sql-plugin.c:635
 #, c-format
 msgid "Can't create tables in database %s"
 msgstr "Nie można utworzyć tablic w bazie danych %s"
 
-#: src/planner-sql-plugin.c:694
+#: src/planner-sql-plugin.c:698
 #, c-format
 msgid "Database %s is not setup for Planner. Do you want to do that?"
 msgstr "Baza danych %s nie została ustawiona dla programu Planner. Zrobić to?"
 
-#: src/planner-sql-plugin.c:736
+#: src/planner-sql-plugin.c:740
 #, c-format
 msgid "Connection to database '%s@%s' failed."
 msgstr "Połączenie z bazą danych „%s@%s” się nie powiodło."
 
-#: src/planner-sql-plugin.c:759
+#: src/planner-sql-plugin.c:763
 #, c-format
 msgid "Test to tables in database '%s' failed."
 msgstr "Testowanie tablic w bazie danych „%s” się nie powiodło."
 
-#: src/planner-sql-plugin.c:847
+#: src/planner-sql-plugin.c:851
 msgid "ID"
 msgstr "Identyfikator"
 
-#: src/planner-sql-plugin.c:855
+#: src/planner-sql-plugin.c:859
 msgid "Project"
 msgstr "Projekt"
 
-#: src/planner-sql-plugin.c:863
+#: src/planner-sql-plugin.c:867
 msgid "Phase"
 msgstr "Faza"
 
-#: src/planner-sql-plugin.c:871
+#: src/planner-sql-plugin.c:875
 msgid "Revision"
 msgstr "Wersja"
 
-#: src/planner-sql-plugin.c:1098
+#: src/planner-sql-plugin.c:1100
 msgid "Open from Database"
 msgstr "Otwórz z bazy danych"
 
@@ -2243,8 +2266,8 @@ msgstr ""
 "Zbigniew Chyla <chyla@alice.ci.pwr.wroc.pl>, 2002-2003\n"
 "Artur Flinta <aflinta@at.kernel.pl>, 2003\n"
 "Tomasz Kłoczko <kloczek@rudy.mif.pg.gda.pl>, 2004\n"
-"Piotr Drąg <piotrdrag@gmail.com>, 2010-2022\n"
-"Aviary.pl <community-poland@mozilla.org>, 2010-2022"
+"Piotr Drąg <piotrdrag@gmail.com>, 2010-2023\n"
+"Aviary.pl <community-poland@mozilla.org>, 2010-2023"
 
 #: src/planner-window.c:1182
 msgid "The Planner Homepage"
