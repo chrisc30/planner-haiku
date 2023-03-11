@@ -3,13 +3,13 @@
 #
 # Samúel Jón Gunnarsson <sammi@techattack.nu>, 2003.
 # Anna Jonna Ármannsdóttir <annajonna@gmail.com>, 2008.
-# Sveinn í Felli <sv1@fellsnet.is>, 2015, 2022.
+# Sveinn í Felli <sv1@fellsnet.is>, 2015, 2022, 2023.
 msgid ""
 msgstr ""
 "Project-Id-Version: planner\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/planner/issues\n"
-"POT-Creation-Date: 2022-05-17 11:23+0000\n"
-"PO-Revision-Date: 2022-09-08 17:04+0000\n"
+"POT-Creation-Date: 2023-02-07 08:03+0000\n"
+"PO-Revision-Date: 2023-03-11 14:19+0000\n"
 "Last-Translator: Sveinn í Felli <sv1@fellsnet.is>\n"
 "Language-Team: Icelandic\n"
 "Language: is\n"
@@ -19,96 +19,119 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Lokalize 21.12.3\n"
 
-#: data/mime/org.gnome.Planner.xml.in:5
+#: data/mime/app.drey.Planner.xml.in:5
 msgid "Planner project plan"
 msgstr "Planner verkáætlun"
 
-#: data/planner.desktop.in:3
+#: data/app.drey.Planner.desktop.in:3
 msgid "Planner"
 msgstr "Planner"
 
-#: data/planner.desktop.in:4
+#: data/app.drey.Planner.desktop.in:4
 msgid "Project Management"
 msgstr "Verkstjórnun"
 
-#: data/planner.desktop.in:6
+#: data/app.drey.Planner.desktop.in:6
 msgid "Handle the tasks, resources, and cost of your projects"
 msgstr "Sýslaðu með verkþætti, tilföng og kostnað við verkefnin þín"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/planner.desktop.in:8
+#: data/app.drey.Planner.desktop.in:8
 msgid "Gantt;Chart;Critical path;Relationship;Dependency;WBS;"
 msgstr ""
 "Gantt;Skýringamynd;Mikilvægi;Útkoma;Verkefni;Vensl;Hæði;WBS;"
 "Verkþáttagreining;"
 
-#: data/org.gnome.Planner.gschema.xml:19
+#: data/app.drey.Planner.gschema.xml:19
 msgid "Highlight critical path in Gantt view"
 msgstr "Áherslulita mikilvægisferil í Gantt-sýn"
 
-#: data/org.gnome.Planner.gschema.xml:20
+#: data/app.drey.Planner.gschema.xml:20
 msgid ""
 "Whether to highlight the tasks along the critical path in the Gantt view."
 msgstr "Hvort áherslulita eigi verkin á mikilvægisferlinum í Gantt-sýninni."
 
-#: data/org.gnome.Planner.gschema.xml:24
+#: data/app.drey.Planner.gschema.xml:24
 msgid "Display nonstandard days in Gantt view"
 msgstr "Sýna óstaðlaða daga í Gantt-sýn"
 
-#: data/org.gnome.Planner.gschema.xml:25
+#: data/app.drey.Planner.gschema.xml:25
 msgid "Whether to display nonstandard days in the Gantt view."
 msgstr "Hvort birta eigi óstaðlaða daga í Gantt-sýninni."
 
-#: data/org.gnome.Planner.gschema.xml:29
+#: data/app.drey.Planner.gschema.xml:29
 msgid "Print the Gantt view"
 msgstr "Prenta Gantt-sýnina"
 
-#: data/org.gnome.Planner.gschema.xml:30
+#: data/app.drey.Planner.gschema.xml:30
 msgid "Whether printing of the Gantt view is enabled."
 msgstr "Hvort prentun á Gantt-sýn sé virk."
 
-#: data/org.gnome.Planner.gschema.xml:159
+#: data/app.drey.Planner.gschema.xml:159
 msgid "Highlight critical path in Task view"
 msgstr "Áherslulita mikilvægisferil í verkefnasýn"
 
-#: data/org.gnome.Planner.gschema.xml:160
+#: data/app.drey.Planner.gschema.xml:160
 msgid ""
 "Whether to highlight the tasks along the critical path in the Task view."
 msgstr "Hvort áherslulita eigi verkin á mikilvægisferlinum í verkefnasýninni."
 
-#: data/org.gnome.Planner.gschema.xml:164
-#| msgid "Display nonstandard days in Gantt view"
+#: data/app.drey.Planner.gschema.xml:164
 msgid "Display nonstandard days in Task view"
 msgstr "Birta óstaðlaða daga í verkefnasýninni"
 
-#: data/org.gnome.Planner.gschema.xml:165
-#| msgid "Whether to display nonstandard days in the Gantt view."
+#: data/app.drey.Planner.gschema.xml:165
 msgid "Whether to display nonstandard days in the Task view."
 msgstr "Hvort birta eigi óstaðlaða daga í verkefnasýninni."
 
-#: data/org.gnome.Planner.gschema.xml:169
+#: data/app.drey.Planner.gschema.xml:169
 msgid "Print the Task view"
 msgstr "Prenta verkefnasýnina"
 
-#: data/org.gnome.Planner.gschema.xml:170
+#: data/app.drey.Planner.gschema.xml:170
 msgid "Whether printing of the Task view is enabled."
 msgstr "Hvort prentun á verkefnasýninni sé virk."
 
-#: data/org.gnome.Planner.gschema.xml:296
+#: data/app.drey.Planner.gschema.xml:296
 msgid "Print the Resource view"
 msgstr "Prenta tilfangasýnina"
 
-#: data/org.gnome.Planner.gschema.xml:297
+#: data/app.drey.Planner.gschema.xml:297
 msgid "Whether printing of the Resource view is enabled."
 msgstr "Hvort prentun á tilfangasýninni sé virk."
 
-#: data/org.gnome.Planner.gschema.xml:401
+#: data/app.drey.Planner.gschema.xml:401
 msgid "The active view"
 msgstr "Virka sýnin"
 
-#: data/org.gnome.Planner.gschema.xml:402
+#: data/app.drey.Planner.gschema.xml:402
 msgid "Which view to display in the user interface."
 msgstr "Hvora sýnina á að birta í notandaviðmótinu"
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:6
+msgid "Host"
+msgstr "Þjónn"
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:7
+msgid "The host running the SQL server."
+msgstr "Vélin sem keyrir SQL-þjóninn."
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:11
+#| msgid "_Database:"
+msgid "Database"
+msgstr "Gagnagrunnur"
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:12
+msgid "The SQL server database."
+msgstr "SQL-gagnagrunnur þjónsins."
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:16
+msgid "User"
+msgstr "Notandi"
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:17
+msgid "The SQL server user name."
+msgstr "Notandanafnið á SQL-þjóninum."
 
 #: data/ui/add-predecessor.ui:7
 msgid "Add Predecessor"
@@ -379,12 +402,16 @@ msgstr "Velja..."
 msgid "_Phase:"
 msgstr "_Áfangi:"
 
-#: data/ui/project-properties.ui:405 data/ui/resource-dialog.ui:323
-#: data/ui/task-dialog.ui:678
+#: data/ui/project-properties.ui:390
+msgid "Date..."
+msgstr "Dagseting..."
+
+#: data/ui/project-properties.ui:418 data/ui/resource-dialog.ui:323
+#: data/ui/task-dialog.ui:688
 msgid "General"
 msgstr "Almennt"
 
-#: data/ui/project-properties.ui:508
+#: data/ui/project-properties.ui:521
 msgid "Custom"
 msgstr "Sérsniðið"
 
@@ -432,7 +459,7 @@ msgstr "Dagatal"
 msgid "_Insert time stamp"
 msgstr "Setja _inn tímastimpil"
 
-#: data/ui/resource-dialog.ui:552 data/ui/task-dialog.ui:963
+#: data/ui/resource-dialog.ui:552 data/ui/task-dialog.ui:973
 msgid "Notes"
 msgstr "Athugasemdir"
 
@@ -473,41 +500,6 @@ msgid "The database contains the following projects. Select a project to open:"
 msgstr ""
 "Gagnagrunnurinn inniheldur eftirfarandi verkefni. Veldu verkefni til að opna:"
 
-#: data/ui/task-date-widget.ui:10 src/planner-cell-renderer-date.c:140
-#: src/planner-task-dialog.c:1430
-msgid "As soon as possible"
-msgstr "Eins fljótt og auðið er"
-
-#: data/ui/task-date-widget.ui:13 src/planner-cell-renderer-date.c:142
-msgid "No earlier than"
-msgstr "Ekki fyrr en"
-
-#: data/ui/task-date-widget.ui:16 src/planner-cell-renderer-date.c:144
-msgid "On fixed date"
-msgstr "Á tiltekinni dagsetningu"
-
-#. The verb "schedule".
-#. This is the verb "schedule"
-#. I18n: the verb "schedule" here.
-#: data/ui/task-date-widget.ui:45 data/ui/task-dialog.ui:569
-#: src/planner-cell-renderer-date.c:135
-msgid "Schedule:"
-msgstr "Áætlun:"
-
-#: data/ui/task-date-widget.ui:102 src/planner-cell-renderer-date.c:160
-#: src/planner-project-properties.c:738
-msgid "Today"
-msgstr "Í dag"
-
-#: data/ui/task-date-widget.ui:113 src/planner-cell-renderer-date.c:166
-#: src/planner-project-properties.c:745
-msgid "Cancel"
-msgstr "Hætta við"
-
-#: data/ui/task-date-widget.ui:124 src/planner-cell-renderer-date.c:173
-msgid "Select"
-msgstr "Velja"
-
 #: data/ui/task-dialog.ui:117 data/ui/task-input-dialog.ui:136
 msgid "_Work:"
 msgstr "_Vinna:"
@@ -530,7 +522,7 @@ msgstr "%"
 
 #: data/ui/task-dialog.ui:296 data/ui/task-dialog.ui:401
 #: data/ui/task-dialog.ui:448 data/ui/task-dialog.ui:475
-#: data/ui/task-dialog.ui:502 data/ui/task-dialog.ui:638
+#: data/ui/task-dialog.ui:502 data/ui/task-dialog.ui:648
 msgid "  "
 msgstr "  "
 
@@ -542,15 +534,24 @@ msgstr "Tí_mamót"
 msgid "_Fixed duration"
 msgstr "_Föst lengd"
 
-#: data/ui/task-dialog.ui:725 src/planner-resource-view.c:405
+#. This is the verb "schedule"
+#: data/ui/task-dialog.ui:569 src/planner-calendar-popover.ui:36
+msgid "Schedule:"
+msgstr "Áætlun:"
+
+#: data/ui/task-dialog.ui:626
+msgid "Change..."
+msgstr "Breyta..."
+
+#: data/ui/task-dialog.ui:735 src/planner-resource-view.c:405
 msgid "Resources"
 msgstr "Tilföng"
 
-#: data/ui/task-dialog.ui:818
+#: data/ui/task-dialog.ui:828
 msgid "Predecessors"
 msgstr "Fyrirrennarar"
 
-#: data/ui/task-dialog.ui:920
+#: data/ui/task-dialog.ui:930
 msgid "_Insert Time Stamp"
 msgstr "_Setja inn tímastimpil"
 
@@ -618,27 +619,27 @@ msgstr "Sjálfgefið"
 msgid "Invalid URI: '%s'"
 msgstr "Ólöglegt URI: '%s'"
 
-#: libplanner/mrp-project.c:903
+#: libplanner/mrp-project.c:904
 #, c-format
 msgid "Couldn't find a suitable file module for loading '%s'"
 msgstr "Ekki tókst að finna heppilega skráareiningu fyrir hleðslu á '%s'"
 
-#: libplanner/mrp-project.c:924 libplanner/mrp-project.c:1208
+#: libplanner/mrp-project.c:925 libplanner/mrp-project.c:1209
 #, c-format
 msgid "No support for SQL storage built into this version of Planner."
 msgstr "Engin stuðningur fyrir SQL geymslu innbyggt í þessa útgáfu af Planner."
 
-#: libplanner/mrp-project.c:961
+#: libplanner/mrp-project.c:962
 #, c-format
 msgid "Invalid URI."
 msgstr "Ólöglegt URI."
 
-#: libplanner/mrp-project.c:1102
+#: libplanner/mrp-project.c:1103
 #, c-format
 msgid "Unable to find file writer identified by '%s'"
 msgstr "Ekki tókst að finna skráarritil auðkenndan af '%s'"
 
-#: libplanner/mrp-project.c:1165
+#: libplanner/mrp-project.c:1166
 #, c-format
 msgid "Couldn't find a suitable file module for loading project"
 msgstr "Ekki tókst að finna heppilega skráareiningu fyrir hleðslu á verkefni"
@@ -663,30 +664,30 @@ msgstr "Fleytitala"
 msgid "Date"
 msgstr "Dagsetning"
 
-#: libplanner/mrp-property.c:386 src/planner-gantt-view.c:602
-#: src/planner-task-view.c:366
+#: libplanner/mrp-property.c:386 src/planner-gantt-view.c:601
+#: src/planner-task-view.c:365
 msgid "Duration"
 msgstr "Tímalengd"
 
-#: libplanner/mrp-property.c:388 src/planner-gantt-view.c:604
-#: src/planner-resource-view.c:1286 src/planner-task-view.c:368
+#: libplanner/mrp-property.c:388 src/planner-gantt-view.c:603
+#: src/planner-resource-view.c:1286 src/planner-task-view.c:367
 msgid "Cost"
 msgstr "Kostnaður"
 
-#: libplanner/mrp-property.c:391 src/planner-project-properties.c:863
+#: libplanner/mrp-property.c:391 src/planner-project-properties.c:737
 msgid "None"
 msgstr "Ekkert"
 
-#: libplanner/mrp-sql.c:289 src/planner-sql-plugin.c:199
+#: libplanner/mrp-sql.c:289 src/planner-sql-plugin.c:200
 msgid "Can't connect to database server"
 msgstr "Gat ekki tengst við gangagrunnsþjón"
 
-#: libplanner/mrp-sql.c:294 src/planner-sql-plugin.c:204
+#: libplanner/mrp-sql.c:294 src/planner-sql-plugin.c:205
 msgid "No errors reported."
 msgstr "Engin villa tilkynnt."
 
 #. Give up.
-#: libplanner/mrp-sql.c:389 src/planner-sql-plugin.c:273
+#: libplanner/mrp-sql.c:389 src/planner-sql-plugin.c:274
 msgid "Invalid Unicode"
 msgstr "Ógildur Unicode"
 
@@ -738,7 +739,7 @@ msgstr "Ólöglegt SQL URI (ógilt auðkenni á verkefni)."
 msgid "Invalid SQL URI (no database name specified)."
 msgstr "Ólöglegt SQL URI (ekkert nafn á gagnagrunni var tilgreint)."
 
-#: libplanner/mrp-task.c:1116
+#: libplanner/mrp-task.c:1118
 #, c-format
 msgid ""
 "Could not add a predecessor relation, because the tasks are already related."
@@ -746,19 +747,19 @@ msgstr ""
 "Gat ekki bætt við fyrirrennaraskyldleika vegna þess að verkin eru nú þegar "
 "skyld."
 
-#: libplanner/mrp-task.c:1127
+#: libplanner/mrp-task.c:1129
 msgid "Start to Finish relation type cannot be combined with other relations."
 msgstr ""
 "Byrjun til Enda tengslategundina er ekki hægt að sameina við aðrar "
 "tengslategundir."
 
-#: libplanner/mrp-task.c:1129
+#: libplanner/mrp-task.c:1131
 msgid "Finish to Finish relation type cannot be combined with other relations."
 msgstr ""
 "'Frá enda til enda' tengslategundina er ekki hægt að sameina við aðrar "
 "tengslategundir."
 
-#: libplanner/mrp-task.c:1146
+#: libplanner/mrp-task.c:1148
 msgid ""
 "Start to Finish relation type cannot be combined with Start No Earlier Than "
 "constraint."
@@ -766,7 +767,7 @@ msgstr ""
 "'Frá byrjun til enda' tengslategundina er ekki hægt að sameina við 'Ekki "
 "fyrr en' skorður."
 
-#: libplanner/mrp-task.c:1148
+#: libplanner/mrp-task.c:1150
 msgid ""
 "Finish to Finish relation type cannot be combined with Start No Earlier Than "
 "constraint."
@@ -774,7 +775,7 @@ msgstr ""
 "'Frá enda til enda' tengslategundina er ekki hægt að sameina við 'Ekki fyrr "
 "en' skorður."
 
-#: libplanner/mrp-task.c:1172
+#: libplanner/mrp-task.c:1174
 #, c-format
 msgid ""
 "Start to Finish relation cannot be set. Predecessor starts on project start "
@@ -796,7 +797,7 @@ msgid "Cannot move the task, because it would result in a loop."
 msgstr "Gat ekki fært verk, vegna þess að það myndi búa til hringtengingu."
 
 #. Translators: Example output: October 9, 2006
-#: libplanner/mrp-xsl.c:95
+#: libplanner/mrp-xsl.c:93
 msgid "%B %e, %Y"
 msgstr "%e. %B %Y"
 
@@ -852,6 +853,23 @@ msgstr "Fjarlægja dagatal"
 #: src/planner-calendar-dialog.c:397
 msgid "Add new calendar"
 msgstr "Bæta við nýju dagatali"
+
+#: src/planner-calendar-popover.ui:23
+msgid "Today"
+msgstr "Í dag"
+
+#. The order of items has to match the CONSTRAINT_COMBO_* constants in C file
+#: src/planner-calendar-popover.ui:45 src/planner-task-dialog.c:1431
+msgid "As soon as possible"
+msgstr "Eins fljótt og auðið er"
+
+#: src/planner-calendar-popover.ui:46
+msgid "No earlier than"
+msgstr "Ekki fyrr en"
+
+#: src/planner-calendar-popover.ui:47
+msgid "On fixed date"
+msgstr "Á tiltekinni dagsetningu"
 
 #: src/planner-cmd-manager.c:227
 #, c-format
@@ -930,10 +948,10 @@ msgid "Import resources from Evolution Data Server"
 msgstr "Flytja inn tilföng frá Evolution Data Server"
 
 #: src/planner-eds-plugin.c:379 src/planner-gantt-print.c:192
-#: src/planner-gantt-view.c:598 src/planner-group-dialog.c:816
+#: src/planner-gantt-view.c:597 src/planner-group-dialog.c:816
 #: src/planner-property-dialog.c:458 src/planner-resource-view.c:1133
-#: src/planner-task-dialog.c:2590 src/planner-task-dialog.c:2660
-#: src/planner-task-view.c:362
+#: src/planner-task-dialog.c:2557 src/planner-task-dialog.c:2627
+#: src/planner-task-view.c:361
 msgid "Name"
 msgstr "Nafn"
 
@@ -1083,14 +1101,13 @@ msgstr "mínútur"
 
 #  i18n: project start, the date format is described in
 #  * libmrproject/docs/DateFormat.
-#. Fallback to black
 #. i18n: project start, the date format is described in
 #. * libmrproject/docs/DateFormat.
-#: src/planner-gantt-background.c:578
+#: src/planner-gantt-background.c:577
 msgid "%Y %b %d"
 msgstr "%Y.%b.%d"
 
-#: src/planner-gantt-background.c:580
+#: src/planner-gantt-background.c:579
 msgid "Project start"
 msgstr "Verkefni byrjar"
 
@@ -1100,185 +1117,185 @@ msgstr "%a, %e. %b %Y"
 
 #  COL_START,    _("\n
 # art"),
-#: src/planner-gantt-print.c:200 src/planner-gantt-view.c:601
+#: src/planner-gantt-print.c:200 src/planner-gantt-view.c:600
 #: src/planner-resource-dialog.c:255 src/planner-resource-view.c:744
 #: src/planner-resource-view.c:760 src/planner-resource-view.c:1684
-#: src/planner-task-view.c:365
+#: src/planner-task-view.c:364
 msgid "Work"
 msgstr "Vinna"
 
 #: src/planner-gantt-print.c:547 src/planner-gantt-row.c:738
-#: src/planner-html-plugin.c:120 src/planner-task-tree.c:1555
+#: src/planner-html-plugin.c:120 src/planner-task-tree.c:1570
 #: src/planner-window.c:1784
 msgid "Unnamed"
 msgstr "ónefnt"
 
-#: src/planner-gantt-row.c:2124
+#: src/planner-gantt-row.c:2120
 #, c-format
 msgid "Change work to %s"
 msgstr "Breyta vinnu yfir í %s"
 
-#: src/planner-gantt-row.c:2140
+#: src/planner-gantt-row.c:2136
 #, c-format
 msgid "Change progress to %u%% complete"
 msgstr "Breyting framvindu í %u%% lokið"
 
-#: src/planner-gantt-row.c:2179 src/planner-gantt-row.c:2182
+#: src/planner-gantt-row.c:2175 src/planner-gantt-row.c:2178
 msgid "No name"
 msgstr "Ónafngreint"
 
-#: src/planner-gantt-row.c:2185
+#: src/planner-gantt-row.c:2181
 #, c-format
 msgid "Make task '%s' a predecessor of '%s'"
 msgstr "Gera verk '%s' að fyrirrennara fyrir '%s'"
 
-#: src/planner-gantt-row.c:3206 src/planner-task-dialog.c:400
-#: src/planner-task-tree.c:260 src/planner-task-tree.c:942
+#: src/planner-gantt-row.c:3202 src/planner-task-dialog.c:401
+#: src/planner-task-tree.c:264 src/planner-task-tree.c:957
 msgid "Edit task property"
 msgstr "Breyta eiginleikum verks"
 
-#: src/planner-gantt-view.c:138 src/planner-task-view.c:119
+#: src/planner-gantt-view.c:137 src/planner-task-view.c:118
 msgid "_Insert Task"
 msgstr "_Setja inn verk"
 
-#: src/planner-gantt-view.c:139 src/planner-task-view.c:120
+#: src/planner-gantt-view.c:138 src/planner-task-view.c:119
 msgid "Insert a new task"
 msgstr "Setja inn nýtt verk"
 
-#: src/planner-gantt-view.c:141 src/planner-task-view.c:122
+#: src/planner-gantt-view.c:140 src/planner-task-view.c:121
 msgid "In_sert Tasks..."
 msgstr "Setja _inn verk..."
 
-#: src/planner-gantt-view.c:144 src/planner-task-view.c:125
+#: src/planner-gantt-view.c:143 src/planner-task-view.c:124
 msgid "_Remove Task"
 msgstr "Fja_rlægja verk"
 
-#: src/planner-gantt-view.c:145 src/planner-task-view.c:126
+#: src/planner-gantt-view.c:144 src/planner-task-view.c:125
 msgid "Remove the selected tasks"
 msgstr "Fjarlægja valið verk"
 
-#: src/planner-gantt-view.c:147
+#: src/planner-gantt-view.c:146
 msgid "_Edit Task Properties..."
 msgstr "B_reyta eiginleikum verks"
 
-#: src/planner-gantt-view.c:150 src/planner-resource-view.c:241
-#: src/planner-task-view.c:131
+#: src/planner-gantt-view.c:149 src/planner-resource-view.c:241
+#: src/planner-task-view.c:130
 msgid "Select _All"
 msgstr "Velja _allt"
 
-#: src/planner-gantt-view.c:151 src/planner-resource-view.c:242
-#: src/planner-task-view.c:132
+#: src/planner-gantt-view.c:150 src/planner-resource-view.c:242
+#: src/planner-task-view.c:131
 msgid "Select all tasks"
 msgstr "Velja öll verk"
 
-#: src/planner-gantt-view.c:153 src/planner-task-view.c:134
+#: src/planner-gantt-view.c:152 src/planner-task-view.c:133
 msgid "_Unlink Task"
 msgstr "A_ftengja verk"
 
-#: src/planner-gantt-view.c:154 src/planner-task-view.c:135
+#: src/planner-gantt-view.c:153 src/planner-task-view.c:134
 msgid "Unlink the selected tasks"
 msgstr "Aftengja valið verk"
 
-#: src/planner-gantt-view.c:156 src/planner-task-view.c:137
+#: src/planner-gantt-view.c:155 src/planner-task-view.c:136
 msgid "_Link Tasks"
 msgstr "_Tengja verk"
 
-#: src/planner-gantt-view.c:157 src/planner-task-view.c:138
+#: src/planner-gantt-view.c:156 src/planner-task-view.c:137
 msgid "Link the selected tasks"
 msgstr "Tengja valið verk"
 
-#: src/planner-gantt-view.c:159 src/planner-task-view.c:140
+#: src/planner-gantt-view.c:158 src/planner-task-view.c:139
 msgid "I_ndent Task"
 msgstr "_Draga inn verk"
 
-#: src/planner-gantt-view.c:160 src/planner-task-view.c:141
+#: src/planner-gantt-view.c:159 src/planner-task-view.c:140
 msgid "Indent the selected tasks"
 msgstr "Draga inn valið verk"
 
-#: src/planner-gantt-view.c:162 src/planner-task-view.c:143
+#: src/planner-gantt-view.c:161 src/planner-task-view.c:142
 msgid "Unin_dent Task"
 msgstr "Minnk_a inndrátt verks"
 
-#: src/planner-gantt-view.c:163 src/planner-task-view.c:144
+#: src/planner-gantt-view.c:162 src/planner-task-view.c:143
 msgid "Unindent the selected tasks"
 msgstr "Minnka indrátt valins verks"
 
-#: src/planner-gantt-view.c:165 src/planner-task-view.c:146
+#: src/planner-gantt-view.c:164 src/planner-task-view.c:145
 msgid "Move Task _Up"
 msgstr "Færa verk _upp"
 
-#: src/planner-gantt-view.c:166 src/planner-task-view.c:147
+#: src/planner-gantt-view.c:165 src/planner-task-view.c:146
 msgid "Move the selected tasks upwards"
 msgstr "Færa valið verk upp"
 
-#: src/planner-gantt-view.c:168 src/planner-task-view.c:149
+#: src/planner-gantt-view.c:167 src/planner-task-view.c:148
 msgid "Move Task Do_wn"
 msgstr "Færa verk ni_ður"
 
-#: src/planner-gantt-view.c:169 src/planner-task-view.c:150
+#: src/planner-gantt-view.c:168 src/planner-task-view.c:149
 msgid "Move the selected tasks downwards"
 msgstr "Færa valið verk niður"
 
-#: src/planner-gantt-view.c:171 src/planner-task-view.c:152
+#: src/planner-gantt-view.c:170 src/planner-task-view.c:151
 msgid "Reset _Constraint"
 msgstr "Frumstilla s_korður"
 
-#: src/planner-gantt-view.c:174
+#: src/planner-gantt-view.c:173
 msgid "Zoom To _Fit"
 msgstr "Stækka til að _passa"
 
-#: src/planner-gantt-view.c:175 src/planner-usage-view.c:115
+#: src/planner-gantt-view.c:174 src/planner-usage-view.c:115
 msgid "Zoom to fit the entire project"
 msgstr "Breyta aðdrætti svo að allt verkefnið sjáist"
 
-#: src/planner-gantt-view.c:177
+#: src/planner-gantt-view.c:176
 msgid "_Zoom In"
 msgstr "Renn_a að"
 
-#: src/planner-gantt-view.c:178 src/planner-usage-view.c:111
+#: src/planner-gantt-view.c:177 src/planner-usage-view.c:111
 #: src/planner-usage-view.c:112
 msgid "Zoom in"
 msgstr "Renna að"
 
-#: src/planner-gantt-view.c:180
+#: src/planner-gantt-view.c:179
 msgid "Zoom _Out"
 msgstr "Renna _frá"
 
-#: src/planner-gantt-view.c:181 src/planner-usage-view.c:108
+#: src/planner-gantt-view.c:180 src/planner-usage-view.c:108
 #: src/planner-usage-view.c:109
 msgid "Zoom out"
 msgstr "Renna frá"
 
-#: src/planner-gantt-view.c:183 src/planner-resource-view.c:247
-#: src/planner-task-view.c:158 src/planner-usage-view.c:117
+#: src/planner-gantt-view.c:182 src/planner-resource-view.c:247
+#: src/planner-task-view.c:157 src/planner-usage-view.c:117
 msgid "Edit _Visible Columns"
 msgstr "Bre_yta sýnilegum dálkum"
 
-#: src/planner-gantt-view.c:184 src/planner-resource-view.c:248
-#: src/planner-task-view.c:159 src/planner-usage-view.c:118
+#: src/planner-gantt-view.c:183 src/planner-resource-view.c:248
+#: src/planner-task-view.c:158 src/planner-usage-view.c:118
 msgid "Edit visible columns"
 msgstr "Breyta sýnilegum dálkum"
 
-#: src/planner-gantt-view.c:189 src/planner-task-view.c:164
+#: src/planner-gantt-view.c:188 src/planner-task-view.c:163
 msgid "_Highlight Critical Tasks"
 msgstr "Áherslulita _mikilvæg verk"
 
-#: src/planner-gantt-view.c:192
+#: src/planner-gantt-view.c:191
 msgid "_Show Guide Lines"
 msgstr "_Sýna stoðlínur"
 
-#: src/planner-gantt-view.c:195 src/planner-task-view.c:166
+#: src/planner-gantt-view.c:194 src/planner-task-view.c:165
 msgid "_Nonstandard Days"
 msgstr "Óstaðlað_laðir dagar"
 
 #. i18n: Label used for the sidebar. Please try to make it short and use
 #. * a linebreak if necessary/possible.
 #.
-#: src/planner-gantt-view.c:391
+#: src/planner-gantt-view.c:390
 msgid "Gantt"
 msgstr "Gantt"
 
-#: src/planner-gantt-view.c:397
+#: src/planner-gantt-view.c:396
 msgid "_Gantt Chart"
 msgstr "_Gantt kort"
 
@@ -1290,23 +1307,23 @@ msgstr "_Gantt kort"
 #. * project management term. You might want to leave it
 #. * untranslated unless there is a localized term for it.
 #.
-#: src/planner-gantt-view.c:597 src/planner-task-view.c:361
+#: src/planner-gantt-view.c:596 src/planner-task-view.c:360
 msgid "WBS"
 msgstr "Verkþ."
 
-#: src/planner-gantt-view.c:599 src/planner-task-view.c:363
+#: src/planner-gantt-view.c:598 src/planner-task-view.c:362
 msgid "Start"
 msgstr "Byrja"
 
-#: src/planner-gantt-view.c:600 src/planner-task-view.c:364
+#: src/planner-gantt-view.c:599 src/planner-task-view.c:363
 msgid "Finish"
 msgstr "Enda"
 
-#: src/planner-gantt-view.c:603 src/planner-task-view.c:367
+#: src/planner-gantt-view.c:602 src/planner-task-view.c:366
 msgid "Slack"
 msgstr "Slaki"
 
-#: src/planner-gantt-view.c:605 src/planner-task-view.c:369
+#: src/planner-gantt-view.c:604 src/planner-task-view.c:368
 msgid "Assigned to"
 msgstr "Úthlutað til"
 
@@ -1314,12 +1331,12 @@ msgstr "Úthlutað til"
 #. * of a column containing values from 0 upto 100, indicating
 #. * what part of a task has been completed.
 #.
-#: src/planner-gantt-view.c:611 src/planner-task-view.c:375
+#: src/planner-gantt-view.c:610 src/planner-task-view.c:374
 #, no-c-format
 msgid "% Complete"
 msgstr "% lokið"
 
-#: src/planner-gantt-view.c:948
+#: src/planner-gantt-view.c:947
 msgid "Edit Gantt Columns"
 msgstr "Breyta Gantt-dálkum"
 
@@ -1446,19 +1463,19 @@ msgid "Could not open plugin file '%s'\n"
 msgstr "Ekki tókst að opna viðbótarskrá '%s'\n"
 
 #. i18n: finish-to-start, not sure if it should be translated...
-#: src/planner-predecessor-model.c:192 src/planner-task-dialog.c:2160
+#: src/planner-predecessor-model.c:192 src/planner-task-dialog.c:2161
 msgid "FS"
 msgstr "EB"
 
-#: src/planner-predecessor-model.c:195 src/planner-task-dialog.c:2166
+#: src/planner-predecessor-model.c:195 src/planner-task-dialog.c:2167
 msgid "FF"
 msgstr "EE"
 
-#: src/planner-predecessor-model.c:198 src/planner-task-dialog.c:2172
+#: src/planner-predecessor-model.c:198 src/planner-task-dialog.c:2173
 msgid "SS"
 msgstr "BB"
 
-#: src/planner-predecessor-model.c:201 src/planner-task-dialog.c:2178
+#: src/planner-predecessor-model.c:201 src/planner-task-dialog.c:2179
 msgid "SF"
 msgstr "BE"
 
@@ -1470,64 +1487,56 @@ msgstr "Veldu sýnir til prentunar:"
 msgid "Select views"
 msgstr "Veldu sýn"
 
-#: src/planner-project-properties.c:385
+#: src/planner-project-properties.c:383
 msgid "Select a calendar to use for this project:"
 msgstr "Veldu dagatal til notkunar með þessu verkefni:"
 
-#: src/planner-project-properties.c:485
+#: src/planner-project-properties.c:483
 msgid "Edit Project Name"
 msgstr "Breyta heiti verkefnis"
 
-#: src/planner-project-properties.c:521
+#: src/planner-project-properties.c:519
 msgid "Edit Organization"
 msgstr "Breyta stofnun/fyrirtæki"
 
-#: src/planner-project-properties.c:557
+#: src/planner-project-properties.c:555
 msgid "Edit Manager"
 msgstr "Breyta stjórnanda"
 
-#: src/planner-project-properties.c:629 src/planner-project-properties.c:663
+#: src/planner-project-properties.c:630 src/planner-project-properties.c:654
 msgid "Edit Project Start"
 msgstr "Breyta byrjun verkefnis"
 
-#: src/planner-project-properties.c:752
-msgid "OK"
-msgstr "Í lagi"
-
-#: src/planner-project-properties.c:805
+#: src/planner-project-properties.c:679
 msgid "Edit Project Phase"
 msgstr "Breyta verkáfanga"
 
-#: src/planner-project-properties.c:938
+#: src/planner-project-properties.c:812
 msgid "Property"
 msgstr "Eiginleiki"
 
-#: src/planner-project-properties.c:949
+#: src/planner-project-properties.c:823
 msgid "Value"
 msgstr "Gildi"
 
-#: src/planner-project-properties.c:1344 src/planner-property-dialog.c:306
+#: src/planner-project-properties.c:1218 src/planner-property-dialog.c:306
 msgid "The name of the custom property needs to start with a letter."
 msgstr "Heiti sérsniðins eiginleika þarf að byrja á bókstaf."
 
-#: src/planner-project-properties.c:1416 src/planner-property-dialog.c:376
+#: src/planner-project-properties.c:1290 src/planner-property-dialog.c:376
 #, c-format
 msgid "Do you really want to remove the property '%s' from the project?"
 msgstr "Viltu í raun og veru eyða eiginleikanum '%s' úr þessi verkefni?"
 
-#: src/planner-project-properties.c:1535
-msgid "Date..."
-msgstr "Dagseting..."
-
-#: src/planner-project-properties.c:1879
+#: src/planner-project-properties.c:1748
 msgid "Add project property"
 msgstr "Bæta við eiginleika verkefnis"
 
-#: src/planner-project-properties.c:1989
+#: src/planner-project-properties.c:1858
 msgid "Remove project property"
 msgstr "Fjarlægja eiginleika verkefnis"
 
-#: src/planner-project-properties.c:2082
+#: src/planner-project-properties.c:1951
 msgid "Edit project property value"
 msgstr "Breyta gildi eiginleika verkefnis"
 
@@ -1536,7 +1545,7 @@ msgid "Label"
 msgstr "Skýring"
 
 #: src/planner-property-dialog.c:487 src/planner-resource-view.c:1195
-#: src/planner-task-dialog.c:2684
+#: src/planner-task-dialog.c:2651
 msgid "Type"
 msgstr "Tegund"
 
@@ -1567,7 +1576,7 @@ msgid "(None)"
 msgstr "(Engin)"
 
 #: src/planner-resource-dialog.c:275 src/planner-resource-input-dialog.c:84
-#: src/planner-task-dialog.c:329
+#: src/planner-task-dialog.c:330
 msgid "(No name)"
 msgstr "(Ekkert nafn)"
 
@@ -1590,7 +1599,7 @@ msgstr "Breyta eiginleikum tilfangs"
 
 #. i18n: time stamp format for notes in task dialog, see strftime(3) for
 #. * a detailed description.
-#: src/planner-resource-dialog.c:1373 src/planner-task-dialog.c:1745
+#: src/planner-resource-dialog.c:1373 src/planner-task-dialog.c:1746
 msgid "%a %d %b %Y, %H:%M\n"
 msgstr "%a %d. %b %Y, %H:%M\n"
 
@@ -1662,73 +1671,83 @@ msgstr "Stutt nafn"
 msgid "Group"
 msgstr "Hópur"
 
+#: src/planner-scale-utils.c:92
+#, c-format
+msgid "%a %e"
+msgstr "%a, %e."
+
+#: src/planner-scale-utils.c:95
+#| msgid "%a, %e %b %Y"
+msgid "%a, %b %e"
+msgstr "%a, %e. %b"
+
 #. i18n: Short "Week", preferably 2 letters.
-#: src/planner-scale-utils.c:129
+#: src/planner-scale-utils.c:104
 #, c-format
 msgid "Wk %d"
 msgstr "Vk %d"
 
-#: src/planner-scale-utils.c:133
+#: src/planner-scale-utils.c:108
 #, c-format
 msgid "Week %d"
 msgstr "Vika %d"
 
 #. i18n: Week, year.
-#: src/planner-scale-utils.c:139
+#: src/planner-scale-utils.c:113
 #, c-format
 msgid "Week %d, %d"
 msgstr "Vika %d, %d"
 
 #. i18n: Short "Quarter", preferably 1 letter.
-#: src/planner-scale-utils.c:170
+#: src/planner-scale-utils.c:140
 #, c-format
 msgid "Q%d"
 msgstr "%dársfj."
 
 #. i18n: Short "Quarter", preferably 2-3 letters.
-#: src/planner-scale-utils.c:174
+#: src/planner-scale-utils.c:144
 #, c-format
 msgid "Qtr %d"
 msgstr "%d ársfj."
 
 #  i18n: Year, short "Quarter", preferrably 2-3 letters.
 #. i18n: Year, short "Quarter", preferably 2-3 letters.
-#: src/planner-scale-utils.c:178
+#: src/planner-scale-utils.c:148
 #, c-format
 msgid "%d, Qtr %d"
 msgstr "%d, %d ársfj."
 
 #  i18n: Short "Half year", prefferably 1 letter.
 #. i18n: Short "Half year", preferably 1 letter.
-#: src/planner-scale-utils.c:191
+#: src/planner-scale-utils.c:161
 #, c-format
 msgid "H%d"
 msgstr "H%d"
 
 #  i18n: Year, short "Half year", prefferably 1 letter.
 #. i18n: Year, short "Half year", preferably 1 letter.
-#: src/planner-scale-utils.c:196
+#: src/planner-scale-utils.c:166
 #, c-format
 msgid "%04d, H%d"
 msgstr "%04d, H%d"
 
-#: src/planner-sql-plugin.c:93
+#: src/planner-sql-plugin.c:94
 msgid "Open from Database..."
 msgstr "Opna úr gagnagrunni..."
 
-#: src/planner-sql-plugin.c:94
+#: src/planner-sql-plugin.c:95
 msgid "Open a project from a database"
 msgstr "Opna verkefni úr gagnagrunni"
 
-#: src/planner-sql-plugin.c:96 src/planner-sql-plugin.c:1208
+#: src/planner-sql-plugin.c:97 src/planner-sql-plugin.c:1210
 msgid "Save to Database"
 msgstr "Vista í gagnagrunni"
 
-#: src/planner-sql-plugin.c:97
+#: src/planner-sql-plugin.c:98
 msgid "Save the current project to a database"
 msgstr "Vista núverandi verkefni í gagnagrunn"
 
-#: src/planner-sql-plugin.c:570
+#: src/planner-sql-plugin.c:574
 #, c-format
 msgid ""
 "Database %s needs to be upgraded from version %s to version %s.\n"
@@ -1737,11 +1756,11 @@ msgstr ""
 "Gagnagrunnurinn %s þarfnast uppfærslu frá útgáfu %s yfir í útgáfu %s.\n"
 "Taktu afrit af gagnagrunninum áður en uppfært er."
 
-#: src/planner-sql-plugin.c:577
+#: src/planner-sql-plugin.c:581
 msgid "Upgrade"
 msgstr "Uppfæra"
 
-#: src/planner-sql-plugin.c:591
+#: src/planner-sql-plugin.c:595
 #, c-format
 msgid ""
 "Could not upgrade database %s.\n"
@@ -1756,43 +1775,43 @@ msgstr ""
 "Gagnagrunnsvilla: \n"
 "%s"
 
-#: src/planner-sql-plugin.c:631
+#: src/planner-sql-plugin.c:635
 #, c-format
 msgid "Can't create tables in database %s"
 msgstr "Gat ekki búið til töflu í gangagrunni %s"
 
-#: src/planner-sql-plugin.c:694
+#: src/planner-sql-plugin.c:698
 #, c-format
 msgid "Database %s is not setup for Planner. Do you want to do that?"
 msgstr "Gagnagrunnur %s er ekki uppsettur fyrir Planner. Viltu gera það?"
 
-#: src/planner-sql-plugin.c:736
+#: src/planner-sql-plugin.c:740
 #, c-format
 msgid "Connection to database '%s@%s' failed."
 msgstr "Tenging við gagnagrunn '%s@%s' mistókst"
 
-#: src/planner-sql-plugin.c:759
+#: src/planner-sql-plugin.c:763
 #, c-format
 msgid "Test to tables in database '%s' failed."
 msgstr "Prófun á töflum í gagnagrunni '%s' mistókst."
 
-#: src/planner-sql-plugin.c:847
+#: src/planner-sql-plugin.c:851
 msgid "ID"
 msgstr "Auðkenni"
 
-#: src/planner-sql-plugin.c:855
+#: src/planner-sql-plugin.c:859
 msgid "Project"
 msgstr "Verkefni"
 
-#: src/planner-sql-plugin.c:863
+#: src/planner-sql-plugin.c:867
 msgid "Phase"
 msgstr "Áfangi"
 
-#: src/planner-sql-plugin.c:871
+#: src/planner-sql-plugin.c:875
 msgid "Revision"
 msgstr "Breyting"
 
-#: src/planner-sql-plugin.c:1098
+#: src/planner-sql-plugin.c:1100
 msgid "Open from Database"
 msgstr "Opna úr gagnagrunni"
 
@@ -1808,143 +1827,133 @@ msgstr "Aftengja verk"
 msgid "Insert task"
 msgstr "Setja inn verk"
 
-#: src/planner-task-dialog.c:275
+#: src/planner-task-dialog.c:276
 msgid "Finish to start (FS)"
 msgstr "Frá enda til byrjunar (EB)"
 
-#: src/planner-task-dialog.c:276
+#: src/planner-task-dialog.c:277
 msgid "Finish to finish (FF)"
 msgstr "Frá enda til enda (EE)"
 
-#: src/planner-task-dialog.c:277
+#: src/planner-task-dialog.c:278
 msgid "Start to start (SS)"
 msgstr "Frá byrjun til byrjunar (BB)"
 
-#: src/planner-task-dialog.c:278
+#: src/planner-task-dialog.c:279
 msgid "Start to finish (SF)"
 msgstr "Frá byrjun til enda (BE)"
 
-#: src/planner-task-dialog.c:474
+#: src/planner-task-dialog.c:475
 msgid "Edit task type"
 msgstr "Breyta gerð verks"
 
-#: src/planner-task-dialog.c:541
+#: src/planner-task-dialog.c:542
 msgid "Toggle fixed duration"
 msgstr "Skipta á milli fastra tímalengda"
 
-#: src/planner-task-dialog.c:608
+#: src/planner-task-dialog.c:609
 msgid "Edit task scheduling"
 msgstr "Breyta áætlun verks"
 
-#: src/planner-task-dialog.c:688
+#: src/planner-task-dialog.c:689
 msgid "Assign resource to task"
 msgstr "Tengja tilföng við verk"
 
-#: src/planner-task-dialog.c:748
+#: src/planner-task-dialog.c:749
 msgid "Unassign resource from task"
 msgstr "Aftengja tilföng frá verki"
 
-#: src/planner-task-dialog.c:807
+#: src/planner-task-dialog.c:808
 msgid "Change resource units in task"
 msgstr "Breyta einingum tilfangs í verki"
 
-#: src/planner-task-dialog.c:895
+#: src/planner-task-dialog.c:896
 msgid "Edit task predecessor"
 msgstr "Breyta fyrirrennara verks"
 
-#: src/planner-task-dialog.c:966
+#: src/planner-task-dialog.c:967
 msgid "Edit lag predecessor"
 msgstr "Breyta seinkun fyrirrennara"
 
-#: src/planner-task-dialog.c:1031
+#: src/planner-task-dialog.c:1032
 msgid "Edit task note"
 msgstr "Breyt athugasemdum verks"
 
-#: src/planner-task-dialog.c:1434
+#: src/planner-task-dialog.c:1435
 #, c-format
 msgid "No earlier than %s"
 msgstr "Ekki fyrr en %s"
 
-#: src/planner-task-dialog.c:1438
+#: src/planner-task-dialog.c:1439
 #, c-format
 msgid "On fixed date %s"
 msgstr "Á tiltekinni dagsetningu %s"
 
-#: src/planner-task-dialog.c:1908
+#: src/planner-task-dialog.c:1909
 msgid "Can't add new predecessor. No task selected!"
 msgstr "Get ekki bætt við fyrirrennara. Ekkert verk var valið!"
 
-#: src/planner-task-dialog.c:2437
-msgid "Change..."
-msgstr "Breyta..."
-
-#: src/planner-task-dialog.c:2611
+#: src/planner-task-dialog.c:2578
 msgid "Assigned"
 msgstr "Úthlutað"
 
-#: src/planner-task-dialog.c:2628
+#: src/planner-task-dialog.c:2595
 msgid "Units"
 msgstr "Einingar"
 
-#: src/planner-task-dialog.c:2702
+#: src/planner-task-dialog.c:2669
 msgid "Lag"
 msgstr "Seinkun"
 
-#: src/planner-task-dialog.c:2845 src/planner-task-dialog.c:2847
+#: src/planner-task-dialog.c:2812 src/planner-task-dialog.c:2814
 msgid "Edit task properties"
 msgstr "Breyta eiginleikum verks"
 
 #: src/planner-task-popup.c:45
-#| msgid "/_Insert task"
 msgid "_Insert task"
 msgstr "Setja _inn verk"
 
 #: src/planner-task-popup.c:49
-#| msgid "/Insert _subtask"
 msgid "Insert _subtask"
 msgstr "Setja inn _undirverk"
 
 #: src/planner-task-popup.c:53
-#| msgid "/_Remove task"
 msgid "_Remove task"
 msgstr "Fja_rlægja verk"
 
 #: src/planner-task-popup.c:57
-#| msgid "/_Unlink task"
 msgid "_Unlink task"
 msgstr "_Aftengja verk"
 
 #: src/planner-task-popup.c:61
-#| msgid "/Assign _resources..."
 msgid "Assign _resources..."
 msgstr "Út_hluta tilföngum..."
 
-#: src/planner-task-popup.c:65 src/planner-usage-tree.c:92
-#| msgid "/_Edit task..."
+#: src/planner-task-popup.c:65 src/planner-usage-tree.c:91
 msgid "_Edit task..."
 msgstr "_Breyta verki..."
 
-#: src/planner-task-tree.c:562
+#: src/planner-task-tree.c:566
 msgid "Remove task"
 msgstr "Fjarlægja verk"
 
-#: src/planner-task-tree.c:639
+#: src/planner-task-tree.c:656
 msgid "Apply constraint to task"
 msgstr "Setja skorður á verk"
 
-#: src/planner-task-tree.c:701
+#: src/planner-task-tree.c:716
 msgid "Reset task constraint"
 msgstr "Frumstilla skorður verks"
 
-#: src/planner-task-tree.c:1454 src/planner-task-tree.c:1608
+#: src/planner-task-tree.c:1469 src/planner-task-tree.c:1623
 msgid "N/A"
 msgstr "Á ekki við"
 
-#: src/planner-task-tree.c:2775
+#: src/planner-task-tree.c:2833
 msgid "Remove tasks"
 msgstr "Fjarlægja verk"
 
-#: src/planner-task-tree.c:2837
+#: src/planner-task-tree.c:2895
 #, c-format
 msgid ""
 "You are about to open an edit dialog each for %i tasks. Are you sure that "
@@ -1953,95 +1962,92 @@ msgstr ""
 "Þú ert að fara að opna breytingavalmynd fyrir %i verk. Ertu viss um að þú "
 "viljir gera það?"
 
-#: src/planner-task-tree.c:2939
+#: src/planner-task-tree.c:2997
 msgid "Unlink tasks"
 msgstr "Rjúfa tengsl milli verka"
 
-#: src/planner-task-tree.c:2991
+#: src/planner-task-tree.c:3049
 msgid "Link tasks"
 msgstr "Mynda tengsl milli verka"
 
-#: src/planner-task-tree.c:3080
+#: src/planner-task-tree.c:3138
 msgid "Indent tasks"
 msgstr "Inndráttur verka"
 
-#: src/planner-task-tree.c:3091
+#: src/planner-task-tree.c:3149
 msgid "Indent task"
 msgstr "Inndráttur verks"
 
-#: src/planner-task-tree.c:3183
+#: src/planner-task-tree.c:3241
 msgid "Unindent tasks"
 msgstr "Minnka inndrátt verka"
 
-#: src/planner-task-tree.c:3201
+#: src/planner-task-tree.c:3259
 msgid "Unindent task"
 msgstr "Minnka inndrátt verks"
 
-#: src/planner-task-tree.c:3277
+#: src/planner-task-tree.c:3335
 msgid "Move tasks up"
 msgstr "Færa verk upp"
 
-#: src/planner-task-tree.c:3315
+#: src/planner-task-tree.c:3373
 msgid "Move task up"
 msgstr "Færa verk upp"
 
-#: src/planner-task-tree.c:3403
+#: src/planner-task-tree.c:3465
 msgid "Move tasks down"
 msgstr "Færa verk niður"
 
 #. Moving task from 'position' to 'position + 1'
-#: src/planner-task-tree.c:3449
+#: src/planner-task-tree.c:3511
 msgid "Move task down"
 msgstr "Færa verk niður"
 
-#: src/planner-task-tree.c:3505
+#: src/planner-task-tree.c:3571
 msgid "Reset task constraints"
 msgstr "Frumstilla skorður verks"
 
-#: src/planner-task-tree.c:3537
+#: src/planner-task-tree.c:3603
 msgid "Reset all task constraints"
 msgstr "Frumstilla allar skorður verks"
 
-#: src/planner-task-view.c:128
+#: src/planner-task-view.c:127
 msgid "_Edit Task"
 msgstr "Br_eyta verki"
 
-#: src/planner-task-view.c:155
+#: src/planner-task-view.c:154
 msgid "_Edit Custom Properties..."
 msgstr "Br_eyta sérsniðnum eiginleikum..."
 
-#: src/planner-task-view.c:301
+#: src/planner-task-view.c:300
 msgid "Tasks"
 msgstr "Verk"
 
-#: src/planner-task-view.c:307
+#: src/planner-task-view.c:306
 msgid "_Tasks"
 msgstr "_Verk"
 
-#: src/planner-task-view.c:603
+#: src/planner-task-view.c:602
 msgid "Edit custom task properties"
 msgstr "Breyta sérsniðnum stillingum verks"
 
-#: src/planner-task-view.c:657
+#: src/planner-task-view.c:656
 msgid "Edit Task Columns"
 msgstr "Breyta verkdálkum"
 
-#: src/planner-usage-tree.c:88
-#| msgid "/_Edit resource..."
+#: src/planner-usage-tree.c:87
 msgid "Edit _resource..."
 msgstr "_Breyta tilfangi..."
 
-#: src/planner-usage-tree.c:96
-#| msgid "/_Expand all resources"
+#: src/planner-usage-tree.c:95
 msgid "E_xpand all resources"
 msgstr "_Fletta út öllum tilföngum"
 
-#: src/planner-usage-tree.c:100
-#| msgid "/_Collapse all resources"
+#: src/planner-usage-tree.c:99
 msgid "_Collapse all resources"
 msgstr "_Fella öll tiilföng saman"
 
-#: src/planner-usage-tree.c:390
+#: src/planner-usage-tree.c:389
 msgid ""
 "\n"
 "Name"
@@ -2049,7 +2055,7 @@ msgstr ""
 "\n"
 "Nafn"
 
-#: src/planner-usage-tree.c:392
+#: src/planner-usage-tree.c:391
 msgid ""
 "\n"
 "Task"
@@ -2424,6 +2430,15 @@ msgid ""
 msgstr ""
 "Skráarendingin á þessari skrá er ekki sú sem Planner notar venjulega (%s). "
 "Viltu halda áfram?"
+
+#~ msgid "Cancel"
+#~ msgstr "Hætta við"
+
+#~ msgid "Select"
+#~ msgstr "Velja"
+
+#~ msgid "OK"
+#~ msgstr "Í lagi"
 
 #~ msgid "window"
 #~ msgstr "gluggi"
