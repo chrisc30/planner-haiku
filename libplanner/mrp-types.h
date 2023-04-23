@@ -20,8 +20,7 @@
  * Boston, MA 02110-1301, USA.
  */
 
-#ifndef __MRP_TYPES_H__
-#define __MRP_TYPES_H__
+#pragma once
 
 #include <libplanner/mrp-time.h>
 
@@ -141,5 +140,3 @@ GType   mrp_property_type_get_type (void) G_GNUC_CONST;
 GList * mrp_string_list_copy       (const GList *list);
 
 void    mrp_string_list_free       (GList       *list);
-
-#endif /* __MRP_TYPES_H__ */

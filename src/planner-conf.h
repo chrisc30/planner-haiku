@@ -18,8 +18,7 @@
  * Boston, MA 02110-1301, USA.
  */
 
-#ifndef __PLANNER_CONF_H__
-#define __PLANNER_CONF_H__
+#pragma once
 
 GSettings *   planner_conf_get_gsettings (const gchar    *set);
 gboolean      planner_conf_get_bool      (const gchar    *key,
@@ -38,6 +37,3 @@ gboolean      planner_conf_set_string    (const gchar     *key,
 gboolean      planner_conf_set_int       (const gchar     *key,
 					  gint             value,
 					  const gchar     *set);
-
-#endif /* __PLANNER_CONF_H__ */
-

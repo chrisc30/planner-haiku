@@ -21,8 +21,7 @@
  * Boston, MA 02110-1301, USA.
  */
 
-#ifndef __PLANNER_FORMAT_H__
-#define __PLANNER_FORMAT_H__
+#pragma once
 
 #include <glib.h>
 #include <libplanner/mrp-project.h>
@@ -42,5 +41,3 @@ gint   planner_parse_duration                  (MrpProject  *project,
 						const gchar *input);
 gint   planner_parse_duration_with_day_length  (const gchar *input,
 						gint         day_length);
-
-#endif /* __PLANNER_FORMAT_H__ */

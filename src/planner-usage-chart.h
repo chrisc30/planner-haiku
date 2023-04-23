@@ -20,8 +20,7 @@
  * Boston, MA 02110-1301, USA.
  */
 
-#ifndef __PLANNER_USAGE_CHART_H__
-#define __PLANNER_USAGE_CHART_H__
+#pragma once
 
 #include <gtk/gtk.h>
 #include <libgnomecanvas/gnome-canvas.h>
@@ -78,5 +77,3 @@ void          planner_usage_chart_status_updated   (PlannerUsageChart *chart,
 						     gchar              *message);
 
 void planner_usage_chart_setup_root_task (PlannerUsageChart *chart);
-
-#endif /* __PLANNER_USAGE_CHART_H__ */

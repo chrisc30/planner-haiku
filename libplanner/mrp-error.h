@@ -20,8 +20,7 @@
  * Boston, MA 02110-1301, USA.
  */
 
-#ifndef __MRP_ERROR_H__
-#define __MRP_ERROR_H__
+#pragma once
 
 #include <glib.h>
 
@@ -68,5 +67,3 @@ typedef enum {
 } MrpError;
 
 GQuark mrp_error_quark (void) G_GNUC_CONST;
-
-#endif /* __MRP_ERROR_H__ */

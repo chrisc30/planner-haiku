@@ -19,8 +19,7 @@
  * Boston, MA 02110-1301, USA.
  */
 
-#ifndef __PLANNER_PROPERTY_MODEL_H__
-#define __PLANNER_PROPERTY_MODEL_H__
+#pragma once
 
 #include <gtk/gtk.h>
 #include <libplanner/mrp-project.h>
@@ -41,15 +40,3 @@ typedef struct {
 GtkTreeModel *planner_property_model_new (MrpProject       *project,
 					  GType             owner_type,
 					  MrpPropertyStore *shop);
-
-
-#endif /* __PLANNER_PROPERTY_MODEL_H__ */
-
-
-
-
-
-
-
-
-

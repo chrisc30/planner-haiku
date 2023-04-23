@@ -21,20 +21,9 @@
  * Boston, MA 02110-1301, USA.
  */
 
-#ifndef __PLANNER_RESOURCES_GROUP_DIALOG_H__
-#define __PLANNER_RESOURCES_GROUP_DIALOG_H__
+#pragma once
 
 #include <gtk/gtk.h>
 #include "planner-view.h"
 
 GtkWidget *     planner_group_dialog_new               (PlannerView  *view);
-
-#endif /* __GROUP_DIALOG_H__ */
-
-
-
-
-
-
-
-

@@ -20,8 +20,7 @@
  * Boston, MA 02110-1301, USA.
  */
 
-#ifndef __PLANNER_ASSIGNMENT_MODEL_H__
-#define __PLANNER_ASSIGNMENT_MODEL_H__
+#pragma once
 
 #include <libplanner/mrp-project.h>
 #include "planner-list-model.h"
@@ -62,5 +61,3 @@ enum {
 
 GType              planner_assignment_model_get_type     (void) G_GNUC_CONST;
 PlannerAssignmentModel *planner_assignment_model_new          (MrpTask    *task);
-
-#endif /* __PLANNER_ASSIGNMENT_MODEL_H__ */

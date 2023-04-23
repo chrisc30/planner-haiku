@@ -22,8 +22,7 @@
 
 /* Note: Do not include this inside libplanner. */
 
-#ifndef __PLANNER_H__
-#define __PLANNER_H__
+#pragma once
 
 #include <libplanner/mrp-application.h>
 #include <libplanner/mrp-error.h>
@@ -35,5 +34,3 @@
 #include <libplanner/mrp-project.h>
 #include <libplanner/mrp-resource.h>
 #include <libplanner/mrp-task.h>
-
-#endif /* __PLANNER_H__ */

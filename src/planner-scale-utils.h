@@ -21,8 +21,7 @@
  * Boston, MA 02110-1301, USA.
  */
 
-#ifndef __PLANNER_SCALE_UTILS_H__
-#define __PLANNER_SCALE_UTILS_H__
+#pragma once
 
 #include <libplanner/mrp-time.h>
 
@@ -63,6 +62,3 @@ gchar * planner_scale_format_time (mrptime            t,
 				   MrpTimeUnit   unit,
 				   PlannerScaleFormat format);
 gint    planner_scale_clamp_zoom  (gdouble            zoom);
-
-
-#endif /* __PLANNER_SCALE_UTILS_H__ */

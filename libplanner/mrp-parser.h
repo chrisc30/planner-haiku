@@ -20,8 +20,7 @@
  * Boston, MA 02110-1301, USA.
  */
 
-#ifndef __MRP_PARSER_H__
-#define __MRP_PARSER_H__
+#pragma once
 
 #include <glib.h>
 #include <libplanner/mrp-error.h>
@@ -48,7 +47,3 @@ gboolean mrp_parser_to_xml   (MrpStorageMrproject  *module,
 gboolean mrp_parser_from_xml (MrpStorageMrproject  *module,
 			      const gchar          *str,
 			      GError              **error);
-
-
-#endif /* __MRP_PARSER_H__ */
-

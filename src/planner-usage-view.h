@@ -18,8 +18,7 @@
  * Boston, MA 02110-1301, USA.
  */
 
-#ifndef __PLANNER_USAGE_VIEW_H__
-#define __PLANNER_USAGE_VIEW_H__
+#pragma once
 
 #include <gtk/gtk.h>
 #include "planner-view.h"
@@ -46,6 +45,3 @@ struct _PlannerUsageViewClass {
 
 GType        planner_usage_view_get_type     (void) G_GNUC_CONST;
 PlannerView *planner_usage_view_new          (void);
-
-#endif /* __PLANNER_USAGE_VIEW_H__ */
-

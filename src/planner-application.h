@@ -21,8 +21,7 @@
  * Boston, MA 02110-1301, USA.
  */
 
-#ifndef __PLANNER_APPLICATION_H__
-#define __PLANNER_APPLICATION_H__
+#pragma once
 
 #include <libplanner/mrp-application.h>
 #include <libplanner/mrp-project.h>
@@ -55,5 +54,3 @@ PlannerApplication   *planner_application_new              (void);
 GtkWidget       *     planner_application_new_window       (PlannerApplication *app);
 void                  planner_application_exit             (PlannerApplication *app);
 GtkRecentManager     *planner_application_get_recent_model (PlannerApplication *app);
-
-#endif /* __PLANNER_APPLICATION_H__ */

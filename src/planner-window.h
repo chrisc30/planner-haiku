@@ -21,8 +21,7 @@
  * Boston, MA 02110-1301, USA.
  */
 
-#ifndef __PLANNER_WINDOW_H__
-#define __PLANNER_WINDOW_H__
+#pragma once
 
 #include <libplanner/mrp-project.h>
 #include <gtk/gtk.h>
@@ -68,5 +67,3 @@ void                planner_window_show_calendar_dialog    (PlannerWindow      *
 PlannerCmdManager * planner_window_get_cmd_manager         (PlannerWindow      *window);
 void                planner_window_set_status              (PlannerWindow      *window,
 							    const gchar        *message);
-
-#endif /* __PLANNER_WINDOW_H__ */

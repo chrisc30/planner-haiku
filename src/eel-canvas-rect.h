@@ -22,8 +22,7 @@
    Authors: Alexander Larsson <alla@lysator.liu.se>
 */
 
-#ifndef EEL_CANVAS_RECT_H
-#define EEL_CANVAS_RECT_H
+#pragma once
 
 #include <libgnomecanvas/gnome-canvas.h>
 
@@ -50,5 +49,3 @@ typedef struct
 GType      eel_canvas_rect_get_type (void) G_GNUC_CONST;
 
 G_END_DECLS
-
-#endif /* EEL_CANVAS_RECT_H */

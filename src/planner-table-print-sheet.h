@@ -20,8 +20,7 @@
  * Boston, MA 02110-1301, USA.
  */
 
-#ifndef __PLANNER_TABLE_PRINT_SHEET_H__
-#define __PLANNER_TABLE_PRINT_SHEET_H__
+#pragma once
 
 #include <gtk/gtk.h>
 #include "planner-print-job.h"
@@ -36,5 +35,3 @@ PlannerTablePrintSheet *planner_table_print_sheet_new         (PlannerView      
 							       PlannerPrintJob        *job,
 							       GtkTreeView            *tree);
 void                    planner_table_print_sheet_free        (PlannerTablePrintSheet *sheet);
-
-#endif /* __PLANNER_TABLE_PRINT_SHEET_H__ */

@@ -21,8 +21,7 @@
  * Boston, MA 02110-1301, USA.
  */
 
-#ifndef __PLANNER_LIST_MODEL_H__
-#define __PLANNER_LIST_MODEL_H__
+#pragma once
 
 #include <glib-object.h>
 #include <gtk/gtk.h>
@@ -73,5 +72,3 @@ MrpObject *      planner_list_model_get_object    (PlannerListModel      *model,
 void             planner_list_model_set_data      (PlannerListModel      *model,
 					      GList            *data);
 GList *          planner_list_model_get_data      (PlannerListModel      *model);
-
-#endif /* __PLANNER_LIST_MODEL_H__ */

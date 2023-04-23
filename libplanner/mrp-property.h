@@ -20,8 +20,7 @@
  * Boston, MA 02110-1301, USA.
  */
 
-#ifndef __MRP_PROPERTY_H__
-#define __MRP_PROPERTY_H__
+#pragma once
 
 #include <glib.h>
 #include <glib-object.h>
@@ -94,6 +93,3 @@ MrpProperty *   mrp_property_ref               (MrpProperty     *property);
 void            mrp_property_unref             (MrpProperty     *property);
 
 const gchar *   mrp_property_type_as_string    (MrpPropertyType  type);
-
-
-#endif /* __MRP_PROPERTY_H__ */

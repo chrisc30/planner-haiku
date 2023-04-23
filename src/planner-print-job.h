@@ -20,8 +20,7 @@
  * Boston, MA 02110-1301, USA.
  */
 
-#ifndef __PLANNER_PRINT_JOB_H__
-#define __PLANNER_PRINT_JOB_H__
+#pragma once
 
 #include <gtk/gtk.h>
 
@@ -103,9 +102,3 @@ void         planner_print_job_set_font_bold    (PlannerPrintJob    *job);
 void         planner_print_job_set_font_italic  (PlannerPrintJob    *job);
 gdouble      planner_print_job_get_extents      (PlannerPrintJob    *job,
 					    char *text);
-
-
-
-
-#endif /* __PLANNER_PRINT_JOB_H__ */
-

@@ -20,8 +20,7 @@
  * Boston, MA 02110-1301, USA.
  */
 
-#ifndef __PLANNER_GANTT_HEADER_H__
-#define __PLANNER_GANTT_HEADER_H__
+#pragma once
 
 #include <gtk/gtk.h>
 
@@ -54,7 +53,3 @@ struct _PlannerGanttHeaderClass
 
 GType                planner_gantt_header_get_type        (void) G_GNUC_CONST;
 GtkWidget             *planner_gantt_header_new             (void);
-
-
-#endif /* __PLANNER_GANTT_HEADER_H__ */
-

@@ -21,8 +21,7 @@
  * Boston, MA 02110-1301, USA.
  */
 
-#ifndef __MRP_PROJECT_H__
-#define __MRP_PROJECT_H__
+#pragma once
 
 #include <glib-object.h>
 #include <libplanner/mrp-application.h>
@@ -168,6 +167,3 @@ MrpDay *         mrp_project_get_calendar_day_by_id   (MrpProject           *pro
 void             mrp_project_set_block_scheduling     (MrpProject           *project,
 						       gboolean              block);
 gboolean         mrp_project_get_block_scheduling     (MrpProject           *project);
-
-
-#endif /* __MRP_PROJECT_H__ */

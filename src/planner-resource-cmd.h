@@ -18,12 +18,9 @@
  * Boston, MA 02110-1301, USA.
  */
 
-#ifndef __PLANNER_RESOURCE_CMD_H__
-#define __PLANNER_RESOURCE_CMD_H__
+#pragma once
 
 #include "planner-window.h"
 
 PlannerCmd * planner_resource_cmd_insert (PlannerWindow   *main_window,
 					  MrpResource     *resource);
-
-#endif /* __PLANNER_RESOURCE_CMD_H__ */

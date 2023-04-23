@@ -20,8 +20,7 @@
  * Boston, MA 02110-1301, USA.
  */
 
-#ifndef __MRP_STORAGE_MODULE_XML_H__
-#define __MRP_STORAGE_MODULE_XML_H__
+#pragma once
 
 #include <glib-object.h>
 
@@ -53,5 +52,3 @@ struct _MrPStorageModuleXMLClass
 {
 	MrPStorageModuleClass parent_class;
 };
-
-#endif /* __MRP_STORAGE_MODULE_XML_H__ */

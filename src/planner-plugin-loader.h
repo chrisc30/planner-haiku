@@ -20,13 +20,9 @@
  * Boston, MA 02110-1301, USA.
  */
 
-#ifndef __PLANNER_PLUGIN_LOADER_H__
-#define __PLANNER_PLUGIN_LOADER_H__
+#pragma once
 
 #include "planner-window.h"
 
 GList *planner_plugin_loader_load   (PlannerWindow *window);
 void   planner_plugin_loader_unload (GList *plugins);
-
-#endif /* __PLANNER_PLUGINLOADER_H__ */
-

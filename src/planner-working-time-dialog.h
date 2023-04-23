@@ -20,8 +20,7 @@
  * Boston, MA 02110-1301, USA.
  */
 
-#ifndef __PLANNER_WORKING_TIME_DIALOG_H__
-#define __PLANNER_WORKING_TIME_DIALOG_H__
+#pragma once
 
 #include <gtk/gtk.h>
 #include <libplanner/mrp-project.h>
@@ -29,14 +28,3 @@
 
 GtkWidget * planner_working_time_dialog_new (PlannerWindow *window,
 					MrpCalendar  *calendar);
-
-#endif /* __PLANNER_WORKING_TIME_DIALOG_H__ */
-
-
-
-
-
-
-
-
-

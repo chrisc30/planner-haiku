@@ -20,8 +20,7 @@
  * Boston, MA 02110-1301, USA.
  */
 
-#ifndef __PLANNER_CANVAS_LINE_H__
-#define __PLANNER_CANVAS_LINE_H__
+#pragma once
 
 #include <glib-object.h>
 #include <libgnomecanvas/gnome-canvas-line.h>
@@ -47,7 +46,3 @@ struct _PlannerCanvasLineClass {
 
 
 GType planner_canvas_line_get_type (void) G_GNUC_CONST;
-
-
-#endif /* __PLANNER_CANVAS_LINE_H__ */
-

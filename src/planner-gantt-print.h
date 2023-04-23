@@ -20,8 +20,7 @@
  * Boston, MA 02110-1301, USA.
  */
 
-#ifndef __PLANNER_GANTT_PRINT_H__
-#define __PLANNER_GANTT_PRINT_H__
+#pragma once
 
 #include <gtk/gtk.h>
 #include "planner-print-job.h"
@@ -42,7 +41,3 @@ PlannerGanttPrintData *  planner_gantt_print_data_new       (PlannerView        
 						   gboolean          show_critical);
 
 void                planner_gantt_print_data_free      (PlannerGanttPrintData *data);
-
-
-#endif /* __PLANNER_GANTT_PRINT_H__ */
-
