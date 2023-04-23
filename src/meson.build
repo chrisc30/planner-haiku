@@ -133,15 +133,6 @@ libhtml_plugin_module = shared_module('html-plugin',
   install_dir: planner_plugindir,
 )
 
-libxmlplanner_plugin_srcs = [ 'planner-xml-planner-plugin.c' ]
-libxmlplanner_plugin_module = shared_module('xmlplanner-plugin',
-  [libxmlplanner_plugin_srcs],
-  dependencies: [planner_deps],
-  include_directories: [toplevel_inc],
-  install: true,
-  install_dir: planner_plugindir,
-)
-
 libmsp_plugin_srcs = [ 'planner-msp-plugin.c' ]
 libmsp_plugin_module = shared_module('msp-plugin',
   [libmsp_plugin_srcs],

@@ -6,7 +6,6 @@ stylesheets_data = [
   'html1_gantt.xsl',
   'html1_resources.xsl',
   'html1_tasks.xsl',
-  'planner2plannerv011.xsl',
   'msp2planner.xsl',
   'localizable.xml',
 ]

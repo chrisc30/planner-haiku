@@ -5,7 +5,6 @@ ui_data = [
   'main-window.ui',
   'resource-view.ui',
   'sql-plugin.ui',
-  'xml-planner-plugin.ui',
   'time-table-view.ui',
   'eds-plugin.ui',
   'msp-plugin.ui',
