@@ -13,8 +13,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: planner\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/planner/issues\n"
-"POT-Creation-Date: 2023-05-18 17:58+0000\n"
-"PO-Revision-Date: 2023-02-21 00:31+0300\n"
+"POT-Creation-Date: 2023-05-26 23:02+0000\n"
+"PO-Revision-Date: 2023-05-31 03:52+0300\n"
 "Last-Translator: Sabri Ünal <libreajans@gmail.com>\n"
 "Language-Team: Türkçe <takim@gnome.org.tr>\n"
 "Language: tr\n"
@@ -22,7 +22,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Poedit 3.1.1\n"
+"X-Generator: Poedit 3.2.2\n"
 "X-POOTLE-MTIME: 1421073967.000000\n"
 
 #: data/mime/app.drey.Planner.xml.in:5
@@ -477,7 +477,7 @@ msgstr "_Ekle"
 
 #: data/ui/sql-open-dialog.ui:6
 msgid "Open Database"
-msgstr "Veritabanı Aç"
+msgstr "Veri Tabanı Aç"
 
 #: data/ui/sql-open-dialog.ui:62
 msgid "_Server:"
@@ -493,7 +493,7 @@ msgstr "_Parola:"
 
 #: data/ui/sql-open-dialog.ui:194
 msgid "_Database:"
-msgstr "_Veritabanı:"
+msgstr "_Veri tabanı:"
 
 #: data/ui/sql-select-dialog.ui:6
 msgid "Select a Project"
@@ -684,7 +684,7 @@ msgstr "Hiçbiri"
 
 #: libplanner/mrp-sql.c:289 src/planner-sql-plugin.c:200
 msgid "Can't connect to database server"
-msgstr "Veritabanı sunucusuna bağlanılamıyor"
+msgstr "Veri tabanı sunucusuna bağlanılamıyor"
 
 #: libplanner/mrp-sql.c:294 src/planner-sql-plugin.c:205
 msgid "No errors reported."
@@ -698,7 +698,7 @@ msgstr "Geçersiz Unicode"
 #: libplanner/mrp-sql.c:2283
 #, c-format
 msgid "Connection to database '%s' failed.\n"
-msgstr "'%s' veritabanına bağlantı başarısız oldu.\n"
+msgstr "'%s' veri tabanına bağlantı başarısız oldu.\n"
 
 #: libplanner/mrp-sql.c:2288
 #, c-format
@@ -706,7 +706,7 @@ msgid ""
 "Connection to database '%s' failed.\n"
 "%s"
 msgstr ""
-"'%s' veritabanına bağlantı başarısız oldu.\n"
+"'%s' veri tabanına bağlantı başarısız oldu.\n"
 "%s"
 
 #: libplanner/mrp-sql.c:2303
@@ -726,7 +726,7 @@ msgstr ""
 #: libplanner/mrp-sql.c:3724
 #, c-format
 msgid "Connection to database '%s' failed."
-msgstr "'%s' veritabanına bağlantı başarısız oldu."
+msgstr "'%s' veri tabanına bağlantı başarısız oldu."
 
 #: libplanner/mrp-storage-sql.c:181
 #, c-format
@@ -741,7 +741,7 @@ msgstr "Geçersiz SQL URI Adresi (geçersiz proje kimliği)."
 #: libplanner/mrp-storage-sql.c:260
 #, c-format
 msgid "Invalid SQL URI (no database name specified)."
-msgstr "Geçersiz SQL URI Adresi (veritabanı adı belirtilmedi)."
+msgstr "Geçersiz SQL URI Adresi (veri tabanı adı belirtilmedi)."
 
 #: libplanner/mrp-task.c:1118
 #, c-format
@@ -1715,7 +1715,7 @@ msgstr "%04d, D%d"
 
 #: src/planner-sql-plugin.c:94
 msgid "Open from Database..."
-msgstr "Veritabanından Aç..."
+msgstr "Veri Tabanından Aç..."
 
 #: src/planner-sql-plugin.c:95
 msgid "Open a project from a database"
