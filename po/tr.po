@@ -13,8 +13,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: planner\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/planner/issues\n"
-"POT-Creation-Date: 2023-05-26 23:02+0000\n"
-"PO-Revision-Date: 2023-05-31 03:52+0300\n"
+"POT-Creation-Date: 2023-07-15 15:47+0000\n"
+"PO-Revision-Date: 2023-10-17 17:22+0300\n"
 "Last-Translator: Sabri Ünal <libreajans@gmail.com>\n"
 "Language-Team: Türkçe <takim@gnome.org.tr>\n"
 "Language: tr\n"
@@ -22,7 +22,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Poedit 3.2.2\n"
+"X-Generator: Poedit 3.4\n"
 "X-POOTLE-MTIME: 1421073967.000000\n"
 
 #: data/mime/app.drey.Planner.xml.in:5
@@ -2270,25 +2270,27 @@ msgstr "Kapatmadan önce '%s' belgesi kaydedilsin mi?"
 
 #: src/planner-window.c:1340
 msgid "If you don't save, changes made the last minute will be discarded."
-msgstr "Kaydetmezseniz son dakikada yapılan değişiklikler çıkarılacaktır."
+msgstr "Kaydetmezseniz son dakikada yapılan değişiklikler gözden çıkarılacak."
 
 #: src/planner-window.c:1344
 #, c-format
 msgid "If you don't save, changes made the last %d minute will be discarded."
 msgid_plural ""
 "If you don't save, changes made the last %d minutes will be discarded."
-msgstr[0] "Kaydetmezseniz, son %d dakikada yapılan değişiklikler çıkarılacak."
+msgstr[0] ""
+"Kaydetmezseniz, son %d dakikada yapılan değişiklikler gözden çıkarılacak."
 
 #: src/planner-window.c:1351
 msgid "If you don't save, changes made the last hour will be discarded."
-msgstr "Kaydetmezseniz, son saatte yapılan değişiklikler çıkarılacak."
+msgstr "Kaydetmezseniz, son saatte yapılan değişiklikler gözden çıkarılacak."
 
 #: src/planner-window.c:1354
 #, c-format
 msgid "If you don't save, changes made the last %d hour will be discarded."
 msgid_plural ""
 "If you don't save, changes made the last %d hours will be discarded."
-msgstr[0] "Kaydetmezseniz, son %d saatte yapılan değişiklikler çıkarılacak."
+msgstr[0] ""
+"Kaydetmezseniz, son %d saatte yapılan değişiklikler gözden çıkarılacak."
 
 #: src/planner-window.c:1367
 msgid "C_lose without saving"
