@@ -23,8 +23,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: planner\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/planner/issues\n"
-"POT-Creation-Date: 2022-11-11 15:15+0000\n"
-"PO-Revision-Date: 2023-01-25 19:53+0100\n"
+"POT-Creation-Date: 2023-04-23 17:28+0000\n"
+"PO-Revision-Date: 2023-10-12 07:42+0200\n"
 "Last-Translator: Alan Mortensen <alanmortensen.am@gmail.com>\n"
 "Language-Team: Danish <dansk@dansk-gruppen.dk>\n"
 "Language: da\n"
@@ -34,96 +34,120 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.0.1\n"
 
-#: data/mime/org.gnome.Planner.xml.in:5
+#: data/mime/app.drey.Planner.xml.in:5
 msgid "Planner project plan"
 msgstr "Planner-projektplan"
 
-#: data/planner.desktop.in:3
+#: data/app.drey.Planner.desktop.in:3
 msgid "Planner"
 msgstr "Planner"
 
-#: data/planner.desktop.in:4
+#: data/app.drey.Planner.desktop.in:4
 msgid "Project Management"
 msgstr "Værktøj til projektstyring"
 
-#: data/planner.desktop.in:6
+#: data/app.drey.Planner.desktop.in:6
 msgid "Handle the tasks, resources, and cost of your projects"
 msgstr "Håndter opgaverne, ressourcerne og omkostningerne for dine projekter"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/planner.desktop.in:8
+#: data/app.drey.Planner.desktop.in:8
 msgid "Gantt;Chart;Critical path;Relationship;Dependency;WBS;"
 msgstr "Gantt;Diagram;Den kritiske vej;Relation;Afhængighed;WBS;"
 
-#: data/org.gnome.Planner.gschema.xml:19
+#: data/app.drey.Planner.gschema.xml:19
 msgid "Highlight critical path in Gantt view"
 msgstr "Fremhæv den kritiske vej i Gantt-visning"
 
-#: data/org.gnome.Planner.gschema.xml:20
+#: data/app.drey.Planner.gschema.xml:20
 msgid ""
 "Whether to highlight the tasks along the critical path in the Gantt view."
 msgstr ""
 "Hvorvidt aktiviteterne langs den kritiske vej skal fremhæves i Gantt-"
 "visningen."
 
-#: data/org.gnome.Planner.gschema.xml:24
+#: data/app.drey.Planner.gschema.xml:24
 msgid "Display nonstandard days in Gantt view"
 msgstr "Vis særlige dage i Gantt-visning"
 
-#: data/org.gnome.Planner.gschema.xml:25
+#: data/app.drey.Planner.gschema.xml:25
 msgid "Whether to display nonstandard days in the Gantt view."
 msgstr "Hvorvidt der skal vises særlige dage i Gantt-visningen."
 
-#: data/org.gnome.Planner.gschema.xml:29
+#: data/app.drey.Planner.gschema.xml:29
 msgid "Print the Gantt view"
 msgstr "Udskriv Gantt-visningen"
 
-#: data/org.gnome.Planner.gschema.xml:30
+#: data/app.drey.Planner.gschema.xml:30
 msgid "Whether printing of the Gantt view is enabled."
 msgstr "Hvorvidt udskrivning af Gantt-visningen er aktiveret."
 
-#: data/org.gnome.Planner.gschema.xml:159
+#: data/app.drey.Planner.gschema.xml:159
 msgid "Highlight critical path in Task view"
 msgstr "Fremhæv den kritiske vej i aktivitetsvisning"
 
-#: data/org.gnome.Planner.gschema.xml:160
+#: data/app.drey.Planner.gschema.xml:160
 msgid ""
 "Whether to highlight the tasks along the critical path in the Task view."
 msgstr ""
 "Hvorvidt aktiviteterne langs den kritiske vej skal fremhæves i "
 "aktivitetsvisningen."
 
-#: data/org.gnome.Planner.gschema.xml:164
+#: data/app.drey.Planner.gschema.xml:164
 msgid "Display nonstandard days in Task view"
 msgstr "Vis særlige dage i aktivitetsvisning"
 
-#: data/org.gnome.Planner.gschema.xml:165
+#: data/app.drey.Planner.gschema.xml:165
 msgid "Whether to display nonstandard days in the Task view."
 msgstr "Hvorvidt særlige dage skal vises i aktivitetsvisningen."
 
-#: data/org.gnome.Planner.gschema.xml:169
+#: data/app.drey.Planner.gschema.xml:169
 msgid "Print the Task view"
 msgstr "Udskriv aktivitetsvisningen"
 
-#: data/org.gnome.Planner.gschema.xml:170
+#: data/app.drey.Planner.gschema.xml:170
 msgid "Whether printing of the Task view is enabled."
 msgstr "Hvorvidt udskrivning af aktivitetsvisningen er aktiveret."
 
-#: data/org.gnome.Planner.gschema.xml:296
+#: data/app.drey.Planner.gschema.xml:296
 msgid "Print the Resource view"
 msgstr "Udskriv ressourcevisningen"
 
-#: data/org.gnome.Planner.gschema.xml:297
+#: data/app.drey.Planner.gschema.xml:297
 msgid "Whether printing of the Resource view is enabled."
 msgstr "Hvorvidt udskrivning af ressource-visningen er aktiveret eller."
 
-#: data/org.gnome.Planner.gschema.xml:401
+#: data/app.drey.Planner.gschema.xml:401
 msgid "The active view"
 msgstr "Den aktuelle visning"
 
-#: data/org.gnome.Planner.gschema.xml:402
+#: data/app.drey.Planner.gschema.xml:402
 msgid "Which view to display in the user interface."
 msgstr "Hvilken visning der skal benyttes i brugergrænsefladen."
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:6
+msgid "Host"
+msgstr "Vært"
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:7
+msgid "The host running the SQL server."
+msgstr "Værten som kører SQL-serveren."
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:11
+msgid "Database"
+msgstr "Database"
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:12
+msgid "The SQL server database."
+msgstr "SQL-serverdatabase."
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:16
+msgid "User"
+msgstr "Bruger"
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:17
+msgid "The SQL server user name."
+msgstr "Brugernavn til SQL-serveren."
 
 #: data/ui/add-predecessor.ui:7
 msgid "Add Predecessor"
@@ -611,28 +635,28 @@ msgstr "Standard"
 msgid "Invalid URI: '%s'"
 msgstr "Ugyldig URI: “%s”"
 
-#: libplanner/mrp-project.c:903
+#: libplanner/mrp-project.c:904
 #, c-format
 msgid "Couldn't find a suitable file module for loading '%s'"
 msgstr "Kunne ikke finde et passende filmodul til indlæsning af “%s”"
 
-#: libplanner/mrp-project.c:924 libplanner/mrp-project.c:1208
+#: libplanner/mrp-project.c:925 libplanner/mrp-project.c:1209
 #, c-format
 msgid "No support for SQL storage built into this version of Planner."
 msgstr ""
 "Ingen understøttelse af SQL-lager indbygget i denne version af Planner."
 
-#: libplanner/mrp-project.c:961
+#: libplanner/mrp-project.c:962
 #, c-format
 msgid "Invalid URI."
 msgstr "Ugyldig URI."
 
-#: libplanner/mrp-project.c:1102
+#: libplanner/mrp-project.c:1103
 #, c-format
 msgid "Unable to find file writer identified by '%s'"
 msgstr "Ikke muligt at finde filskriver identificeret af “%s”"
 
-#: libplanner/mrp-project.c:1165
+#: libplanner/mrp-project.c:1166
 #, c-format
 msgid "Couldn't find a suitable file module for loading project"
 msgstr "Kunne ikke finde et passende filmodul til indlæsning af projekt"
@@ -671,16 +695,16 @@ msgstr "Omkostning"
 msgid "None"
 msgstr "Ingen"
 
-#: libplanner/mrp-sql.c:289 src/planner-sql-plugin.c:199
+#: libplanner/mrp-sql.c:289 src/planner-sql-plugin.c:200
 msgid "Can't connect to database server"
 msgstr "Kan ikke forbinde til databaseserver"
 
-#: libplanner/mrp-sql.c:294 src/planner-sql-plugin.c:204
+#: libplanner/mrp-sql.c:294 src/planner-sql-plugin.c:205
 msgid "No errors reported."
 msgstr "Ingen fejl rapporteret."
 
 #. Give up.
-#: libplanner/mrp-sql.c:389 src/planner-sql-plugin.c:273
+#: libplanner/mrp-sql.c:389 src/planner-sql-plugin.c:274
 msgid "Invalid Unicode"
 msgstr "Ugyldig Unicode"
 
@@ -786,11 +810,11 @@ msgid "Cannot move the task, because it would result in a loop."
 msgstr "Kan ikke flytte aktiviteten, da det ville give en løkke."
 
 #. Translators: Example output: October 9, 2006
-#: libplanner/mrp-xsl.c:93
+#: libplanner/mrp-xsl.c:88
 msgid "%B %e, %Y"
 msgstr "%e. %B %Y"
 
-#: libplanner/mrp-xsl.c:159 libplanner/mrp-xsl.c:207
+#: libplanner/mrp-xsl.c:154
 #, c-format
 msgid "Export to HTML failed"
 msgstr "Eksport til HTML mislykkedes"
@@ -1083,14 +1107,13 @@ msgstr "minut"
 msgid "minutes"
 msgstr "minutter"
 
-#. Fallback to black
 #. i18n: project start, the date format is described in
 #. * libmrproject/docs/DateFormat.
-#: src/planner-gantt-background.c:578
+#: src/planner-gantt-background.c:577
 msgid "%Y %b %d"
 msgstr "%d %b %Y"
 
-#: src/planner-gantt-background.c:580
+#: src/planner-gantt-background.c:579
 msgid "Project start"
 msgstr "Projektstart"
 
@@ -1112,27 +1135,27 @@ msgstr "Arbejde"
 msgid "Unnamed"
 msgstr "Unavngiven"
 
-#: src/planner-gantt-row.c:2124
+#: src/planner-gantt-row.c:2120
 #, c-format
 msgid "Change work to %s"
 msgstr "Ændr arbejde til %s"
 
 # Jeg tror det er imperativ, Ændr
-#: src/planner-gantt-row.c:2140
+#: src/planner-gantt-row.c:2136
 #, c-format
 msgid "Change progress to %u%% complete"
 msgstr "Ændr fremskridt til %u%% afsluttet"
 
-#: src/planner-gantt-row.c:2179 src/planner-gantt-row.c:2182
+#: src/planner-gantt-row.c:2175 src/planner-gantt-row.c:2178
 msgid "No name"
 msgstr "Intet navn"
 
-#: src/planner-gantt-row.c:2185
+#: src/planner-gantt-row.c:2181
 #, c-format
 msgid "Make task '%s' a predecessor of '%s'"
 msgstr "Sæt aktivitet “%s” som forgænger til “%s”"
 
-#: src/planner-gantt-row.c:3206 src/planner-task-dialog.c:401
+#: src/planner-gantt-row.c:3202 src/planner-task-dialog.c:401
 #: src/planner-task-tree.c:264 src/planner-task-tree.c:957
 msgid "Edit task property"
 msgstr "Rediger aktivitetsegenskab"
@@ -1372,7 +1395,6 @@ msgid "Show result in browser"
 msgstr "Vis resultat i browser"
 
 #: src/planner-html-plugin.c:168 src/planner-window.c:1511
-#: src/planner-xml-planner-plugin.c:128
 #, c-format
 msgid "File \"%s\" exists, do you want to overwrite it?"
 msgstr "Filen “%s” findes allerede, vil du overskrive den?"
@@ -1711,23 +1733,23 @@ msgstr "H%d"
 msgid "%04d, H%d"
 msgstr "%04d, H%d"
 
-#: src/planner-sql-plugin.c:93
+#: src/planner-sql-plugin.c:94
 msgid "Open from Database..."
 msgstr "Åbn fra database …"
 
-#: src/planner-sql-plugin.c:94
+#: src/planner-sql-plugin.c:95
 msgid "Open a project from a database"
 msgstr "Åbn et projekt fra en database"
 
-#: src/planner-sql-plugin.c:96 src/planner-sql-plugin.c:1208
+#: src/planner-sql-plugin.c:97 src/planner-sql-plugin.c:1210
 msgid "Save to Database"
 msgstr "Gem i database"
 
-#: src/planner-sql-plugin.c:97
+#: src/planner-sql-plugin.c:98
 msgid "Save the current project to a database"
 msgstr "Gem det aktuelle projekt i en database"
 
-#: src/planner-sql-plugin.c:570
+#: src/planner-sql-plugin.c:574
 #, c-format
 msgid ""
 "Database %s needs to be upgraded from version %s to version %s.\n"
@@ -1736,11 +1758,11 @@ msgstr ""
 "Databasen %s skal opgraderes fra version %s til version %s.\n"
 "Tag venligst en sikkerhedskopi af databasen før opgradering."
 
-#: src/planner-sql-plugin.c:577
+#: src/planner-sql-plugin.c:581
 msgid "Upgrade"
 msgstr "Opgradér"
 
-#: src/planner-sql-plugin.c:591
+#: src/planner-sql-plugin.c:595
 #, c-format
 msgid ""
 "Could not upgrade database %s.\n"
@@ -1755,44 +1777,44 @@ msgstr ""
 "Databasefejl: \n"
 "%s"
 
-#: src/planner-sql-plugin.c:631
+#: src/planner-sql-plugin.c:635
 #, c-format
 msgid "Can't create tables in database %s"
 msgstr "Kan ikke oprette tabeller i databasen %s"
 
-#: src/planner-sql-plugin.c:694
+#: src/planner-sql-plugin.c:698
 #, c-format
 msgid "Database %s is not setup for Planner. Do you want to do that?"
 msgstr "Databasen %s er ikke sat op til Planner. Vil du sætte den op?"
 
-#: src/planner-sql-plugin.c:736
+#: src/planner-sql-plugin.c:740
 #, c-format
 msgid "Connection to database '%s@%s' failed."
 msgstr "Forbindelse til databasen '%s@%s' mislykkedes."
 
 # Denne sætning forstår jeg ikke
-#: src/planner-sql-plugin.c:759
+#: src/planner-sql-plugin.c:763
 #, c-format
 msgid "Test to tables in database '%s' failed."
 msgstr "Test af tabeller i databasen “%s” mislykkedes."
 
-#: src/planner-sql-plugin.c:847
+#: src/planner-sql-plugin.c:851
 msgid "ID"
 msgstr "ID"
 
-#: src/planner-sql-plugin.c:855
+#: src/planner-sql-plugin.c:859
 msgid "Project"
 msgstr "Projekt"
 
-#: src/planner-sql-plugin.c:863
+#: src/planner-sql-plugin.c:867
 msgid "Phase"
 msgstr "Fase"
 
-#: src/planner-sql-plugin.c:871
+#: src/planner-sql-plugin.c:875
 msgid "Revision"
 msgstr "Revision"
 
-#: src/planner-sql-plugin.c:1098
+#: src/planner-sql-plugin.c:1100
 msgid "Open from Database"
 msgstr "Åbn fra database"
 
@@ -2349,18 +2371,6 @@ msgstr "Unavngivent databaseprojekt"
 msgid "Edit working time"
 msgstr "Rediger arbejdstid"
 
-#: src/planner-xml-planner-plugin.c:54
-msgid "Planner 0.11 Format"
-msgstr "Planner 0.11-format"
-
-#: src/planner-xml-planner-plugin.c:55
-msgid "Export project to a file suitable for Planner 0.11"
-msgstr "Eksporter projekt til en fil egnet til Planner 0.11"
-
-#: src/planner-xml-planner-plugin.c:94
-msgid "Export"
-msgstr "Eksportér"
-
 #: eds-backend/e-cal-backend-planner.c:288
 msgid "EDS UID"
 msgstr "EDS UID"
@@ -2411,6 +2421,15 @@ msgid ""
 msgstr ""
 "Filnavnendelsen på denne fil er ikke Planners normale filendelse (%s). "
 "Ønsker du at fortsætte?"
+
+#~ msgid "Planner 0.11 Format"
+#~ msgstr "Planner 0.11-format"
+
+#~ msgid "Export project to a file suitable for Planner 0.11"
+#~ msgstr "Eksporter projekt til en fil egnet til Planner 0.11"
+
+#~ msgid "Export"
+#~ msgstr "Eksportér"
 
 #~ msgid "Cancel"
 #~ msgstr "Afbryd"
