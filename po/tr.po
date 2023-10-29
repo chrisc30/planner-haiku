@@ -13,8 +13,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: planner\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/planner/issues\n"
-"POT-Creation-Date: 2023-07-15 15:47+0000\n"
-"PO-Revision-Date: 2023-10-17 17:22+0300\n"
+"POT-Creation-Date: 2023-10-21 09:10+0000\n"
+"PO-Revision-Date: 2023-10-26 16:53+0300\n"
 "Last-Translator: Sabri Ünal <libreajans@gmail.com>\n"
 "Language-Team: Türkçe <takim@gnome.org.tr>\n"
 "Language: tr\n"
@@ -2142,7 +2142,7 @@ msgstr "Mevcut projeyi yazdır"
 
 #: src/planner-window.c:244
 msgid "Print Pre_view"
-msgstr "Öni_zlemeyi Yazdır"
+msgstr "Ön İ_zlemeyi Yazdır"
 
 #: src/planner-window.c:244
 msgid "Print preview of the current project"
