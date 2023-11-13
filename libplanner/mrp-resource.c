@@ -361,7 +361,8 @@ mrp_resource_removed (MrpObject *object)
 	g_list_free (priv->assignments);
 	priv->assignments = NULL;
 
-	MRP_OBJECT_CLASS (mrp_resource_parent_class)->removed (object);
+	if (MRP_OBJECT_CLASS (mrp_resource_parent_class)->removed)
+		MRP_OBJECT_CLASS (mrp_resource_parent_class)->removed (object);
 }
 
 static void
