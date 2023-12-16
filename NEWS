@@ -1,4 +1,39 @@
 ===============
+Planner 0.14.92
+===============
+
+This is a source code only beta release, testing it and reporting bugs is much
+appreciated.
+
+* Bugs fixed:
+  - #248 Drop exporter to Planner 0.11 format (Mart Raudsepp)
+  - #255 extra Default calendar created when opening .planner file (Christophe
+    Noisel)
+  - #257 Segfault when removing a resource (Christophe Noisel)
+  - !50 Update POTFILES.in and POTFILES.skip 230205
+  - !53 DOAP: Replace defunct mailing list
+
+* Translation updates:
+  - Basque (Asier Sarasua Garmendia)
+  - Catalan (Jordi Mas i Hernandez)
+  - Croatian (Goran Vidović)
+  - Danish (Alan Mortensen)
+  - Finnish (Jiri Grönroos)
+  - Georgian (Ekaterine Papava)
+  - German (Jürgen Benvenuti, Philipp Kiemle)
+  - Hungarian (Balázs Úr)
+  - Icelandic (Sveinn í Felli)
+  - Indonesian (Andika Triwidada)
+  - Lithuanian (Aurimas Černius)
+  - Polish (Piotr Drąg)
+  - Portuguese (Brazil) (Enrico Nicoletto)
+  - Russian (Sergej A)
+  - Slovenian (Martin)
+  - Swedish (Anders Jonsson)
+  - Turkish (Sabri Ünal)
+  - Ukrainian (Yuri Chornoivan)
+
+===============
 Planner 0.14.91
 ===============
 
