@@ -49,7 +49,7 @@ eds_req = '>= 3.6'
 glib_dep = dependency('glib-2.0', version: glib_req)
 gmodule_dep = dependency('gmodule-2.0')
 gobject_dep = dependency('gobject-2.0')
-gio_dep = dependency('gobject-2.0')
+gio_dep = dependency('gio-2.0')
 gtk_dep = dependency('gtk+-3.0', version: gtk_req)
 gail_dep = dependency('gail-3.0', version: gtk_req)
 libxml_dep = dependency('libxml-2.0', version: '>= 2.6.27')
