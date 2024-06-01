@@ -4,111 +4,135 @@
 # Funda Wang <fundawang@linux.net.cn>, 2003, 2004.
 # Gavin Huang <chainet@gmail.com>, 2009.
 # Yinghua Wang <wantinghard@gmail.com>, 2010
-# lumingzh <lumingzh@qq.com>, 2022.
+# lumingzh <lumingzh@qq.com>, 2022-2024.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: planner master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/planner/issues\n"
-"POT-Creation-Date: 2021-06-27 10:20+0000\n"
-"PO-Revision-Date: 2022-04-21 19:51+0800\n"
+"POT-Creation-Date: 2023-04-23 17:28+0000\n"
+"PO-Revision-Date: 2024-06-01 10:27+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
-"Language-Team: Chinese - China <i18n-zh@googlegroups.com>\n"
+"Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=1; plural=0\n"
-"X-Generator: Gtranslator 42.0\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Gtranslator 46.1\n"
 
-#: data/mime/org.gnome.Planner.xml.in:5
+#: data/mime/app.drey.Planner.xml.in:5
 msgid "Planner project plan"
 msgstr "Planner 项目管理"
 
-#: data/planner.desktop.in:3
+#: data/app.drey.Planner.desktop.in:3
 msgid "Planner"
 msgstr "Planner"
 
-#: data/planner.desktop.in:4
+#: data/app.drey.Planner.desktop.in:4
 msgid "Project Management"
 msgstr "项目管理"
 
-#: data/planner.desktop.in:6
+#: data/app.drey.Planner.desktop.in:6
 msgid "Handle the tasks, resources, and cost of your projects"
 msgstr "处理项目的任务、 资源和成本"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/planner.desktop.in:8
+#: data/app.drey.Planner.desktop.in:8
 msgid "Gantt;Chart;Critical path;Relationship;Dependency;WBS;"
 msgstr ""
 "Gantt;Chart;Critical path;Relationship;Dependency;WBS;甘特图;图表;关键路径;关"
 "系;相关性;"
 
-#: data/org.gnome.Planner.gschema.xml:19
+#: data/app.drey.Planner.gschema.xml:19
 msgid "Highlight critical path in Gantt view"
 msgstr "在甘特图中高亮显示关键路径"
 
-#: data/org.gnome.Planner.gschema.xml:20
+#: data/app.drey.Planner.gschema.xml:20
 msgid ""
 "Whether to highlight the tasks along the critical path in the Gantt view."
 msgstr "是否在甘特图视图中突出显示关键路径的任务"
 
-#: data/org.gnome.Planner.gschema.xml:24
+#: data/app.drey.Planner.gschema.xml:24
 msgid "Display nonstandard days in Gantt view"
 msgstr "在甘特图中显示非标准日"
 
-#: data/org.gnome.Planner.gschema.xml:25
+#: data/app.drey.Planner.gschema.xml:25
 msgid "Whether to display nonstandard days in the Gantt view."
 msgstr "是否允许在甘特图中显示非标准日。"
 
-#: data/org.gnome.Planner.gschema.xml:29
+#: data/app.drey.Planner.gschema.xml:29
 msgid "Print the Gantt view"
 msgstr "打印甘特图"
 
-#: data/org.gnome.Planner.gschema.xml:30
+#: data/app.drey.Planner.gschema.xml:30
 msgid "Whether printing of the Gantt view is enabled."
 msgstr "是否打印甘特图"
 
-#: data/org.gnome.Planner.gschema.xml:159
+#: data/app.drey.Planner.gschema.xml:159
 msgid "Highlight critical path in Task view"
 msgstr "在任务视图中高亮显示关键路径"
 
-#: data/org.gnome.Planner.gschema.xml:160
+#: data/app.drey.Planner.gschema.xml:160
 msgid ""
 "Whether to highlight the tasks along the critical path in the Task view."
 msgstr "是否在任务视图中突出显示关键路径的任务"
 
-#: data/org.gnome.Planner.gschema.xml:164
+#: data/app.drey.Planner.gschema.xml:164
 msgid "Display nonstandard days in Task view"
 msgstr "在任务视图中显示非标准日"
 
-#: data/org.gnome.Planner.gschema.xml:165
+#: data/app.drey.Planner.gschema.xml:165
 msgid "Whether to display nonstandard days in the Task view."
 msgstr "是否在任务视图中显示非标准日。"
 
-#: data/org.gnome.Planner.gschema.xml:169
+#: data/app.drey.Planner.gschema.xml:169
 msgid "Print the Task view"
 msgstr "打印任务视图"
 
-#: data/org.gnome.Planner.gschema.xml:170
+#: data/app.drey.Planner.gschema.xml:170
 msgid "Whether printing of the Task view is enabled."
 msgstr "是否打印任务视图。"
 
-#: data/org.gnome.Planner.gschema.xml:296
+#: data/app.drey.Planner.gschema.xml:296
 msgid "Print the Resource view"
 msgstr "打印资源视图"
 
-#: data/org.gnome.Planner.gschema.xml:297
+#: data/app.drey.Planner.gschema.xml:297
 msgid "Whether printing of the Resource view is enabled."
 msgstr "是否打印资源视图"
 
-#: data/org.gnome.Planner.gschema.xml:401
+#: data/app.drey.Planner.gschema.xml:401
 msgid "The active view"
 msgstr "活动视图"
 
-#: data/org.gnome.Planner.gschema.xml:402
+#: data/app.drey.Planner.gschema.xml:402
 msgid "Which view to display in the user interface."
 msgstr "在用户界面中显示哪种视图。"
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:6
+msgid "Host"
+msgstr "主机"
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:7
+msgid "The host running the SQL server."
+msgstr "运行 SQL 服务器的主机。"
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:11
+msgid "Database"
+msgstr "数据库"
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:12
+msgid "The SQL server database."
+msgstr "SQL 服务器数据库。"
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:16
+msgid "User"
+msgstr "用户"
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:17
+msgid "The SQL server user name."
+msgstr "SQL 服务器用户名称。"
 
 #: data/ui/add-predecessor.ui:7
 msgid "Add Predecessor"
@@ -377,12 +401,16 @@ msgstr "选择..."
 msgid "_Phase:"
 msgstr "阶段(_P)："
 
-#: data/ui/project-properties.ui:405 data/ui/resource-dialog.ui:323
-#: data/ui/task-dialog.ui:678
+#: data/ui/project-properties.ui:390
+msgid "Date..."
+msgstr "日期"
+
+#: data/ui/project-properties.ui:418 data/ui/resource-dialog.ui:323
+#: data/ui/task-dialog.ui:688
 msgid "General"
 msgstr "常规"
 
-#: data/ui/project-properties.ui:508
+#: data/ui/project-properties.ui:521
 msgid "Custom"
 msgstr "自定义"
 
@@ -428,7 +456,7 @@ msgstr "日历"
 msgid "_Insert time stamp"
 msgstr "插入时间戳(_I)"
 
-#: data/ui/resource-dialog.ui:552 data/ui/task-dialog.ui:963
+#: data/ui/resource-dialog.ui:552 data/ui/task-dialog.ui:973
 msgid "Notes"
 msgstr "注释"
 
@@ -468,41 +496,6 @@ msgstr "选择项目"
 msgid "The database contains the following projects. Select a project to open:"
 msgstr "数据库包含下列项目。请选择要打开的项目："
 
-#: data/ui/task-date-widget.ui:10 src/planner-cell-renderer-date.c:140
-#: src/planner-task-dialog.c:1429
-msgid "As soon as possible"
-msgstr "尽快"
-
-#: data/ui/task-date-widget.ui:13 src/planner-cell-renderer-date.c:142
-msgid "No earlier than"
-msgstr "启动不早于"
-
-#: data/ui/task-date-widget.ui:16 src/planner-cell-renderer-date.c:144
-msgid "On fixed date"
-msgstr "从固定日期"
-
-#. The verb "schedule".
-#. This is the verb "schedule"
-#. I18n: the verb "schedule" here.
-#: data/ui/task-date-widget.ui:45 data/ui/task-dialog.ui:569
-#: src/planner-cell-renderer-date.c:135
-msgid "Schedule:"
-msgstr "安排："
-
-#: data/ui/task-date-widget.ui:102 src/planner-cell-renderer-date.c:160
-#: src/planner-project-properties.c:738
-msgid "Today"
-msgstr "今天"
-
-#: data/ui/task-date-widget.ui:113 src/planner-cell-renderer-date.c:166
-#: src/planner-project-properties.c:745
-msgid "Cancel"
-msgstr "取消"
-
-#: data/ui/task-date-widget.ui:124 src/planner-cell-renderer-date.c:173
-msgid "Select"
-msgstr "选择"
-
 #: data/ui/task-dialog.ui:117 data/ui/task-input-dialog.ui:136
 msgid "_Work:"
 msgstr "工作(_W)："
@@ -525,7 +518,7 @@ msgstr "%"
 
 #: data/ui/task-dialog.ui:296 data/ui/task-dialog.ui:401
 #: data/ui/task-dialog.ui:448 data/ui/task-dialog.ui:475
-#: data/ui/task-dialog.ui:502 data/ui/task-dialog.ui:638
+#: data/ui/task-dialog.ui:502 data/ui/task-dialog.ui:648
 msgid "  "
 msgstr "    "
 
@@ -537,15 +530,24 @@ msgstr "里程碑(_M)"
 msgid "_Fixed duration"
 msgstr "固定持续时间(_F)"
 
-#: data/ui/task-dialog.ui:725 src/planner-resource-view.c:405
+#. This is the verb "schedule"
+#: data/ui/task-dialog.ui:569 src/planner-calendar-popover.ui:36
+msgid "Schedule:"
+msgstr "安排："
+
+#: data/ui/task-dialog.ui:626
+msgid "Change..."
+msgstr "变更..."
+
+#: data/ui/task-dialog.ui:735 src/planner-resource-view.c:405
 msgid "Resources"
 msgstr "资源"
 
-#: data/ui/task-dialog.ui:818
+#: data/ui/task-dialog.ui:828
 msgid "Predecessors"
 msgstr "前趋"
 
-#: data/ui/task-dialog.ui:920
+#: data/ui/task-dialog.ui:930
 msgid "_Insert Time Stamp"
 msgstr "插入时间戳(_I)"
 
@@ -594,12 +596,12 @@ msgstr "使用基日历的天"
 msgid "This format does not support reading"
 msgstr "不支持此格式的读取"
 
-#: libplanner/mrp-parser.c:1060 libplanner/mrp-parser.c:1155
+#: libplanner/mrp-parser.c:1076 libplanner/mrp-parser.c:1171
 #, c-format
 msgid "Could not create XML tree"
 msgstr "无法创建 XML 树"
 
-#: libplanner/mrp-parser.c:1121
+#: libplanner/mrp-parser.c:1137
 #, c-format
 msgid "Could not write XML file"
 msgstr "无法写入 XML 文件"
@@ -613,27 +615,27 @@ msgstr "默认"
 msgid "Invalid URI: '%s'"
 msgstr "无效的URI：‘%s’"
 
-#: libplanner/mrp-project.c:903
+#: libplanner/mrp-project.c:904
 #, c-format
 msgid "Couldn't find a suitable file module for loading '%s'"
 msgstr "找不到可载入“%s”的文件模块"
 
-#: libplanner/mrp-project.c:924 libplanner/mrp-project.c:1208
+#: libplanner/mrp-project.c:925 libplanner/mrp-project.c:1209
 #, c-format
 msgid "No support for SQL storage built into this version of Planner."
 msgstr "此版本的 Planner 不支持内建的 SQL 存储。"
 
-#: libplanner/mrp-project.c:961
+#: libplanner/mrp-project.c:962
 #, c-format
 msgid "Invalid URI."
 msgstr "无效的 URI。"
 
-#: libplanner/mrp-project.c:1102
+#: libplanner/mrp-project.c:1103
 #, c-format
 msgid "Unable to find file writer identified by '%s'"
 msgstr "找不到由“%s”标识的文件写入程序"
 
-#: libplanner/mrp-project.c:1165
+#: libplanner/mrp-project.c:1166
 #, c-format
 msgid "Couldn't find a suitable file module for loading project"
 msgstr "找不到适合载入项目的文件模块"
@@ -658,39 +660,39 @@ msgstr "浮点数"
 msgid "Date"
 msgstr "日期"
 
-#: libplanner/mrp-property.c:386 src/planner-gantt-view.c:602
-#: src/planner-task-view.c:366
+#: libplanner/mrp-property.c:386 src/planner-gantt-view.c:601
+#: src/planner-task-view.c:365
 msgid "Duration"
 msgstr "持续时间"
 
-#: libplanner/mrp-property.c:388 src/planner-gantt-view.c:604
-#: src/planner-resource-view.c:1286 src/planner-task-view.c:368
+#: libplanner/mrp-property.c:388 src/planner-gantt-view.c:603
+#: src/planner-resource-view.c:1286 src/planner-task-view.c:367
 msgid "Cost"
 msgstr "成本"
 
-#: libplanner/mrp-property.c:391 src/planner-project-properties.c:863
+#: libplanner/mrp-property.c:391 src/planner-project-properties.c:737
 msgid "None"
 msgstr "无"
 
-#: libplanner/mrp-sql.c:288 src/planner-sql-plugin.c:199
+#: libplanner/mrp-sql.c:289 src/planner-sql-plugin.c:200
 msgid "Can't connect to database server"
 msgstr "无法连接数据库服务器"
 
-#: libplanner/mrp-sql.c:293 src/planner-sql-plugin.c:204
+#: libplanner/mrp-sql.c:294 src/planner-sql-plugin.c:205
 msgid "No errors reported."
 msgstr "没有错误报告。"
 
 #. Give up.
-#: libplanner/mrp-sql.c:388 src/planner-sql-plugin.c:273
+#: libplanner/mrp-sql.c:389 src/planner-sql-plugin.c:274
 msgid "Invalid Unicode"
 msgstr "无效的 Unicode"
 
-#: libplanner/mrp-sql.c:2282
+#: libplanner/mrp-sql.c:2283
 #, c-format
 msgid "Connection to database '%s' failed.\n"
 msgstr "连接到数据库“%s”失败。\n"
 
-#: libplanner/mrp-sql.c:2287
+#: libplanner/mrp-sql.c:2288
 #, c-format
 msgid ""
 "Connection to database '%s' failed.\n"
@@ -699,87 +701,87 @@ msgstr ""
 "连接到数据库“%s”失败。\n"
 "%s"
 
-#: libplanner/mrp-sql.c:2302
+#: libplanner/mrp-sql.c:2303
 #, c-format
 msgid "BEGIN command failed %s."
 msgstr "BEGIN 命令失败 %s。"
 
-#: libplanner/mrp-sql.c:2468
+#: libplanner/mrp-sql.c:2469
 #, c-format
 msgid ""
 "The project '%s' has been changed by the user '%s' since you opened it. Do "
 "you want to save anyway?"
 msgstr "项目“%s”自您打开后已经由用户“%s”进行了更改。您仍然要保存吗？"
 
-#: libplanner/mrp-sql.c:3723
+#: libplanner/mrp-sql.c:3724
 #, c-format
 msgid "Connection to database '%s' failed."
 msgstr "连接到数据库“%s”失败。"
 
-#: libplanner/mrp-storage-sql.c:206
+#: libplanner/mrp-storage-sql.c:181
 #, c-format
 msgid "Invalid SQL URI (must start with 'sql://' and contain '#')."
 msgstr "无效的 SQL URI (必须以“sql://”开始且包含“#”)。"
 
-#: libplanner/mrp-storage-sql.c:277
+#: libplanner/mrp-storage-sql.c:252
 #, c-format
 msgid "Invalid SQL URI (invalid project id)."
 msgstr "无效的 SQL URI (无效的项目 id)。"
 
-#: libplanner/mrp-storage-sql.c:285
+#: libplanner/mrp-storage-sql.c:260
 #, c-format
 msgid "Invalid SQL URI (no database name specified)."
 msgstr "无效的 SQL URI (没有指定数据库名)。"
 
-#: libplanner/mrp-task.c:1153
+#: libplanner/mrp-task.c:1118
 #, c-format
 msgid ""
 "Could not add a predecessor relation, because the tasks are already related."
 msgstr "无法添加前趋关系，原因是任务已经有关系了。"
 
-#: libplanner/mrp-task.c:1164
+#: libplanner/mrp-task.c:1129
 msgid "Start to Finish relation type cannot be combined with other relations."
 msgstr "“开始到完成“关系不能和其他关系合并使用。"
 
-#: libplanner/mrp-task.c:1166
+#: libplanner/mrp-task.c:1131
 msgid "Finish to Finish relation type cannot be combined with other relations."
 msgstr "“完成到完成”关系不能和其他关系合并使用。"
 
-#: libplanner/mrp-task.c:1183
+#: libplanner/mrp-task.c:1148
 msgid ""
 "Start to Finish relation type cannot be combined with Start No Earlier Than "
 "constraint."
 msgstr "“开始到完成”关系不能和“开始时间不早于”限制合并使用。"
 
-#: libplanner/mrp-task.c:1185
+#: libplanner/mrp-task.c:1150
 msgid ""
 "Finish to Finish relation type cannot be combined with Start No Earlier Than "
 "constraint."
 msgstr "“完成到完成”关系不能和“开始时间不早于”限制合并使用。"
 
-#: libplanner/mrp-task.c:1209
+#: libplanner/mrp-task.c:1174
 #, c-format
 msgid ""
 "Start to Finish relation cannot be set. Predecessor starts on project start "
 "date."
 msgstr "无法设置“开始到完成”关系。先决条件从项目开始日期开始。"
 
-#: libplanner/mrp-task-manager.c:2603
+#: libplanner/mrp-task-manager.c:2557
 #, c-format
 msgid "Cannot add a predecessor, because it would result in a loop."
 msgstr "无法加入前趋，原因是将导致循环。"
 
-#: libplanner/mrp-task-manager.c:2647
+#: libplanner/mrp-task-manager.c:2602
 #, c-format
 msgid "Cannot move the task, because it would result in a loop."
 msgstr "无法移动任务，原因是将导致循环。"
 
 #. Translators: Example output: October 9, 2006
-#: libplanner/mrp-xsl.c:93
+#: libplanner/mrp-xsl.c:88
 msgid "%B %e, %Y"
 msgstr "%Y年%m月%d日"
 
-#: libplanner/mrp-xsl.c:157 libplanner/mrp-xsl.c:205
+#: libplanner/mrp-xsl.c:154
 #, c-format
 msgid "Export to HTML failed"
 msgstr "导出为 HTML 失败"
@@ -831,6 +833,23 @@ msgstr "删除日历"
 #: src/planner-calendar-dialog.c:397
 msgid "Add new calendar"
 msgstr "添加新日历"
+
+#: src/planner-calendar-popover.ui:23
+msgid "Today"
+msgstr "今天"
+
+#. The order of items has to match the CONSTRAINT_COMBO_* constants in C file
+#: src/planner-calendar-popover.ui:45 src/planner-task-dialog.c:1431
+msgid "As soon as possible"
+msgstr "尽快"
+
+#: src/planner-calendar-popover.ui:46
+msgid "No earlier than"
+msgstr "启动不早于"
+
+#: src/planner-calendar-popover.ui:47
+msgid "On fixed date"
+msgstr "从固定日期"
 
 #: src/planner-cmd-manager.c:227
 #, c-format
@@ -908,11 +927,11 @@ msgstr "EDS"
 msgid "Import resources from Evolution Data Server"
 msgstr "从 Evolution 数据服务器导入资源"
 
-#: src/planner-eds-plugin.c:379 src/planner-gantt-print.c:191
-#: src/planner-gantt-view.c:598 src/planner-group-dialog.c:816
+#: src/planner-eds-plugin.c:379 src/planner-gantt-print.c:192
+#: src/planner-gantt-view.c:597 src/planner-group-dialog.c:816
 #: src/planner-property-dialog.c:458 src/planner-resource-view.c:1133
-#: src/planner-task-dialog.c:2589 src/planner-task-dialog.c:2659
-#: src/planner-task-view.c:362
+#: src/planner-task-dialog.c:2557 src/planner-task-dialog.c:2627
+#: src/planner-task-view.c:361
 msgid "Name"
 msgstr "名称"
 
@@ -1060,14 +1079,13 @@ msgstr "分"
 
 #  i18n: project start, the date format is described in
 #  * libmrproject/docs/DateFormat.
-#. Fallback to black
 #. i18n: project start, the date format is described in
 #. * libmrproject/docs/DateFormat.
-#: src/planner-gantt-background.c:578
+#: src/planner-gantt-background.c:577
 msgid "%Y %b %d"
 msgstr "%Y年%m月%d日"
 
-#: src/planner-gantt-background.c:580
+#: src/planner-gantt-background.c:579
 msgid "Project start"
 msgstr "项目启动"
 
@@ -1077,185 +1095,185 @@ msgstr "项目启动"
 msgid "%a, %e %b %Y"
 msgstr "%Y年%m月%d日, 星期%a"
 
-#: src/planner-gantt-print.c:199 src/planner-gantt-view.c:601
+#: src/planner-gantt-print.c:200 src/planner-gantt-view.c:600
 #: src/planner-resource-dialog.c:255 src/planner-resource-view.c:744
 #: src/planner-resource-view.c:760 src/planner-resource-view.c:1684
-#: src/planner-task-view.c:365
+#: src/planner-task-view.c:364
 msgid "Work"
 msgstr "工作"
 
-#: src/planner-gantt-print.c:546 src/planner-gantt-row.c:738
-#: src/planner-html-plugin.c:120 src/planner-task-tree.c:1555
+#: src/planner-gantt-print.c:547 src/planner-gantt-row.c:738
+#: src/planner-html-plugin.c:120 src/planner-task-tree.c:1570
 #: src/planner-window.c:1784
 msgid "Unnamed"
 msgstr "未命名"
 
-#: src/planner-gantt-row.c:2124
+#: src/planner-gantt-row.c:2120
 #, c-format
 msgid "Change work to %s"
 msgstr "将工作改为 %s"
 
-#: src/planner-gantt-row.c:2140
+#: src/planner-gantt-row.c:2136
 #, c-format
 msgid "Change progress to %u%% complete"
 msgstr "修改流程为 %u%% 完成"
 
-#: src/planner-gantt-row.c:2179 src/planner-gantt-row.c:2182
+#: src/planner-gantt-row.c:2175 src/planner-gantt-row.c:2178
 msgid "No name"
 msgstr "无名称"
 
-#: src/planner-gantt-row.c:2185
+#: src/planner-gantt-row.c:2181
 #, c-format
 msgid "Make task '%s' a predecessor of '%s'"
 msgstr "将任务“%s”作为“%s”的前趋"
 
-#: src/planner-gantt-row.c:3206 src/planner-task-dialog.c:399
-#: src/planner-task-tree.c:260 src/planner-task-tree.c:942
+#: src/planner-gantt-row.c:3202 src/planner-task-dialog.c:401
+#: src/planner-task-tree.c:264 src/planner-task-tree.c:957
 msgid "Edit task property"
 msgstr "编辑任务属性"
 
-#: src/planner-gantt-view.c:138 src/planner-task-view.c:119
+#: src/planner-gantt-view.c:137 src/planner-task-view.c:118
 msgid "_Insert Task"
 msgstr "插入任务(_I)"
 
-#: src/planner-gantt-view.c:139 src/planner-task-view.c:120
+#: src/planner-gantt-view.c:138 src/planner-task-view.c:119
 msgid "Insert a new task"
 msgstr "插入新任务"
 
-#: src/planner-gantt-view.c:141 src/planner-task-view.c:122
+#: src/planner-gantt-view.c:140 src/planner-task-view.c:121
 msgid "In_sert Tasks..."
 msgstr "插入任务(_S)..."
 
-#: src/planner-gantt-view.c:144 src/planner-task-view.c:125
+#: src/planner-gantt-view.c:143 src/planner-task-view.c:124
 msgid "_Remove Task"
 msgstr "删除任务(_R)"
 
-#: src/planner-gantt-view.c:145 src/planner-task-view.c:126
+#: src/planner-gantt-view.c:144 src/planner-task-view.c:125
 msgid "Remove the selected tasks"
 msgstr "删除选中的任务"
 
-#: src/planner-gantt-view.c:147
+#: src/planner-gantt-view.c:146
 msgid "_Edit Task Properties..."
 msgstr "编辑任务属性(_E)..."
 
-#: src/planner-gantt-view.c:150 src/planner-resource-view.c:241
-#: src/planner-task-view.c:131
+#: src/planner-gantt-view.c:149 src/planner-resource-view.c:241
+#: src/planner-task-view.c:130
 msgid "Select _All"
 msgstr "全选(_A)"
 
-#: src/planner-gantt-view.c:151 src/planner-resource-view.c:242
-#: src/planner-task-view.c:132
+#: src/planner-gantt-view.c:150 src/planner-resource-view.c:242
+#: src/planner-task-view.c:131
 msgid "Select all tasks"
 msgstr "选中所有任务"
 
-#: src/planner-gantt-view.c:153 src/planner-task-view.c:134
+#: src/planner-gantt-view.c:152 src/planner-task-view.c:133
 msgid "_Unlink Task"
 msgstr "取消任务链接(_U)"
 
-#: src/planner-gantt-view.c:154 src/planner-task-view.c:135
+#: src/planner-gantt-view.c:153 src/planner-task-view.c:134
 msgid "Unlink the selected tasks"
 msgstr "取消选中任务的链接"
 
-#: src/planner-gantt-view.c:156 src/planner-task-view.c:137
+#: src/planner-gantt-view.c:155 src/planner-task-view.c:136
 msgid "_Link Tasks"
 msgstr "链接任务(_L)"
 
-#: src/planner-gantt-view.c:157 src/planner-task-view.c:138
+#: src/planner-gantt-view.c:156 src/planner-task-view.c:137
 msgid "Link the selected tasks"
 msgstr "链接选中的任务"
 
-#: src/planner-gantt-view.c:159 src/planner-task-view.c:140
+#: src/planner-gantt-view.c:158 src/planner-task-view.c:139
 msgid "I_ndent Task"
 msgstr "缩进任务(_N)"
 
-#: src/planner-gantt-view.c:160 src/planner-task-view.c:141
+#: src/planner-gantt-view.c:159 src/planner-task-view.c:140
 msgid "Indent the selected tasks"
 msgstr "缩进选中的任务"
 
-#: src/planner-gantt-view.c:162 src/planner-task-view.c:143
+#: src/planner-gantt-view.c:161 src/planner-task-view.c:142
 msgid "Unin_dent Task"
 msgstr "取消任务缩进(_D)"
 
-#: src/planner-gantt-view.c:163 src/planner-task-view.c:144
+#: src/planner-gantt-view.c:162 src/planner-task-view.c:143
 msgid "Unindent the selected tasks"
 msgstr "取消选中任务的缩进"
 
-#: src/planner-gantt-view.c:165 src/planner-task-view.c:146
+#: src/planner-gantt-view.c:164 src/planner-task-view.c:145
 msgid "Move Task _Up"
 msgstr "任务上移(_U)"
 
-#: src/planner-gantt-view.c:166 src/planner-task-view.c:147
+#: src/planner-gantt-view.c:165 src/planner-task-view.c:146
 msgid "Move the selected tasks upwards"
 msgstr "上移选中的任务"
 
-#: src/planner-gantt-view.c:168 src/planner-task-view.c:149
+#: src/planner-gantt-view.c:167 src/planner-task-view.c:148
 msgid "Move Task Do_wn"
 msgstr "任务下移(_W)"
 
-#: src/planner-gantt-view.c:169 src/planner-task-view.c:150
+#: src/planner-gantt-view.c:168 src/planner-task-view.c:149
 msgid "Move the selected tasks downwards"
 msgstr "下移选中的任务"
 
-#: src/planner-gantt-view.c:171 src/planner-task-view.c:152
+#: src/planner-gantt-view.c:170 src/planner-task-view.c:151
 msgid "Reset _Constraint"
 msgstr "重置约束条件(_C)"
 
-#: src/planner-gantt-view.c:174
+#: src/planner-gantt-view.c:173
 msgid "Zoom To _Fit"
 msgstr "最佳比例(_F)"
 
-#: src/planner-gantt-view.c:175 src/planner-usage-view.c:115
+#: src/planner-gantt-view.c:174 src/planner-usage-view.c:115
 msgid "Zoom to fit the entire project"
 msgstr "设置整个项目为最佳比例"
 
-#: src/planner-gantt-view.c:177
+#: src/planner-gantt-view.c:176
 msgid "_Zoom In"
 msgstr "放大(_Z)"
 
-#: src/planner-gantt-view.c:178 src/planner-usage-view.c:111
+#: src/planner-gantt-view.c:177 src/planner-usage-view.c:111
 #: src/planner-usage-view.c:112
 msgid "Zoom in"
 msgstr "放大"
 
-#: src/planner-gantt-view.c:180
+#: src/planner-gantt-view.c:179
 msgid "Zoom _Out"
 msgstr "缩小(_O)"
 
-#: src/planner-gantt-view.c:181 src/planner-usage-view.c:108
+#: src/planner-gantt-view.c:180 src/planner-usage-view.c:108
 #: src/planner-usage-view.c:109
 msgid "Zoom out"
 msgstr "缩小"
 
-#: src/planner-gantt-view.c:183 src/planner-resource-view.c:247
-#: src/planner-task-view.c:158 src/planner-usage-view.c:117
+#: src/planner-gantt-view.c:182 src/planner-resource-view.c:247
+#: src/planner-task-view.c:157 src/planner-usage-view.c:117
 msgid "Edit _Visible Columns"
 msgstr "编辑可见列(_V)"
 
-#: src/planner-gantt-view.c:184 src/planner-resource-view.c:248
-#: src/planner-task-view.c:159 src/planner-usage-view.c:118
+#: src/planner-gantt-view.c:183 src/planner-resource-view.c:248
+#: src/planner-task-view.c:158 src/planner-usage-view.c:118
 msgid "Edit visible columns"
 msgstr "编辑可见列"
 
-#: src/planner-gantt-view.c:189 src/planner-task-view.c:164
+#: src/planner-gantt-view.c:188 src/planner-task-view.c:163
 msgid "_Highlight Critical Tasks"
 msgstr "突出显示关键任务(_H)"
 
-#: src/planner-gantt-view.c:192
+#: src/planner-gantt-view.c:191
 msgid "_Show Guide Lines"
 msgstr "显示准则(_S)"
 
-#: src/planner-gantt-view.c:195 src/planner-task-view.c:166
+#: src/planner-gantt-view.c:194 src/planner-task-view.c:165
 msgid "_Nonstandard Days"
 msgstr "非标准日(_N)"
 
 #. i18n: Label used for the sidebar. Please try to make it short and use
 #. * a linebreak if necessary/possible.
 #.
-#: src/planner-gantt-view.c:391
+#: src/planner-gantt-view.c:390
 msgid "Gantt"
 msgstr "甘特图"
 
-#: src/planner-gantt-view.c:397
+#: src/planner-gantt-view.c:396
 msgid "_Gantt Chart"
 msgstr "甘特图(_G)"
 
@@ -1267,23 +1285,23 @@ msgstr "甘特图(_G)"
 #. * project management term. You might want to leave it
 #. * untranslated unless there is a localized term for it.
 #.
-#: src/planner-gantt-view.c:597 src/planner-task-view.c:361
+#: src/planner-gantt-view.c:596 src/planner-task-view.c:360
 msgid "WBS"
 msgstr "WBS"
 
-#: src/planner-gantt-view.c:599 src/planner-task-view.c:363
+#: src/planner-gantt-view.c:598 src/planner-task-view.c:362
 msgid "Start"
 msgstr "启动"
 
-#: src/planner-gantt-view.c:600 src/planner-task-view.c:364
+#: src/planner-gantt-view.c:599 src/planner-task-view.c:363
 msgid "Finish"
 msgstr "完成"
 
-#: src/planner-gantt-view.c:603 src/planner-task-view.c:367
+#: src/planner-gantt-view.c:602 src/planner-task-view.c:366
 msgid "Slack"
 msgstr "迟缓"
 
-#: src/planner-gantt-view.c:605 src/planner-task-view.c:369
+#: src/planner-gantt-view.c:604 src/planner-task-view.c:368
 msgid "Assigned to"
 msgstr "分配给"
 
@@ -1291,12 +1309,12 @@ msgstr "分配给"
 #. * of a column containing values from 0 upto 100, indicating
 #. * what part of a task has been completed.
 #.
-#: src/planner-gantt-view.c:611 src/planner-task-view.c:375
+#: src/planner-gantt-view.c:610 src/planner-task-view.c:374
 #, no-c-format
 msgid "% Complete"
 msgstr "% 完成"
 
-#: src/planner-gantt-view.c:948
+#: src/planner-gantt-view.c:947
 msgid "Edit Gantt Columns"
 msgstr "编辑甘特图列"
 
@@ -1349,7 +1367,6 @@ msgid "Show result in browser"
 msgstr "结果在浏览器中显示"
 
 #: src/planner-html-plugin.c:168 src/planner-window.c:1511
-#: src/planner-xml-planner-plugin.c:128
 #, c-format
 msgid "File \"%s\" exists, do you want to overwrite it?"
 msgstr "文件“%s”已存在，您想要覆盖吗？"
@@ -1422,19 +1439,19 @@ msgid "Could not open plugin file '%s'\n"
 msgstr "无法打开插件文件“%s”\n"
 
 #. i18n: finish-to-start, not sure if it should be translated...
-#: src/planner-predecessor-model.c:191 src/planner-task-dialog.c:2159
+#: src/planner-predecessor-model.c:192 src/planner-task-dialog.c:2161
 msgid "FS"
 msgstr "FS"
 
-#: src/planner-predecessor-model.c:194 src/planner-task-dialog.c:2165
+#: src/planner-predecessor-model.c:195 src/planner-task-dialog.c:2167
 msgid "FF"
 msgstr "FF"
 
-#: src/planner-predecessor-model.c:197 src/planner-task-dialog.c:2171
+#: src/planner-predecessor-model.c:198 src/planner-task-dialog.c:2173
 msgid "SS"
 msgstr "SS"
 
-#: src/planner-predecessor-model.c:200 src/planner-task-dialog.c:2177
+#: src/planner-predecessor-model.c:201 src/planner-task-dialog.c:2179
 msgid "SF"
 msgstr "SF"
 
@@ -1446,64 +1463,56 @@ msgstr "选择要打印的视图："
 msgid "Select views"
 msgstr "选择视图"
 
-#: src/planner-project-properties.c:385
+#: src/planner-project-properties.c:383
 msgid "Select a calendar to use for this project:"
 msgstr "选择此项目使用的日历："
 
-#: src/planner-project-properties.c:485
+#: src/planner-project-properties.c:483
 msgid "Edit Project Name"
 msgstr "编辑项目名称"
 
-#: src/planner-project-properties.c:521
+#: src/planner-project-properties.c:519
 msgid "Edit Organization"
 msgstr "编辑组织"
 
-#: src/planner-project-properties.c:557
+#: src/planner-project-properties.c:555
 msgid "Edit Manager"
 msgstr "编辑经理"
 
-#: src/planner-project-properties.c:629 src/planner-project-properties.c:663
+#: src/planner-project-properties.c:630 src/planner-project-properties.c:654
 msgid "Edit Project Start"
 msgstr "编辑项目启动"
 
-#: src/planner-project-properties.c:752
-msgid "OK"
-msgstr "确定"
-
-#: src/planner-project-properties.c:805
+#: src/planner-project-properties.c:679
 msgid "Edit Project Phase"
 msgstr "编辑项目阶段"
 
-#: src/planner-project-properties.c:938
+#: src/planner-project-properties.c:812
 msgid "Property"
 msgstr "属性"
 
-#: src/planner-project-properties.c:949
+#: src/planner-project-properties.c:823
 msgid "Value"
 msgstr "值"
 
-#: src/planner-project-properties.c:1344 src/planner-property-dialog.c:306
+#: src/planner-project-properties.c:1218 src/planner-property-dialog.c:306
 msgid "The name of the custom property needs to start with a letter."
 msgstr "自定义属性的名称必须以字母开头。"
 
-#: src/planner-project-properties.c:1416 src/planner-property-dialog.c:376
+#: src/planner-project-properties.c:1290 src/planner-property-dialog.c:376
 #, c-format
 msgid "Do you really want to remove the property '%s' from the project?"
 msgstr "您真的想要从项目中删除属性“%s”吗？"
 
-#: src/planner-project-properties.c:1535
-msgid "Date..."
-msgstr "日期"
-
-#: src/planner-project-properties.c:1879
+#: src/planner-project-properties.c:1748
 msgid "Add project property"
 msgstr "添加项目属性"
 
-#: src/planner-project-properties.c:1989
+#: src/planner-project-properties.c:1858
 msgid "Remove project property"
 msgstr "删除项目属性"
 
-#: src/planner-project-properties.c:2082
+#: src/planner-project-properties.c:1951
 msgid "Edit project property value"
 msgstr "编辑项目属性值"
 
@@ -1512,7 +1521,7 @@ msgid "Label"
 msgstr "标签"
 
 #: src/planner-property-dialog.c:487 src/planner-resource-view.c:1195
-#: src/planner-task-dialog.c:2683
+#: src/planner-task-dialog.c:2651
 msgid "Type"
 msgstr "类型"
 
@@ -1543,7 +1552,7 @@ msgid "(None)"
 msgstr "(无)"
 
 #: src/planner-resource-dialog.c:275 src/planner-resource-input-dialog.c:84
-#: src/planner-task-dialog.c:328
+#: src/planner-task-dialog.c:330
 msgid "(No name)"
 msgstr "(无名称)"
 
@@ -1568,7 +1577,7 @@ msgstr "编辑资源属性"
 #  * a detailed description.
 #. i18n: time stamp format for notes in task dialog, see strftime(3) for
 #. * a detailed description.
-#: src/planner-resource-dialog.c:1373 src/planner-task-dialog.c:1744
+#: src/planner-resource-dialog.c:1373 src/planner-task-dialog.c:1746
 msgid "%a %d %b %Y, %H:%M\n"
 msgstr "%Y年%-m月%-d日%A，%H:%M\n"
 
@@ -1640,72 +1649,83 @@ msgstr "短名称"
 msgid "Group"
 msgstr "组"
 
+#: src/planner-scale-utils.c:92
+#, c-format
+msgid "%a %e"
+msgstr "%e日，%A"
+
+#  i18n: project start, the date format is described in
+#  * libmrproject/docs/DateFormat.
+#: src/planner-scale-utils.c:95
+msgid "%a, %b %e"
+msgstr "%m月%d日，%A"
+
 #. i18n: Short "Week", preferably 2 letters.
-#: src/planner-scale-utils.c:129
+#: src/planner-scale-utils.c:104
 #, c-format
 msgid "Wk %d"
 msgstr "第%d周"
 
-#: src/planner-scale-utils.c:133
+#: src/planner-scale-utils.c:108
 #, c-format
 msgid "Week %d"
 msgstr "第%d周"
 
 #  i18n: Week, year.
 #. i18n: Week, year.
-#: src/planner-scale-utils.c:139
+#: src/planner-scale-utils.c:113
 #, c-format
 msgid "Week %d, %d"
 msgstr "%2$d年，第%1$d周"
 
 #  i18n: Short "Quarter", preferrably 1 letter.
 #. i18n: Short "Quarter", preferably 1 letter.
-#: src/planner-scale-utils.c:170
+#: src/planner-scale-utils.c:140
 #, c-format
 msgid "Q%d"
 msgstr "第%d季度"
 
 #. i18n: Short "Quarter", preferably 2-3 letters.
-#: src/planner-scale-utils.c:174
+#: src/planner-scale-utils.c:144
 #, c-format
 msgid "Qtr %d"
 msgstr "第%d季度"
 
 #. i18n: Year, short "Quarter", preferably 2-3 letters.
-#: src/planner-scale-utils.c:178
+#: src/planner-scale-utils.c:148
 #, c-format
 msgid "%d, Qtr %d"
 msgstr "%d年，第%d季度"
 
 #. i18n: Short "Half year", preferably 1 letter.
-#: src/planner-scale-utils.c:191
+#: src/planner-scale-utils.c:161
 #, c-format
 msgid "H%d"
 msgstr "H%d"
 
 #. i18n: Year, short "Half year", preferably 1 letter.
-#: src/planner-scale-utils.c:196
+#: src/planner-scale-utils.c:166
 #, c-format
 msgid "%04d, H%d"
 msgstr "%04d，H%d"
 
-#: src/planner-sql-plugin.c:93
+#: src/planner-sql-plugin.c:94
 msgid "Open from Database..."
 msgstr "从数据库打开..."
 
-#: src/planner-sql-plugin.c:94
+#: src/planner-sql-plugin.c:95
 msgid "Open a project from a database"
 msgstr "从数据库打开项目"
 
-#: src/planner-sql-plugin.c:96 src/planner-sql-plugin.c:1208
+#: src/planner-sql-plugin.c:97 src/planner-sql-plugin.c:1210
 msgid "Save to Database"
 msgstr "保存到数据库"
 
-#: src/planner-sql-plugin.c:97
+#: src/planner-sql-plugin.c:98
 msgid "Save the current project to a database"
 msgstr "保存本项目到数据库"
 
-#: src/planner-sql-plugin.c:570
+#: src/planner-sql-plugin.c:574
 #, c-format
 msgid ""
 "Database %s needs to be upgraded from version %s to version %s.\n"
@@ -1714,11 +1734,11 @@ msgstr ""
 "%s 数据库需要从 %s 版本升级至 %s 版本。\n"
 "升级前请先备份数据库。"
 
-#: src/planner-sql-plugin.c:577
+#: src/planner-sql-plugin.c:581
 msgid "Upgrade"
 msgstr "升级"
 
-#: src/planner-sql-plugin.c:591
+#: src/planner-sql-plugin.c:595
 #, c-format
 msgid ""
 "Could not upgrade database %s.\n"
@@ -1733,141 +1753,137 @@ msgstr ""
 "数据库错误： \n"
 "%s"
 
-#: src/planner-sql-plugin.c:631
+#: src/planner-sql-plugin.c:635
 #, c-format
 msgid "Can't create tables in database %s"
 msgstr "无法在 %s 数据库中建立表格"
 
-#: src/planner-sql-plugin.c:694
+#: src/planner-sql-plugin.c:698
 #, c-format
 msgid "Database %s is not setup for Planner. Do you want to do that?"
 msgstr "%s 数据库没有为 Planner 配置。您确认要这样做吗？"
 
-#: src/planner-sql-plugin.c:736
+#: src/planner-sql-plugin.c:740
 #, c-format
 msgid "Connection to database '%s@%s' failed."
 msgstr "连接到数据库 “%s@%s” 失败。"
 
-#: src/planner-sql-plugin.c:759
+#: src/planner-sql-plugin.c:763
 #, c-format
 msgid "Test to tables in database '%s' failed."
 msgstr "测试‘%s’数据库中的表失败。"
 
-#: src/planner-sql-plugin.c:847
+#: src/planner-sql-plugin.c:851
 msgid "ID"
 msgstr "ID"
 
-#: src/planner-sql-plugin.c:855
+#: src/planner-sql-plugin.c:859
 msgid "Project"
 msgstr "项目"
 
-#: src/planner-sql-plugin.c:863
+#: src/planner-sql-plugin.c:867
 msgid "Phase"
 msgstr "阶段"
 
-#: src/planner-sql-plugin.c:871
+#: src/planner-sql-plugin.c:875
 msgid "Revision"
 msgstr "修订"
 
-#: src/planner-sql-plugin.c:1098
+#: src/planner-sql-plugin.c:1100
 msgid "Open from Database"
 msgstr "从数据库打开"
 
-#: src/planner-task-cmd.c:96
+#: src/planner-task-cmd.c:97
 msgid "Link task"
 msgstr "链接任务"
 
-#: src/planner-task-cmd.c:172
+#: src/planner-task-cmd.c:173
 msgid "Unlink task"
 msgstr "取消任务关联"
 
-#: src/planner-task-cmd.c:267
+#: src/planner-task-cmd.c:268
 msgid "Insert task"
 msgstr "插入任务"
 
-#: src/planner-task-dialog.c:274
+#: src/planner-task-dialog.c:276
 msgid "Finish to start (FS)"
 msgstr "完成到启动(FS)"
 
-#: src/planner-task-dialog.c:275
+#: src/planner-task-dialog.c:277
 msgid "Finish to finish (FF)"
 msgstr "完成到完成(FF)"
 
-#: src/planner-task-dialog.c:276
+#: src/planner-task-dialog.c:278
 msgid "Start to start (SS)"
 msgstr "启动到启动(SS)"
 
-#: src/planner-task-dialog.c:277
+#: src/planner-task-dialog.c:279
 msgid "Start to finish (SF)"
 msgstr "启动到完成(SF)"
 
-#: src/planner-task-dialog.c:473
+#: src/planner-task-dialog.c:475
 msgid "Edit task type"
 msgstr "编辑任务类型"
 
-#: src/planner-task-dialog.c:540
+#: src/planner-task-dialog.c:542
 msgid "Toggle fixed duration"
 msgstr "切换固定持续时间"
 
-#: src/planner-task-dialog.c:607
+#: src/planner-task-dialog.c:609
 msgid "Edit task scheduling"
 msgstr "编辑任务安排"
 
-#: src/planner-task-dialog.c:687
+#: src/planner-task-dialog.c:689
 msgid "Assign resource to task"
 msgstr "将资源分配给任务"
 
-#: src/planner-task-dialog.c:747
+#: src/planner-task-dialog.c:749
 msgid "Unassign resource from task"
 msgstr "将资源从任务上收回"
 
-#: src/planner-task-dialog.c:806
+#: src/planner-task-dialog.c:808
 msgid "Change resource units in task"
 msgstr "更改任务的资源单元"
 
-#: src/planner-task-dialog.c:894
+#: src/planner-task-dialog.c:896
 msgid "Edit task predecessor"
 msgstr "编辑任务前驱"
 
-#: src/planner-task-dialog.c:965
+#: src/planner-task-dialog.c:967
 msgid "Edit lag predecessor"
 msgstr "编辑推后前驱"
 
-#: src/planner-task-dialog.c:1030
+#: src/planner-task-dialog.c:1032
 msgid "Edit task note"
 msgstr "编辑任务备忘"
 
-#: src/planner-task-dialog.c:1433
+#: src/planner-task-dialog.c:1435
 #, c-format
 msgid "No earlier than %s"
 msgstr "启动不早于 %s"
 
-#: src/planner-task-dialog.c:1437
+#: src/planner-task-dialog.c:1439
 #, c-format
 msgid "On fixed date %s"
 msgstr "从 %s 固定日期"
 
-#: src/planner-task-dialog.c:1907
+#: src/planner-task-dialog.c:1909
 msgid "Can't add new predecessor. No task selected!"
 msgstr "无法添加新前趋。没有选中任务！"
 
-#: src/planner-task-dialog.c:2436
-msgid "Change..."
-msgstr "变更..."
-
-#: src/planner-task-dialog.c:2610
+#: src/planner-task-dialog.c:2578
 msgid "Assigned"
 msgstr "已分配"
 
-#: src/planner-task-dialog.c:2627
+#: src/planner-task-dialog.c:2595
 msgid "Units"
 msgstr "单位"
 
-#: src/planner-task-dialog.c:2701
+#: src/planner-task-dialog.c:2669
 msgid "Lag"
 msgstr "推后"
 
-#: src/planner-task-dialog.c:2844 src/planner-task-dialog.c:2846
+#: src/planner-task-dialog.c:2812 src/planner-task-dialog.c:2814
 msgid "Edit task properties"
 msgstr "编辑任务属性"
 
@@ -1891,123 +1907,123 @@ msgstr "取消任务关联(_U)"
 msgid "Assign _resources..."
 msgstr "分配资源(_R)..."
 
-#: src/planner-task-popup.c:65 src/planner-usage-tree.c:92
+#: src/planner-task-popup.c:65 src/planner-usage-tree.c:91
 msgid "_Edit task..."
 msgstr "编辑任务(_E)..."
 
-#: src/planner-task-tree.c:562
+#: src/planner-task-tree.c:566
 msgid "Remove task"
 msgstr "删除任务"
 
-#: src/planner-task-tree.c:639
+#: src/planner-task-tree.c:656
 msgid "Apply constraint to task"
 msgstr "将约束条件应用到任务"
 
-#: src/planner-task-tree.c:701
+#: src/planner-task-tree.c:716
 msgid "Reset task constraint"
 msgstr "重置任务约束条件"
 
-#: src/planner-task-tree.c:1454 src/planner-task-tree.c:1608
+#: src/planner-task-tree.c:1469 src/planner-task-tree.c:1623
 msgid "N/A"
 msgstr "N/A"
 
-#: src/planner-task-tree.c:2775
+#: src/planner-task-tree.c:2833
 msgid "Remove tasks"
 msgstr "移除任务"
 
-#: src/planner-task-tree.c:2837
+#: src/planner-task-tree.c:2895
 #, c-format
 msgid ""
 "You are about to open an edit dialog each for %i tasks. Are you sure that "
 "you want to do that?"
 msgstr "您打算给 %i 个任务分别打开一个编辑对话框。您确定要这样做吗？"
 
-#: src/planner-task-tree.c:2939
+#: src/planner-task-tree.c:2997
 msgid "Unlink tasks"
 msgstr "取消任务关联"
 
-#: src/planner-task-tree.c:2991
+#: src/planner-task-tree.c:3049
 msgid "Link tasks"
 msgstr "关联任务"
 
-#: src/planner-task-tree.c:3080
+#: src/planner-task-tree.c:3138
 msgid "Indent tasks"
 msgstr "缩进任务"
 
-#: src/planner-task-tree.c:3091
+#: src/planner-task-tree.c:3149
 msgid "Indent task"
 msgstr "缩进任务"
 
-#: src/planner-task-tree.c:3183
+#: src/planner-task-tree.c:3241
 msgid "Unindent tasks"
 msgstr "取消任务缩进"
 
-#: src/planner-task-tree.c:3201
+#: src/planner-task-tree.c:3259
 msgid "Unindent task"
 msgstr "取消任务缩进"
 
-#: src/planner-task-tree.c:3277
+#: src/planner-task-tree.c:3335
 msgid "Move tasks up"
 msgstr "移动任务"
 
-#: src/planner-task-tree.c:3315
+#: src/planner-task-tree.c:3373
 msgid "Move task up"
 msgstr "移动任务"
 
-#: src/planner-task-tree.c:3403
+#: src/planner-task-tree.c:3465
 msgid "Move tasks down"
 msgstr "任务下移"
 
 #. Moving task from 'position' to 'position + 1'
-#: src/planner-task-tree.c:3449
+#: src/planner-task-tree.c:3511
 msgid "Move task down"
 msgstr "任务下移"
 
-#: src/planner-task-tree.c:3505
+#: src/planner-task-tree.c:3571
 msgid "Reset task constraints"
 msgstr "重置任务约束条件"
 
-#: src/planner-task-tree.c:3537
+#: src/planner-task-tree.c:3603
 msgid "Reset all task constraints"
 msgstr "重置所有任务约束条件"
 
-#: src/planner-task-view.c:128
+#: src/planner-task-view.c:127
 msgid "_Edit Task"
 msgstr "编辑任务(_E)"
 
-#: src/planner-task-view.c:155
+#: src/planner-task-view.c:154
 msgid "_Edit Custom Properties..."
 msgstr "编辑自定义属性(_E)..."
 
-#: src/planner-task-view.c:301
+#: src/planner-task-view.c:300
 msgid "Tasks"
 msgstr "任务"
 
-#: src/planner-task-view.c:307
+#: src/planner-task-view.c:306
 msgid "_Tasks"
 msgstr "任务(_T)"
 
-#: src/planner-task-view.c:603
+#: src/planner-task-view.c:602
 msgid "Edit custom task properties"
 msgstr "编辑自定义任务属性"
 
-#: src/planner-task-view.c:657
+#: src/planner-task-view.c:656
 msgid "Edit Task Columns"
 msgstr "编辑任务列"
 
-#: src/planner-usage-tree.c:88
+#: src/planner-usage-tree.c:87
 msgid "Edit _resource..."
 msgstr "编辑资源(_E)..."
 
-#: src/planner-usage-tree.c:96
+#: src/planner-usage-tree.c:95
 msgid "E_xpand all resources"
 msgstr "展开全部资源(_X)"
 
-#: src/planner-usage-tree.c:100
+#: src/planner-usage-tree.c:99
 msgid "_Collapse all resources"
 msgstr "折叠全部资源(_C)"
 
-#: src/planner-usage-tree.c:390
+#: src/planner-usage-tree.c:389
 msgid ""
 "\n"
 "Name"
@@ -2015,7 +2031,7 @@ msgstr ""
 "\n"
 "名称"
 
-#: src/planner-usage-tree.c:392
+#: src/planner-usage-tree.c:391
 msgid ""
 "\n"
 "Task"
@@ -2235,7 +2251,10 @@ msgstr "GNOME 桌面环境下的项目管理程序"
 #: src/planner-window.c:1180
 msgid "translator-credits"
 msgstr ""
-"翻译者贡献：请对任何翻译上的问题发Email到i18n-zh@googlegroups.com询问。"
+"Funda Wang <fundawang@linux.net.cn>, 2003, 2004.\n"
+"Gavin Huang <chainet@gmail.com>, 2009.\n"
+"Yinghua Wang <wantinghard@gmail.com>, 2010\n"
+"lumingzh <lumingzh@qq.com>, 2022-2024."
 
 #: src/planner-window.c:1182
 msgid "The Planner Homepage"
@@ -2314,18 +2333,6 @@ msgstr "未命名的数据库项目"
 msgid "Edit working time"
 msgstr "编辑工作时间"
 
-#: src/planner-xml-planner-plugin.c:54
-msgid "Planner 0.11 Format"
-msgstr "Planner 0.11 格式"
-
-#: src/planner-xml-planner-plugin.c:55
-msgid "Export project to a file suitable for Planner 0.11"
-msgstr "导出项目为 Planner 0.11 兼容格式"
-
-#: src/planner-xml-planner-plugin.c:94
-msgid "Export"
-msgstr "导出"
-
 #: eds-backend/e-cal-backend-planner.c:288
 msgid "EDS UID"
 msgstr "EDS UID"
@@ -2374,6 +2381,24 @@ msgid ""
 "The filename extension of this file isn't the planner usual file extension "
 "(%s) Do you want to continue?"
 msgstr "这个文件的扩展名不是 planner 使用的扩展名(%s)，您确认要继续吗？"
+
+#~ msgid "Cancel"
+#~ msgstr "取消"
+
+#~ msgid "Select"
+#~ msgstr "选择"
+
+#~ msgid "OK"
+#~ msgstr "确定"
+
+#~ msgid "Planner 0.11 Format"
+#~ msgstr "Planner 0.11 格式"
+
+#~ msgid "Export project to a file suitable for Planner 0.11"
+#~ msgstr "导出项目为 Planner 0.11 兼容格式"
+
+#~ msgid "Export"
+#~ msgstr "导出"
 
 #~ msgid "window"
 #~ msgstr "窗口"
