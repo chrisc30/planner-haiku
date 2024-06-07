@@ -1,9 +1,9 @@
 # Swedish messages for Planner.
-# Copyright © 2001-2023 Free Software Foundation, Inc.
+# Copyright © 2001-2024 Free Software Foundation, Inc.
 # Richard Hult <richard@imendio.com>, 2001, 2002, 2004.
 # Christian Rose <menthos@menthos.com>, 2002, 2003, 2004, 2005.
 # Daniel Nylander <po@danielnylander.se>, 2006, 2007, 2008, 2009, 2010, 2011.
-# Anders Jonsson <anders.jonsson@norsjovallen.se>, 2014, 2021, 2022, 2023.
+# Anders Jonsson <anders.jonsson@norsjovallen.se>, 2014, 2021, 2022, 2023, 2024.
 # Luna Jernberg <droidbittin@gmail.com>, 2021.
 #
 # OBS: "task" ska översättas med "aktivitet".
@@ -11,9 +11,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: planner\n"
-"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/planner/issues\n"
-"POT-Creation-Date: 2023-02-07 08:03+0000\n"
-"PO-Revision-Date: 2023-02-24 17:45+0100\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/planner/issues/\n"
+"POT-Creation-Date: 2024-06-01 02:29+0000\n"
+"PO-Revision-Date: 2024-06-07 19:04+0200\n"
 "Last-Translator: Anders Jonsson <anders.jonsson@norsjovallen.se>\n"
 "Language-Team: Swedish <tp-sv@listor.tp-sv.se>\n"
 "Language: sv\n"
@@ -21,7 +21,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.2.2\n"
+"X-Generator: Poedit 3.4.2\n"
 
 #: data/mime/app.drey.Planner.xml.in:5
 msgid "Planner project plan"
@@ -798,11 +798,11 @@ msgstr ""
 "Kan inte flytta aktiviteten, eftersom det skulle resultera i en slinga."
 
 #. Translators: Example output: October 9, 2006
-#: libplanner/mrp-xsl.c:93
+#: libplanner/mrp-xsl.c:88
 msgid "%B %e, %Y"
 msgstr "%e %B %Y"
 
-#: libplanner/mrp-xsl.c:159 libplanner/mrp-xsl.c:207
+#: libplanner/mrp-xsl.c:154
 #, c-format
 msgid "Export to HTML failed"
 msgstr "Export till HTML misslyckades"
@@ -1385,7 +1385,6 @@ msgid "Show result in browser"
 msgstr "Visa resultatet i webbläsare"
 
 #: src/planner-html-plugin.c:168 src/planner-window.c:1511
-#: src/planner-xml-planner-plugin.c:128
 #, c-format
 msgid "File \"%s\" exists, do you want to overwrite it?"
 msgstr "Filen ”%s” finns redan, vill du skriva över den?"
@@ -1746,7 +1745,7 @@ msgid ""
 "Please backup database before the upgrade."
 msgstr ""
 "Databasen %s behöver uppgraderas från version %s till version %s.\n"
-"Tag en säkerhetskopia på databasen innan uppgraderingen görs."
+"Säkerhetskopiera databasen innan uppgraderingen görs."
 
 #: src/planner-sql-plugin.c:581
 msgid "Upgrade"
@@ -2185,7 +2184,7 @@ msgstr "_Redigera"
 
 #: src/planner-window.c:257
 msgid "_Undo"
-msgstr "_Ångra"
+msgstr "Å_ngra"
 
 #: src/planner-window.c:257
 msgid "Undo the last action"
@@ -2205,7 +2204,7 @@ msgstr "_Visa"
 
 #: src/planner-window.c:268
 msgid "_Actions"
-msgstr "_Åtgärder"
+msgstr "Å_tgärder"
 
 #: src/planner-window.c:272
 msgid "_Project"
@@ -2374,18 +2373,6 @@ msgstr "Namnlöst databasprojekt"
 msgid "Edit working time"
 msgstr "Redigera arbetstid"
 
-#: src/planner-xml-planner-plugin.c:54
-msgid "Planner 0.11 Format"
-msgstr "Planner 0.11-format"
-
-#: src/planner-xml-planner-plugin.c:55
-msgid "Export project to a file suitable for Planner 0.11"
-msgstr "Exportera projekt till en fil som passar Planner 0.11"
-
-#: src/planner-xml-planner-plugin.c:94
-msgid "Export"
-msgstr "Exportera"
-
 #: eds-backend/e-cal-backend-planner.c:288
 msgid "EDS UID"
 msgstr "EDS-UID"
@@ -2436,12 +2423,3 @@ msgid ""
 msgstr ""
 "Filnamnsändelsen för denna fil är inte en vanlig filändelse i Planner (%s). "
 "Vill du fortsätta?"
-
-#~ msgid "Cancel"
-#~ msgstr "Avbryt"
-
-#~ msgid "Select"
-#~ msgstr "Välj"
-
-#~ msgid "OK"
-#~ msgstr "OK"
