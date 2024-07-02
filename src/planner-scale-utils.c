@@ -89,9 +89,11 @@ planner_scale_format_time (mrptime            t,
 			str = g_date_time_format (datetime, "%e");
 			break;
 		case PLANNER_SCALE_FORMAT_MEDIUM:
+			/* xgettext:no-c-format */
 			str = g_date_time_format (datetime, _("%a %e"));
 			break;
 		case PLANNER_SCALE_FORMAT_LONG:
+			/* xgettext:no-c-format */
 			str = g_date_time_format (datetime, _("%a, %b %e"));
 			break;
 		}
