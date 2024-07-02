@@ -199,6 +199,7 @@ planner_format_date (mrptime date)
 		/* i18n: this string is the date nr and month name, displayed
 		 * e.g. in the date cells in the task tree. See
 		 * libmrproject/docs/DateFormat.
+		 * xgettext:no-c-format
 		 */
 		svalue = mrp_time_format (_("%b %e"), date);
 	}
