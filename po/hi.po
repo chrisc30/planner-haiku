@@ -1,1167 +1,2026 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
+# Hindi translation for planner.
+# Copyright (C) 2024 planner's COPYRIGHT HOLDER
+# This file is distributed under the same license as the planner package.
 # Sanjay Khatri <sk_ind at vsnl dot net>, 2003.
+# Scrambled777 <weblate.scrambled777@simplelogin.com>, 2024.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: MrProject\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2004-02-20 04:27+0100\n"
-"PO-Revision-Date: 2003-11-15 11:04-0530\n"
-"Last-Translator: Sanjay Khatri <sk_ind at vsnl dot net>\n"
-"Language-Team: Gnome Hindi <indlinux-hindi-gnome@lists.sourceforge.net>\n"
+"Project-Id-Version: planner\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/planner/issues/\n"
+"POT-Creation-Date: 2024-07-01 19:00+0000\n"
+"PO-Revision-Date: 2024-07-05 21:32+0530\n"
+"Last-Translator: Scrambled777 <weblate.scrambled777@simplelogin.com>\n"
+"Language-Team: Hindi <indlinux-hindi@lists.sourceforge.net>\n"
 "Language: hi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Gtranslator 46.1\n"
 
-#: data/glade/add-predecessor.glade.h:1 data/glade/calendar-dialog.glade.h:4
-#: data/glade/html-output.glade.h:2 data/glade/new-property.glade.h:1
-#: data/glade/project-properties.glade.h:1
-#: data/glade/resource-dialog.glade.h:1
-#: data/glade/resource-input-dialog.glade.h:1 data/glade/sql.glade.h:1
-#: data/glade/task-dialog.glade.h:4 data/glade/task-input-dialog.glade.h:1
+#: data/mime/app.drey.Planner.xml.in:5
+msgid "Planner project plan"
+msgstr "प्लानर परियोजना योजना"
+
+#: data/app.drey.Planner.desktop.in:3
+msgid "Planner"
+msgstr "प्लानर"
+
+#: data/app.drey.Planner.desktop.in:4
+msgid "Project Management"
+msgstr "परियोजना प्रबंधन"
+
+#: data/app.drey.Planner.desktop.in:6
+msgid "Handle the tasks, resources, and cost of your projects"
+msgstr "अपनी परियोजनाओं के कार्यों, संसाधनों और लागत को संभालें"
+
+#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
+#: data/app.drey.Planner.desktop.in:8
+msgid "Gantt;Chart;Critical path;Relationship;Dependency;WBS;"
+msgstr "गैंट;चार्ट;महत्वपूर्ण पथ;संबंध;निर्भरता;डब्ल्यूबीएस;"
+
+#: data/app.drey.Planner.gschema.xml:19
+msgid "Highlight critical path in Gantt view"
+msgstr "गैंट दृश्य में महत्वपूर्ण पथ को चिन्हांकित करें"
+
+#: data/app.drey.Planner.gschema.xml:20
+msgid ""
+"Whether to highlight the tasks along the critical path in the Gantt view."
+msgstr "गैंट दृश्य में महत्वपूर्ण पथ पर कार्यों को चिन्हांकित करना है या नहीं।"
+
+#: data/app.drey.Planner.gschema.xml:24
+msgid "Display nonstandard days in Gantt view"
+msgstr "गैंट दृश्य में गैर-मानक दिन प्रदर्शित करें"
+
+#: data/app.drey.Planner.gschema.xml:25
+msgid "Whether to display nonstandard days in the Gantt view."
+msgstr "गैंट दृश्य में गैरमानक दिन प्रदर्शित करना है या नहीं।"
+
+#: data/app.drey.Planner.gschema.xml:29
+msgid "Print the Gantt view"
+msgstr "गैंट दृश्य छापें"
+
+#: data/app.drey.Planner.gschema.xml:30
+msgid "Whether printing of the Gantt view is enabled."
+msgstr "क्या गैंट दृश्य की छपाई सक्षम है।"
+
+#: data/app.drey.Planner.gschema.xml:159
+msgid "Highlight critical path in Task view"
+msgstr "कार्य दृश्य में महत्वपूर्ण पथ को चिन्हांकित करें"
+
+#: data/app.drey.Planner.gschema.xml:160
+msgid ""
+"Whether to highlight the tasks along the critical path in the Task view."
+msgstr "कार्य दृश्य में महत्वपूर्ण पथ पर स्थित कार्यों को चिन्हांकित करना है या नहीं।"
+
+#: data/app.drey.Planner.gschema.xml:164
+msgid "Display nonstandard days in Task view"
+msgstr "कार्य दृश्य में गैर-मानक दिन प्रदर्शित करें"
+
+#: data/app.drey.Planner.gschema.xml:165
+msgid "Whether to display nonstandard days in the Task view."
+msgstr "कार्य दृश्य में गैरमानक दिन प्रदर्शित करना है या नहीं।"
+
+#: data/app.drey.Planner.gschema.xml:169
+msgid "Print the Task view"
+msgstr "कार्य दृश्य छापें"
+
+#: data/app.drey.Planner.gschema.xml:170
+msgid "Whether printing of the Task view is enabled."
+msgstr "क्या कार्य दृश्य की छपाई सक्षम है।"
+
+#: data/app.drey.Planner.gschema.xml:296
+msgid "Print the Resource view"
+msgstr "संसाधन दृश्य छापें"
+
+#: data/app.drey.Planner.gschema.xml:297
+msgid "Whether printing of the Resource view is enabled."
+msgstr "क्या संसाधन दृश्य की छपाई सक्षम है।"
+
+#: data/app.drey.Planner.gschema.xml:401
+msgid "The active view"
+msgstr "सक्रिय दृश्य"
+
+#: data/app.drey.Planner.gschema.xml:402
+msgid "Which view to display in the user interface."
+msgstr "उपयोक्ता इंटरफ़ेस में कौन सा दृश्य प्रदर्शित किया जाए।"
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:6
+msgid "Host"
+msgstr "होस्ट"
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:7
+msgid "The host running the SQL server."
+msgstr "SQL सर्वर चलाने वाला होस्ट।"
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:11
+msgid "Database"
+msgstr "डेटाबेस"
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:12
+msgid "The SQL server database."
+msgstr "SQL सर्वर डाटाबेस।"
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:16
+msgid "User"
+msgstr "उपयोक्ता"
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:17
+msgid "The SQL server user name."
+msgstr "SQL सर्वर उपयोक्ता नाम।"
+
+#: data/ui/add-predecessor.ui:7
+msgid "Add Predecessor"
+msgstr "पूर्ववर्ती जोड़ें"
+
+#: data/ui/add-predecessor.ui:70 data/ui/new-day-dialog.ui:60
+#: data/ui/new-phase-dialog.ui:68 data/ui/new-property.ui:61
+#: data/ui/project-properties.ui:67 data/ui/resource-dialog.ui:62
+#: data/ui/resource-input-dialog.ui:112 data/ui/task-dialog.ui:89
+#: data/ui/task-input-dialog.ui:112
+msgid "_Name:"
+msgstr "नाम (_N):"
+
+#: data/ui/add-predecessor.ui:97
+msgid "_Relation type:"
+msgstr "संबंध प्रकार (_R):"
+
+#: data/ui/add-predecessor.ui:139
+msgid "_Lag:"
+msgstr "विलंब (_L):"
+
+#: data/ui/calendar-dialog.ui:5
+msgid "Calendar Editor"
+msgstr "कैलेंडर संपादक"
+
+#: data/ui/calendar-dialog.ui:57
+msgid "_New..."
+msgstr "नया (_N)..."
+
+#: data/ui/calendar-dialog.ui:96
+msgid "Working time..."
+msgstr "कार्य समय..."
+
+#: data/ui/calendar-dialog.ui:106
+msgid "Default week..."
+msgstr "तयशुदा सप्ताह..."
+
+#: data/ui/calendar-dialog.ui:211
+msgid "Use working time from derived calendar"
+msgstr "व्युत्पन्न कैलेंडर से कार्य समय का प्रयोग करें"
+
+#: data/ui/calendar-dialog.ui:233
+msgid "Set day type to:"
+msgstr "दिन प्रकार को नियत करें:"
+
+#: data/ui/calendar-dialog.ui:272
+msgid "Custom working time"
+msgstr "तदनुकूल कार्य समय"
+
+#: data/ui/calendar-dialog.ui:319
+msgid "<b>Working time</b>"
+msgstr "<b>कार्य समय</b>"
+
+#: data/ui/calendar-dialog.ui:357 data/ui/calendar-dialog.ui:380
+#: data/ui/calendar-dialog.ui:403 data/ui/calendar-dialog.ui:426
+#: data/ui/calendar-dialog.ui:647 data/ui/working-time-dialog.ui:170
+#: data/ui/working-time-dialog.ui:193 data/ui/working-time-dialog.ui:216
+#: data/ui/working-time-dialog.ui:239 data/ui/working-time-dialog.ui:451
+msgid "-"
+msgstr "-"
+
+#: data/ui/calendar-dialog.ui:456 data/ui/calendar-dialog.ui:478
+#: data/ui/calendar-dialog.ui:500 data/ui/calendar-dialog.ui:522
+#: data/ui/calendar-dialog.ui:544 data/ui/calendar-dialog.ui:566
+#: data/ui/calendar-dialog.ui:588 data/ui/calendar-dialog.ui:610
+#: data/ui/calendar-dialog.ui:632 data/ui/calendar-dialog.ui:677
+#: data/ui/eds.ui:140 data/ui/new-calendar-dialog.ui:151
+#: data/ui/new-day-dialog.ui:88 data/ui/new-property.ui:139
+#: data/ui/new-property.ui:159 data/ui/new-property.ui:217
+#: data/ui/resource-dialog.ui:216 data/ui/resource-dialog.ui:237
+#: data/ui/resource-dialog.ui:258 data/ui/resource-dialog.ui:303
+#: data/ui/resource-input-dialog.ui:167 data/ui/resource-input-dialog.ui:187
+#: data/ui/resource-input-dialog.ui:271 data/ui/sql-open-dialog.ui:140
+#: data/ui/sql-open-dialog.ui:160 data/ui/sql-open-dialog.ui:180
+#: data/ui/sql-open-dialog.ui:224 data/ui/task-input-dialog.ui:167
+#: data/ui/task-input-dialog.ui:187 data/ui/working-time-dialog.ui:268
+#: data/ui/working-time-dialog.ui:289 data/ui/working-time-dialog.ui:310
+#: data/ui/working-time-dialog.ui:331 data/ui/working-time-dialog.ui:352
+#: data/ui/working-time-dialog.ui:373 data/ui/working-time-dialog.ui:394
+#: data/ui/working-time-dialog.ui:415 data/ui/working-time-dialog.ui:436
+#: data/ui/working-time-dialog.ui:480
 msgid "*"
 msgstr "*"
 
-#: data/glade/add-predecessor.glade.h:2
-#, fuzzy
-msgid "Add Predecessor"
-msgstr "पूर्वाधिकारी"
+#: data/ui/calendar-dialog.ui:692
+msgid "From:"
+msgstr "यहां से:"
 
-#: data/glade/add-predecessor.glade.h:3
-#, fuzzy
-msgid "_Lag:"
-msgstr "चरण:"
+#: data/ui/calendar-dialog.ui:738
+msgid "To:"
+msgstr "यहां तक:"
 
-#: data/glade/add-predecessor.glade.h:4 data/glade/calendar-dialog.glade.h:35
-#: data/glade/new-property.glade.h:5 data/glade/project-properties.glade.h:10
-#: data/glade/resource-dialog.glade.h:11
-#: data/glade/resource-input-dialog.glade.h:6
-#: data/glade/task-dialog.glade.h:14 data/glade/task-input-dialog.glade.h:4
-msgid "_Name:"
-msgstr "नाम:"
+#: data/ui/calendar-dialog.ui:775
+msgid "Apply"
+msgstr "लागू करें"
 
-#: data/glade/add-predecessor.glade.h:5
-#, fuzzy
-msgid "_Relation type:"
-msgstr "संबंध प्रकार"
+#: data/ui/calendar-selector.ui:6
+msgid "Select a Calendar"
+msgstr "कैलेंडर चुनें"
 
-#: data/glade/calendar-dialog.glade.h:1
+#: data/ui/column-dialog.ui:61
+msgid "Hidden columns:"
+msgstr "छिपे हुए कॉलम:"
+
+#: data/ui/column-dialog.ui:127 data/ui/column-dialog.ui:151
+#: data/ui/column-dialog.ui:347 data/ui/default-week-dialog.ui:265
+#: data/ui/task-dialog.ui:323
+msgid "    "
+msgstr "    "
+
+#: data/ui/column-dialog.ui:230
+msgid "_Show"
+msgstr "दिखाएं (_S)"
+
+#: data/ui/column-dialog.ui:299
+msgid "_Hide"
+msgstr "छुपाएं (_H)"
+
+#: data/ui/column-dialog.ui:383
+msgid "Visible columns:"
+msgstr "दृश्यमान कॉलम:"
+
+#: data/ui/day-type-dialog.ui:6
+msgid "Edit Day Types"
+msgstr "दिन प्रकार संपादित करें"
+
+#: data/ui/default-week-dialog.ui:6
+msgid "Default Week"
+msgstr "तयशुदा सप्ताह"
+
+#: data/ui/default-week-dialog.ui:63
+msgid "<b>Calendar:</b>"
+msgstr "<b>कैलेंडर:</b>"
+
+#: data/ui/default-week-dialog.ui:120
+msgid ""
+"Select a weekday and the day type to use for that day in the default week "
+"for this calendar.\n"
+msgstr ""
+"इस कैलेंडर के लिए तयशुदा सप्ताह में उस दिन के लिए प्रयोग करने हेतु एक कार्यदिवस और दिन "
+"प्रकार का चयन करें।\n"
+
+#: data/ui/default-week-dialog.ui:151
+msgid "Week day:"
+msgstr "सप्ताह का दिन:"
+
+#: data/ui/default-week-dialog.ui:194
+msgid "Day type:"
+msgstr "दिन का प्रकार:"
+
+#: data/ui/default-week-dialog.ui:239
 msgid ""
 "\n"
 "The selected day type has the following working hours:"
 msgstr ""
 "\n"
-"चयनित दिन प्रकार में  निम्न कार्यकारी घंटे हैं:"
+"चयनित दिन प्रकार में निम्नलिखित कार्य घंटे हैं:"
 
-#: data/glade/calendar-dialog.glade.h:3 data/glade/html-output.glade.h:1
-#: data/glade/task-dialog.glade.h:1
-msgid "    "
-msgstr "    "
+#: data/ui/eds.ui:6
+msgid "dialog1"
+msgstr "संवाद1"
 
-#: data/glade/calendar-dialog.glade.h:5
-msgid "-"
-msgstr "-"
+#: data/ui/eds.ui:71
+msgid "Select group"
+msgstr "समूह चुनें"
 
-#: data/glade/calendar-dialog.glade.h:6
-msgid "<b>Calendar:</b>"
-msgstr "<b>कैलेण्डर: </b>"
+#: data/ui/eds.ui:114
+msgid "Search"
+msgstr "खोजें"
 
-#: data/glade/calendar-dialog.glade.h:7
-msgid "<b>Day types</b>"
-msgstr "<b>दिन प्रकार </b>"
+#: data/ui/eds.ui:205
+msgid "Select All"
+msgstr "सभी चुनें"
 
-#: data/glade/calendar-dialog.glade.h:8
-msgid "<b>Working hours</b>"
-msgstr "<b>कार्यकारी घंटे</b>"
+#: data/ui/eds.ui:274
+msgid "Unselect All"
+msgstr "सभी अचयनित करें"
 
-#: data/glade/calendar-dialog.glade.h:9
-msgid "<b>Working time</b>"
-msgstr "<b>कार्यकारी समय </b>"
+#: data/ui/eds.ui:353
+msgid "Loading resource data"
+msgstr "संसाधन डेटा लोड हो रहा है"
 
-#: data/glade/calendar-dialog.glade.h:10
-#, fuzzy
-msgid "Add Day Type"
-msgstr "दिन प्रकार संपादित करें"
+#: data/ui/group-dialog.ui:7
+msgid "Group Editor"
+msgstr "समूह संपादक"
 
-#: data/glade/calendar-dialog.glade.h:11
-msgid "Apply"
-msgstr "प्रयोग करें"
-
-#: data/glade/calendar-dialog.glade.h:12
-msgid "C_opy an existing calendar"
-msgstr "एक विद्यमान कैलेंडर की प्रतिलिपि बनाये"
-
-#: data/glade/calendar-dialog.glade.h:13
-msgid "C_reate"
-msgstr "बनायें"
-
-#: data/glade/calendar-dialog.glade.h:14
-msgid "Calendar Editor"
-msgstr "कैलेंडर संशोधक"
-
-#: data/glade/calendar-dialog.glade.h:15
-msgid "Create an _empty calendar"
-msgstr "एक खाली कैलेंडर बनायें"
-
-#: data/glade/calendar-dialog.glade.h:16
-msgid "Custom working time"
-msgstr "उपयोक्तानुरूप कार्यकारी समय "
-
-#: data/glade/calendar-dialog.glade.h:17
-#, fuzzy
-msgid "Day type:"
-msgstr "नया दिन प्रकार"
-
-#: data/glade/calendar-dialog.glade.h:18
-msgid "Default Week"
-msgstr "पूर्वःनिर्धारित सप्ताह"
-
-#: data/glade/calendar-dialog.glade.h:19
-msgid "Default week..."
-msgstr "पूर्वःनिर्धारित सप्ताह..."
-
-#: data/glade/calendar-dialog.glade.h:20
-msgid "Edit Day Types"
-msgstr "दिन प्रकार संपादित करें"
-
-#: data/glade/calendar-dialog.glade.h:21
-msgid "Edit Working Time"
-msgstr "कार्यकारी समय संपादित करें"
-
-#: data/glade/calendar-dialog.glade.h:22
-msgid "From:"
-msgstr "द्वारा:"
-
-#: data/glade/calendar-dialog.glade.h:23
+#: data/ui/new-calendar-dialog.ui:6
 msgid "New Calendar"
 msgstr "नया कैलेंडर"
 
-#: data/glade/calendar-dialog.glade.h:24
-#, fuzzy
-msgid "Select a Calendar"
-msgstr "कैलेंडर का चयन करें"
+#: data/ui/new-calendar-dialog.ui:38
+msgid "C_reate"
+msgstr "बनाएं (_r)"
 
-#: data/glade/calendar-dialog.glade.h:25
-msgid ""
-"Select a weekday and the day type to use for that day in the default week "
-"for this calendar.\n"
-msgstr "इस कैलेंडर के लिए एक कार्यदिवस और उस दिन का प्रकार चुनें । \n"
-
-#: data/glade/calendar-dialog.glade.h:27
-msgid "Set day type to:"
-msgstr "दिन प्रकार को नियत करें:"
-
-#: data/glade/calendar-dialog.glade.h:28
-msgid "To:"
-msgstr "सेवा में:"
-
-#: data/glade/calendar-dialog.glade.h:29
-msgid "Use working time from derived calendar"
-msgstr "उत्पन्न किये हुए कैलेंडर से कार्यकारी समय का प्रयोग करें"
-
-#: data/glade/calendar-dialog.glade.h:30
-msgid "Week day:"
-msgstr "सप्ताह का दिन"
-
-#: data/glade/calendar-dialog.glade.h:31
-msgid "Working time..."
-msgstr "कार्यकारी समय"
-
-#: data/glade/calendar-dialog.glade.h:32
-#, fuzzy
-msgid "_Derive from a calendar"
-msgstr "एक कैलेंडर से उत्पन्न करें"
-
-#: data/glade/calendar-dialog.glade.h:33
-#, fuzzy
+#: data/ui/new-calendar-dialog.ui:65
 msgid "_Existing calendars:"
-msgstr "विद्यमान कैलेण्डर: "
+msgstr "मौजूदा कैलेंडर (_E):"
 
-#: data/glade/calendar-dialog.glade.h:34
+#: data/ui/new-calendar-dialog.ui:124
 msgid "_Name of the new calendar:"
-msgstr "नये कैलेंडर का नाम:"
+msgstr "नये कैलेंडर का नाम (_N):"
 
-#: data/glade/calendar-dialog.glade.h:36
-msgid "_New..."
-msgstr "नया"
+#: data/ui/new-calendar-dialog.ui:184
+msgid "_Derive from a calendar"
+msgstr "कैलेंडर से व्युत्पन्न (_D)"
 
-#: data/glade/group-dialog.glade.h:1
-msgid "Group Editor"
-msgstr "समहू संशोधक"
+#: data/ui/new-calendar-dialog.ui:201
+msgid "C_opy an existing calendar"
+msgstr "मौजूदा कैलेंडर की प्रतिलिपि बनाएं (_o)"
 
-#: data/glade/html-output.glade.h:3
-msgid "<b>Save to</b>"
-msgstr "<b>संचित करें </b>"
+#: data/ui/new-calendar-dialog.ui:219
+msgid "Create an _empty calendar"
+msgstr "एक खाली कैलेंडर बनाएं (_e)"
 
-#: data/glade/html-output.glade.h:4 data/ui/html-plugin.ui.h:1
-msgid "Export to HTML"
-msgstr "HTML में निर्यात करें"
+#: data/ui/new-day-dialog.ui:6
+msgid "Add Day Type"
+msgstr "दिन प्रकार जोड़ें"
 
-#: data/glade/html-output.glade.h:5
-#, fuzzy
-msgid "Local file:"
-msgstr "स्थानीय फाइल"
+#: data/ui/new-phase-dialog.ui:7
+msgid "New Project Phase"
+msgstr "नई परियोजना का चरण"
 
-#: data/glade/html-output.glade.h:6
-msgid "Save to HTML File"
-msgstr "HTML फाइल में संग्रहित करें"
-
-#: data/glade/html-output.glade.h:7
-#, fuzzy
-msgid "Web location:"
-msgstr "जाल स्थल"
-
-#: data/glade/new-property.glade.h:2
-#, fuzzy
+#: data/ui/new-property.ui:6
 msgid "Add Property"
-msgstr "गुण"
+msgstr "प्रॉपर्टी जोड़ें"
 
-#: data/glade/new-property.glade.h:3
-#, fuzzy
+#: data/ui/new-property.ui:85
 msgid "_Description:"
-msgstr "विवरण:"
+msgstr "विवरण (_D):"
 
-#: data/glade/new-property.glade.h:4
-#, fuzzy
-msgid "_Label:"
-msgstr "लेबल:"
-
-#: data/glade/new-property.glade.h:6 data/glade/resource-dialog.glade.h:12
+#: data/ui/new-property.ui:109 data/ui/resource-dialog.ui:86
 msgid "_Type:"
-msgstr "प्रकार:"
+msgstr "प्रकार (_T):"
 
-#: data/glade/project-properties.glade.h:2
-#, fuzzy
-msgid "Custom"
-msgstr "लागत"
+#: data/ui/new-property.ui:187
+msgid "_Label:"
+msgstr "लेबल (_L):"
 
-#: data/glade/project-properties.glade.h:3
-#, fuzzy
+#: data/ui/phase-dialog.ui:6
 msgid "Edit Project Phases"
-msgstr "प्रोजेक्ट चरणों को संपादित करें"
+msgstr "परियोजना चरणों को संपादित करें"
 
-#: data/glade/project-properties.glade.h:4
-#: data/glade/resource-dialog.glade.h:5 data/glade/task-dialog.glade.h:6
+#: data/ui/project-properties.ui:6
+msgid "Project Properties"
+msgstr "परियोजना प्रॉपर्टी"
+
+#: data/ui/project-properties.ui:95
+msgid "_Start:"
+msgstr "प्रारंभ (_S):"
+
+#: data/ui/project-properties.ui:123
+msgid "_Organization:"
+msgstr "संगठन (_O):"
+
+#: data/ui/project-properties.ui:192
+msgid "_Manager:"
+msgstr "प्रबंधक (_M):"
+
+#: data/ui/project-properties.ui:240
+msgid "_Calendar:"
+msgstr "कैलेंडर (_C):"
+
+#: data/ui/project-properties.ui:298
+msgid "Select..."
+msgstr "चुनें..."
+
+#: data/ui/project-properties.ui:323
+msgid "_Phase:"
+msgstr "चरण (_P):"
+
+#: data/ui/project-properties.ui:390
+msgid "Date..."
+msgstr "तारीख..."
+
+#: data/ui/project-properties.ui:418 data/ui/resource-dialog.ui:323
+#: data/ui/task-dialog.ui:688
 msgid "General"
 msgstr "सामान्य"
 
-#: data/glade/project-properties.glade.h:5
-msgid "New Project Phase"
-msgstr "नया प्रोजेक्ट चरण"
+#: data/ui/project-properties.ui:521
+msgid "Custom"
+msgstr "तदनुकूल"
 
-#: data/glade/project-properties.glade.h:6
-#, fuzzy
-msgid "Project Properties"
-msgstr "प्रोजेक्ट गुण"
-
-#: data/glade/project-properties.glade.h:7
-msgid "Select..."
-msgstr "चुनें ..."
-
-#: data/glade/project-properties.glade.h:8
-#, fuzzy
-msgid "_Calendar:"
-msgstr "कैलेंडर"
-
-#: data/glade/project-properties.glade.h:9
-msgid "_Manager:"
-msgstr "प्रबन्धक"
-
-#: data/glade/project-properties.glade.h:11
-msgid "_Organization:"
-msgstr "संस्था:"
-
-#: data/glade/project-properties.glade.h:12
-#, fuzzy
-msgid "_Phase:"
-msgstr "चिपकाएं"
-
-#: data/glade/project-properties.glade.h:13
-#, fuzzy
-msgid "_Start:"
-msgstr "प्रारंभ"
-
-#: data/glade/property-dialog.glade.h:1
+#: data/ui/property-dialog.ui:6
 msgid "Custom Properties"
-msgstr "उपयोक्तापारिभाषित गुण"
+msgstr "तदनुकूल प्रॉपर्टी"
 
-#: data/glade/resource-dialog.glade.h:2
-#, fuzzy
+#: data/ui/resource-dialog.ui:110 data/ui/resource-input-dialog.ui:136
+msgid "_Email:"
+msgstr "ईमेल (_E):"
+
+#: data/ui/resource-dialog.ui:134 data/ui/resource-input-dialog.ui:201
+msgid "_Group:"
+msgstr "समूह (_G):"
+
+#: data/ui/resource-dialog.ui:158
 msgid "C_ost:"
-msgstr "लागत:"
+msgstr "लागत (_o):"
 
-#: data/glade/resource-dialog.glade.h:3
-msgid "Calendar"
-msgstr "कैलेंडर"
+#: data/ui/resource-dialog.ui:272 data/ui/resource-input-dialog.ui:239
+msgid "_Short name:"
+msgstr "संक्षिप्त नाम (_S):"
 
-#: data/glade/resource-dialog.glade.h:4
-#, fuzzy
-msgid "Edit Calendars..."
-msgstr "कैलेण्डर संपादित करें"
+#: data/ui/resource-dialog.ui:296 data/ui/resource-input-dialog.ui:263
+msgid "Optional - overrides resource name in Gantt view."
+msgstr "वैकल्पिक - गैंट दृश्य में संसाधन नाम को अध्यारोहण करता है।"
 
-#: data/glade/resource-dialog.glade.h:6 data/glade/task-dialog.glade.h:7
-msgid "Notes"
-msgstr "टिप्पणी"
-
-#: data/glade/resource-dialog.glade.h:7
+#: data/ui/resource-dialog.ui:344
 msgid ""
 "Select the calendar to use for this resource. If you want to use the default "
 "calendar of the project, select 'None'. "
 msgstr ""
-"इस साधन के लिए कैलेंडर का चयन करें। पूर्वःनिर्धारित कैलेंडर का प्रयोग करने के लिए, 'कुछ नहीं' "
-"चुनें ।"
+"इस संसाधन के लिए प्रयोग करने हेतु कैलेंडर चुनें। यदि आप परियोजना के तयशुदा कैलेंडर का प्रयोग "
+"करना चाहते हैं, तो 'कोई नहीं' चुनें। "
 
-#: data/glade/resource-dialog.glade.h:8
-#: data/glade/resource-input-dialog.glade.h:3
-msgid "_Email:"
-msgstr "ई-मेल पता:"
+#: data/ui/resource-dialog.ui:395
+msgid "Edit Calendars..."
+msgstr "कैलेंडर संपादित करें..."
 
-#: data/glade/resource-dialog.glade.h:9
-#: data/glade/resource-input-dialog.glade.h:4
-msgid "_Group:"
-msgstr "समूह:"
+#: data/ui/resource-dialog.ui:422
+msgid "Calendar"
+msgstr "कैलेंडर"
 
-#: data/glade/resource-dialog.glade.h:10
-#, fuzzy
+#: data/ui/resource-dialog.ui:513
 msgid "_Insert time stamp"
-msgstr "तिथि/समय प्रविष्ट करें"
+msgstr "समय-चिह्न सम्मिलित करें (_I)"
 
-#: data/glade/resource-input-dialog.glade.h:2
-#, fuzzy
+#: data/ui/resource-dialog.ui:552 data/ui/task-dialog.ui:973
+msgid "Notes"
+msgstr "टिप्पणियां"
+
+#: data/ui/resource-input-dialog.ui:6
 msgid "Insert Resource"
-msgstr "साधन प्रविष्ट करें"
+msgstr "संसाधन सम्मिलित करें"
 
-#: data/glade/resource-input-dialog.glade.h:5
-#: data/glade/task-input-dialog.glade.h:3
+#: data/ui/resource-input-dialog.ui:69 data/ui/task-input-dialog.ui:69
 msgid "_Insert"
-msgstr "भरें"
+msgstr "सम्मिलित करें (_I)"
 
-#: data/glade/sql.glade.h:2
+#: data/ui/sql-open-dialog.ui:6
 msgid "Open Database"
-msgstr "आंकड़ासंचय खोलें"
+msgstr "डेटाबेस खोलें"
 
-#: data/glade/sql.glade.h:3
-msgid "Select a Project"
-msgstr "एक प्रोजेक्ट चुनें"
-
-#: data/glade/sql.glade.h:4
-msgid "The database contains the following projects. Select a project to open:"
-msgstr "आंकड़ासंचय में निम्न प्रोजेक्ट हैं। खोलनें के लिए एक प्रोजेक्ट का चयन करें:"
-
-#: data/glade/sql.glade.h:5
-#, fuzzy
-msgid "_Database:"
-msgstr "आंकड़ासंचय:"
-
-#: data/glade/sql.glade.h:6
-#, fuzzy
-msgid "_Password:"
-msgstr "कूटशब्द:"
-
-#: data/glade/sql.glade.h:7
-#, fuzzy
+#: data/ui/sql-open-dialog.ui:62
 msgid "_Server:"
-msgstr "सर्वर:"
+msgstr "सर्वर (_S):"
 
-#: data/glade/sql.glade.h:8
-#, fuzzy
+#: data/ui/sql-open-dialog.ui:86
 msgid "_Username:"
-msgstr "उपयोक्ता का नाम:"
+msgstr "उपयोक्तानाम (_U):"
 
-#: data/glade/task-dialog.glade.h:3
-#, no-c-format
+#: data/ui/sql-open-dialog.ui:110
+msgid "_Password:"
+msgstr "पासवर्ड (_P):"
+
+#: data/ui/sql-open-dialog.ui:194
+msgid "_Database:"
+msgstr "डेटाबेस (_D):"
+
+#: data/ui/sql-select-dialog.ui:6
+msgid "Select a Project"
+msgstr "परियोजना चुनें"
+
+#: data/ui/sql-select-dialog.ui:59
+msgid "The database contains the following projects. Select a project to open:"
+msgstr "डेटाबेस में निम्नलिखित परियोजना शामिल हैं। खोलने के लिए कोई परियोजना चुनें:"
+
+#: data/ui/task-dialog.ui:117 data/ui/task-input-dialog.ui:136
+msgid "_Work:"
+msgstr "कार्य (_W):"
+
+#: data/ui/task-dialog.ui:145
+msgid "_Duration:"
+msgstr "अवधि (_D):"
+
+#: data/ui/task-dialog.ui:173
+msgid "C_omplete:"
+msgstr "पूर्ण (_o):"
+
+#: data/ui/task-dialog.ui:201
+msgid "_Priority:"
+msgstr "वरीयता (_P):"
+
+#: data/ui/task-dialog.ui:269
 msgid "%"
 msgstr "%"
 
-#: data/glade/task-dialog.glade.h:5
-#, fuzzy
-msgid "C_omplete:"
-msgstr "पूर्ण:"
+#: data/ui/task-dialog.ui:296 data/ui/task-dialog.ui:401
+#: data/ui/task-dialog.ui:448 data/ui/task-dialog.ui:475
+#: data/ui/task-dialog.ui:502 data/ui/task-dialog.ui:648
+msgid "  "
+msgstr "  "
 
-#: data/glade/task-dialog.glade.h:8
-msgid "Predecessors"
-msgstr "पूर्वाधिकारी"
-
-#: data/glade/task-dialog.glade.h:9 src/planner-resource-view.c:384
-msgid "Resources"
-msgstr "साधन"
-
-#: data/glade/task-dialog.glade.h:10
-#, fuzzy
-msgid "_Duration:"
-msgstr "समय-सीमा"
-
-#: data/glade/task-dialog.glade.h:11
-msgid "_Fixed duration"
-msgstr "निश्चित समय-सीमा"
-
-#: data/glade/task-dialog.glade.h:12
-#, fuzzy
-msgid "_Insert Time Stamp"
-msgstr "तिथि/समय प्रविष्ट करें"
-
-#: data/glade/task-dialog.glade.h:13
+#: data/ui/task-dialog.ui:356
 msgid "_Milestone"
-msgstr "मील का पत्थर"
+msgstr "मील का पत्थर (_M)"
 
-#: data/glade/task-dialog.glade.h:15
-#, fuzzy
-msgid "_Priority:"
-msgstr "वरीयता:"
+#: data/ui/task-dialog.ui:374
+msgid "_Fixed duration"
+msgstr "निश्चित अवधि (_F)"
 
-#: data/glade/task-dialog.glade.h:16 data/glade/task-input-dialog.glade.h:5
-msgid "_Work:"
-msgstr "कार्य:"
+#. This is the verb "schedule"
+#: data/ui/task-dialog.ui:569 src/planner-calendar-popover.ui:36
+msgid "Schedule:"
+msgstr "अनुसूची:"
 
-#. day unit variant accepted in input
-#: data/glade/task-dialog.glade.h:17 src/planner-task-tree.c:2479
-msgid "days"
-msgstr "दिन"
+#: data/ui/task-dialog.ui:626
+msgid "Change..."
+msgstr "बदलें..."
 
-#: data/glade/task-input-dialog.glade.h:2
-#, fuzzy
+#: data/ui/task-dialog.ui:735 src/planner-resource-view.c:405
+msgid "Resources"
+msgstr "संसाधन"
+
+#: data/ui/task-dialog.ui:828
+msgid "Predecessors"
+msgstr "पूर्ववर्ती"
+
+#: data/ui/task-dialog.ui:930
+msgid "_Insert Time Stamp"
+msgstr "समय-चिह्न सम्मिलित करें (_I)"
+
+#: data/ui/task-input-dialog.ui:6
 msgid "Insert Task"
-msgstr "कार्य डालें"
+msgstr "कार्य सम्मिलित करें"
 
-#: data/planner.desktop.in.h:1
-#, fuzzy
-msgid "Planner Project Management"
-msgstr "प्रोजेक्ट प्रबंधन"
+#: data/ui/working-time-dialog.ui:5
+msgid "Edit Working Time"
+msgstr "कार्य समय संपादित करें"
 
-#: data/planner.desktop.in.h:2
-msgid "Project Management"
-msgstr "प्रोजेक्ट प्रबंधन"
+#: data/ui/working-time-dialog.ui:62
+msgid "<b>Day types</b>"
+msgstr "<b>दिन के प्रकार</b>"
 
-#: data/ui/gantt-view.ui.h:1 data/ui/task-view.ui.h:1
-msgid "I_ndent Task"
-msgstr "कार्य हाशिये पर रखें"
+#: data/ui/working-time-dialog.ui:142
+msgid "<b>Working hours</b>"
+msgstr "<b>कार्य समय</b>"
 
-#: data/ui/gantt-view.ui.h:2 data/ui/task-view.ui.h:2
-msgid "In_sert Tasks..."
-msgstr "साधन प्रविष्ट करें..."
-
-#: data/ui/gantt-view.ui.h:3 data/ui/task-view.ui.h:3
-#: src/planner-application.c:83
-msgid "Indent"
-msgstr "हाशिया डालें"
-
-#: data/ui/gantt-view.ui.h:4 data/ui/resource-view.ui.h:5
-#: data/ui/task-view.ui.h:4 src/planner-application.c:55
-#: src/planner-application.c:111
-msgid "Insert"
-msgstr "भरें"
-
-#: data/ui/gantt-view.ui.h:5 data/ui/task-view.ui.h:5
-#: src/planner-application.c:76
-#, fuzzy
-msgid "Link"
-msgstr "असंबंध"
-
-#: data/ui/gantt-view.ui.h:6 data/ui/task-view.ui.h:6
-msgid "Move Task Do_wn"
-msgstr "साधन उपर करें"
-
-#: data/ui/gantt-view.ui.h:7 data/ui/task-view.ui.h:7
-msgid "Move Task _Up"
-msgstr "साधन नीचे करें"
-
-#: data/ui/gantt-view.ui.h:8 data/ui/task-view.ui.h:8
-#: src/planner-application.c:104
-msgid "Move down"
-msgstr "नीचें करें"
-
-#: data/ui/gantt-view.ui.h:9 data/ui/task-view.ui.h:9
-#: src/planner-application.c:97
-msgid "Move up"
-msgstr "ऊपर करें "
-
-#: data/ui/gantt-view.ui.h:10 data/ui/resource-view.ui.h:6
-#: data/ui/task-view.ui.h:10 src/planner-application.c:62
-#: src/planner-application.c:118
-msgid "Remove"
-msgstr "हटायें"
-
-#: data/ui/gantt-view.ui.h:11 data/ui/task-view.ui.h:11
-msgid "Reset _All Constraints"
-msgstr "सभी प्रतिबन्ध हटायें"
-
-#: data/ui/gantt-view.ui.h:12 data/ui/task-view.ui.h:12
-msgid "Reset _Constraint"
-msgstr "प्रतिबन्ध हटायें"
-
-#: data/ui/gantt-view.ui.h:13 data/ui/resource-view.ui.h:7
-#: data/ui/task-view.ui.h:13
-msgid "Select _All"
-msgstr "सभी का चयन करें"
-
-#: data/ui/gantt-view.ui.h:14 data/ui/resource-view.ui.h:8
-#: data/ui/task-view.ui.h:14
-msgid "Select all tasks"
-msgstr "सभी कार्यो का चयन करें"
-
-#: data/ui/gantt-view.ui.h:15
-#, fuzzy
-msgid "Test"
-msgstr "जांचे"
-
-#: data/ui/gantt-view.ui.h:16 data/ui/task-view.ui.h:15
-msgid "Unin_dent Task"
-msgstr "कार्य हाशिये से हटायें"
-
-#: data/ui/gantt-view.ui.h:17 data/ui/task-view.ui.h:16
-#: src/planner-application.c:90
-msgid "Unindent"
-msgstr "हाशिया हटायें"
-
-#: data/ui/gantt-view.ui.h:18 data/ui/task-view.ui.h:17
-#: src/planner-application.c:69
-msgid "Unlink"
-msgstr "असंबंध"
-
-#: data/ui/gantt-view.ui.h:19
-msgid "Zoom In"
-msgstr "बड़ा करें"
-
-#: data/ui/gantt-view.ui.h:20
-msgid "Zoom Out"
-msgstr "छोटा करें"
-
-#: data/ui/gantt-view.ui.h:21
-#, fuzzy
-msgid "Zoom To Fit"
-msgstr "पूरा बड़ा करें"
-
-#: data/ui/gantt-view.ui.h:22
-#, fuzzy
-msgid "Zoom To _Fit"
-msgstr "पूरा बड़ा करें"
-
-#: data/ui/gantt-view.ui.h:23
-msgid "Zoom _Out"
-msgstr "छोटा करें"
-
-#: data/ui/gantt-view.ui.h:24 data/ui/task-view.ui.h:19
-msgid "_Edit Task Properties..."
-msgstr "कार्य गुण संपादित करें"
-
-#: data/ui/gantt-view.ui.h:25 data/ui/task-view.ui.h:20
-msgid "_Highlight Critical Tasks"
-msgstr "नाजुक कार्यो को अधिक प्रकाशित करें"
-
-#: data/ui/gantt-view.ui.h:26 data/ui/task-view.ui.h:21
-msgid "_Insert Task"
-msgstr "कार्य डालें"
-
-#: data/ui/gantt-view.ui.h:27 data/ui/task-view.ui.h:22
-#, fuzzy
-msgid "_Link Tasks"
-msgstr "कार्य असंबंधित करें"
-
-#: data/ui/gantt-view.ui.h:28 data/ui/task-view.ui.h:23
-msgid "_Remove Task"
-msgstr "कार्य हटायें"
-
-#: data/ui/gantt-view.ui.h:29 data/ui/task-view.ui.h:24
-#, fuzzy
-msgid "_Unlink Task"
-msgstr "कार्य असंबंधित करें"
-
-#: data/ui/gantt-view.ui.h:30
-msgid "_Zoom In"
-msgstr "बड़ा करें"
-
-#: data/ui/main-window.ui.h:1
-msgid "About this application"
-msgstr "इस अनुप्रयोग के बारे में"
-
-#: data/ui/main-window.ui.h:2
-msgid "C_ut"
-msgstr "काटें"
-
-#: data/ui/main-window.ui.h:3
-msgid "Clear"
-msgstr "खाली करें"
-
-#: data/ui/main-window.ui.h:4
-msgid "Clear the selection"
-msgstr "चयन को खाली करें"
-
-#: data/ui/main-window.ui.h:5
-msgid "Close the current file"
-msgstr "वर्तमान फाइल को बंद करें"
-
-#: data/ui/main-window.ui.h:6
-msgid "Copy the selection"
-msgstr "चयन की प्रतिलिपि बनाओ"
-
-#: data/ui/main-window.ui.h:7
-msgid "Create a new project"
-msgstr "नया प्रोजेक्ट बनायें"
-
-#: data/ui/main-window.ui.h:8
-msgid "Cut the selection"
-msgstr "चयन को काटें"
-
-#: data/ui/main-window.ui.h:9
-msgid "Edit Day _Types"
-msgstr "दिन प्रकार संपादित करें"
-
-#: data/ui/main-window.ui.h:10
-msgid "Edit Project _Phases"
-msgstr "प्रोजेक्ट चरणों को संपादित करें"
-
-#: data/ui/main-window.ui.h:11
-msgid "Edit the project properties"
-msgstr "प्रोजेक्ट गुण संपादित करें"
-
-#: data/ui/main-window.ui.h:12
-msgid "Exit the program"
-msgstr "प्रोग्राम से बाहर जाएं"
-
-#: data/ui/main-window.ui.h:13
-msgid "New"
-msgstr "नया"
-
-#: data/ui/main-window.ui.h:14
-msgid "New..."
-msgstr "नया..."
-
-#: data/ui/main-window.ui.h:15
-msgid "Open"
-msgstr "खोलें"
-
-#: data/ui/main-window.ui.h:16
-msgid "Open a project"
-msgstr "एक प्रोजेक्ट खोलें"
-
-#: data/ui/main-window.ui.h:17
-msgid "Paste the clipboard"
-msgstr "क्लिपबोर्ड को चिपकाएं"
-
-#: data/ui/main-window.ui.h:18
-msgid "Print"
-msgstr "छापें"
-
-#: data/ui/main-window.ui.h:19
-#, fuzzy
-msgid "Print preview of the current project"
-msgstr "वर्तमान प्रोजेक्ट को छापें"
-
-#: data/ui/main-window.ui.h:20
-msgid "Print the current project"
-msgstr "वर्तमान प्रोजेक्ट को छापें"
-
-#: data/ui/main-window.ui.h:21
-msgid "Redo the undone action"
-msgstr "अकृत को पुनः करें"
-
-#: data/ui/main-window.ui.h:22
-msgid "Save"
-msgstr "संचित करें"
-
-#: data/ui/main-window.ui.h:23
-msgid "Save _As..."
-msgstr "नये नाम से संचित करें"
-
-#: data/ui/main-window.ui.h:24
-msgid "Save the current project"
-msgstr "वर्तमान प्रोजेक्ट को संचित करें"
-
-#: data/ui/main-window.ui.h:25
-msgid "Save the current project with a different name"
-msgstr "वर्तमान प्रोजेक्ट को नये नाम से संचित करें"
-
-#: data/ui/main-window.ui.h:26
-#, fuzzy
-msgid "Show the Planner User Guide"
-msgstr "MrProject की उपयोक्ता गाइड दिखाएँ"
-
-#: data/ui/main-window.ui.h:27
-msgid "Undo the last action"
-msgstr "पिछली क्रिया अकृत करें"
-
-#: data/ui/main-window.ui.h:28
-msgid "_About"
-msgstr "बारे में (A)"
-
-#: data/ui/main-window.ui.h:29
-msgid "_Actions"
-msgstr "काम (_A)"
-
-#: data/ui/main-window.ui.h:30
-msgid "_Close"
-msgstr "बंद करें"
-
-#: data/ui/main-window.ui.h:31
-msgid "_Copy"
-msgstr "प्रतिलिपि बनायें(_C)"
-
-#: data/ui/main-window.ui.h:32
-msgid "_Edit"
-msgstr "संपादन करें (E)"
-
-#: data/ui/main-window.ui.h:33
-msgid "_Edit Project Properties"
-msgstr "प्रोजेक्ट गुण संपादित करें"
-
-#: data/ui/main-window.ui.h:34
-msgid "_File"
-msgstr "फाइल (_F)"
-
-#: data/ui/main-window.ui.h:35
-msgid "_Help"
-msgstr "सहायता"
-
-#: data/ui/main-window.ui.h:36
-msgid "_Manage Calendars"
-msgstr "कैलेण्डर प्रबंधन"
-
-#: data/ui/main-window.ui.h:37
-msgid "_New Project"
-msgstr "नया प्रोजेक्ट "
-
-#: data/ui/main-window.ui.h:38
-msgid "_Open..."
-msgstr "खोलें..."
-
-#: data/ui/main-window.ui.h:39
-msgid "_Paste"
-msgstr "चिपकाएं"
-
-#: data/ui/main-window.ui.h:40
-#, fuzzy
-msgid "_Print Preview"
-msgstr "प्रोजेक्ट को छापें"
-
-#: data/ui/main-window.ui.h:41
-msgid "_Print..."
-msgstr "छापें..."
-
-#: data/ui/main-window.ui.h:42
-msgid "_Project"
-msgstr "प्रोजेक्ट"
-
-#: data/ui/main-window.ui.h:43
-msgid "_Quit"
-msgstr "समाप्त करें"
-
-#: data/ui/main-window.ui.h:44 src/planner-window.c:1168
-msgid "_Redo"
-msgstr "पुनः करें"
-
-#: data/ui/main-window.ui.h:45 src/planner-window.c:1271
-msgid "_Save"
-msgstr "संचित करें"
-
-#: data/ui/main-window.ui.h:46 src/planner-window.c:1142
-msgid "_Undo"
-msgstr "अकृत करें (U)"
-
-#: data/ui/main-window.ui.h:47
-msgid "_User Guide"
-msgstr "उपयोक्ता गाइड"
-
-#: data/ui/main-window.ui.h:48
-msgid "_View"
-msgstr "दृश्य"
-
-#: data/ui/resource-view.ui.h:1
-msgid "Edit _Custom Properties..."
-msgstr "उपयोक्तानुरूप गुणों का संपादन"
-
-#: data/ui/resource-view.ui.h:2
-msgid "Edit _Groups"
-msgstr "समूह संपादित करें"
-
-#: data/ui/resource-view.ui.h:3
-msgid "Groups"
-msgstr "वर्ग"
-
-#: data/ui/resource-view.ui.h:4
-msgid "In_sert Resources..."
-msgstr "साधन प्रविष्ट करें..."
-
-#: data/ui/resource-view.ui.h:9
-msgid "_Edit Resource Properties..."
-msgstr "साधन गुण संपादित करें"
-
-#: data/ui/resource-view.ui.h:10
-msgid "_Insert Resource"
-msgstr "साधन प्रविष्ट करें"
-
-#: data/ui/resource-view.ui.h:11
-msgid "_Remove Resource"
-msgstr "साधन हटायें"
-
-#: data/ui/sql-plugin.ui.h:1
-msgid "Open from Database..."
-msgstr "URI से खोलें"
-
-#: data/ui/sql-plugin.ui.h:2
-msgid "Save to Database..."
-msgstr "आंकड़ासंचय में संग्रहित करें ..."
-
-#: data/ui/task-view.ui.h:18
-msgid "_Edit Custom Properties..."
-msgstr "उपयोक्तानुरूप गुणों का संपादन"
-
-#: libegg/recent-files/egg-recent-vfs-utils.c:90
-msgid " (invalid Unicode)"
-msgstr "(अवैध युनीकोड)"
-
-#: libplanner/mrp-day.c:54
-#, fuzzy
+#: libplanner/mrp-day.c:64
 msgid "Working"
-msgstr "कार्य"
+msgstr "कार्यरत"
 
-#: libplanner/mrp-day.c:55
+#: libplanner/mrp-day.c:65
 msgid "A default working day"
-msgstr "एक पूर्वःनिर्धारित कार्यकारी दिन"
+msgstr "तयशुदा कार्य दिवस"
 
-#: libplanner/mrp-day.c:57
-#, fuzzy
+#: libplanner/mrp-day.c:67
 msgid "Nonworking"
-msgstr "कोई कार्यसमय नहीं"
+msgstr "गैर-कार्यरत"
 
-#: libplanner/mrp-day.c:58
+#: libplanner/mrp-day.c:68
 msgid "A default non working day"
-msgstr "एक पूर्वःनिर्धारित अकार्यकारी दिन"
+msgstr "तयशुदा गैर-कार्य दिवस"
 
-#: libplanner/mrp-day.c:60
+#: libplanner/mrp-day.c:70
 msgid "Use base"
-msgstr "आधार का उपयोग करें"
+msgstr "आधार का प्रयोग करें"
 
-#: libplanner/mrp-day.c:61
-#, fuzzy
+#: libplanner/mrp-day.c:71
 msgid "Use day from base calendar"
-msgstr "एक कैलेंडर से उत्पन्न करें"
+msgstr "आधार कैलेंडर से दिन का प्रयोग करें"
 
-#: libplanner/mrp-parser.c:1043 libplanner/mrp-parser.c:1138
-#, fuzzy
+#: libplanner/mrp-file-module.c:125
+#, c-format
+msgid "This format does not support reading"
+msgstr "यह प्रारूप पढ़ने का समर्थन नहीं करता"
+
+#: libplanner/mrp-parser.c:1076 libplanner/mrp-parser.c:1171
+#, c-format
 msgid "Could not create XML tree"
-msgstr "गुण संवादक(dialog) बनाने में असमर्थ"
+msgstr "XML ट्री नहीं बनाया जा सका"
 
-#: libplanner/mrp-parser.c:1104
-#, fuzzy
+#: libplanner/mrp-parser.c:1137
+#, c-format
 msgid "Could not write XML file"
-msgstr "प्लगिन फाइल '%s' नहीं खोल सकें \n"
+msgstr "XML फाइल नहीं लिखी जा सकी"
 
-#: libplanner/mrp-project.c:440 src/planner-group-dialog.c:829
+#: libplanner/mrp-project.c:582 src/planner-group-dialog.c:840
 msgid "Default"
-msgstr "पूर्वःनिर्धारित"
+msgstr "तयशुदा"
 
-#: libplanner/mrp-project.c:748
+#: libplanner/mrp-project.c:860
+#, c-format
+msgid "Invalid URI: '%s'"
+msgstr "अमान्य URI: '%s'"
+
+#: libplanner/mrp-project.c:904
 #, c-format
 msgid "Couldn't find a suitable file module for loading '%s'"
-msgstr "'%s' भारण के लिए उपयुक्त फाइल मॉड्यूल नहीं मिला"
+msgstr "'%s' लोड करने के लिए उपयुक्त फाइल मॉड्यूल नहीं मिल सका"
 
-#: libplanner/mrp-project.c:769 libplanner/mrp-project.c:1033
-#, fuzzy
+#: libplanner/mrp-project.c:925 libplanner/mrp-project.c:1209
+#, c-format
 msgid "No support for SQL storage built into this version of Planner."
-msgstr "MrProject  के इस संस्करण में SQL भंड़ारण की सुविधा नहीं हैं।"
+msgstr "प्लानर के इस संस्करण में SQL संग्रहण के लिए कोई समर्थन नहीं है।"
 
-#: libplanner/mrp-project.c:806
-#, fuzzy
+#: libplanner/mrp-project.c:962
+#, c-format
 msgid "Invalid URI."
-msgstr "अवैध यूनीकोड"
+msgstr "अमान्य URI।"
 
-#: libplanner/mrp-project.c:927
+#: libplanner/mrp-project.c:1103
 #, c-format
 msgid "Unable to find file writer identified by '%s'"
-msgstr "'%s' द्वारा परिचित फाइल लेखक नहीं मिला "
+msgstr "'%s' द्वारा पहचाने गए फाइल लेखक को खोजने में असमर्थ"
 
-#: libplanner/mrp-project.c:990
+#: libplanner/mrp-project.c:1166
+#, c-format
 msgid "Couldn't find a suitable file module for loading project"
-msgstr "प्रोजेक्ट भारण के लिए उपयुक्त फाइल मॉड्यूल नहीं मिला"
+msgstr "परियोजना लोड करने के लिए उपयुक्त फाइल मॉड्यूल नहीं मिल सका"
 
-#: libplanner/mrp-property.c:365
-#, fuzzy
+#: libplanner/mrp-property.c:376
 msgid "Text"
-msgstr "जांचे"
+msgstr "पाठ"
 
-#: libplanner/mrp-property.c:367
+#: libplanner/mrp-property.c:378
 msgid "String list"
-msgstr "रज्जुओ की सूची"
+msgstr "स्ट्रिंग सूची"
 
-#: libplanner/mrp-property.c:369
-#, fuzzy
+#: libplanner/mrp-property.c:380
 msgid "Integer number"
-msgstr "प्रबंधक का नाम"
+msgstr "पूर्णांक संख्या"
 
-#: libplanner/mrp-property.c:371
+#: libplanner/mrp-property.c:382
 msgid "Floating-point number"
-msgstr "चल बिन्दु संख्या"
+msgstr "चल-बिन्दु संख्या"
 
-#: libplanner/mrp-property.c:373
-#, fuzzy
+#: libplanner/mrp-property.c:384
 msgid "Date"
-msgstr "दिन प्रकार:"
+msgstr "तारीख"
 
-#: libplanner/mrp-property.c:375
-#, fuzzy
+#: libplanner/mrp-property.c:386 src/planner-gantt-view.c:601
+#: src/planner-task-view.c:365
 msgid "Duration"
-msgstr "समय-सीमा"
+msgstr "अवधि"
 
-#: libplanner/mrp-property.c:377 src/planner-task-view.c:270
+#: libplanner/mrp-property.c:388 src/planner-gantt-view.c:603
+#: src/planner-resource-view.c:1286 src/planner-task-view.c:367
 msgid "Cost"
 msgstr "लागत"
 
-#: libplanner/mrp-property.c:380 src/planner-project-properties.c:655
+#: libplanner/mrp-property.c:391 src/planner-project-properties.c:737
 msgid "None"
 msgstr "कुछ नहीं"
 
+#: libplanner/mrp-sql.c:289 src/planner-sql-plugin.c:200
+msgid "Can't connect to database server"
+msgstr "डेटाबेस सर्वर से जुड़ा नहीं जा सका"
+
+#: libplanner/mrp-sql.c:294 src/planner-sql-plugin.c:205
+msgid "No errors reported."
+msgstr "किसी त्रुटि की सूचना नहीं दी गई।"
+
 #. Give up.
-#: libplanner/mrp-sql.c:345 src/planner-sql-plugin.c:171
+#: libplanner/mrp-sql.c:389 src/planner-sql-plugin.c:274
 msgid "Invalid Unicode"
-msgstr "अवैध यूनीकोड"
+msgstr "अमान्य यूनिकोड"
 
-#: libplanner/mrp-sql.c:2201
-#, fuzzy, c-format
+#: libplanner/mrp-sql.c:2283
+#, c-format
 msgid "Connection to database '%s' failed.\n"
-msgstr ""
-"आंकड़ासंचय '%s' से संयोजन में असफल: \n"
-"%s"
+msgstr "डाटाबेस '%s' से कनेक्शन विफल हुआ।\n"
 
-#: libplanner/mrp-sql.c:2206 libplanner/mrp-sql.c:3643
-#, fuzzy, c-format
+#: libplanner/mrp-sql.c:2288
+#, c-format
 msgid ""
 "Connection to database '%s' failed.\n"
 "%s"
 msgstr ""
-"आंकड़ासंचय '%s' से संयोजन में असफल: \n"
+"डाटाबेस '%s' से कनेक्शन विफल हुआ।\n"
 "%s"
 
-#: libplanner/mrp-sql.c:2214
+#: libplanner/mrp-sql.c:2303
 #, c-format
 msgid "BEGIN command failed %s."
-msgstr ""
+msgstr "BEGIN कमांड %s विफल रहा।"
 
-#: libplanner/mrp-sql.c:2380
+#: libplanner/mrp-sql.c:2469
 #, c-format
 msgid ""
 "The project '%s' has been changed by the user '%s' since you opened it. Do "
 "you want to save anyway?"
 msgstr ""
-"आप से पहले प्रोजेक्ट '%s' को '%s' ने परिवर्तित किया हैं । क्या आप फिर भी संग्रहित करना "
-"चाहते हैं ?"
+"जब से आपने परियोजना '%s' खोला है, तब से इसे उपयोक्ता '%s' ने बदल दिया है। क्या आप फिर "
+"भी इसे सहेजना चाहते हैं?"
 
-#: libplanner/mrp-storage-sql.c:205
+#: libplanner/mrp-sql.c:3724
+#, c-format
+msgid "Connection to database '%s' failed."
+msgstr "डाटाबेस '%s' से कनेक्शन विफल हुआ।"
+
+#: libplanner/mrp-storage-sql.c:181
+#, c-format
 msgid "Invalid SQL URI (must start with 'sql://' and contain '#')."
-msgstr "अवैध SQL URI ( 'sql://' से शुरू और '#' भी होना चाहिए) ।"
+msgstr "अमान्य SQL URI ('sql://' से आरंभ होना चाहिए तथा '#' होना चाहिए)।"
 
-#: libplanner/mrp-storage-sql.c:274
+#: libplanner/mrp-storage-sql.c:252
+#, c-format
 msgid "Invalid SQL URI (invalid project id)."
-msgstr "अवैध SQL URI (अवैध प्रोजेक्ट आईडी)"
+msgstr "अमान्य SQL URI (अमान्य परियोजना आईडी)।"
 
-#: libplanner/mrp-storage-sql.c:282
+#: libplanner/mrp-storage-sql.c:260
+#, c-format
 msgid "Invalid SQL URI (no database name specified)."
-msgstr "अवैध SQL URI (आंकड़ासंचय का नाम नहीं दिया गया)"
+msgstr "अमान्य SQL URI (कोई डेटाबेस नाम निर्दिष्ट नहीं)।"
 
-#: libplanner/mrp-task.c:1016
+#: libplanner/mrp-task.c:1118
+#, c-format
 msgid ""
 "Could not add a predecessor relation, because the tasks are already related."
-msgstr "पूर्वाधिकार संबंध नहीं बना सके, क्योकि कार्यों में संबंध पहले से हैं।"
+msgstr "पूर्ववर्ती संबंध नहीं जोड़ा जा सका, क्योंकि कार्य पहले से ही संबंधित हैं।"
 
-#: libplanner/mrp-task-manager.c:1769
-msgid "Can not add a predecessor relation between a task and its ancestor."
-msgstr "एक कार्य और उसके उत्तराधिकारी के बीच पूर्वाधिकार संबंध नहीं बना सके।"
+#: libplanner/mrp-task.c:1129
+msgid "Start to Finish relation type cannot be combined with other relations."
+msgstr "आरंभ से अंत तक संबंध प्रकार को अन्य संबंधों के साथ संयोजित नहीं किया जा सकता।"
 
-#: libplanner/mrp-task-manager.c:1778 libplanner/mrp-task-manager.c:1786
-msgid "Can not add a predecessor, because it would result in a loop."
-msgstr "पूर्वाधिकारी नहीं जोड़  सकते क्योकि इससे पाश बन जाएगा ।"
+#: libplanner/mrp-task.c:1131
+msgid "Finish to Finish relation type cannot be combined with other relations."
+msgstr "अंत से अंत संबंध प्रकार को अन्य संबंधों के साथ संयोजित नहीं किया जा सकता।"
 
-#: libplanner/mrp-task-manager.c:1821
-msgid "Can not move the task, since it would result in a loop."
-msgstr "कार्य स्थानांतरित नहीं  सकते क्योकि इससे पाश बन जाएगा ।"
-
-#: libplanner/mrp-xsl.c:96
-msgid "HTML export failed"
+#: libplanner/mrp-task.c:1148
+msgid ""
+"Start to Finish relation type cannot be combined with Start No Earlier Than "
+"constraint."
 msgstr ""
+"आरंभ से अंत तक संबंध प्रकार को आरंभ से पहले नहीं प्रतिबंध के साथ संयोजित नहीं किया जा सकता।"
 
-#: src/planner-application.c:125
+#: libplanner/mrp-task.c:1150
+msgid ""
+"Finish to Finish relation type cannot be combined with Start No Earlier Than "
+"constraint."
+msgstr ""
+"अंत से अंत संबंध प्रकार को प्रारंभ से पहले नहीं प्रतिबंध के साथ संयोजित नहीं किया जा सकता।"
+
+#: libplanner/mrp-task.c:1174
+#, c-format
+msgid ""
+"Start to Finish relation cannot be set. Predecessor starts on project start "
+"date."
+msgstr ""
+"आरंभ से अंत तक संबंध निर्धारित नहीं किया जा सकता। पूर्ववर्ती परियोजना आरंभ तिथि से आरंभ "
+"होता है।"
+
+#: libplanner/mrp-task-manager.c:2557
+#, c-format
+msgid "Cannot add a predecessor, because it would result in a loop."
+msgstr "पूर्ववर्ती को नहीं जोड़ा जा सकता, क्योंकि इसके परिणामस्वरूप लूप उत्पन्न होगा।"
+
+#: libplanner/mrp-task-manager.c:2602
+#, c-format
+msgid "Cannot move the task, because it would result in a loop."
+msgstr ""
+"कार्य को स्थानांतरित नहीं किया जा सकता, क्योंकि इसके परिणामस्वरूप लूप उत्पन्न हो जाएगा।"
+
+#. Translators: Example output: October 9, 2006
+#: libplanner/mrp-xsl.c:88
+msgid "%B %e, %Y"
+msgstr "%e %B, %Y"
+
+#: libplanner/mrp-xsl.c:154
+#, c-format
+msgid "Export to HTML failed"
+msgstr "HTML में निर्यात विफल"
+
+#: src/planner-application.c:54 src/planner-application.c:110
+msgid "Insert"
+msgstr "सम्मिलित करें"
+
+#: src/planner-application.c:61 src/planner-application.c:117
+msgid "Remove"
+msgstr "हटाएं"
+
+#: src/planner-application.c:68
+msgid "Unlink"
+msgstr "अनलिंक करें"
+
+#: src/planner-application.c:75
+msgid "Link"
+msgstr "लिंक करें"
+
+#: src/planner-application.c:82
+msgid "Indent"
+msgstr "इंडेंट"
+
+#: src/planner-application.c:89
+msgid "Unindent"
+msgstr "अनइंडेंट"
+
+#: src/planner-application.c:96
+msgid "Move up"
+msgstr "ऊपर ले जाएं"
+
+#: src/planner-application.c:103
+msgid "Move down"
+msgstr "नीचे ले जाएं"
+
+#: src/planner-application.c:124
 msgid "Edit"
 msgstr "संपादन"
 
-#: src/planner-cell-renderer-date.c:147
-msgid "Constraint type"
-msgstr "प्रतिबंध प्रकार"
+#: src/planner-calendar-dialog.c:183
+msgid "Change day type"
+msgstr "दिन का प्रकार बदलें"
 
-#: src/planner-cell-renderer-date.c:154
-msgid "As soon as possible"
-msgstr "जितना जल्दी हो सकें"
+#: src/planner-calendar-dialog.c:305
+msgid "Remove calendar"
+msgstr "कैलेंडर हटाएं"
 
-#: src/planner-cell-renderer-date.c:155
-msgid "Start no earlier than"
-msgstr "इस से पहले शुरू न करें"
+#: src/planner-calendar-dialog.c:397
+msgid "Add new calendar"
+msgstr "नया कैलेंडर जोड़ें"
 
-#: src/planner-cell-renderer-date.c:156
-msgid "Must start on"
-msgstr "अवश्य आरंभ करें"
-
-#: src/planner-cell-renderer-date.c:171
+#: src/planner-calendar-popover.ui:23
 msgid "Today"
 msgstr "आज"
 
-#: src/planner-cell-renderer-date.c:179
-msgid "Cancel"
-msgstr "निरस्त"
+#. The order of items has to match the CONSTRAINT_COMBO_* constants in C file
+#: src/planner-calendar-popover.ui:45 src/planner-task-dialog.c:1431
+msgid "As soon as possible"
+msgstr "जितनी जल्दी हो सके"
 
-#: src/planner-cell-renderer-date.c:187
-msgid "OK"
-msgstr "ओके"
+#: src/planner-calendar-popover.ui:46
+msgid "No earlier than"
+msgstr "इससे पहले नहीं"
 
-#: src/planner-cmd-manager.c:226
+#: src/planner-calendar-popover.ui:47
+msgid "On fixed date"
+msgstr "निश्चित तिथि पर"
+
+#: src/planner-cmd-manager.c:227
 #, c-format
 msgid "Undo '%s'"
-msgstr ""
+msgstr "'%s' पूर्ववत करें"
 
-#: src/planner-cmd-manager.c:228
-#, fuzzy
+#: src/planner-cmd-manager.c:229
 msgid "Undo"
-msgstr "अकृत करें (U)"
+msgstr "पूर्ववत करें"
 
-#: src/planner-cmd-manager.c:238
+#: src/planner-cmd-manager.c:239
 #, c-format
 msgid "Redo '%s'"
-msgstr ""
+msgstr "'%s' को पुनः करें"
 
-#: src/planner-cmd-manager.c:240
-#, fuzzy
+#: src/planner-cmd-manager.c:241
 msgid "Redo"
 msgstr "पुनः करें"
 
-#: src/planner-default-week-dialog.c:40
+#: src/planner-day-type-dialog.c:486
+#, c-format
+msgid "Add day type \"%s\""
+msgstr "दिन प्रकार \"%s\" जोड़ें"
+
+#: src/planner-day-type-dialog.c:547
+#, c-format
+msgid "Remove day type \"%s\""
+msgstr "दिन प्रकार \"%s\" हटाएं"
+
+#: src/planner-default-week-dialog.c:42
 msgid "Monday"
 msgstr "सोमवार"
 
-#: src/planner-default-week-dialog.c:41
+#: src/planner-default-week-dialog.c:43
 msgid "Tuesday"
 msgstr "मंगलवार"
 
-#: src/planner-default-week-dialog.c:42
-msgid "Wednesday"
-msgstr "बुद्धवार"
-
-#: src/planner-default-week-dialog.c:43
-msgid "Thursday"
-msgstr "वृहस्पतिवार"
-
 #: src/planner-default-week-dialog.c:44
+msgid "Wednesday"
+msgstr "बुधवार"
+
+#: src/planner-default-week-dialog.c:45
+msgid "Thursday"
+msgstr "गुरुवार"
+
+#: src/planner-default-week-dialog.c:46
 msgid "Friday"
 msgstr "शुक्रवार"
 
-#: src/planner-default-week-dialog.c:45
+#: src/planner-default-week-dialog.c:47
 msgid "Saturday"
 msgstr "शनिवार"
 
-#: src/planner-default-week-dialog.c:46
+#: src/planner-default-week-dialog.c:48
 msgid "Sunday"
 msgstr "रविवार"
 
-#: src/planner-default-week-dialog.c:266
-#, fuzzy
+#: src/planner-default-week-dialog.c:304
 msgid "No working time"
-msgstr "उपयोक्तानुरूप कार्यकारी समय "
+msgstr "कोई कार्य समय नहीं"
 
-#: src/planner-default-week-dialog.c:277 src/planner-default-week-dialog.c:281
+#: src/planner-default-week-dialog.c:315 src/planner-default-week-dialog.c:319
 msgid "%H:%M"
 msgstr "%H:%M"
 
-#: src/planner-format.c:141
+#: src/planner-default-week-dialog.c:533
+msgid "Edit default week"
+msgstr "तयशुदा सप्ताह संपादित करें"
+
+#: src/planner-eds-plugin.c:150
+msgid "EDS"
+msgstr "ईडीएस"
+
+#: src/planner-eds-plugin.c:151
+msgid "Import resources from Evolution Data Server"
+msgstr "इवोल्यूशन डेटा सर्वर से संसाधन आयात करें"
+
+#: src/planner-eds-plugin.c:379 src/planner-gantt-print.c:192
+#: src/planner-gantt-view.c:597 src/planner-group-dialog.c:816
+#: src/planner-property-dialog.c:458 src/planner-resource-view.c:1133
+#: src/planner-task-dialog.c:2557 src/planner-task-dialog.c:2627
+#: src/planner-task-view.c:361
+msgid "Name"
+msgstr "नाम"
+
+#: src/planner-eds-plugin.c:399 src/planner-resource-view.c:1259
+msgid "Email"
+msgstr "ईमेल"
+
+#: src/planner-eds-plugin.c:420
+msgid "Import"
+msgstr "आयात करें"
+
+#: src/planner-eds-plugin.c:430
+msgid "Photo"
+msgstr "फोटो"
+
+#: src/planner-eds-plugin.c:666
+msgid "Imported from Evolution Data Server"
+msgstr "इवोल्यूशन डेटा सर्वर से आयातित"
+
+#: src/planner-eds-plugin.c:667
+msgid "Updated from Evolution Data Server"
+msgstr "एवोल्यूशन डेटा सर्वर से अद्यतित"
+
+#: src/planner-eds-plugin.c:852
+msgid "Query cancelled."
+msgstr "प्रश्न रद्द।"
+
+#: src/planner-eds-plugin.c:913
+msgid "Evolution Data Server UID"
+msgstr "इवोल्यूशन डेटा सर्वर UID"
+
+#: src/planner-eds-plugin.c:914
+msgid "Identifier used by Evolution Data Server for resources"
+msgstr "संसाधनों के लिए इवोल्यूशन डेटा सर्वर द्वारा प्रयुक्त पहचानकर्ता"
+
+#: src/planner-format.c:153
 #, c-format
 msgid "%dd %dh"
 msgstr "%dd %dh"
 
-#: src/planner-format.c:144
+#: src/planner-format.c:156
 #, c-format
 msgid "%dd"
 msgstr "%dd"
 
-#: src/planner-format.c:147
+#: src/planner-format.c:161
+#, c-format
+msgid "%dh %dmin"
+msgstr "%dh %dmin"
+
+#: src/planner-format.c:164
 #, c-format
 msgid "%dh"
 msgstr "%dh"
 
-#: src/planner-format.c:171
+#: src/planner-format.c:168
 #, c-format
-msgid "%s days"
-msgstr "%s दिन"
-
-#: src/planner-format.c:174
-msgid "0 days"
-msgstr "0 दिन"
-
-#: src/planner-format.c:177
-#, c-format
-msgid "%s day"
-msgstr "%s दिन"
+msgid "%dmin"
+msgstr "%dmin"
 
 #. i18n: this string is the date nr and month name, displayed
 #. * e.g. in the date cells in the task tree. See
 #. * libmrproject/docs/DateFormat.
 #.
-#: src/planner-format.c:197
+#: src/planner-format.c:203
+#, c-format
 msgid "%b %e"
-msgstr "%b %e"
+msgstr "%2$e %1$b"
+
+#: src/planner-format.c:387
+msgid "mon"
+msgstr "महीना"
+
+#. month unit variant accepted in input
+#: src/planner-format.c:388
+msgid "month"
+msgstr "महीना"
+
+#. month unit variant accepted in input
+#: src/planner-format.c:389
+msgid "months"
+msgstr "महीनें"
+
+#. month unit variant accepted in input
+#: src/planner-format.c:390
+msgid "w"
+msgstr "ह"
+
+#. week unit variant accepted in input
+#: src/planner-format.c:391
+msgid "week"
+msgstr "हफ्ता"
+
+#. week unit variant accepted in input
+#: src/planner-format.c:392
+msgid "weeks"
+msgstr "हफ्ते"
+
+#. week unit variant accepted in input
+#: src/planner-format.c:393
+msgid "d"
+msgstr "दि"
+
+#. day unit variant accepted in input
+#: src/planner-format.c:394
+msgid "day"
+msgstr "दिन"
+
+#. day unit variant accepted in input
+#: src/planner-format.c:395
+msgid "days"
+msgstr "दिन"
+
+#. day unit variant accepted in input
+#: src/planner-format.c:396
+msgid "h"
+msgstr "घं"
+
+#. hour unit variant accepted in input
+#: src/planner-format.c:397
+msgid "hour"
+msgstr "घंटा"
+
+#. hour unit variant accepted in input
+#: src/planner-format.c:398
+msgid "hours"
+msgstr "घंटे"
+
+#. hour unit variant accepted in input
+#: src/planner-format.c:399
+msgid "min"
+msgstr "मिन"
+
+#. minute unit variant accepted in input
+#: src/planner-format.c:400
+msgid "minute"
+msgstr "मिनट"
+
+#. minute unit variant accepted in input
+#: src/planner-format.c:401
+msgid "minutes"
+msgstr "मिनट"
 
 #. i18n: project start, the date format is described in
 #. * libmrproject/docs/DateFormat.
-#: src/planner-gantt-background.c:579
+#: src/planner-gantt-background.c:577
 msgid "%Y %b %d"
 msgstr "%Y %b %d"
 
-#: src/planner-gantt-background.c:581
+#: src/planner-gantt-background.c:579
 msgid "Project start"
-msgstr "प्रोजेक्ट आरंभ"
+msgstr "परियोजना प्रारंभ"
 
-#: src/planner-gantt-print.c:190 src/planner-group-dialog.c:805
-#: src/planner-property-dialog.c:378 src/planner-resource-view.c:1159
-#: src/planner-task-dialog.c:1311 src/planner-task-dialog.c:1397
-#: src/planner-task-view.c:265
-msgid "Name"
-msgstr "नाम"
+#: src/planner-gantt-header.c:687
+msgid "%a, %e %b %Y"
+msgstr "%a, %e %b %Y"
 
-#: src/planner-gantt-print.c:198 src/planner-resource-dialog.c:1101
-#: src/planner-resource-view.c:682 src/planner-resource-view.c:698
-#: src/planner-resource-view.c:1528 src/planner-task-view.c:268
-#, fuzzy
+#: src/planner-gantt-print.c:200 src/planner-gantt-view.c:600
+#: src/planner-resource-dialog.c:255 src/planner-resource-view.c:744
+#: src/planner-resource-view.c:760 src/planner-resource-view.c:1684
+#: src/planner-task-view.c:364
 msgid "Work"
-msgstr ""
-"\n"
-"कार्य"
+msgstr "कार्य"
 
-#: src/planner-gantt-print.c:513 src/planner-gantt-print.c:515
-#: src/planner-gantt-row.c:656 src/planner-gantt-row.c:658
-#: src/planner-window.c:1648
+#: src/planner-gantt-print.c:547 src/planner-gantt-row.c:738
+#: src/planner-html-plugin.c:120 src/planner-task-tree.c:1570
+#: src/planner-window.c:1784
 msgid "Unnamed"
-msgstr "बेनाम"
+msgstr "अनाम"
 
-#: src/planner-gantt-row.c:1841 src/planner-gantt-row.c:1844
+#: src/planner-gantt-row.c:2120
+#, c-format
+msgid "Change work to %s"
+msgstr "कार्य को %s में बदलें"
+
+#: src/planner-gantt-row.c:2136
+#, c-format
+msgid "Change progress to %u%% complete"
+msgstr "प्रगति को %u%% पूर्ण में बदलें"
+
+#: src/planner-gantt-row.c:2175 src/planner-gantt-row.c:2178
 msgid "No name"
 msgstr "कोई नाम नहीं"
 
-#: src/planner-gantt-row.c:1847
+#: src/planner-gantt-row.c:2181
 #, c-format
 msgid "Make task '%s' a predecessor of '%s'"
-msgstr "कार्य '%s' को '%s' का पूर्वाधिकारी बनायें"
+msgstr "कार्य '%1$s' को '%2$s' का पूर्ववर्ती बनाएं"
 
-#: src/planner-gantt-row.c:1905
-#, c-format
-msgid "Change work to %s"
-msgstr "कार्य को '%s' में बदलें"
+#: src/planner-gantt-row.c:3202 src/planner-task-dialog.c:401
+#: src/planner-task-tree.c:264 src/planner-task-tree.c:957
+msgid "Edit task property"
+msgstr "कार्य प्रॉपर्टी संपादित करें"
 
-#: src/planner-gantt-view.c:288
-msgid "Gantt Chart"
-msgstr "गैंट चार्ट"
+#: src/planner-gantt-view.c:137 src/planner-task-view.c:118
+msgid "_Insert Task"
+msgstr "कार्य सम्मिलित करें (_I)"
 
-#: src/planner-gantt-view.c:296
+#: src/planner-gantt-view.c:138 src/planner-task-view.c:119
+msgid "Insert a new task"
+msgstr "कार्य सम्मिलित करें"
+
+#: src/planner-gantt-view.c:140 src/planner-task-view.c:121
+msgid "In_sert Tasks..."
+msgstr "कार्य प्रविष्ट करें (_s)..."
+
+#: src/planner-gantt-view.c:143 src/planner-task-view.c:124
+msgid "_Remove Task"
+msgstr "कार्य हटाएं (_R)"
+
+#: src/planner-gantt-view.c:144 src/planner-task-view.c:125
+msgid "Remove the selected tasks"
+msgstr "चयनित कार्य हटाएं"
+
+#: src/planner-gantt-view.c:146
+msgid "_Edit Task Properties..."
+msgstr "कार्य प्रॉपर्टी संपादित करें (_E)..."
+
+#: src/planner-gantt-view.c:149 src/planner-resource-view.c:241
+#: src/planner-task-view.c:130
+msgid "Select _All"
+msgstr "सभी चुनें (_A)"
+
+#: src/planner-gantt-view.c:150 src/planner-resource-view.c:242
+#: src/planner-task-view.c:131
+msgid "Select all tasks"
+msgstr "सभी कार्य चुनें"
+
+#: src/planner-gantt-view.c:152 src/planner-task-view.c:133
+msgid "_Unlink Task"
+msgstr "कार्य अनलिंक करें (_U)"
+
+#: src/planner-gantt-view.c:153 src/planner-task-view.c:134
+msgid "Unlink the selected tasks"
+msgstr "चयनित कार्यों को अनलिंक करें"
+
+#: src/planner-gantt-view.c:155 src/planner-task-view.c:136
+msgid "_Link Tasks"
+msgstr "कार्य लिंक करें (_L)"
+
+#: src/planner-gantt-view.c:156 src/planner-task-view.c:137
+msgid "Link the selected tasks"
+msgstr "चयनित कार्यों को लिंक करें"
+
+#: src/planner-gantt-view.c:158 src/planner-task-view.c:139
+msgid "I_ndent Task"
+msgstr "इंडेंट कार्य (_n)"
+
+#: src/planner-gantt-view.c:159 src/planner-task-view.c:140
+msgid "Indent the selected tasks"
+msgstr "चयनित कार्यों को इंडेंट करें"
+
+#: src/planner-gantt-view.c:161 src/planner-task-view.c:142
+msgid "Unin_dent Task"
+msgstr "अनइंडेंट कार्य (_d)"
+
+#: src/planner-gantt-view.c:162 src/planner-task-view.c:143
+msgid "Unindent the selected tasks"
+msgstr "चयनित कार्यों को अनइंडेंट करें"
+
+#: src/planner-gantt-view.c:164 src/planner-task-view.c:145
+msgid "Move Task _Up"
+msgstr "कार्य को ऊपर ले जाएं (_U)"
+
+#: src/planner-gantt-view.c:165 src/planner-task-view.c:146
+msgid "Move the selected tasks upwards"
+msgstr "चयनित कार्यों को ऊपर की ओर ले जाएं"
+
+#: src/planner-gantt-view.c:167 src/planner-task-view.c:148
+msgid "Move Task Do_wn"
+msgstr "कार्य को नीचे ले जाएं (_w)"
+
+#: src/planner-gantt-view.c:168 src/planner-task-view.c:149
+msgid "Move the selected tasks downwards"
+msgstr "चयनित कार्यों को नीचे की ओर ले जाएं"
+
+#: src/planner-gantt-view.c:170 src/planner-task-view.c:151
+msgid "Reset _Constraint"
+msgstr "प्रतिबंध रीसेट करें (_C)"
+
+#: src/planner-gantt-view.c:173
+msgid "Zoom To _Fit"
+msgstr "समुचित बड़ा करें (_F)"
+
+#: src/planner-gantt-view.c:174 src/planner-usage-view.c:115
+msgid "Zoom to fit the entire project"
+msgstr "संपूर्ण परियोजना को समुचित बड़ा करें"
+
+#: src/planner-gantt-view.c:176
+msgid "_Zoom In"
+msgstr "बड़ा करें (_I)"
+
+#: src/planner-gantt-view.c:177 src/planner-usage-view.c:111
+#: src/planner-usage-view.c:112
+msgid "Zoom in"
+msgstr "बड़ा करें"
+
+#: src/planner-gantt-view.c:179
+msgid "Zoom _Out"
+msgstr "छोटा करें (_O)"
+
+#: src/planner-gantt-view.c:180 src/planner-usage-view.c:108
+#: src/planner-usage-view.c:109
+msgid "Zoom out"
+msgstr "छोटा करें"
+
+#: src/planner-gantt-view.c:182 src/planner-resource-view.c:247
+#: src/planner-task-view.c:157 src/planner-usage-view.c:117
+msgid "Edit _Visible Columns"
+msgstr "दृश्यमान कॉलम संपादित करें (_V)"
+
+#: src/planner-gantt-view.c:183 src/planner-resource-view.c:248
+#: src/planner-task-view.c:158 src/planner-usage-view.c:118
+msgid "Edit visible columns"
+msgstr "दृश्यमान कॉलम संपादित करें"
+
+#: src/planner-gantt-view.c:188 src/planner-task-view.c:163
+msgid "_Highlight Critical Tasks"
+msgstr "महत्वपूर्ण कार्यों को चिन्हांकित करें (_H)"
+
+#: src/planner-gantt-view.c:191
+msgid "_Show Guide Lines"
+msgstr "मार्गदर्शक पंक्तियां दिखाएं (_S)"
+
+#: src/planner-gantt-view.c:194 src/planner-task-view.c:165
+msgid "_Nonstandard Days"
+msgstr "गैरमानक दिन (_N)"
+
+#. i18n: Label used for the sidebar. Please try to make it short and use
+#. * a linebreak if necessary/possible.
+#.
+#: src/planner-gantt-view.c:390
+msgid "Gantt"
+msgstr "गैंट"
+
+#: src/planner-gantt-view.c:396
 msgid "_Gantt Chart"
-msgstr "गैंट चार्ट"
+msgstr "गैंट चार्ट (_G)"
 
-#: src/planner-gantt-view.c:493
+#. i18n: WBS is short for work breakdown structure, and is a
+#. * project management term. You might want to leave it
+#. * untranslated unless there is a localized term for it.
+#.
+#. i18n: WBS is sort for work breakdown structure, and is a
+#. * project management term. You might want to leave it
+#. * untranslated unless there is a localized term for it.
+#.
+#: src/planner-gantt-view.c:596 src/planner-task-view.c:360
+msgid "WBS"
+msgstr "WBS"
+
+#: src/planner-gantt-view.c:598 src/planner-task-view.c:362
+msgid "Start"
+msgstr "प्रारंभ"
+
+#: src/planner-gantt-view.c:599 src/planner-task-view.c:363
+msgid "Finish"
+msgstr "समापन"
+
+#: src/planner-gantt-view.c:602 src/planner-task-view.c:366
+msgid "Slack"
+msgstr "मंदा"
+
+#: src/planner-gantt-view.c:604 src/planner-task-view.c:368
+msgid "Assigned to"
+msgstr "इनको नियुक्‍त"
+
+#. i18n: The string "% Complete" will be used in the header
+#. * of a column containing values from 0 upto 100, indicating
+#. * what part of a task has been completed.
+#.
+#: src/planner-gantt-view.c:610 src/planner-task-view.c:374
+#, no-c-format
+msgid "% Complete"
+msgstr "% पूर्ण"
+
+#: src/planner-gantt-view.c:947
+msgid "Edit Gantt Columns"
+msgstr "गैंट कॉलम संपादित करें"
+
+#: src/planner-group-dialog.c:302
+msgid "Insert group"
+msgstr "समूह सम्मिलित करें"
+
+#: src/planner-group-dialog.c:429
+msgid "Remove group"
+msgstr "समूह हटाएं"
+
+#: src/planner-group-dialog.c:523
+msgid "Default group"
+msgstr "तयशुदा समूह"
+
+#: src/planner-group-dialog.c:641
+msgid "Edit group property"
+msgstr "समूह प्रॉपर्टी संपादित करें"
+
+#: src/planner-group-dialog.c:822
+msgid "Manager name"
+msgstr "प्रबंधक नाम"
+
+#: src/planner-group-dialog.c:828
+msgid "Manager phone"
+msgstr "प्रबंधक फोन"
+
+#: src/planner-group-dialog.c:834
+msgid "Manager email"
+msgstr "प्रबंधक ईमेल"
+
+#: src/planner-html-plugin.c:46
+msgid "HTML"
+msgstr "HTML"
+
+#: src/planner-html-plugin.c:47
+msgid "Export project to HTML"
+msgstr "परियोजना को HTML में निर्यात करें"
+
+#: src/planner-html-plugin.c:79
+msgid "Could not export to HTML"
+msgstr "HTML में निर्यात नहीं किया जा सका"
+
+#: src/planner-html-plugin.c:105
+msgid "Export to HTML"
+msgstr "HTML में निर्यात करें"
+
+#: src/planner-html-plugin.c:149
+msgid "Show result in browser"
+msgstr "ब्राउज़र में परिणाम दिखाएं"
+
+#: src/planner-html-plugin.c:168 src/planner-window.c:1511
+#, c-format
+msgid "File \"%s\" exists, do you want to overwrite it?"
+msgstr "फाइल \"%s\" मौजूद है, क्या आप इसे अधिलेखित करना चाहते हैं?"
+
+#: src/planner-main.c:44
+msgid "Create the initial window with the given geometry."
+msgstr "दी गई ज्यामिति के साथ प्रारंभिक विंडो बनाएं।"
+
+#: src/planner-main.c:44
+msgid "GEOMETRY"
+msgstr "ज्यामिति"
+
+#: src/planner-main.c:45
+msgid "FILES|URIs"
+msgstr "फाइलें|यूआरआई"
+
+#: src/planner-main.c:75
+msgid "- Planner project management"
+msgstr "- प्लानर परियोजना प्रबंधन"
+
+#: src/planner-main.c:79
+#, c-format
+msgid ""
+"%s\n"
+"Run '%s --help' to see a full list of available command line options.\n"
+msgstr ""
+"%s\n"
+"उपलब्ध कमांड लाइन विकल्पों की पूरी सूची देखने के लिए '%s --help' चलाएं।\n"
+
+#: src/planner-main.c:107
+#, c-format
+msgid "Invalid geometry string \"%s\"\n"
+msgstr "अमान्य ज्यामिति स्ट्रिंग \"%s\"\n"
+
+#: src/planner-msp-plugin.c:51
+msgid "MS Project XML..."
+msgstr "MS परियोजना XML..."
+
+#: src/planner-msp-plugin.c:51
+msgid "Import an MS Project XML file"
+msgstr "MS परियोजना XML फाइल आयात करें"
+
+#: src/planner-msp-plugin.c:119
+msgid "Couldn't import file."
+msgstr "फाइल आयात नहीं की जा सकी।"
+
+#: src/planner-msp-plugin.c:212
+msgid "Import a File"
+msgstr "फाइल आयात करें"
+
+#: src/planner-msp-plugin.c:220
+msgid "XML Files"
+msgstr "XML फाइलें"
+
+#: src/planner-msp-plugin.c:225 src/planner-window.c:875
+msgid "All Files"
+msgstr "सभी फाइलें"
+
+#: src/planner-phase-dialog.c:527
+msgid "Insert phase"
+msgstr "चरण सम्मिलित करें"
+
+#: src/planner-phase-dialog.c:626
+msgid "Remove phase"
+msgstr "चरण हटाएं"
+
+#: src/planner-plugin-loader.c:40
+#, c-format
+msgid "Could not open plugin file '%s'\n"
+msgstr "प्लगइन फाइल '%s' नहीं खोली जा सकी\n"
+
+#. i18n: finish-to-start, not sure if it should be translated...
+#: src/planner-predecessor-model.c:192 src/planner-task-dialog.c:2161
+msgid "FS"
+msgstr "FS"
+
+#: src/planner-predecessor-model.c:195 src/planner-task-dialog.c:2167
+msgid "FF"
+msgstr "FF"
+
+#: src/planner-predecessor-model.c:198 src/planner-task-dialog.c:2173
+msgid "SS"
+msgstr "SS"
+
+#: src/planner-predecessor-model.c:201 src/planner-task-dialog.c:2179
+msgid "SF"
+msgstr "SF"
+
+#: src/planner-print-dialog.c:247
+msgid "Select the views to print:"
+msgstr "छापने हेतु दृश्य चुनें:"
+
+#: src/planner-print-job.c:168
+msgid "Select views"
+msgstr "दृश्य चुनें"
+
+#: src/planner-project-properties.c:383
+msgid "Select a calendar to use for this project:"
+msgstr "इस परियोजना के लिए प्रयोग हेतु कैलेंडर चुनें:"
+
+#: src/planner-project-properties.c:483
+msgid "Edit Project Name"
+msgstr "परियोजना का नाम संपादित करें"
+
+#: src/planner-project-properties.c:519
+msgid "Edit Organization"
+msgstr "संगठन संपादित करें"
+
+#: src/planner-project-properties.c:555
+msgid "Edit Manager"
+msgstr "प्रबंधक संपादित करें"
+
+#: src/planner-project-properties.c:630 src/planner-project-properties.c:654
+msgid "Edit Project Start"
+msgstr "परियोजना प्रारंभ संपादित करें"
+
+#: src/planner-project-properties.c:679
+msgid "Edit Project Phase"
+msgstr "परियोजना चरण संपादित करें"
+
+#: src/planner-project-properties.c:812
+msgid "Property"
+msgstr "प्रॉपर्टी"
+
+#: src/planner-project-properties.c:823
+msgid "Value"
+msgstr "मान"
+
+#: src/planner-project-properties.c:1218 src/planner-property-dialog.c:306
+msgid "The name of the custom property needs to start with a letter."
+msgstr "तदनुकूल प्रॉपर्टी का नाम किसी अक्षर से शुरू होना चाहिए।"
+
+#: src/planner-project-properties.c:1290 src/planner-property-dialog.c:376
+#, c-format
+msgid "Do you really want to remove the property '%s' from the project?"
+msgstr "क्या आप सचमुच परियोजना से '%s' प्रॉपर्टी हटाना चाहते हैं?"
+
+#: src/planner-project-properties.c:1748
+msgid "Add project property"
+msgstr "परियोजना प्रॉपर्टी जोड़ें"
+
+#: src/planner-project-properties.c:1858
+msgid "Remove project property"
+msgstr "परियोजना प्रॉपर्टी हटाएं"
+
+#: src/planner-project-properties.c:1951
+msgid "Edit project property value"
+msgstr "परियोजना प्रॉपर्टी मान संपादित करें"
+
+#: src/planner-property-dialog.c:475
+msgid "Label"
+msgstr "लेबल"
+
+#: src/planner-property-dialog.c:487 src/planner-resource-view.c:1195
+#: src/planner-task-dialog.c:2651
+msgid "Type"
+msgstr "प्रकार"
+
+#: src/planner-property-dialog.c:640
+msgid "Add property"
+msgstr "प्रॉपर्टी जोड़ें"
+
+#: src/planner-property-dialog.c:785
+msgid "Remove property"
+msgstr "प्रॉपर्टी हटाएं"
+
+#: src/planner-property-dialog.c:878
+msgid "Edit property label"
+msgstr "प्रॉपर्टी लेबल संपादित करें"
+
+#: src/planner-resource-cmd.c:75
+msgid "Insert resource"
+msgstr "संसाधन सम्मिलित करें"
+
+#: src/planner-resource-dialog.c:256 src/planner-resource-view.c:747
+#: src/planner-resource-view.c:761 src/planner-resource-view.c:1689
+msgid "Material"
+msgstr "सामग्री"
+
+#: src/planner-resource-dialog.c:271 src/planner-resource-input-dialog.c:80
+#: src/planner-resource-view.c:1863
+msgid "(None)"
+msgstr "(कुछ नहीं)"
+
+#: src/planner-resource-dialog.c:275 src/planner-resource-input-dialog.c:84
+#: src/planner-task-dialog.c:330
+msgid "(No name)"
+msgstr "(कोई नाम नहीं)"
+
+#: src/planner-resource-dialog.c:472
+msgid "Edit resource calendar"
+msgstr "संसाधन कैलेंडर संपादित करें"
+
+#: src/planner-resource-dialog.c:553
+msgid "Edit resource note"
+msgstr "संसाधन नोट संपादित करें"
+
+#: src/planner-resource-dialog.c:620
+msgid "Edit resource cost"
+msgstr "संसाधन लागत संपादित करें"
+
+#: src/planner-resource-dialog.c:688 src/planner-resource-dialog.c:729
+#: src/planner-resource-view.c:1385 src/planner-resource-view.c:1466
+msgid "Edit resource property"
+msgstr "संसाधन प्रॉपर्टी संपादित करें"
+
+#. i18n: time stamp format for notes in task dialog, see strftime(3) for
+#. * a detailed description.
+#: src/planner-resource-dialog.c:1373 src/planner-task-dialog.c:1746
+msgid "%a %d %b %Y, %H:%M\n"
+msgstr "%a %d %b %Y, %H:%M\n"
+
+#: src/planner-resource-dialog.c:1489
+msgid "None (use project default)"
+msgstr "कोई नहीं (परियोजना तयशुदा का प्रयोग करें)"
+
+#: src/planner-resource-dialog.c:1611 src/planner-resource-dialog.c:1613
+msgid "Edit resource properties"
+msgstr "संसाधन प्रॉपर्टी संपादित करें"
+
+#: src/planner-resource-view.c:226
+msgid "_Insert Resource"
+msgstr "संसाधन सम्मिलित करें (_I)"
+
+#: src/planner-resource-view.c:227
+msgid "Insert a new resource"
+msgstr "नया संसाधन सम्मिलित करें"
+
+#: src/planner-resource-view.c:229
+msgid "In_sert Resources..."
+msgstr "संसाधन सम्मिलित करें (_s)..."
+
+#: src/planner-resource-view.c:232
+msgid "_Remove Resource"
+msgstr "संसाधन हटाएं (_R)"
+
+#: src/planner-resource-view.c:233
+msgid "Remove the selected resource"
+msgstr "चयनित संसाधन हटाएं"
+
+#: src/planner-resource-view.c:235
+msgid "_Edit Resource Properties..."
+msgstr "संसाधन प्रॉपर्टी संपादित करें (_E)..."
+
+#: src/planner-resource-view.c:238
+msgid "Edit _Groups"
+msgstr "समूह संपादित करें (_G)"
+
+#: src/planner-resource-view.c:239
+msgid "Edit resource groups"
+msgstr "संसाधन समूह संपादित करें"
+
+#: src/planner-resource-view.c:244
+msgid "Edit _Custom Properties..."
+msgstr "तदनुकूल प्रॉपर्टी संपादित करें (_C)..."
+
+#: src/planner-resource-view.c:411
+msgid "_Resources"
+msgstr "संसाधन (_R)"
+
+#: src/planner-resource-view.c:910
+msgid "Remove resource"
+msgstr "संसाधन हटाएं"
+
+#: src/planner-resource-view.c:979
+msgid "Edit Resource Columns"
+msgstr "संसाधन कॉलम संपादित करें"
+
+#: src/planner-resource-view.c:1014
+msgid "Edit custom resource properties"
+msgstr "तदनुकूल संसाधन प्रॉपर्टी संपादित करें"
+
+#: src/planner-resource-view.c:1159
+msgid "Short name"
+msgstr "संक्षिप्त नाम"
+
+#: src/planner-resource-view.c:1233
+msgid "Group"
+msgstr "समूह"
+
+#: src/planner-scale-utils.c:92
+#, c-format
+msgid "%a %e"
+msgstr "%e %a"
+
+#: src/planner-scale-utils.c:95
+#, c-format
+msgid "%a, %b %e"
+msgstr "%1$a, %3$e %2$b"
+
+#. i18n: Short "Week", preferably 2 letters.
+#: src/planner-scale-utils.c:104
+#, c-format
+msgid "Wk %d"
+msgstr "हफ्ता %d"
+
+#: src/planner-scale-utils.c:108
+#, c-format
+msgid "Week %d"
+msgstr "हफ्ता %d"
+
+#. i18n: Week, year.
+#: src/planner-scale-utils.c:113
+#, c-format
+msgid "Week %d, %d"
+msgstr "हफ्ता %d, %d"
+
+#. i18n: Short "Quarter", preferably 1 letter.
+#: src/planner-scale-utils.c:140
+#, c-format
+msgid "Q%d"
+msgstr "ति%d"
+
+#. i18n: Short "Quarter", preferably 2-3 letters.
+#: src/planner-scale-utils.c:144
+#, c-format
+msgid "Qtr %d"
+msgstr "तिमाही %d"
+
+#. i18n: Year, short "Quarter", preferably 2-3 letters.
+#: src/planner-scale-utils.c:148
+#, c-format
+msgid "%d, Qtr %d"
+msgstr "%d, तिमाही %d"
+
+#. i18n: Short "Half year", preferably 1 letter.
+#: src/planner-scale-utils.c:161
+#, c-format
+msgid "H%d"
+msgstr "आ व%d"
+
+#. i18n: Year, short "Half year", preferably 1 letter.
+#: src/planner-scale-utils.c:166
+#, c-format
+msgid "%04d, H%d"
+msgstr "%04d, आ व%d"
+
+#: src/planner-sql-plugin.c:94
+msgid "Open from Database..."
+msgstr "डाटाबेस से खोलें..."
+
+#: src/planner-sql-plugin.c:95
+msgid "Open a project from a database"
+msgstr "डेटाबेस से कोई परियोजना खोलें"
+
+#: src/planner-sql-plugin.c:97 src/planner-sql-plugin.c:1210
+msgid "Save to Database"
+msgstr "डेटाबेस में सहेजें"
+
+#: src/planner-sql-plugin.c:98
+msgid "Save the current project to a database"
+msgstr "वर्तमान परियोजना को डेटाबेस में सहेजें"
+
+#: src/planner-sql-plugin.c:574
+#, c-format
+msgid ""
+"Database %s needs to be upgraded from version %s to version %s.\n"
+"Please backup database before the upgrade."
+msgstr ""
+"डाटाबेस %s को संस्करण %s से संस्करण %s में उन्नयन करने की आवश्यकता है।\n"
+"कृपया उन्नयन से पहले डाटाबेस का बैकअप लें।"
+
+#: src/planner-sql-plugin.c:581
+msgid "Upgrade"
+msgstr "उन्नयन"
+
+#: src/planner-sql-plugin.c:595
+#, c-format
+msgid ""
+"Could not upgrade database %s.\n"
+" Upgrade file used: %s.\n"
+"\n"
+"Database error: \n"
+"%s"
+msgstr ""
+"डेटाबेस %s का उन्नयन नहीं किया जा सका।\n"
+" प्रयुक्त उन्नयन फाइल: %s।\n"
+"\n"
+"डाटाबेस त्रुटि: \n"
+"%s"
+
+#: src/planner-sql-plugin.c:635
+#, c-format
+msgid "Can't create tables in database %s"
+msgstr "डेटाबेस %s में तालिकाएं नहीं बनाई जा सकती"
+
+#: src/planner-sql-plugin.c:698
+#, c-format
+msgid "Database %s is not setup for Planner. Do you want to do that?"
+msgstr "प्लानर के लिए डेटाबेस %s स्थापित नहीं है। क्या आप ऐसा करना चाहते हैं?"
+
+#: src/planner-sql-plugin.c:740
+#, c-format
+msgid "Connection to database '%s@%s' failed."
+msgstr "डेटाबेस '%s@%s' से कनेक्शन विफल रहा।"
+
+#: src/planner-sql-plugin.c:763
+#, c-format
+msgid "Test to tables in database '%s' failed."
+msgstr "डेटाबेस '%s' में तालिकाओं का परीक्षण विफल रहा।"
+
+#: src/planner-sql-plugin.c:851
+msgid "ID"
+msgstr "ID"
+
+#: src/planner-sql-plugin.c:859
+msgid "Project"
+msgstr "परियोजना"
+
+#: src/planner-sql-plugin.c:867
+msgid "Phase"
+msgstr "चरण"
+
+#: src/planner-sql-plugin.c:875
+msgid "Revision"
+msgstr "संशोधन"
+
+#: src/planner-sql-plugin.c:1100
+msgid "Open from Database"
+msgstr "डेटाबेस से खोलें"
+
+#: src/planner-task-cmd.c:97
+msgid "Link task"
+msgstr "कार्य लिंक करें"
+
+#: src/planner-task-cmd.c:173
+msgid "Unlink task"
+msgstr "कार्य अनलिंक करें"
+
+#: src/planner-task-cmd.c:268
+msgid "Insert task"
+msgstr "कार्य सम्मिलित करें"
+
+#: src/planner-task-dialog.c:276
+msgid "Finish to start (FS)"
+msgstr "अंत से प्रारंभ (FS)"
+
+#: src/planner-task-dialog.c:277
+msgid "Finish to finish (FF)"
+msgstr "अंत से अंत (एफएफ)"
+
+#: src/planner-task-dialog.c:278
+msgid "Start to start (SS)"
+msgstr "प्रारंभ से प्रारंभ (SS)"
+
+#: src/planner-task-dialog.c:279
+msgid "Start to finish (SF)"
+msgstr "प्रारंभ से अंत (SF)"
+
+#: src/planner-task-dialog.c:475
+msgid "Edit task type"
+msgstr "कार्य प्रकार संपादित करें"
+
+#: src/planner-task-dialog.c:542
+msgid "Toggle fixed duration"
+msgstr "निश्चित अवधि टॉगल करें"
+
+#: src/planner-task-dialog.c:609
+msgid "Edit task scheduling"
+msgstr "कार्य अनुसूची संपादित करें"
+
+#: src/planner-task-dialog.c:689
+msgid "Assign resource to task"
+msgstr "कार्य के लिए संसाधन निर्दिष्ट करें"
+
+#: src/planner-task-dialog.c:749
+msgid "Unassign resource from task"
+msgstr "कार्य से संसाधन निरस्त करें"
+
+#: src/planner-task-dialog.c:808
+msgid "Change resource units in task"
+msgstr "कार्य में संसाधन इकाइयां बदलें"
+
+#: src/planner-task-dialog.c:896
+msgid "Edit task predecessor"
+msgstr "कार्य पूर्ववर्ती को संपादित करें"
+
+#: src/planner-task-dialog.c:967
+msgid "Edit lag predecessor"
+msgstr "पूर्ववर्ती विलंब संपादित करें"
+
+#: src/planner-task-dialog.c:1032
+msgid "Edit task note"
+msgstr "कार्य नोट संपादित करें"
+
+#: src/planner-task-dialog.c:1435
+#, c-format
+msgid "No earlier than %s"
+msgstr "%s से पहले नहीं"
+
+#: src/planner-task-dialog.c:1439
+#, c-format
+msgid "On fixed date %s"
+msgstr "निश्चित तिथि %s पर"
+
+#: src/planner-task-dialog.c:1909
+msgid "Can't add new predecessor. No task selected!"
+msgstr "नया पूर्ववर्ती नहीं जोड़ा जा सकता। कोई कार्य चयनित नहीं!"
+
+#: src/planner-task-dialog.c:2578
+msgid "Assigned"
+msgstr "नियुक्त"
+
+#: src/planner-task-dialog.c:2595
+msgid "Units"
+msgstr "इकाइयां"
+
+#: src/planner-task-dialog.c:2669
+msgid "Lag"
+msgstr "विलंब"
+
+#: src/planner-task-dialog.c:2812 src/planner-task-dialog.c:2814
+msgid "Edit task properties"
+msgstr "कार्य प्रॉपर्टी संपादित करें"
+
+#: src/planner-task-popup.c:45
+msgid "_Insert task"
+msgstr "कार्य सम्मिलित करें (_I)"
+
+#: src/planner-task-popup.c:49
+msgid "Insert _subtask"
+msgstr "उपकार्य सम्मिलित करें (_s)"
+
+#: src/planner-task-popup.c:53
+msgid "_Remove task"
+msgstr "कार्य हटाएं (_R)"
+
+#: src/planner-task-popup.c:57
+msgid "_Unlink task"
+msgstr "कार्य अनलिंक करें (_U)"
+
+#: src/planner-task-popup.c:61
+msgid "Assign _resources..."
+msgstr "संसाधन निर्दिष्ट करें (_r)..."
+
+#: src/planner-task-popup.c:65 src/planner-usage-tree.c:91
+msgid "_Edit task..."
+msgstr "कार्य संपादित करें (_E)..."
+
+#: src/planner-task-tree.c:566
+msgid "Remove task"
+msgstr "कार्य हटाएं"
+
+#: src/planner-task-tree.c:656
+msgid "Apply constraint to task"
+msgstr "कार्य पर प्रतिबंध लागू करें"
+
+#: src/planner-task-tree.c:716
+msgid "Reset task constraint"
+msgstr "कार्य प्रतिबंध रीसेट करें"
+
+#: src/planner-task-tree.c:1469 src/planner-task-tree.c:1623
+msgid "N/A"
+msgstr "N/A"
+
+#: src/planner-task-tree.c:2833
+msgid "Remove tasks"
+msgstr "कार्य हटाएं"
+
+#: src/planner-task-tree.c:2895
+#, c-format
+msgid ""
+"You are about to open an edit dialog each for %i tasks. Are you sure that "
+"you want to do that?"
+msgstr ""
+"आप %i कार्यों के लिए प्रत्येक संपादन संवाद खोलने वाले हैं। क्या आप वाकई ऐसा करना चाहते हैं?"
+
+#: src/planner-task-tree.c:2997
+msgid "Unlink tasks"
+msgstr "कार्य अनलिंक करें"
+
+#: src/planner-task-tree.c:3049
+msgid "Link tasks"
+msgstr "कार्य लिंक करें"
+
+#: src/planner-task-tree.c:3138
+msgid "Indent tasks"
+msgstr "कार्यों को इंडेंट करें"
+
+#: src/planner-task-tree.c:3149
+msgid "Indent task"
+msgstr "कार्य को इंडेंट करें"
+
+#: src/planner-task-tree.c:3241
+msgid "Unindent tasks"
+msgstr "कार्यों को अनइंडेंट करें"
+
+#: src/planner-task-tree.c:3259
+msgid "Unindent task"
+msgstr "कार्य को अनइंडेंट करें"
+
+#: src/planner-task-tree.c:3335
+msgid "Move tasks up"
+msgstr "कार्यों को ऊपर ले जाएं"
+
+#: src/planner-task-tree.c:3373
+msgid "Move task up"
+msgstr "कार्य को ऊपर ले जाएं"
+
+#: src/planner-task-tree.c:3465
+msgid "Move tasks down"
+msgstr "कार्यों को नीचे ले जाएं"
+
+#. Moving task from 'position' to 'position + 1'
+#: src/planner-task-tree.c:3511
+msgid "Move task down"
+msgstr "कार्य को नीचे ले जाएं"
+
+#: src/planner-task-tree.c:3571
+msgid "Reset task constraints"
+msgstr "कार्य प्रतिबंध रीसेट करें"
+
+#: src/planner-task-tree.c:3603
+msgid "Reset all task constraints"
+msgstr "सभी कार्य बाधाओं को रीसेट करें"
+
+#: src/planner-task-view.c:127
+msgid "_Edit Task"
+msgstr "कार्य संपादित करें (_E)"
+
+#: src/planner-task-view.c:154
+msgid "_Edit Custom Properties..."
+msgstr "तदनुकूल प्रॉपर्टी संपादित करें (_E)..."
+
+#: src/planner-task-view.c:300
+msgid "Tasks"
+msgstr "कार्य"
+
+#: src/planner-task-view.c:306
+msgid "_Tasks"
+msgstr "कार्य (_T)"
+
+#: src/planner-task-view.c:602
+msgid "Edit custom task properties"
+msgstr "तदनुकूल कार्य प्रॉपर्टी संपादित करें"
+
+#: src/planner-task-view.c:656
+msgid "Edit Task Columns"
+msgstr "कार्य कॉलम संपादित करें"
+
+#: src/planner-usage-tree.c:87
+msgid "Edit _resource..."
+msgstr "संसाधन संपादित करें (_r)..."
+
+#: src/planner-usage-tree.c:95
+msgid "E_xpand all resources"
+msgstr "सभी संसाधन विस्तृत करें (_x)"
+
+#: src/planner-usage-tree.c:99
+msgid "_Collapse all resources"
+msgstr "सभी संसाधन संक्षिप्त करें (_C)"
+
+#: src/planner-usage-tree.c:389
 msgid ""
 "\n"
 "Name"
@@ -1169,525 +2028,275 @@ msgstr ""
 "\n"
 "नाम"
 
-#. COL_START,    _("\nStart"),
-#: src/planner-gantt-view.c:495
+#: src/planner-usage-tree.c:391
 msgid ""
 "\n"
-"Work"
+"Task"
 msgstr ""
 "\n"
 "कार्य"
 
-#: src/planner-group-dialog.c:302
-#, fuzzy
-msgid "Insert group"
-msgstr "साधन प्रविष्ट करें"
-
-#: src/planner-group-dialog.c:425
-#, fuzzy
-msgid "Remove group"
-msgstr "/साधन हटायें"
-
-#: src/planner-group-dialog.c:517
-#, fuzzy
-msgid "Default group"
-msgstr "पूर्वःनिर्धारित"
-
-#: src/planner-group-dialog.c:633
-#, fuzzy
-msgid "Edit group property"
-msgstr "संसाधन गुण संपादित करें"
-
-#: src/planner-group-dialog.c:811
-#, fuzzy
-msgid "Manager name"
-msgstr "प्रबंधक का फोन "
-
-#: src/planner-group-dialog.c:817
-msgid "Manager phone"
-msgstr "प्रबंधक का फोन "
-
-#: src/planner-group-dialog.c:823
-msgid "Manager email"
-msgstr "प्रबंधक का ई-मेल पता"
-
-#: src/planner-html-plugin.c:138
-#, c-format
-msgid ""
-"\"%s\" is a directory.\n"
-"Enter a filename and try again."
-msgstr ""
-"\"%s\"' एक निर्देशिका हैं । \n"
-"एक फाइल नाम प्रविष्टि करके दुवारा कोशिश करें।"
-
-#: src/planner-html-plugin.c:148 src/planner-window.c:1416
-#, c-format
-msgid "File \"%s\" exists, do you want to overwrite it?"
-msgstr "फ़ाइल \"%s\" पहले से मौजूद है कया आप इस के ऊपर लिखना चाह्ते है"
-
-#: src/planner-main.c:50
-msgid "Create the initial window with the given geometry."
-msgstr "दी हुई ज्यामिति  से आरंभिक वातायन (window) बनायें।"
-
-#: src/planner-main.c:50
-msgid "GEOMETRY"
-msgstr "ज्यामिति"
-
-#: src/planner-main.c:76
-#, fuzzy
-msgid "planner: --geometry cannot be used with more than one file."
-msgstr "mrproject :- ज्यामिति को को एक से अधिक फाइलों में प्रयोग नहीं कर सकतें।"
-
-#: src/planner-plugin-loader.c:40
-#, fuzzy, c-format
-msgid "Could not open plugin file '%s'\n"
-msgstr "दृश्य प्लगिन फाइल '%s' नहीं खोल सकें \n"
-
-#: src/planner-predecessor-model.c:191 src/planner-task-dialog.c:1039
-msgid "FS"
-msgstr "सआ(FS)"
-
-#: src/planner-predecessor-model.c:194 src/planner-task-dialog.c:1040
-msgid "FF"
-msgstr "सस(FF)"
-
-#: src/planner-predecessor-model.c:197 src/planner-task-dialog.c:1041
-msgid "SS"
-msgstr "आआ(SS)"
-
-#: src/planner-predecessor-model.c:200 src/planner-task-dialog.c:1042
-msgid "SF"
-msgstr "आस(SF)"
-
-#: src/planner-print-dialog.c:112
-msgid "Print Project"
-msgstr "प्रोजेक्ट को छापें"
-
-#: src/planner-print-dialog.c:119
-msgid "Select views"
-msgstr "दृश्य का चयन करें"
-
-#: src/planner-print-dialog.c:143
-msgid "Select the views to print:"
-msgstr "छापने के लिए दृश्य चयन करें"
-
-#: src/planner-project-properties.c:308
-msgid "Select a calendar to use for this project:"
-msgstr "इस प्रोजेक्ट के लिए एक कैलेंडर का चयन करें:"
-
-#: src/planner-project-properties.c:403
-#, fuzzy
-msgid "Edit Project Name"
-msgstr "प्रोजेक्ट चरणों को संपादित करें"
-
-#: src/planner-project-properties.c:439
-#, fuzzy
-msgid "Edit Organization"
-msgstr "संस्था:"
-
-#: src/planner-project-properties.c:475
-#, fuzzy
-msgid "Edit Manager"
-msgstr "प्रबन्धक"
-
-#: src/planner-project-properties.c:546
-#, fuzzy
-msgid "Edit Project Start"
-msgstr "प्रोजेक्ट आरंभ"
-
-#: src/planner-project-properties.c:615
-#, fuzzy
-msgid "Edit Project Phase"
-msgstr "प्रोजेक्ट चरणों को संपादित करें"
-
-#: src/planner-project-properties.c:748
-msgid "Property"
-msgstr "गुण"
-
-#: src/planner-project-properties.c:759 src/planner-property-dialog.c:431
-msgid "Value"
-msgstr "मान"
-
-#: src/planner-project-properties.c:1130 src/planner-property-dialog.c:229
-msgid "The name of the custom property needs to start with a letter."
-msgstr "उपयोक्तानुरूप गुणों का नाम एक अक्षर से शुरू होना चाहिए।"
-
-#: src/planner-project-properties.c:1202 src/planner-property-dialog.c:300
-#, c-format
-msgid "Do you really want to remove the property '%s' from the project?"
-msgstr "क्या इस प्रोजेक्ट से गुण '%s' को वास्तव में हटाना चाहते हैं?"
-
-#: src/planner-project-properties.c:1344
-#, fuzzy
-msgid "Could not create properties dialog."
-msgstr "गुण संवादक(dialog) बनाने में असमर्थ"
-
-#: src/planner-property-dialog.c:397
-msgid "Label"
-msgstr "लेबल"
-
-#: src/planner-property-dialog.c:411 src/planner-resource-view.c:1180
-#: src/planner-task-dialog.c:1429
-msgid "Type"
-msgstr "प्रकार"
-
-#. Put "no group" at the top.
-#: src/planner-resource-dialog.c:248 src/planner-resource-input-dialog.c:96
-#: src/planner-resource-view.c:1739
-msgid "(None)"
-msgstr "(कुछ नहीं)"
-
-#: src/planner-resource-dialog.c:258 src/planner-resource-input-dialog.c:106
-#: src/planner-task-dialog.c:249
-msgid "(No name)"
-msgstr "(कोई नाम नहीं)"
-
-#. i18n: time stamp format for notes in task dialog, see strftime(3) for
-#. * a detailed description.
-#: src/planner-resource-dialog.c:728 src/planner-task-dialog.c:679
-msgid "%a %d %b %Y, %H:%M\n"
-msgstr "%a %d %b %Y, %H:%M\n"
-
-#: src/planner-resource-dialog.c:826
-msgid "None (use project default)"
-msgstr "कुछ नहीं (पूर्वःनिर्धारित प्रोजेक्ट का प्रयोग करें)"
-
-#: src/planner-resource-dialog.c:953 src/planner-resource-dialog.c:955
-msgid "Edit resource properties"
-msgstr "संसाधन गुण संपादित करें"
-
-#: src/planner-resource-dialog.c:1102 src/planner-resource-view.c:685
-#: src/planner-resource-view.c:699 src/planner-resource-view.c:1529
-msgid "Material"
-msgstr "सामग्री"
-
-#: src/planner-resource-view.c:251
-msgid "/_Insert resource"
-msgstr "/साधन प्रविष्ट करें"
-
-#: src/planner-resource-view.c:252
-msgid "/_Remove resource"
-msgstr "/साधन हटायें"
-
-#: src/planner-resource-view.c:253
-msgid "/_Edit resource..."
-msgstr "/साधन संपादित करें"
-
-#: src/planner-resource-view.c:392
-msgid "_Resources"
-msgstr "साधन"
-
-#: src/planner-resource-view.c:789
-msgid "Insert resource"
-msgstr "साधन प्रविष्ट करें"
-
-#: src/planner-resource-view.c:941
-#, fuzzy
-msgid "Remove resource"
-msgstr "/साधन हटायें"
-
-#: src/planner-resource-view.c:1042
-msgid "Edit custom resource properties"
-msgstr "उपयोक्तानुरूप साधन गुणों का संपादन"
-
-#: src/planner-resource-view.c:1204
-msgid "Group"
-msgstr "समूह"
-
-#: src/planner-resource-view.c:1233
-msgid "Email"
-msgstr "ई-मेल पता"
-
-#: src/planner-resource-view.c:1298
-#, fuzzy
-msgid "Edit resource property"
-msgstr "संसाधन गुण संपादित करें"
-
-#: src/planner-resource-view.c:1360
-#, fuzzy
-msgid "Edit resource custom property"
-msgstr "संसाधन गुण संपादित करें"
-
-#. i18n: Short "Week", preferably 2 letters.
-#: src/planner-scale-utils.c:325
-#, c-format
-msgid "Wk %d"
-msgstr "सप्ताह %d"
-
-#: src/planner-scale-utils.c:329
-#, c-format
-msgid "Week %d"
-msgstr "सप्ताह %d"
-
-#. i18n: Week, year.
-#: src/planner-scale-utils.c:334
-#, c-format
-msgid "Week %d, %d"
-msgstr "सप्ताह %d, %d"
-
-#. i18n: Short "Quarter", preferrably 1 letter.
-#: src/planner-scale-utils.c:365
-#, c-format
-msgid "Q%d"
-msgstr "Q%d"
-
-#. i18n: Short "Quarter", preferrably 2-3 letters.
-#: src/planner-scale-utils.c:369
-#, c-format
-msgid "Qtr %d"
-msgstr "Qtr %d"
-
-#. i18n: Year, short "Quarter", preferrably 2-3 letters.
-#: src/planner-scale-utils.c:373
-#, c-format
-msgid "%d, Qtr %d"
-msgstr "%d, Qtr %d"
-
-#. i18n: Short "Half year", prefferably 1 letter.
-#: src/planner-scale-utils.c:386
-#, c-format
-msgid "H%d"
-msgstr "H%d"
-
-#. i18n: Year, short "Half year", prefferably 1 letter.
-#: src/planner-scale-utils.c:391
-#, c-format
-msgid "%04d, H%d"
-msgstr "%04d, H%d"
-
-#: src/planner-sql-plugin.c:367
-msgid "Project"
-msgstr "प्रोजेक्ट"
-
-#: src/planner-sql-plugin.c:537
-msgid "Open from Database"
-msgstr "आंकड़ासंचय से खोलें"
-
-#: src/planner-sql-plugin.c:644
-msgid "Save to Database"
-msgstr "आंकड़ासंचय में संग्रहित करें"
-
-#: src/planner-task-dialog.c:745
-msgid "Finish to start (FS)"
-msgstr "समापन से आरंभ(सआ)"
-
-#: src/planner-task-dialog.c:746
-msgid "Finish to finish (FF)"
-msgstr "समापन से समापन(सस)"
-
-#: src/planner-task-dialog.c:747
-msgid "Start to start (SS)"
-msgstr "आरंभ से आरंभ(आआ)"
-
-#: src/planner-task-dialog.c:748
-msgid "Start to finish (SF)"
-msgstr "आरंभ से समापन(आस)"
-
-#: src/planner-task-dialog.c:798
-msgid "Can't add new predecessor. No task selected!"
-msgstr "पूर्वाधिकारी नहीं जोड़  सकते, कोई कार्य चयनित नहीं हैं!"
-
-#: src/planner-task-dialog.c:1330
-msgid "Assigned"
-msgstr "नियुक्त किया"
-
-#: src/planner-task-dialog.c:1347
-msgid "Units"
-msgstr "इकाईयां"
-
-#: src/planner-task-dialog.c:1451
-msgid "Lag"
-msgstr "चरण"
-
-#: src/planner-task-dialog.c:1584 src/planner-task-dialog.c:1586
-msgid "Edit task properties"
-msgstr "कार्य गुण संपादित करें"
-
-#: src/planner-task-tree.c:189
-msgid "/_Insert task"
-msgstr "/कार्य प्रविष्ट करें"
-
-#: src/planner-task-tree.c:192
-msgid "/_Insert subtask"
-msgstr "/उपकार्य प्रविष्ट करें"
-
-#: src/planner-task-tree.c:195
-msgid "/_Remove task"
-msgstr "कार्य हटायें"
-
-#: src/planner-task-tree.c:200
-msgid "/_Unlink task"
-msgstr "/असंबंधित कार्य"
-
-#: src/planner-task-tree.c:206
-msgid "/_Edit task..."
-msgstr "कार्य संपादित करें"
-
-#: src/planner-task-tree.c:297
-msgid "Insert task"
-msgstr "कार्य प्रविष्ट करें"
-
-#: src/planner-task-tree.c:373
-#, fuzzy
-msgid "Edit task property"
-msgstr "कार्य गुण संपादित करें"
-
-#: src/planner-task-tree.c:2471
-msgid "mon"
-msgstr "महीना"
-
-#. month unit variant accepted in input
-#: src/planner-task-tree.c:2472
-msgid "month"
-msgstr "महीना"
-
-#. month unit variant accepted in input
-#: src/planner-task-tree.c:2473
-msgid "months"
-msgstr "महीनें"
-
-#. month unit variant accepted in input
-#: src/planner-task-tree.c:2474
-msgid "w"
-msgstr "हफ्ते"
-
-#. week unit variant accepted in input
-#: src/planner-task-tree.c:2475
-msgid "week"
-msgstr "हफ्ता"
-
-#. week unit variant accepted in input
-#: src/planner-task-tree.c:2476
-msgid "weeks"
-msgstr "हफ्ते"
-
-#. week unit variant accepted in input
-#: src/planner-task-tree.c:2477
-msgid "d"
-msgstr "दिन"
-
-#. day unit variant accepted in input
-#: src/planner-task-tree.c:2478
-msgid "day"
-msgstr "दिन"
-
-#. day unit variant accepted in input
-#: src/planner-task-tree.c:2480
-msgid "h"
-msgstr "घंटे"
-
-#. hour unit variant accepted in input
-#: src/planner-task-tree.c:2481
-msgid "hour"
-msgstr "घंटा"
-
-#. hour unit variant accepted in input
-#: src/planner-task-tree.c:2482
-msgid "hours"
-msgstr "घंटे"
-
-#. hour unit variant accepted in input
-#: src/planner-task-tree.c:2483
-msgid "min"
-msgstr "मिनट"
-
-#. minute unit variant accepted in input
-#: src/planner-task-tree.c:2484
-msgid "minute"
-msgstr "मिनट"
-
-#. minute unit variant accepted in input
-#: src/planner-task-tree.c:2485
-msgid "minutes"
-msgstr "मिनट"
-
-#: src/planner-task-view.c:203
-msgid "Tasks"
-msgstr "कार्य"
-
-#: src/planner-task-view.c:211
-msgid "_Tasks"
-msgstr "कार्य"
-
-#: src/planner-task-view.c:266
-msgid "Start"
-msgstr "प्रारंभ"
-
-#: src/planner-task-view.c:267
-msgid "Finish"
-msgstr "समापन"
-
-#: src/planner-task-view.c:269
-msgid "Slack"
-msgstr "मंदा"
-
-#: src/planner-task-view.c:488
-msgid "Edit custom task properties"
-msgstr "उपयोक्तानुरूप कार्य गुणों का संपादन"
-
-#: src/planner-view-loader.c:41
-#, c-format
-msgid "Could not open view plugin file '%s'\n"
-msgstr "दृश्य प्लगिन फाइल '%s' नहीं खोल सकें \n"
-
-#: src/planner-window.c:639
-msgid "Open a file"
-msgstr "एक फाइल खोलें"
-
-#. I18n: Translators, list your names here, newline separated if there
-#. * are more than one, to appear in the about box.
+#: src/planner-usage-view.c:114
+msgid "Zoom to fit"
+msgstr "समुचित बड़ा करें"
+
+#. i18n: Label used for the sidebar. Please try to make it short and use
+#. * a linebreak if necessary/possible.
 #.
-#: src/planner-window.c:1085 src/planner-window.c:1092
-msgid "translator_credits"
-msgstr "अनुवादक  : संजय खत्री (Sanjay Khatri)"
+#: src/planner-usage-view.c:273
+msgid ""
+"Resource\n"
+"Usage"
+msgstr ""
+"संसाधन\n"
+"प्रयोग"
 
-#. "Copyright \xc2\xa9"
-#: src/planner-window.c:1089
+#: src/planner-usage-view.c:279
+msgid "Resource _Usage"
+msgstr "संसाधन प्रयोग (_U)"
+
+#: src/planner-usage-view.c:392
+msgid "Edit Resource Usage Columns"
+msgstr "संसाधन प्रयोग कॉलम संपादित करें"
+
+#: src/planner-util-win32.c:45
+#, c-format
+msgid "Unable to open '%s'"
+msgstr "'%s' खोलने में असमर्थ"
+
+#: src/planner-util-win32.c:72
+msgid "Unable to open help file"
+msgstr "सहायता फाइल खोलने में असमर्थ"
+
+#: src/planner-window.c:211
+msgid "_File"
+msgstr "फाइल (_F)"
+
+#: src/planner-window.c:215
+msgid "_New Project"
+msgstr "नई परियोजना (_N)"
+
+#: src/planner-window.c:215
+msgid "Create a new project"
+msgstr "नई परियोजना बनाएं"
+
+#: src/planner-window.c:219
+msgid "_Open..."
+msgstr "खोलें (_O)..."
+
+#: src/planner-window.c:219
+msgid "Open a project"
+msgstr "परियोजना खोलें"
+
+#: src/planner-window.c:222
+msgid "Open _Recent"
+msgstr "हालिया खोलें (_R)"
+
+#: src/planner-window.c:225
+msgid "_Import"
+msgstr "आयात करें (_I)"
+
+#: src/planner-window.c:229 src/planner-window.c:1380
+msgid "_Save"
+msgstr "सहेजें (_S)"
+
+#: src/planner-window.c:229
+msgid "Save the current project"
+msgstr "वर्तमान परियोजना को सहेजें"
+
+#: src/planner-window.c:232
+msgid "_Export"
+msgstr "निर्यात करें (_E)"
+
+#: src/planner-window.c:235
+msgid "Save _As..."
+msgstr "ऐसे सहेजें (_A)…"
+
+#: src/planner-window.c:235
+msgid "Save the current project with a different name"
+msgstr "वर्तमान परियोजना को किसी भिन्न नाम से सहेजें"
+
+#: src/planner-window.c:238
+msgid "Page Set_up..."
+msgstr "पृष्ठ स्थापना (_u)..."
+
+#: src/planner-window.c:238
+msgid "Setup the page settings for your current printer"
+msgstr "अपने वर्तमान प्रिंटर के लिए पृष्ठ सेटिंग निर्धारित करें"
+
+#: src/planner-window.c:241
+msgid "_Print..."
+msgstr "छापें (_P)..."
+
+#: src/planner-window.c:241
+msgid "Print the current project"
+msgstr "वर्तमान परियोजना को छापें"
+
+#: src/planner-window.c:244
+msgid "Print Pre_view"
+msgstr "छपाई पूर्वावलोकन"
+
+#: src/planner-window.c:244
+msgid "Print preview of the current project"
+msgstr "वर्तमान परियोजना का छपाई पूर्वावलोकन"
+
+#: src/planner-window.c:247
+msgid "_Close"
+msgstr "बंद करें (_C)"
+
+#: src/planner-window.c:247
+msgid "Close the current file"
+msgstr "वर्तमान फाइल को बंद करें"
+
+#: src/planner-window.c:250
+msgid "_Quit"
+msgstr "बंद करें (_Q)"
+
+#: src/planner-window.c:250
+msgid "Exit the program"
+msgstr "प्रोग्राम से बाहर निकलें"
+
+#: src/planner-window.c:254
+msgid "_Edit"
+msgstr "संपादित करें (_E)"
+
+#: src/planner-window.c:257
+msgid "_Undo"
+msgstr "पूर्ववत करें (_U)"
+
+#: src/planner-window.c:257
+msgid "Undo the last action"
+msgstr "अंतिम कार्रवाई पूर्ववत करें"
+
+#: src/planner-window.c:260
+msgid "_Redo"
+msgstr "पुनः करें (_R)"
+
+#: src/planner-window.c:260
+msgid "Redo the undone action"
+msgstr "पिछली पूर्ववत कार्रवाई को पुनः करें"
+
+#: src/planner-window.c:264
+msgid "_View"
+msgstr "देखें (_V)"
+
+#: src/planner-window.c:268
+msgid "_Actions"
+msgstr "कार्रवाई (_A)"
+
+#: src/planner-window.c:272
+msgid "_Project"
+msgstr "परियोजना (_P)"
+
+#: src/planner-window.c:275
+msgid "_Manage Calendars"
+msgstr "कैलेंडर प्रबंधित करें (_M)"
+
+#: src/planner-window.c:278
+msgid "Edit Day _Types"
+msgstr "दिन प्रकार संपादित करें (_T)"
+
+#: src/planner-window.c:281
+msgid "Edit Project _Phases"
+msgstr "परियोजना चरणों को संपादित करें (_P)"
+
+#: src/planner-window.c:284
+msgid "_Edit Project Properties"
+msgstr "परियोजना प्रॉपर्टी संपादित करें (_E)"
+
+#: src/planner-window.c:284
+msgid "Edit the project properties"
+msgstr "परियोजना प्रॉपर्टी संपादित करें"
+
+#: src/planner-window.c:292
+msgid "_Help"
+msgstr "सहायता (_H)"
+
+#: src/planner-window.c:295
+msgid "_User Guide"
+msgstr "उपयोक्ता मार्गदर्शिका (_U)"
+
+#: src/planner-window.c:295
+msgid "Show the Planner User Guide"
+msgstr "प्लानर उपयोक्ता मार्गदर्शिका दिखाएं"
+
+#: src/planner-window.c:298
+msgid "_About"
+msgstr "परिचय (_A)"
+
+#: src/planner-window.c:298
+msgid "About this application"
+msgstr "इस अनुप्रयोग के बारे में"
+
+#: src/planner-window.c:687
+#, c-format
+msgid "Switch to the view \"%s\""
+msgstr "दृश्य \"%s\" पर जाएं"
+
+#: src/planner-window.c:859
+msgid "Open a File"
+msgstr "फाइल खोलें"
+
+#: src/planner-window.c:869
+msgid "Planner Files"
+msgstr "प्लानर फाइलें"
+
+#: src/planner-window.c:1177
 msgid "A Project Management application for the GNOME desktop"
-msgstr "ग्नोम डेस्कटॉप के लिए एक प्रोजेक्ट प्रबंधन अनुप्रयोग"
+msgstr "गनोम डेस्कटॉप के लिए एक परियोजना प्रबंधन अनुप्रयोग"
 
-#: src/planner-window.c:1099
-#, fuzzy
+#: src/planner-window.c:1180
+msgid "translator-credits"
+msgstr ""
+"Sanjay Khatri <sk_ind at vsnl dot net>\n"
+"Scrambled777 <weblate.scrambled777@simplelogin.com>"
+
+#: src/planner-window.c:1182
 msgid "The Planner Homepage"
-msgstr "MrProject का जालस्थल"
+msgstr "प्लानर मुखपृष्ठ"
 
-#: src/planner-window.c:1227
-msgid "If you don't save, changes made the last minute will be discarded."
-msgstr "अगर आप संचित नहीं करेंगे तो आखरी समय में कियें गयें परिवर्तन छूट जाएँगें"
-
-#: src/planner-window.c:1232
-#, c-format
-msgid "If you don't save, changes made the last %d minutes will be discarded."
-msgstr "अगर आप संचित नहीं करेंगे तो आखरी %d मिनट में कियें गयें परिवर्तन छूट जाएँगें"
-
-#: src/planner-window.c:1237
-msgid "If you don't save, changes made the last hour will be discarded."
-msgstr "अगर आप संचित नहीं करेंगे तो आखरी घंटे में कियें गयें परिवर्तन छूट जाएँगें"
-
-#: src/planner-window.c:1242
-#, c-format
-msgid "If you don't save, changes made the last %d hours will be discarded."
-msgstr "अगर आप संचित नहीं करेंगे तो आखरी %d घंटे में कियें गयें परिवर्तन छूट जाएँगें"
-
-#: src/planner-window.c:1249
+#: src/planner-window.c:1329
 #, c-format
 msgid "Save changes to document '%s' before closing?"
-msgstr "क्या दस्तावेज %s को बन्द करने से पहलें संचित कर लें ?"
+msgstr "दस्तावेज़ '%s's को बंद करने से पहले परिवर्तन सहेजें?"
 
-#: src/planner-window.c:1267
+#: src/planner-window.c:1340
+msgid "If you don't save, changes made the last minute will be discarded."
+msgstr "यदि आप सहेजते नहीं हैं, तो अंतिम क्षण में किए गए परिवर्तन निरस्त कर दिए जाएंगे।"
+
+#: src/planner-window.c:1344
+#, c-format
+msgid "If you don't save, changes made the last %d minute will be discarded."
+msgid_plural ""
+"If you don't save, changes made the last %d minutes will be discarded."
+msgstr[0] "यदि आप सहेजते नहीं हैं, तो पिछले %d मिनट में किए गए परिवर्तन त्याग दिए जाएंगे।"
+msgstr[1] "यदि आप सहेजते नहीं हैं, तो पिछले %d मिनट में किए गए परिवर्तन त्याग दिए जाएंगे।"
+
+#: src/planner-window.c:1351
+msgid "If you don't save, changes made the last hour will be discarded."
+msgstr "यदि आप सहेजते नहीं हैं, तो पिछले एक घंटे में किए गए परिवर्तन हटा दिए जाएंगे।"
+
+#: src/planner-window.c:1354
+#, c-format
+msgid "If you don't save, changes made the last %d hour will be discarded."
+msgid_plural ""
+"If you don't save, changes made the last %d hours will be discarded."
+msgstr[0] "यदि आप सहेजते नहीं हैं, तो पिछले %d घंटे में किए गए परिवर्तन त्याग दिए जाएंगे।"
+msgstr[1] "यदि आप सहेजते नहीं हैं, तो पिछले %d घंटों में किए गए परिवर्तन त्याग दिए जाएंगे."
+
+#: src/planner-window.c:1367
 msgid "C_lose without saving"
-msgstr "बिना संचय बन्द करें"
+msgstr "बिना सहेजे बंद करें (_l)"
 
-#: src/planner-window.c:1269
+#: src/planner-window.c:1373
 msgid "_Cancel"
-msgstr "निरस्त करें"
+msgstr "रद्द करें (_C)"
 
-#: src/planner-window.c:1380
-msgid "Save a file"
-msgstr "फाइल संचित करें"
+#: src/planner-window.c:1473
+msgid "Save a File"
+msgstr "फाइल सहेजें"
 
-#: src/planner-window.c:1611
-#, fuzzy
+#: src/planner-window.c:1741
 msgid ""
 "You have opened a file that was saved with an old version of Planner.\n"
 "\n"
@@ -1702,14 +2311,74 @@ msgid ""
 "After doing this, you can remove all constraints by selecting the menu item "
 "'Remove all constraints' in the 'Edit' menu."
 msgstr ""
-"खोली गई फाइल MrProject के पुराने संस्करण में सुरक्षित की गई हैं । \n"
+"आपने प्लानर के पुराने संस्करण में सहेजी गई फाइल खोली है।\n"
 "\n"
-"पुराने संस्करण का फाइल लोड़ करते समय, सभी कार्य 'अवश्य आरंभ करें' प्रतिबंध का प्रयोग करेंगे, "
-"क्योकि पुराने संस्करण में पुनःयोजनालेख(rescheduling) ठीक से स्वचालित नहीं है। स्वचालित "
-"पुनःयोजनालेख का लाभ उठाने के लिए, आप को परस्पर आश्रित कार्यो का पूर्वाधिकार संबध "
-"निश्चित करें।\n"
+"पुरानी फाइलों को लोड करते समय, सभी कार्य 'प्रारंभ अवश्य करें' प्रतिबंध का प्रयोग करेंगे, "
+"क्योंकि पुराना संस्करण स्वचालित पुनर्निर्धारण का पूर्ण समर्थन नहीं करता था। इस नई सुविधा "
+"का लाभ उठाने के लिए, आपको उन कार्यों के बीच पूर्ववर्ती संबंध जोड़ना चाहिए जो एक दूसरे पर "
+"निर्भर हैं।\n"
 "\n"
-"पूर्वाधिकार संबंध स्थापित करने के लिए, पूर्वाधिकारी पर क्लिक करके उत्तराधिकारी तक खिचें। \n"
+"आप पूर्ववर्ती पर क्लिक करके तथा उसे परवर्ती तक खींचकर पूर्ववर्ती संबंध जोड़ सकते हैं।\n"
 "\n"
-"इसके बाद, आप सभी प्रतिबंधों को, 'संपादन' मेनु से 'सभी प्रतिबंध हटायें' का चुनाव करके, हटा "
-"सकतें हैं।"
+"ऐसा करने के बाद, आप 'संपादन' मेनू में मेनू आइटम 'सभी बाधाएं हटाएं' का चयन करके सभी बाधाएं "
+"हटा सकते हैं।"
+
+#. Hack.
+#: src/planner-window.c:1776
+msgid "Unnamed database project"
+msgstr "अनाम डेटाबेस परियोजना"
+
+#: src/planner-working-time-dialog.c:145
+msgid "Edit working time"
+msgstr "कार्य समय संपादित करें"
+
+#: eds-backend/e-cal-backend-planner.c:288
+msgid "EDS UID"
+msgstr "EDS UID"
+
+#: eds-backend/e-cal-backend-planner.c:289
+msgid "Identifier used by Evolution Data Server for tasks"
+msgstr "इवोल्यूशन डेटा सर्वर द्वारा कार्यों के लिए प्रयुक्त पहचानकर्ता"
+
+#: eds-backend/e-cal-backend-planner.c:298
+msgid "EDS Categories"
+msgstr "EDS श्रेणियां"
+
+#: eds-backend/e-cal-backend-planner.c:299
+msgid "Categories for a task used by Evolution Data Server"
+msgstr "इवोल्यूशन डेटा सर्वर द्वारा प्रयोग किए जाने वाले कार्य के लिए श्रेणियां"
+
+#: eds-backend/e-cal-backend-planner.c:308
+msgid "EDS Classification"
+msgstr "EDS वर्गीकरण"
+
+#: eds-backend/e-cal-backend-planner.c:309
+msgid "Task access classification used by Evolution Data Server"
+msgstr "इवोल्यूशन डेटा सर्वर द्वारा प्रयुक्त कार्य पहुंच वर्गीकरण"
+
+#: eds-backend/e-cal-backend-planner.c:318
+msgid "EDS URL"
+msgstr "EDS URL"
+
+#: eds-backend/e-cal-backend-planner.c:319
+msgid "URL for a Task used by Evolution Data Server"
+msgstr "इवोल्यूशन डेटा सर्वर द्वारा प्रयोग किए गए कार्य के लिए URL"
+
+#: eds-backend/e-cal-backend-planner.c:828
+msgid "Invalid server URI"
+msgstr "अमान्य सर्वर URI"
+
+#. book_target = (EABConfigTargetSource *) data->target;
+#. source = book_target->source;
+#: eds-backend/planner-source/planner-source.c:125
+msgid "Select planner file"
+msgstr "प्लानर फाइल चुनें"
+
+#: eds-backend/planner-source/planner-source.c:157
+#, c-format
+msgid ""
+"The filename extension of this file isn't the planner usual file extension "
+"(%s) Do you want to continue?"
+msgstr ""
+"इस फाइल का फाइल नाम एक्सटेंशन प्लानर का सामान्य फाइल एक्सटेंशन (%s) नहीं है। क्या आप "
+"जारी रखना चाहते हैं?"
