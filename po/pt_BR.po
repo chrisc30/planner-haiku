@@ -8,113 +8,138 @@
 # Leonardo Ferreira Fontenelle <leonardof@gnome.org>, 2007, 2008.
 # Rafael Fontenelle <rafaelff@gnome.org>, 2020.
 # Enrico Nicoletto <hiko@duck.com>, 2013, 2021.
+# Juliano de Souza Camargo <julianosc@pm.me>, 2024.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: planner.HEAD.pt_BR\n"
-"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/planner/issues\n"
-"POT-Creation-Date: 2022-11-11 15:15+0000\n"
-"PO-Revision-Date: 2023-01-18 21:02-0300\n"
-"Last-Translator: Enrico Nicoletto <hiko@duck.com>\n"
-"Language-Team: Brazilian Portuguese <https://l10n.gnome.org/teams/pt_BR/>\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/planner/issues/\n"
+"POT-Creation-Date: 2024-08-18 04:46+0000\n"
+"PO-Revision-Date: 2024-09-23 09:31-0300\n"
+"Last-Translator: Juliano de Souza Camargo <julianosc@pm.me>\n"
+"Language-Team: Brazilian Portuguese <https://br.gnome.org/traducao>>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Poedit 3.2.2\n"
+"X-Generator: Gtranslator 46.1\n"
 
-#: data/mime/org.gnome.Planner.xml.in:5
+#: data/mime/app.drey.Planner.xml.in:5
 msgid "Planner project plan"
 msgstr "Plano de projeto do planner"
 
-#: data/planner.desktop.in:3
+#: data/app.drey.Planner.desktop.in:3
 msgid "Planner"
 msgstr "Planner"
 
-#: data/planner.desktop.in:4
+#: data/app.drey.Planner.desktop.in:4
 msgid "Project Management"
 msgstr "Gerência de projetos"
 
-#: data/planner.desktop.in:6
+#: data/app.drey.Planner.desktop.in:6
 msgid "Handle the tasks, resources, and cost of your projects"
 msgstr "Controle as tarefas, recursos e custos de seus projetos"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/planner.desktop.in:8
+#: data/app.drey.Planner.desktop.in:8
 msgid "Gantt;Chart;Critical path;Relationship;Dependency;WBS;"
 msgstr "Gantt;Gráfico;Caminho crítico;Relacionamento;Dependência;EAP (WBS);"
 
-#: data/org.gnome.Planner.gschema.xml:19
+#: data/app.drey.Planner.gschema.xml:19
 msgid "Highlight critical path in Gantt view"
 msgstr "Realçar o caminho crítico na vista do gráfico de Gantt"
 
-#: data/org.gnome.Planner.gschema.xml:20
+#: data/app.drey.Planner.gschema.xml:20
 msgid ""
 "Whether to highlight the tasks along the critical path in the Gantt view."
 msgstr ""
 "Se devem ser realçadas as tarefas ao longo do caminho crítico na vista de "
 "Gantt."
 
-#: data/org.gnome.Planner.gschema.xml:24
+#: data/app.drey.Planner.gschema.xml:24
 msgid "Display nonstandard days in Gantt view"
 msgstr "Exibir dias não padronizados na visão do Gráfico de Gantt"
 
-#: data/org.gnome.Planner.gschema.xml:25
+#: data/app.drey.Planner.gschema.xml:25
 msgid "Whether to display nonstandard days in the Gantt view."
 msgstr ""
 "Se devem ser exibidos os dias não padronizados na visão do Gráfico de Gantt."
 
-#: data/org.gnome.Planner.gschema.xml:29
+#: data/app.drey.Planner.gschema.xml:29
 msgid "Print the Gantt view"
 msgstr "Imprime a vista do gráfico de Gantt"
 
-#: data/org.gnome.Planner.gschema.xml:30
+#: data/app.drey.Planner.gschema.xml:30
 msgid "Whether printing of the Gantt view is enabled."
 msgstr "Se a impressão da vista do gráfico de Gantt está habilitada."
 
-#: data/org.gnome.Planner.gschema.xml:159
+#: data/app.drey.Planner.gschema.xml:159
 msgid "Highlight critical path in Task view"
 msgstr "Realçar o caminho crítico na vista de tarefas"
 
-#: data/org.gnome.Planner.gschema.xml:160
+#: data/app.drey.Planner.gschema.xml:160
 msgid ""
 "Whether to highlight the tasks along the critical path in the Task view."
 msgstr ""
 "Se devem ser realçadas as tarefas ao longo do caminho crítico na vista de "
 "tarefas."
 
-#: data/org.gnome.Planner.gschema.xml:164
+#: data/app.drey.Planner.gschema.xml:164
 msgid "Display nonstandard days in Task view"
 msgstr "Exibir dias não padronizados na visão de Tarefas"
 
-#: data/org.gnome.Planner.gschema.xml:165
+#: data/app.drey.Planner.gschema.xml:165
 msgid "Whether to display nonstandard days in the Task view."
 msgstr "Se devem ser exibidos os dias não padronizados na visão de Tarefas."
 
-#: data/org.gnome.Planner.gschema.xml:169
+#: data/app.drey.Planner.gschema.xml:169
 msgid "Print the Task view"
 msgstr "Imprime a vista de tarefas"
 
-#: data/org.gnome.Planner.gschema.xml:170
+#: data/app.drey.Planner.gschema.xml:170
 msgid "Whether printing of the Task view is enabled."
 msgstr "Se a impressão da vista de tarefas está habilitada."
 
-#: data/org.gnome.Planner.gschema.xml:296
+#: data/app.drey.Planner.gschema.xml:296
 msgid "Print the Resource view"
 msgstr "Imprime a vista de Recursos"
 
-#: data/org.gnome.Planner.gschema.xml:297
+#: data/app.drey.Planner.gschema.xml:297
 msgid "Whether printing of the Resource view is enabled."
 msgstr "Se a impressão da vista dos Recursos está habilitada."
 
-#: data/org.gnome.Planner.gschema.xml:401
+#: data/app.drey.Planner.gschema.xml:401
 msgid "The active view"
 msgstr "A vista ativa"
 
-#: data/org.gnome.Planner.gschema.xml:402
+#: data/app.drey.Planner.gschema.xml:402
 msgid "Which view to display in the user interface."
 msgstr "Qual vista exibir na interface do usuário."
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:6
+msgid "Host"
+msgstr "Hospedeiro"
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:7
+msgid "The host running the SQL server."
+msgstr "O hospedeiro rodando o servidor SQL."
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:11
+msgid "Database"
+msgstr "Base de dados"
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:12
+msgid "The SQL server database."
+msgstr "A base de dados do servidor SQL."
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:16
+msgid "User"
+msgstr "Usuário"
+
+#: data/sql/app.drey.planner.plugins.sql.gschema.xml:17
+msgid "The SQL server user name."
+msgstr "O nome de usuário do servidor SQL."
 
 #: data/ui/add-predecessor.ui:7
 msgid "Add Predecessor"
@@ -603,27 +628,27 @@ msgstr "Padrão"
 msgid "Invalid URI: '%s'"
 msgstr "URI inválido: '%s'"
 
-#: libplanner/mrp-project.c:903
+#: libplanner/mrp-project.c:904
 #, c-format
 msgid "Couldn't find a suitable file module for loading '%s'"
 msgstr "Impossível encontrar um módulo de arquivo adequado para carregar '%s'"
 
-#: libplanner/mrp-project.c:924 libplanner/mrp-project.c:1208
+#: libplanner/mrp-project.c:925 libplanner/mrp-project.c:1209
 #, c-format
 msgid "No support for SQL storage built into this version of Planner."
 msgstr "Nenhum suporte para armazenamento SQL nesta versão do Planner."
 
-#: libplanner/mrp-project.c:961
+#: libplanner/mrp-project.c:962
 #, c-format
 msgid "Invalid URI."
 msgstr "URI Inválido."
 
-#: libplanner/mrp-project.c:1102
+#: libplanner/mrp-project.c:1103
 #, c-format
 msgid "Unable to find file writer identified by '%s'"
 msgstr "Impossível encontrar escritor de arquivo identificado por '%s'"
 
-#: libplanner/mrp-project.c:1165
+#: libplanner/mrp-project.c:1166
 #, c-format
 msgid "Couldn't find a suitable file module for loading project"
 msgstr ""
@@ -663,16 +688,16 @@ msgstr "Custo"
 msgid "None"
 msgstr "Nenhum"
 
-#: libplanner/mrp-sql.c:289 src/planner-sql-plugin.c:199
+#: libplanner/mrp-sql.c:289 src/planner-sql-plugin.c:200
 msgid "Can't connect to database server"
 msgstr "Impossível conectar ao servidor de banco de dados"
 
-#: libplanner/mrp-sql.c:294 src/planner-sql-plugin.c:204
+#: libplanner/mrp-sql.c:294 src/planner-sql-plugin.c:205
 msgid "No errors reported."
 msgstr "Nenhum erro encontrado."
 
 #. Give up.
-#: libplanner/mrp-sql.c:389 src/planner-sql-plugin.c:273
+#: libplanner/mrp-sql.c:389 src/planner-sql-plugin.c:274
 msgid "Invalid Unicode"
 msgstr "Unicode Inválido"
 
@@ -779,11 +804,11 @@ msgid "Cannot move the task, because it would result in a loop."
 msgstr "Impossível mover a tarefa, pois resultaria em um laço fechado."
 
 #. Translators: Example output: October 9, 2006
-#: libplanner/mrp-xsl.c:93
+#: libplanner/mrp-xsl.c:88
 msgid "%B %e, %Y"
 msgstr "%e %b %Y"
 
-#: libplanner/mrp-xsl.c:159 libplanner/mrp-xsl.c:207
+#: libplanner/mrp-xsl.c:154
 #, c-format
 msgid "Export to HTML failed"
 msgstr "Exportar para HTML falhou"
@@ -999,92 +1024,92 @@ msgstr "%dmin"
 #. * e.g. in the date cells in the task tree. See
 #. * libmrproject/docs/DateFormat.
 #.
-#: src/planner-format.c:203
+#: src/planner-format.c:204
+#, no-c-format
 msgid "%b %e"
 msgstr "%b %e"
 
-#: src/planner-format.c:387
+#: src/planner-format.c:388
 msgid "mon"
 msgstr "mês"
 
 #. month unit variant accepted in input
-#: src/planner-format.c:388
+#: src/planner-format.c:389
 msgid "month"
 msgstr "mês"
 
 #. month unit variant accepted in input
-#: src/planner-format.c:389
+#: src/planner-format.c:390
 msgid "months"
 msgstr "meses"
 
 #. month unit variant accepted in input
-#: src/planner-format.c:390
+#: src/planner-format.c:391
 msgid "w"
 msgstr "s"
 
 #. week unit variant accepted in input
-#: src/planner-format.c:391
+#: src/planner-format.c:392
 msgid "week"
 msgstr "semana"
 
 #. week unit variant accepted in input
-#: src/planner-format.c:392
+#: src/planner-format.c:393
 msgid "weeks"
 msgstr "semanas"
 
 #. week unit variant accepted in input
-#: src/planner-format.c:393
+#: src/planner-format.c:394
 msgid "d"
 msgstr "d"
 
 #. day unit variant accepted in input
-#: src/planner-format.c:394
+#: src/planner-format.c:395
 msgid "day"
 msgstr "dia"
 
 #. day unit variant accepted in input
-#: src/planner-format.c:395
+#: src/planner-format.c:396
 msgid "days"
 msgstr "dias"
 
 #. day unit variant accepted in input
-#: src/planner-format.c:396
+#: src/planner-format.c:397
 msgid "h"
 msgstr "h"
 
 #. hour unit variant accepted in input
-#: src/planner-format.c:397
+#: src/planner-format.c:398
 msgid "hour"
 msgstr "hora"
 
 #. hour unit variant accepted in input
-#: src/planner-format.c:398
+#: src/planner-format.c:399
 msgid "hours"
 msgstr "horas"
 
 #. hour unit variant accepted in input
-#: src/planner-format.c:399
+#: src/planner-format.c:400
 msgid "min"
 msgstr "min"
 
 #. minute unit variant accepted in input
-#: src/planner-format.c:400
+#: src/planner-format.c:401
 msgid "minute"
 msgstr "minuto"
 
 #. minute unit variant accepted in input
-#: src/planner-format.c:401
+#: src/planner-format.c:402
 msgid "minutes"
 msgstr "minutos"
 
-#. Fallback to black
 #. i18n: project start, the date format is described in
 #. * libmrproject/docs/DateFormat.
-#: src/planner-gantt-background.c:578
+#: src/planner-gantt-background.c:577
 msgid "%Y %b %d"
 msgstr "%Y %b %d"
 
-#: src/planner-gantt-background.c:580
+#: src/planner-gantt-background.c:579
 msgid "Project start"
 msgstr "Início do projeto"
 
@@ -1105,26 +1130,26 @@ msgstr "Trabalho"
 msgid "Unnamed"
 msgstr "Sem nome"
 
-#: src/planner-gantt-row.c:2124
+#: src/planner-gantt-row.c:2120
 #, c-format
 msgid "Change work to %s"
 msgstr "Altera trabalho para %s"
 
-#: src/planner-gantt-row.c:2140
+#: src/planner-gantt-row.c:2136
 #, c-format
 msgid "Change progress to %u%% complete"
 msgstr "Altera progresso para %u%% concluído"
 
-#: src/planner-gantt-row.c:2179 src/planner-gantt-row.c:2182
+#: src/planner-gantt-row.c:2175 src/planner-gantt-row.c:2178
 msgid "No name"
 msgstr "Sem nome"
 
-#: src/planner-gantt-row.c:2185
+#: src/planner-gantt-row.c:2181
 #, c-format
 msgid "Make task '%s' a predecessor of '%s'"
 msgstr "Tornar a tarefa '%s' uma predecessora de '%s'"
 
-#: src/planner-gantt-row.c:3206 src/planner-task-dialog.c:401
+#: src/planner-gantt-row.c:3202 src/planner-task-dialog.c:401
 #: src/planner-task-tree.c:264 src/planner-task-tree.c:957
 msgid "Edit task property"
 msgstr "Editar as propriedades da tarefa"
@@ -1365,7 +1390,6 @@ msgid "Show result in browser"
 msgstr "Mostrar o resultado em um navegador"
 
 #: src/planner-html-plugin.c:168 src/planner-window.c:1511
-#: src/planner-xml-planner-plugin.c:128
 #, c-format
 msgid "File \"%s\" exists, do you want to overwrite it?"
 msgstr "O arquivo \"%s\" existe, deseja sobrescrevê-lo?"
@@ -1647,80 +1671,80 @@ msgstr "Nome curto"
 msgid "Group"
 msgstr "Grupo"
 
-#: src/planner-scale-utils.c:92
-#, c-format
+#: src/planner-scale-utils.c:93
+#, no-c-format
 msgid "%a %e"
 msgstr "%a %e"
 
-#: src/planner-scale-utils.c:95
-#| msgid "%a, %e %b %Y"
+#: src/planner-scale-utils.c:97
+#, no-c-format
 msgid "%a, %b %e"
 msgstr "%a, %b %e"
 
 #. i18n: Short "Week", preferably 2 letters.
-#: src/planner-scale-utils.c:104
+#: src/planner-scale-utils.c:106
 #, c-format
 msgid "Wk %d"
 msgstr "Sm %d"
 
-#: src/planner-scale-utils.c:108
+#: src/planner-scale-utils.c:110
 #, c-format
 msgid "Week %d"
 msgstr "Semana %d"
 
 #. i18n: Week, year.
-#: src/planner-scale-utils.c:113
+#: src/planner-scale-utils.c:115
 #, c-format
 msgid "Week %d, %d"
 msgstr "Semana %d, %d"
 
 #. i18n: Short "Quarter", preferably 1 letter.
-#: src/planner-scale-utils.c:140
+#: src/planner-scale-utils.c:142
 #, c-format
 msgid "Q%d"
 msgstr "T%d"
 
 #. i18n: Short "Quarter", preferably 2-3 letters.
-#: src/planner-scale-utils.c:144
+#: src/planner-scale-utils.c:146
 #, c-format
 msgid "Qtr %d"
 msgstr "Trm %d"
 
 #. i18n: Year, short "Quarter", preferably 2-3 letters.
-#: src/planner-scale-utils.c:148
+#: src/planner-scale-utils.c:150
 #, c-format
 msgid "%d, Qtr %d"
 msgstr "%d, Trm %d"
 
 #. i18n: Short "Half year", preferably 1 letter.
-#: src/planner-scale-utils.c:161
+#: src/planner-scale-utils.c:163
 #, c-format
 msgid "H%d"
 msgstr "S%d"
 
 #. i18n: Year, short "Half year", preferably 1 letter.
-#: src/planner-scale-utils.c:166
+#: src/planner-scale-utils.c:168
 #, c-format
 msgid "%04d, H%d"
 msgstr "%04d, H%d"
 
-#: src/planner-sql-plugin.c:93
+#: src/planner-sql-plugin.c:94
 msgid "Open from Database..."
 msgstr "Abrir do Banco de Dados…"
 
-#: src/planner-sql-plugin.c:94
+#: src/planner-sql-plugin.c:95
 msgid "Open a project from a database"
 msgstr "Abre um projeto a partir de um banco de dados"
 
-#: src/planner-sql-plugin.c:96 src/planner-sql-plugin.c:1208
+#: src/planner-sql-plugin.c:97 src/planner-sql-plugin.c:1210
 msgid "Save to Database"
 msgstr "Salvar no Banco de Dados"
 
-#: src/planner-sql-plugin.c:97
+#: src/planner-sql-plugin.c:98
 msgid "Save the current project to a database"
 msgstr "Salva o projeto atual em um banco de dados"
 
-#: src/planner-sql-plugin.c:570
+#: src/planner-sql-plugin.c:574
 #, c-format
 msgid ""
 "Database %s needs to be upgraded from version %s to version %s.\n"
@@ -1730,11 +1754,11 @@ msgstr ""
 "versão %s.\n"
 "Por favor, faça um backup do banco de dados antes da atualização."
 
-#: src/planner-sql-plugin.c:577
+#: src/planner-sql-plugin.c:581
 msgid "Upgrade"
 msgstr "Atualização"
 
-#: src/planner-sql-plugin.c:591
+#: src/planner-sql-plugin.c:595
 #, c-format
 msgid ""
 "Could not upgrade database %s.\n"
@@ -1749,44 +1773,44 @@ msgstr ""
 "Erro do banco de dados:\n"
 "%s"
 
-#: src/planner-sql-plugin.c:631
+#: src/planner-sql-plugin.c:635
 #, c-format
 msgid "Can't create tables in database %s"
 msgstr "Impossível criar tabelas no banco de dados %s"
 
-#: src/planner-sql-plugin.c:694
+#: src/planner-sql-plugin.c:698
 #, c-format
 msgid "Database %s is not setup for Planner. Do you want to do that?"
 msgstr ""
 "O banco de dados %s não está configurado para o Planner. Deseja configurá-lo?"
 
-#: src/planner-sql-plugin.c:736
+#: src/planner-sql-plugin.c:740
 #, c-format
 msgid "Connection to database '%s@%s' failed."
 msgstr "A conexão ao banco de dados '%s@%s' falhou."
 
-#: src/planner-sql-plugin.c:759
+#: src/planner-sql-plugin.c:763
 #, c-format
 msgid "Test to tables in database '%s' failed."
 msgstr "Teste de tabelas do banco de dados '%s' falhou."
 
-#: src/planner-sql-plugin.c:847
+#: src/planner-sql-plugin.c:851
 msgid "ID"
 msgstr "ID"
 
-#: src/planner-sql-plugin.c:855
+#: src/planner-sql-plugin.c:859
 msgid "Project"
 msgstr "Projeto"
 
-#: src/planner-sql-plugin.c:863
+#: src/planner-sql-plugin.c:867
 msgid "Phase"
 msgstr "Fase"
 
-#: src/planner-sql-plugin.c:871
+#: src/planner-sql-plugin.c:875
 msgid "Revision"
 msgstr "Revisão"
 
-#: src/planner-sql-plugin.c:1098
+#: src/planner-sql-plugin.c:1100
 msgid "Open from Database"
 msgstr "Abre do Banco de Dados"
 
@@ -2255,7 +2279,8 @@ msgstr ""
 "Alexandre Folle de Menezes <afmenez@terra.com.br>\n"
 "Afonso Celso Medina <medina@maua.br>\n"
 "Leonardo Ferreira Fontenelle <leonardof@gnome.org>\n"
-"Enrico Nicoletto <hiko@duck.com>."
+"Enrico Nicoletto <hiko@duck.com>\n"
+"Juliano de Souza Camargo <julianosc@pm.me>"
 
 #: src/planner-window.c:1182
 msgid "The Planner Homepage"
@@ -2350,18 +2375,6 @@ msgstr "Banco de dados de projeto sem nome"
 msgid "Edit working time"
 msgstr "Edita os horários de trabalho"
 
-#: src/planner-xml-planner-plugin.c:54
-msgid "Planner 0.11 Format"
-msgstr "Formato do Planner 0.11"
-
-#: src/planner-xml-planner-plugin.c:55
-msgid "Export project to a file suitable for Planner 0.11"
-msgstr "Exporta o projeto para um arquivo compatível com o Planner 0.11"
-
-#: src/planner-xml-planner-plugin.c:94
-msgid "Export"
-msgstr "Exportar"
-
 #: eds-backend/e-cal-backend-planner.c:288
 msgid "EDS UID"
 msgstr "Nº EDS"
@@ -2413,6 +2426,15 @@ msgid ""
 msgstr ""
 "A extensão desse arquivo não é a extensão usual do planner (%s). Você deseja "
 "continuar?"
+
+#~ msgid "Planner 0.11 Format"
+#~ msgstr "Formato do Planner 0.11"
+
+#~ msgid "Export project to a file suitable for Planner 0.11"
+#~ msgstr "Exporta o projeto para um arquivo compatível com o Planner 0.11"
+
+#~ msgid "Export"
+#~ msgstr "Exportar"
 
 #~ msgid "Cancel"
 #~ msgstr "Cancelar"
